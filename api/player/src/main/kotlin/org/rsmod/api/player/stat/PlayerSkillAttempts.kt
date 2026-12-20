@@ -23,6 +23,9 @@ public fun Player.skillNeedsSpace(stat: String, subject: String? = null): Boolea
 public fun Player.skillNeedsBait(stat: String, subject: String? = null): Boolean =
     publishSkillAttempt(stat, subject)?.needsBait ?: true
 
+public fun Player.skillBatches(stat: String, subject: String? = null): Boolean =
+    publishSkillAttempt(stat, subject)?.batch ?: false
+
 public fun Player.skillCanBeCaught(stat: String, subject: String? = null): Boolean =
     publishSkillAttempt(stat, subject)?.canBeCaught ?: true
 

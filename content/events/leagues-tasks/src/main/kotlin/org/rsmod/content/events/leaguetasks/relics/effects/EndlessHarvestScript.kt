@@ -33,7 +33,7 @@ constructor(private val relics: LeagueRelics, private val toggles: LeagueRelicTo
         depletes = false
         count *= MULTIPLIER
         experience *= MULTIPLIER
-        if (toggles.isOn(player, BANK_TOGGLE)) {
+        if (store == null && toggles.isOn(player, BANK_TOGGLE)) {
             store = BankStore(player)
         }
     }

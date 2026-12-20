@@ -20,6 +20,8 @@ import org.rsmod.game.inv.InvObj
  *   Pair it with `SkillingProduct.destination`, or the award still fails for lack of room.
  * - [needsBait] false means fishing neither checks for nor spends bait.
  * - [canBeCaught] false means nothing spots the player at a stall.
+ * - [batch] true makes a processing skill finish every item of the action at once. Read by
+ *   fletching and herblore.
  *
  * To stop a resource running out, set `SkillingProduct.depletes` in the prepare event instead.
  */
@@ -32,4 +34,5 @@ public class PlayerSkillAttemptEvent(
     public var needsSpace: Boolean = true,
     public var needsBait: Boolean = true,
     public var canBeCaught: Boolean = true,
+    public var batch: Boolean = false,
 ) : UnboundEvent, PlayerEvent

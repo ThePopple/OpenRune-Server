@@ -1,0 +1,109 @@
+[[varp]]
+id = "varp.league_forager_pouch_1"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.league_forager_pouch_2"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.league_forager_pouch_3"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.league_forager_pouch_4"
+scope = "Perm"
+transmit = "Never"
+
+[[varbit]]
+id = "varbit.league_forager_pouch_guam"
+varp = "varp.league_forager_pouch_1"
+startBit = 0
+endBit = 6
+
+[[varbit]]
+id = "varbit.league_forager_pouch_marentill"
+varp = "varp.league_forager_pouch_1"
+startBit = 8
+endBit = 14
+
+[[varbit]]
+id = "varbit.league_forager_pouch_tarromin"
+varp = "varp.league_forager_pouch_1"
+startBit = 16
+endBit = 22
+
+[[varbit]]
+id = "varbit.league_forager_pouch_harralander"
+varp = "varp.league_forager_pouch_1"
+startBit = 24
+endBit = 30
+
+[[varbit]]
+id = "varbit.league_forager_pouch_ranarr"
+varp = "varp.league_forager_pouch_2"
+startBit = 0
+endBit = 6
+
+[[varbit]]
+id = "varbit.league_forager_pouch_toadflax"
+varp = "varp.league_forager_pouch_2"
+startBit = 8
+endBit = 14
+
+[[varbit]]
+id = "varbit.league_forager_pouch_irit"
+varp = "varp.league_forager_pouch_2"
+startBit = 16
+endBit = 22
+
+[[varbit]]
+id = "varbit.league_forager_pouch_avantoe"
+varp = "varp.league_forager_pouch_2"
+startBit = 24
+endBit = 30
+
+[[varbit]]
+id = "varbit.league_forager_pouch_kwuarm"
+varp = "varp.league_forager_pouch_3"
+startBit = 0
+endBit = 6
+
+[[varbit]]
+id = "varbit.league_forager_pouch_huasca"
+varp = "varp.league_forager_pouch_3"
+startBit = 8
+endBit = 14
+
+[[varbit]]
+id = "varbit.league_forager_pouch_snapdragon"
+varp = "varp.league_forager_pouch_3"
+startBit = 16
+endBit = 22
+
+[[varbit]]
+id = "varbit.league_forager_pouch_cadantine"
+varp = "varp.league_forager_pouch_3"
+startBit = 24
+endBit = 30
+
+[[varbit]]
+id = "varbit.league_forager_pouch_lantadyme"
+varp = "varp.league_forager_pouch_4"
+startBit = 0
+endBit = 6
+
+[[varbit]]
+id = "varbit.league_forager_pouch_dwarf_weed"
+varp = "varp.league_forager_pouch_4"
+startBit = 8
+endBit = 14
+
+[[varbit]]
+id = "varbit.league_forager_pouch_torstol"
+varp = "varp.league_forager_pouch_4"
+startBit = 16
+endBit = 22

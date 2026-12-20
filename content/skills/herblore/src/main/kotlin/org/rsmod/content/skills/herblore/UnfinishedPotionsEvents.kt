@@ -2,6 +2,7 @@ package org.rsmod.content.skills.herblore
 
 import org.rsmod.api.player.events.interact.HeldUEvents
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.player.stat.skillBatches
 import org.rsmod.api.player.stat.skillCycles
 import org.rsmod.api.script.onOpHeldU
 import org.rsmod.api.script.onPlayerQueueWithArgs
@@ -20,7 +21,15 @@ class UnfinishedPotionsEvents : PluginScript() {
             onOpHeldU("obj.vial_water", herb) { handleHerbAndVial(it) }
         }
         onPlayerQueueWithArgs<UnfinishedPotionTask>("queue.herblore_unfinished") {
-            processUnfinishedTick(it.args)
+            var task: UnfinishedPotionTask? = it.args
+            val batched = player.skillBatches("stat.herblore", it.args.potion.herbItem.internalName)
+            do {
+                task = processUnfinishedTick(checkNotNull(task))
+            } while (batched && task != null)
+            task?.let { next ->
+                val delay = player.skillCycles("stat.herblore", next.potion.brewTicks.getOrNull(1) ?: 4)
+                weakQueue("queue.herblore_unfinished", delay, next)
+            }
         }
     }
 
@@ -113,12 +122,12 @@ class UnfinishedPotionsEvents : PluginScript() {
         weakQueue("queue.herblore_unfinished", potion.brewTicks.getOrNull(0) ?: 1, UnfinishedPotionTask(potion, amount, 0))
     }
 
-    private suspend fun ProtectedAccess.processUnfinishedTick(task: UnfinishedPotionTask) {
+    private suspend fun ProtectedAccess.processUnfinishedTick(task: UnfinishedPotionTask): UnfinishedPotionTask? {
         val potion = task.potion
 
         if (!meetsStatReqs(potion.statReq)) {
             resetAnim()
-            return
+            return null
         }
 
         if (
@@ -126,14 +135,14 @@ class UnfinishedPotionsEvents : PluginScript() {
             !inv.contains("obj.vial_water")
         ) {
             resetAnim()
-            return
+            return null
         }
 
         anim("seq.human_herbing_vial")
 
         if (!potion.mix(player)) {
             resetAnim()
-            return
+            return null
         }
 
         val herbName = potion.herbItem.name.lowercase()
@@ -141,10 +150,10 @@ class UnfinishedPotionsEvents : PluginScript() {
 
         val created = task.created + 1
         if (created < task.amount) {
-            weakQueue("queue.herblore_unfinished", player.skillCycles("stat.herblore", potion.brewTicks.getOrNull(1) ?: 4), UnfinishedPotionTask(potion, task.amount, created))
-        } else {
-            resetAnim()
+            return UnfinishedPotionTask(potion, task.amount, created)
         }
+        resetAnim()
+        return null
     }
 
     private data class UnfinishedPotionTask(

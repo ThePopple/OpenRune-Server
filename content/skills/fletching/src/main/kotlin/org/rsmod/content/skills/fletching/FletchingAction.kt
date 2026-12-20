@@ -9,6 +9,7 @@ import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.api.player.output.ChatType
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.player.stat.skillBatches
 import org.rsmod.api.script.onPlayerQueueWithArgs
 import org.rsmod.api.stats.xpmod.XpModifiers
 import org.rsmod.api.table.QuestRow
@@ -26,6 +27,7 @@ private const val SLAYER_UNLOCKS = "varp.slayer_rewards_unlocks"
 private const val SLAYER_UNLOCKS_EXTRA = "varp.slayer_rewards_unlocks1"
 private const val UNLOCK_BITS_PER_VARP = 32
 private const val SPOOL = "obj.bowstring_spool"
+private const val BATCH_STACK_CRAFTS = 10
 
 data class FletchingTask(val recipe: FletchingRecipe, val amount: Int, val created: Int)
 
@@ -119,8 +121,10 @@ suspend fun ProtectedAccess.startFletching(
     val capped = minOf(amount, recipe.craftsAvailable(inv, spoolSupply()))
     if (capped <= 0) return
 
-    if (recipe.ticks <= 0) {
-        repeat(capped) {
+    val batched = player.skillBatches("stat.fletching", recipe.output.internalName)
+    if (recipe.ticks <= 0 || batched) {
+        val crafts = if (batched && recipe.output.isStackable) minOf(capped, BATCH_STACK_CRAFTS) else capped
+        repeat(crafts) {
             beginCycle(recipe, looping = false)
             if (!fletchOnce(recipe, xpMods)) return
         }
