@@ -1,0 +1,52 @@
+# League relics (Demonic Pacts)
+
+Relic effects live in `content/events/leagues-tasks/src/main/kotlin/org/rsmod/content/events/leaguetasks/relics/effects/`.
+The relic picker itself is `relics/LeagueRelicsScript.kt`; a pick publishes `LeagueRelicUnlockedEvent`
+and `LeagueRelics.has(player, name)` tells an effect whether it is active.
+
+This page records what each relic does here and everything that differs from the
+[wiki](https://oldschool.runescape.wiki/w/Demonic_Pacts_League/Relics). Keep it in step with the
+code: when a gap is closed, delete its line.
+
+Status: **done** = every effect the repo can support, **partial** = some effects missing,
+**stub** = item granted, effects print "Not implemented."
+
+## Shared mechanics
+
+- Relic items (knapsack, searing boots, forager's pouch, teleport items, ...) are given on unlock
+  by `grantRelicItem`, once: not if the player already has one in their inventory, worn or bank.
+  Nothing re-issues a lost item yet; the Leagues Tutor retrieval is not implemented.
+- Processing relics set `batch` on `PlayerSkillAttemptEvent`. Fletching and herblore (unfinished
+  and finished potions) read it through `skillBatches` and finish the whole action at once.
+
+## Tier 1
+
+| Relic | Status | Not implemented / differs |
+|---|---|---|
+| Endless Harvest | done | — |
+| Barbarian Gathering | partial | Knapsack contents are kept in permanent varbits because the cache's knapsack inventory is temporary. Hunter-related effects are missing (no Hunter skill). |
+| Abundance | done | — |
+
+## Tier 2
+
+| Relic | Status | Not implemented / differs |
+|---|---|---|
+| Hotfoot | partial | No Agility XP while running (formula unknown) and no Agility course effects (no Agility courses exist). Cooking and Agility rolls always succeed. Ore smelts to the bar it is the main ore of (iron to steel, copper/tin to bronze); coal is left as ore. |
+| Friendly Forager | partial | Hunter gathering does not forage (no Hunter skill). The pouch does not share storage with the silk-lined herb sack, and does not collect herbs picked up from the ground (no herb sack exists). Foraged herbs give that herb's cleaning XP; the wiki only says "a small amount". The 90% secondary save does not stack additively with the herblore goggles; either can save the secondaries. |
+| Woodsman | partial | All Hunter effects are missing, including the "harvest traps to bank" toggle (no Hunter skill). |
+
+## Tier 3
+
+| Relic | Status | Not implemented / differs |
+|---|---|---|
+| Bank Heist | stub | Banker's briefcase is granted; Teleport and Last-destination print "Not implemented." The cache names every destination (`league_relic_teleport_item`, `teleport_generic`) but ships no coordinates, and the client's teleport map screen is not in the osrs-dumps scripts. |
+| Evil Eye | stub | As Bank Heist, for the evil eye. |
+| Map of Alacrity | stub | As Bank Heist, for the map. Shortcut coordinates could come from the Shortest Path transport tables in `content/travel/map-transports`. |
+
+## Tier 4
+
+| Relic | Status | Not implemented / differs |
+|---|---|---|
+| Transmute | done | The client swaps in the Alchemic Divergence/Convergence spells; both run through `AlchemyScript` with no level requirement. Ladders come from `dbtable.transmutation`. A noted cast repeats until the stack is gone or the player does something else. Items on no ladder are refused instead of being alchemised; turn the alchemy toggle off to alchemise them. |
+| Conniving Clues | partial | Impling jars do not roll clues at 1/15 (no impling jars exist). A contract goes to the first held clue when several tiers are held, lands within two tiles of the step, and cannot help with steps that have no fixed location. Contracts obey area unlocks and teleport restrictions. Emote outfits and Falo's items are waived, but items for other step types are still needed. |
+| Butler's Bell | stub | The bell is granted; Ring and Check print "Not implemented." Wiki rates for when it is built, per minute and also while offline: ores 8, fish 14, logs 10, flax 50, herbs 10; processed versions at half rate, with XP. The cache has the butler npc (`npc.league_butler`) and his animations. |

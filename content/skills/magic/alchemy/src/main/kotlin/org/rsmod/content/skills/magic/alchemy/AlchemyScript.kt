@@ -14,6 +14,7 @@ import org.rsmod.api.config.refs.params
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.api.player.events.skilling.AlchemyPrepareEvent
+import org.rsmod.api.player.events.skilling.AlchemyTransmutation
 import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
 import org.rsmod.api.player.events.skilling.SkillingActionContext
 import org.rsmod.api.player.output.UpdateInventory.resendSlot
@@ -46,8 +47,11 @@ constructor(
     override fun ScriptContext.startup() {
         for (alchemy in AlchemySpell.entries) {
             val spell = alchemy.resolveSpell() ?: continue
-            val key = EventBus.composeLongKey(spell.component.packed, InventoryItemsComponent)
-            onEvent<IfOverlayButtonT>(key) { opAlchemy(spell, alchemy) }
+            val transmute = alchemy.transmuteComponent.asRSCM(RSCMType.COMPONENT)
+            for (component in listOf(spell.component.packed, transmute)) {
+                val key = EventBus.composeLongKey(component, InventoryItemsComponent)
+                onEvent<IfOverlayButtonT>(key) { opAlchemy(spell, alchemy) }
+            }
         }
         onPlayerQueueWithArgs<PendingAlchemy>(AlchemyQueue) { processQueuedAlchemy(it.args) }
     }
@@ -117,6 +121,11 @@ constructor(
         if (prepare.cancelled) {
             return
         }
+        val transmutation = prepare.transmutation
+        if (transmutation != null) {
+            castTransmutation(transmutation, targetSlot, targetObj, invObj, spell, alchemy)
+            return
+        }
 
         if (!targetObj.isAlchable()) {
             mes("You can not cast alchemy on that.")
@@ -160,6 +169,48 @@ constructor(
         statAdvance("stat.magic", spell.castXp)
         val context = SkillingActionContext.Alchemy(targetObj, alchemy.high, coins)
         publish(SkillingActionCompleteEvent(player, context))
+    }
+
+    private fun ProtectedAccess.castTransmutation(
+        transmutation: AlchemyTransmutation,
+        targetSlot: Int,
+        targetObj: ItemServerType,
+        invObj: InvObj,
+        spell: MagicSpell,
+        alchemy: AlchemySpell,
+    ) {
+        val refusal = transmutation.refusal()
+        if (refusal != null) {
+            mes(refusal)
+            return
+        }
+        if (!runes.hasRunes(player, spell)) {
+            return
+        }
+        if (!targetSurvivesRuneConsumption(targetSlot, targetObj, invObj, spell)) {
+            mes("You do not have enough runes to cast this spell.")
+            return
+        }
+        if (runes.delReqs(player, spell).isFailure()) {
+            return
+        }
+        val transmuted = transmutation.transmute()
+        if (transmuted == 0) {
+            resendSlot(inv, 0)
+            return
+        }
+        actionDelay = mapClock + player.skillCycles("stat.magic", alchemy.castDelay)
+        anim(transmutation.anim)
+        spotanim(transmutation.spotanim)
+        soundSynth(alchemy.sound, delay = AlchemySoundDelay)
+        statAdvance("stat.magic", transmutation.experiencePerItem * transmuted)
+        if (transmutation.repeats && inv[targetSlot].isType(targetObj)) {
+            weakQueue(
+                AlchemyQueue,
+                actionDelay - mapClock,
+                PendingAlchemy(alchemy, targetSlot, targetObj.id),
+            )
+        }
     }
 
     private fun ProtectedAccess.queueAlchemy(
@@ -232,6 +283,7 @@ constructor(
 
     private enum class AlchemySpell(
         val spellObj: String,
+        val transmuteComponent: String,
         val high: Boolean,
         val castDelay: Int,
         val castingAnim: Int,
@@ -240,6 +292,7 @@ constructor(
     ) {
         Low(
             "obj.21_low_alchemy",
+            transmuteComponent = "component.magic_spellbook:transmute_downgrade",
             high = false,
             castDelay = 3,
             castingAnim = 712,
@@ -248,6 +301,7 @@ constructor(
         ),
         High(
             "obj.55_high_alchemy",
+            transmuteComponent = "component.magic_spellbook:transmute_upgrade",
             high = true,
             castDelay = 5,
             castingAnim = 713,

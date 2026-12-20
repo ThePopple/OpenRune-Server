@@ -131,7 +131,7 @@ constructor(
                     combatAchievement = combatAchievement(player, tier),
                     wildernessWealth = wildernessWealth,
                 )
-            if (random.of(denominator) != 0) continue
+            if (random.of(TrailEvents.vesselDenominator(player, tier, denominator)) != 0) continue
             deliver(player, source, if (boxes) tier.boxObj else vessel)
         }
     }

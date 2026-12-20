@@ -263,6 +263,7 @@ object ClueSteps {
 
     fun holdsRequiredItem(player: Player, step: ClueStep): Boolean {
         val row = step.requirement ?: return true
+        if (!TrailEvents.itemsRequired(player)) return true
         val held = (0 until player.inv.size).mapNotNull { player.inv[it]?.id }
         return when (dbTableOf(row)) {
             "dbtable.cluehelper_requirement_obj" ->

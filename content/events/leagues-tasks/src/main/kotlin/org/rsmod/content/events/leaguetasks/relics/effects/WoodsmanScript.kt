@@ -17,6 +17,7 @@ import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
+// TODO: Hunter effects, see docs/league-relics.md
 class WoodsmanScript
 @Inject
 constructor(private val relics: LeagueRelics, private val toggles: LeagueRelicToggles) :

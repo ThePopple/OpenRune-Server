@@ -176,7 +176,7 @@ public class DbHelper(private val row: DBRowType) {
                         )
                 val expected = codec.types[i]
                 val actualLit = cacheLiteralForOpenRuneVarType(colType)
-                if (actualLit != expected) {
+                if (!accepts(expected, actualLit)) {
                     throw DbException.TypeLiteralMismatch(
                         tableId,
                         rowId,
@@ -199,6 +199,11 @@ public class DbHelper(private val row: DBRowType) {
     }
 
     public companion object {
+        /** Both are obj ids, and the generated rows read either through the same codec. */
+        private fun accepts(expected: CacheVarLiteral, actual: CacheVarLiteral): Boolean =
+            actual == expected ||
+                (expected == CacheVarLiteral.OBJ && actual == CacheVarLiteral.NAMEDOBJ)
+
         public fun table(table: String): List<DbHelper> {
             requireRSCM(RSCMType.DBTABLE, table)
 

@@ -1,9 +1,13 @@
 package org.rsmod.content.other.treasuretrails
 
+import org.rsmod.api.droptable.ClueCasketRewardsEvent
 import org.rsmod.api.droptable.ClueCasketRollsEvent
+import org.rsmod.api.droptable.ClueItemCheckEvent
+import org.rsmod.api.droptable.ClueReward
 import org.rsmod.api.droptable.ClueStepRollEvent
 import org.rsmod.api.droptable.ClueTier
 import org.rsmod.api.droptable.ClueTrailLengthEvent
+import org.rsmod.api.droptable.ClueVesselRollEvent
 import org.rsmod.api.table.TrailTierRow
 import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Player
@@ -38,6 +42,27 @@ object TrailEvents {
             )
         bus.publish(event)
         return event.rolls.coerceIn(tier.rewardRollsMin, tier.rewardRollsMax)
+    }
+
+    fun casketExtras(player: Player, tier: TrailTierRow): List<ClueReward> {
+        val bus = eventBus ?: return emptyList()
+        val event = ClueCasketRewardsEvent(player, clueTier(tier))
+        bus.publish(event)
+        return event.extras
+    }
+
+    fun vesselDenominator(player: Player, tier: TrailTierRow, denominator: Int): Int {
+        val bus = eventBus ?: return denominator
+        val event = ClueVesselRollEvent(player, clueTier(tier), denominator)
+        bus.publish(event)
+        return event.denominator.coerceAtLeast(1)
+    }
+
+    fun itemsRequired(player: Player): Boolean {
+        val bus = eventBus ?: return true
+        val event = ClueItemCheckEvent(player)
+        bus.publish(event)
+        return event.required
     }
 
     private fun clueTier(tier: TrailTierRow): ClueTier =
