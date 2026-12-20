@@ -1,0 +1,28 @@
+# League tasks
+
+Simple tasks are runtime TOML under `league_tasks/`: shared ones in
+`content/events/leagues-tasks/src/main/resources/league_tasks/generic/`, league-only ones in that
+league's module (`content/events/demonic-pacts-league/.../league_tasks/demonic_pacts_league/`).
+Files are grouped by topic (a skill, kills, gear, sets, world, ...) with the same names in both
+folders. Tasks that need more than one trigger and its filters are Kotlin handlers in the league's
+module (`demonicpacts/tasks/`).
+
+The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which about 645 have no
+definition yet.
+
+## Caveats
+
+- Kill a guard in Varlamore underground counts Varlamore guards in the map square the Kualti
+  barracks stairs lead into (x 1600-1663, z 9536-9599). The cache has no area for the barracks and
+  the box has not been checked in a client.
+- Defeat a zombie pirate counts only the five Wilderness zombie pirates.
+
+## Next candidates
+
+- Kill tasks still open: snail and Port Sarim prisoner (no attackable npc of that name found), the
+  echo boss tasks, Galvek, and the conditional boss kills.
+- Equip: black armour, trident of the seas, ice sceptre, oathplate.
+- Product: the fletching tasks, make an attack potion, make some flour, craft 20 silver items.
+- Enter tasks need a cache area per place.
+- About 100 "complete ..." tasks (agility courses, random events, minigames) and the Hunter
+  "catch ..." tasks need systems the server does not have yet.

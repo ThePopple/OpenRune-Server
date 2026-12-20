@@ -14,6 +14,7 @@ import org.rsmod.content.events.leaguetasks.LeagueTasks
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.hit.HitType
 import org.rsmod.game.world.WorldType
+import org.rsmod.map.CoordGrid
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
@@ -32,8 +33,22 @@ constructor(private val tasks: LeagueTasks, private val areas: AreaChecker) : Pl
     private val elementalTask = task("league_task_deal_66_damage_with_elemental_spell")
     private val mummyTask = task("league_task_set_a_mummy_ablaze")
     private val surgeTask = task("league_task_cast_surge_at_black_dragon_in_kandarin")
+    private val barracksGuardTask = task("league_task_kill_a_guard_in_varlamore_underground")
 
     private val oryx = npcs("npc.varlamore_oryx")
+    private val varlamoreGuards =
+        npcs(
+            "npc.varlamore_guard_m_1",
+            "npc.varlamore_guard_m_2",
+            "npc.varlamore_guard_m_3",
+            "npc.varlamore_guard_m_4",
+            "npc.varlamore_guard_m_5",
+            "npc.varlamore_guard_f_1",
+            "npc.varlamore_guard_f_2",
+            "npc.varlamore_guard_f_3",
+            "npc.varlamore_guard_f_4",
+            "npc.varlamore_guard_f_5",
+        )
     private val jaguar = npcs("npc.varlamore_jaguar")
     private val jubster = npcs("npc.tol_jubster")
     private val rockCrabs = npcs("npc.horror_rockcrab", "npc.horror_rockcrab_small")
@@ -132,6 +147,7 @@ constructor(private val tasks: LeagueTasks, private val areas: AreaChecker) : Pl
             elementalTask,
             mummyTask,
             surgeTask,
+            barracksGuardTask,
         )
         onNpcKilled {
             if (isHero) {
@@ -175,6 +191,8 @@ constructor(private val tasks: LeagueTasks, private val areas: AreaChecker) : Pl
                 tasks.complete(player, jubsterTask)
             npc.isAny(rockCrabs) && dealtKillingHit && (killingHit?.damage ?: 0) >= 50 ->
                 tasks.complete(player, rockCrabTask)
+            npc.isAny(varlamoreGuards) && npc.coords.inKualtiBarracks() ->
+                tasks.complete(player, barracksGuardTask)
             npc.isAny(chickens) -> timedKill(CHICKEN_KILLS, CHICKEN_WINDOW, 10, 3, chickensTask)
             npc.isAny(penguins) -> timedKill(PENGUIN_KILLS, PENGUIN_WINDOW, 8, 8, penguinsTask)
         }
@@ -195,9 +213,15 @@ constructor(private val tasks: LeagueTasks, private val areas: AreaChecker) : Pl
         }
     }
 
+    private fun CoordGrid.inKualtiBarracks(): Boolean =
+        x in BARRACKS_X && z in BARRACKS_Z && level == 0
+
     private fun Npc.isAny(types: Set<Int>): Boolean = type.id in types || visType.id in types
 
     private companion object {
+        /** The map square under Kualti Headquarters that the barracks stairs lead into. */
+        private val BARRACKS_X = 1600..1663
+        private val BARRACKS_Z = 9536..9599
         const val CHICKEN_KILLS = "varbit.league_window_chicken_kills"
         const val PENGUIN_KILLS = "varbit.league_window_penguin_kills"
         const val CHICKEN_WINDOW = "timer.league_chicken_window"

@@ -486,3 +486,11 @@ obj = ["obj.infernal_cape", "obj.infernal_cape_dummy"]
 [[league_task_equip_osmumtens_fang_or]]
 trigger = "equip"
 obj = "obj.osmumtens_fang_ornament"
+
+[[league_task_equip_an_iron_dagger]]
+trigger = "equip"
+obj = ["obj.iron_dagger", "obj.iron_dagger_p", "obj.iron_dagger_p+", "obj.iron_dagger_p++"]
+
+[[league_task_equip_an_elemental_staff]]
+trigger = "equip"
+obj = ["obj.staff_of_air", "obj.staff_of_water", "obj.staff_of_earth", "obj.staff_of_fire"]

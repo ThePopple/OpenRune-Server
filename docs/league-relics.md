@@ -102,6 +102,17 @@ Where the relic work stopped. Butler's Bell and Minion are the two bigger pieces
 - Minion: thrall-style follower. The cache has `npc.league_guardian`, the `league_guardian_*`
   varbits and buff varbits, and the leagues 6 imp thrall spotanims and projectiles
   (`leagues_6_thrall_imp_*`). The whistle has sub-ops for its toggles.
+- Small gaps, each self-contained:
+  - Nature's Accord does not complete Tree Gnome Village on pick. The quest is not in the server
+    and the cache has no progress var for it; the default quest policy (`assume-completed`)
+    already counts it as done, so spirit trees and the mushroom work regardless.
+  - Larcenist never multiplies clue scrolls.
+  - The fairy mushroom ignores fairy ring quest requirements, and seven Misthalin leprechauns
+    have no coordinates.
+  - Region locks do not cover most dungeons, so relic teleports can reach them while their region
+    is locked.
+  - Lost relic items cannot be reclaimed from the Leagues Tutor.
+  - Culling Spree's herb sack and Grimoire's Book of the Dead teleports and thralls do nothing.
 - The teleport items only ever had a short in-game pass: every region list, a few hand-placed
   landings and the worn mushroom ops. The remaining hand-placed coordinates in
   `league_relic_teleports.toml` are worth visiting.

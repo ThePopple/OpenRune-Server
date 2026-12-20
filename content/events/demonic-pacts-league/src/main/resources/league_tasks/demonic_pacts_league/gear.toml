@@ -1,0 +1,23 @@
+[[league_task_equip_comp_ogre_bow]]
+trigger = "equip"
+obj = "obj.zogre_bow"
+
+[[league_task_equip_karambwan_poisoned_spear]]
+trigger = "equip"
+obj = [
+    "obj.brut_bronze_spear_kp",
+    "obj.brut_iron_spear_kp",
+    "obj.brut_steel_spear_kp",
+    "obj.brut_mithril_spear_kp",
+    "obj.brut_adamant_spear_kp",
+    "obj.brut_rune_spear_kp",
+    "obj.brut_dragon_spear_kp",
+]
+
+[[league_task_equip_twinflame_staff]]
+trigger = "equip"
+obj = "obj.twinflame_staff"
+
+[[league_task_equip_the_ancient_sceptre]]
+trigger = "equip"
+obj = "obj.ancient_sceptre"
