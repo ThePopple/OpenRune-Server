@@ -6,6 +6,7 @@ plugins {
 dependencies {
     implementation(projects.api.pluginCommons)
     implementation(projects.content.events.leaguesTasks.leaguesTasksPack)
+    implementation(projects.api.spellsAutocast)
     implementation(projects.api.dropTablePlugin)
     implementation(projects.content.interfaces.bank)
     implementation(projects.content.interfaces.collectionLog)
@@ -13,6 +14,8 @@ dependencies {
     implementation(projects.content.interfaces.screenHighlight)
     implementation(projects.content.other.treasureTrails)
     implementation(projects.content.skills.farming)
+    implementation(projects.content.skills.magic.spellTeleports)
+    implementation(projects.content.skills.slayer)
     implementation(projects.content.skills.thieving)
     implementation(libs.jackson.databind)
     implementation(libs.jackson.dataformat.toml)

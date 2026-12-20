@@ -459,6 +459,11 @@ constructor(
             if (QuestRequirements.hasCompleted(access.player, questKey)) {
                 return true
             }
+            val check = SpellQuestCheckEvent(access.player)
+            access.publish(check)
+            if (check.waived) {
+                return true
+            }
             access.mes(lockedMessage)
             return false
         }

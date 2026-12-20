@@ -4,16 +4,19 @@ import jakarta.inject.Inject
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onOpHeld1
+import org.rsmod.api.script.onOpHeld2
 import org.rsmod.api.script.onOpHeld3
 import org.rsmod.api.script.onOpHeld5
-import org.rsmod.api.script.onOpWorn1
 import org.rsmod.api.script.onOpWorn2
+import org.rsmod.api.script.onOpWorn3
+import org.rsmod.api.script.onOpWorn4
+import org.rsmod.api.script.onOpWorn5
 import org.rsmod.content.events.leaguetasks.relics.LeagueRelicUnlockedEvent
 import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-/** Bank Heist, Evil Eye, Map of Alacrity, Butler's Bell and the fairy mushroom: the items are granted but do nothing. */
+/** Relics whose items are granted but do nothing. */
 class UnbuiltRelicsScript @Inject constructor() : PluginScript() {
     override val worldTypes = WorldType.entries.filter { it.isLeague }
 
@@ -23,13 +26,19 @@ class UnbuiltRelicsScript @Inject constructor() : PluginScript() {
         }
 
         for (item in ITEMS.values) {
-            onOpHeld1(item) { notImplemented() }
+            if (item == MUSHROOM) {
+                onOpHeld2(item) { notImplemented() }
+            } else {
+                onOpHeld1(item) { notImplemented() }
+            }
             onOpHeld3(item) { notImplemented() }
             onOpHeld5(item) { destroyRelicItem(it) }
         }
         for (item in WEARABLE) {
-            onOpWorn1(item) { notImplemented() }
             onOpWorn2(item) { notImplemented() }
+            onOpWorn3(item) { notImplemented() }
+            onOpWorn4(item) { notImplemented() }
+            onOpWorn5(item) { notImplemented() }
         }
     }
 

@@ -9,6 +9,8 @@ import org.rsmod.api.player.output.objExamine
 import org.rsmod.api.player.protect.ProtectedAccess
 
 internal object SlayerRewardShop {
+    private val PERK_ITEMS =
+        setOf("obj.bh_rune_pouch", "obj.slayer_herb_sack", "obj.looting_bag")
 
     fun handleBuyReward(
         access: ProtectedAccess,
@@ -27,14 +29,21 @@ internal object SlayerRewardShop {
         val type = slayer_item_rewards_ids[shopIndex] ?: return
         if (!checkBuyRequirements(access, type, shopIndex)) return
 
-        val costPerSet = slayer_item_rewards_cost[type] ?: 0
-        if (costPerSet <= 0) {
+        val baseCost = slayer_item_rewards_cost[type] ?: 0
+        if (baseCost <= 0) {
             access.mes("This item cannot be purchased.")
             return
         }
+        val costPerSet =
+            if (type.internalName in PERK_ITEMS) {
+                SlayerRewardsPoints.price(access.player, baseCost)
+            } else {
+                baseCost
+            }
 
         val points = SlayerRewardsPoints.getPoints(access.player)
-        val affordableSets = min(points / costPerSet, requestedSets)
+        val affordableSets =
+            if (costPerSet == 0) requestedSets else min(points / costPerSet, requestedSets)
         if (affordableSets <= 0) {
             access.mes("You don't have enough Slayer points to purchase this.")
             return

@@ -132,7 +132,7 @@ public class CombatMagicAttributeCollector {
         }
 
         val helmType = getOrNull(player.hat)
-        if (helmType != null && helmType.hasImbuedBlackMaskAttribute()) {
+        if (player.hasBuiltInSlayerHelm() || helmType?.hasImbuedBlackMaskAttribute() == true) {
             attributes += CombatSpellAttributes.BlackMaskI
         }
 
@@ -219,7 +219,7 @@ public class CombatMagicAttributeCollector {
         }
 
         val helmType = getOrNull(player.hat)
-        if (helmType != null && helmType.hasImbuedBlackMaskAttribute()) {
+        if (player.hasBuiltInSlayerHelm() || helmType?.hasImbuedBlackMaskAttribute() == true) {
             attributes += CombatStaffAttributes.BlackMaskI
         }
 

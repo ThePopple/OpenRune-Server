@@ -45,7 +45,7 @@ public class CombatMeleeAttributeCollector {
 
         val helm = player.hat
         val helmType = getOrNull(helm)
-        if (helmType != null && helmType.hasBlackMaskAttribute()) {
+        if (player.hasBuiltInSlayerHelm() || helmType?.hasBlackMaskAttribute() == true) {
             attributes += CombatMeleeAttributes.BlackMask
         }
 

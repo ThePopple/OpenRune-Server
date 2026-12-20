@@ -79,7 +79,7 @@ public class CombatRangedAttributeCollector {
         }
 
         val helmType = getOrNull(helm)
-        if (helmType != null && helmType.hasImbuedBlackMaskAttribute()) {
+        if (player.hasBuiltInSlayerHelm() || helmType?.hasImbuedBlackMaskAttribute() == true) {
             attributes += CombatRangedAttributes.BlackMaskI
         }
 

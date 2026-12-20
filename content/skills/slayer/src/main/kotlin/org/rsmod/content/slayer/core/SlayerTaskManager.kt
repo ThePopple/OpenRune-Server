@@ -389,6 +389,24 @@ object SlayerTaskManager {
         return true
     }
 
+    /** Whether a perk lets [player] pick from several tasks and set the kill count. */
+    fun hasTaskChoice(player: Player): Boolean = player.vars["varbit.slayer_perk_task_choice"] != 0
+
+    /** The tasks on offer to a player with [hasTaskChoice]: one boss when [master] has any. */
+    fun rollTaskChoices(protected: ProtectedAccess, master: SlayerMastersRow): List<AssignmentRoll> {
+        val bossTask =
+            tasks[master].orEmpty().find { SlayerBossTasks.isBossTask(it.task.id) }
+        val boss =
+            bossTask?.let {
+                SlayerBossTasks.eligibleBosses(protected, master).randomOrNull()?.let { row ->
+                    AssignmentRoll.Boss(it, row)
+                }
+            }
+        val regular =
+            rollDistinctAssignments(protected, master, if (boss == null) CHOICES else CHOICES - 1)
+        return regular + listOfNotNull(boss)
+    }
+
     fun assignBossTask(
         protected: ProtectedAccess,
         masterNpcId: String,
@@ -397,7 +415,8 @@ object SlayerTaskManager {
     ): Boolean {
         val master = findMaster(masterNpcId) ?: return false
         if (!meetsMasterRequirements(protected, master)) return false
-        if (!SlayerBossTasks.hasLikeABoss(protected)) return false
+        val chosen = hasTaskChoice(protected.player)
+        if (!chosen && !SlayerBossTasks.hasLikeABoss(protected)) return false
 
         val masterTask =
             tasks[master].orEmpty().find { SlayerBossTasks.isBossTask(it.task.id) } ?: return false
@@ -405,10 +424,15 @@ object SlayerTaskManager {
             SlayerBossTasks.eligibleBosses(protected, master).find { it.taskSubtableId == bossId }
                 ?: return false
 
-        val clamped = amount.coerceIn(
-            SlayerBossTasks.MIN_KILL_COUNT,
-            SlayerBossTasks.maxKillCount(boss.task),
-        )
+        val clamped =
+            if (chosen) {
+                amount.coerceIn(CHOICE_KILL_COUNTS)
+            } else {
+                amount.coerceIn(
+                    SlayerBossTasks.MIN_KILL_COUNT,
+                    SlayerBossTasks.maxKillCount(boss.task),
+                )
+            }
 
         applyAssignedTask(
             protected = protected,
@@ -673,6 +697,9 @@ object SlayerTaskManager {
         if (!hasUnlockedReward(access, SlayerUnlockRow.getRow(ext.t0.id).bit)) return
         apply(ext.t1, ext.t2)
     }
+
+    val CHOICE_KILL_COUNTS = 5..200
+    private const val CHOICES = 3
 
     private fun rewardVarp(bit: Int): String = if (bit < 32) "varp.slayer_rewards_unlocks" else "varp.slayer_rewards_unlocks1"
 

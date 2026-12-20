@@ -61,3 +61,14 @@ Status: **done** = every effect the repo can support, **partial** = some effects
 
 Shared: theft repeats (`REPEAT_CYCLES` in `ThievingScript`) also apply to the `auto-pickpocket` and
 `auto-stall-theft` settings. They were one tick faster before and could not be interrupted.
+
+## Tier 6
+
+| Relic | Status | Not implemented / differs |
+|---|---|---|
+| Grimoire | partial | The grimoire does not act as a Book of the Dead (no Kourend teleports from it, and thralls are not implemented). Locked prayers are unlocked on pick by setting the varbit each one reads, including the quest varbits behind Chivalry and Piety, and stay unlocked if the relic is later changed. Only teleport spells check for quests here, so those are the only spells it waives. |
+| Eternal Sustenance | done | Food is never used up. Potions are. |
+| Culling Spree | partial | Every Slayer master offers three tasks, one of them a boss only for masters whose list has boss tasks. Counts run from 5 to 200 for all three. The built-in slayer helmet covers the combat bonus and creature protection, not the helmet's other uses. The rune pouch, herb sack and looting bag are free, but the herb sack itself does nothing yet. |
+
+The slayer perks are plain varbits on `varp.slayer_perks`, set at login and on pick, so the slayer
+and combat modules know nothing about leagues.
