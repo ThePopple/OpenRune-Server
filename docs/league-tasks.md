@@ -21,7 +21,10 @@ definition yet.
 
 - Kill tasks still open: snail and Port Sarim prisoner (no attackable npc of that name found), the
   echo boss tasks, Galvek, and the conditional boss kills.
-- Product: the fletching tasks, make an attack potion, make some flour, craft 20 silver items.
+- Fletching tasks: the main fletching action does not publish `SkillingActionCompleteEvent`, so
+  "product" tasks never see fletched items. Publishing it there would open all ~17 of them.
+- Drink tasks (moonlite, lizardkicker, poison chalice): those drinks have no consume handler yet.
+- Make some flour, craft 20 silver items.
 - Enter tasks need a cache area per place.
 - About 100 "complete ..." tasks (agility courses, random events, minigames) and the Hunter
   "catch ..." tasks need systems the server does not have yet.

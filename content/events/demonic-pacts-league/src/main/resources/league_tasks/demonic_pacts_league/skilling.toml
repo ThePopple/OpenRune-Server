@@ -10,3 +10,7 @@ obj = [
     "obj.league_6_home_teleport_lunar",
     "obj.league_6_home_teleport_arceuus",
 ]
+
+[[league_task_eat_some_purple_sweets]]
+trigger = "consume"
+obj = "obj.trail_sweets"
