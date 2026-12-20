@@ -16,8 +16,6 @@ definition yet.
   barracks stairs lead into (x 1600-1663, z 9536-9599). The cache has no area for the barracks and
   the box has not been checked in a client.
 - Defeat a zombie pirate counts only the five Wilderness zombie pirates.
-- Equip radiant oathplate counts any one radiant piece, not the full set; the wiki task text
-  was not checked.
 
 ## Next candidates
 
