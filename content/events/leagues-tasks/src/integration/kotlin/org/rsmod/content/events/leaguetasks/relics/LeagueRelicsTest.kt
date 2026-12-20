@@ -1,5 +1,6 @@
 package org.rsmod.content.events.leaguetasks.relics
 
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -9,7 +10,7 @@ import org.rsmod.api.testing.GameTestState
 import org.rsmod.content.events.leaguetasks.relics.effects.RelicTestSupport
 
 @Execution(ExecutionMode.SAME_THREAD)
-class LeagueRelicsRepickTest {
+class LeagueRelicsTest {
     @Test
     fun GameTestState.`a repick adds one relic from a lower tier and is then spent`() =
         runInjectedGameTest(RelicTestSupport::class, null) { deps ->
@@ -29,5 +30,23 @@ class LeagueRelicsRepickTest {
             relics.repick(player, lower, second)
             assertTrue(relics.has(player, "Hotfoot") && relics.has(player, "Woodsman"))
             assertFalse(relics.canRepick(player, lower, third))
+        }
+
+    @Test
+    fun GameTestState.`slots after a two relic tier still name the right relic`() =
+        runInjectedGameTest(RelicTestSupport::class, null) { deps ->
+            deps.join(player)
+            val names = (17..23).map { deps.relics.relicAt(player, it)?.second?.name }
+            val expected =
+                listOf(
+                    "Culling Spree",
+                    "Flow State",
+                    "Reloaded",
+                    "Executioner",
+                    "Minion",
+                    "Flask of Fervour",
+                    null,
+                )
+            assertEquals(expected, names)
         }
 }

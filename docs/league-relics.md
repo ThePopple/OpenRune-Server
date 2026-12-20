@@ -79,3 +79,14 @@ and combat modules know nothing about leagues.
 |---|---|---|
 | Flow State | partial | Caps the `cycles` of `PlayerSkillAttemptEvent` at 2 for the skills the wiki lists. Minigame actions (Wintertodt, Tempoross, stealing valuables, dense essence) do not read that event. Superheat Item is not implemented as a spell. Soul shard and blessed bone shard offerings are sped up too, because they share the Prayer hook. Guild and minigame processing that schedules its own delays is unchanged. |
 | Reloaded | done | Uses the client's own state: `league_relic_repick_<tier>` marks the tiers on offer, and the extra pick is stored in `league_relic_selection_other_<tier>`. |
+
+## Tier 8
+
+| Relic | Status | Not implemented / differs |
+|---|---|---|
+| Executioner | done | Executes monsters only; players take a normal hit. Npcs that force a max hit, and the `::maxhit` admin toggle, skip the damage roll event and so are not executed. The wiki does not say how a miss behaves, so here an execution never misses. |
+| Minion | stub | The whistle is granted; Blow, Banish, Rules and Check print "Not implemented." For when it is built: the cache has the npc (`npc.league_guardian`), its toggles and looting varbits (`league_guardian_*`) and the 30 minute buff (`buff_league_guardian_active_start`/`_duration`). Wiki stats: hits 3-10, attacks every 3 ticks, 45,000 accuracy, +2 max hit for each of up to 5 unique Zamorak items fed to it, uses the style the target is weakest to, hits an area in multi-combat with magic or ranged, loots kills, ignores thrall immunity, no PvP and no Yama. |
+| Flask of Fervour | partial | Explosions do not hurt players (30% of Prayer level in PvP on the wiki). It cannot be drunk after reaching 0 hitpoints. Explosions land 1, 2 and 4 ticks after drinking; the wiki only says three over four ticks. The drinking animation and explosion graphic are guesses. Only Yama and the Moons of Peril are excluded: the Fragment of Seren, tier 3+ vampyres and the Nightmare's adds are not. Damage that does not arrive as a queued hit is not blocked. The cooldown is stored on the server's map clock, so it is shortened or cleared by a restart. Entering the Gauntlet does not reset it. |
+
+Shared: `PlayerHitEvents.Land` lets a handler turn a queued hit into a 0 as it lands, which is how the
+flask stops hits that were rolled before it was drunk.

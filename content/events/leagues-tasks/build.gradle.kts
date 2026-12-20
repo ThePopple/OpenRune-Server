@@ -8,6 +8,8 @@ dependencies {
     implementation(projects.content.events.leaguesTasks.leaguesTasksPack)
     implementation(projects.api.spellsAutocast)
     implementation(projects.api.dropTablePlugin)
+    implementation(projects.api.specials)
+    implementation(projects.api.weapons)
     implementation(projects.content.interfaces.bank)
     implementation(projects.content.interfaces.collectionLog)
     implementation(projects.content.interfaces.journalTab)
@@ -22,5 +24,6 @@ dependencies {
     implementation(libs.jackson.module.kotlin)
     integrationImplementation(projects.api.death)
     integrationImplementation(projects.api.generated)
+    integrationImplementation(projects.api.hitPlugin)
     integrationImplementation(projects.content.skills.farming)
 }

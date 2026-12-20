@@ -93,6 +93,7 @@ league_jatizso_bank = 32673
 league_neitiznot_bank = 32674
 
 [gamevals.varp]
+league_flask_active_until = 65676
 league_counters_0 = 62000
 league_counters_1 = 62001
 league_counters_2 = 62002

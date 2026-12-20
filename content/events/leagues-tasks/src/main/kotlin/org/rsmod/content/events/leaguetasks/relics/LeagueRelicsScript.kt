@@ -63,8 +63,7 @@ constructor(
     }
 
     private fun Player.viewRelic(slot: Int) {
-        val tier = relics.tierAt(this, slot) ?: return
-        val relic = relics.relicAt(this, slot) ?: return
+        val (tier, relic) = relics.relicAt(this, slot) ?: return
         VarPlayerIntMapSetter.set(this, "varbit.league_relic_last_viewed", slot)
         runClientScript(
             "clientscript.[clientscript,league_relic_expanded_view]".asRSCM(RSCMType.CLIENTSCRIPT),
@@ -107,8 +106,7 @@ constructor(
 
     private suspend fun ProtectedAccess.confirmRelic() {
         val slot = vars["varbit.league_relic_last_viewed"]
-        val tier = relics.tierAt(player, slot) ?: return
-        val relic = relics.relicAt(player, slot) ?: return
+        val (tier, relic) = relics.relicAt(player, slot) ?: return
         if (relics.canRepick(player, tier, relic)) {
             relics.repick(player, tier, relic)
         } else if (relics.selected(player, tier) == 0 && relics.isTierUnlocked(player, tier)) {

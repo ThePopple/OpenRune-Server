@@ -30,11 +30,11 @@ public class LeagueRelics @Inject constructor() {
     public fun unlockSpotanim(player: Player): String? =
         unlockSpotanims[player.vars["varbit.league_type"]]
 
-    public fun tierAt(player: Player, slot: Int): RelicTier? =
-        tiers(player).getOrNull(slot / RELICS_PER_TIER)
-
-    public fun relicAt(player: Player, slot: Int): Relic? =
-        tierAt(player, slot)?.relics?.get(slot % RELICS_PER_TIER + 1)
+    /** The client numbers relics in one run across every tier, and not all tiers have three. */
+    public fun relicAt(player: Player, slot: Int): Pair<RelicTier, Relic>? =
+        tiers(player)
+            .flatMap { tier -> tier.relics.toSortedMap().values.map { tier to it } }
+            .getOrNull(slot)
 
     public fun selected(player: Player, tier: RelicTier): Int = player.vars[selectionVarbit(tier)]
 
@@ -92,8 +92,6 @@ public class LeagueRelics @Inject constructor() {
     public data class Relic(val key: Int, val struct: Int, val name: String, val description: String)
 
     private companion object {
-        const val RELICS_PER_TIER = 3
-
         val REPICK_VARBITS =
             listOf(
                 "varbit.league_relic_repick_0",
