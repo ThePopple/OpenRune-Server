@@ -97,7 +97,7 @@ constructor(
     private fun Player.viewState(tier: LeagueRelics.RelicTier, relic: LeagueRelics.Relic): Int {
         val selected = relics.selected(this, tier)
         return when {
-            selected == relic.key -> VIEW_SELECTED
+            relic in relics.picked(this, tier) -> VIEW_SELECTED
             selected == 0 && relics.isTierUnlocked(this, tier) -> VIEW_AVAILABLE
             relics.canRepick(this, tier, relic) -> VIEW_AVAILABLE
             else -> VIEW_LOCKED

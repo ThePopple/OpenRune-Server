@@ -11,9 +11,8 @@ import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.game.entity.Player
 
 /**
- * Each league's relic tiers, read from its `league_types` struct. A `league_relics:clickzones` slot
- * is `tier * 3 + (relic - 1)`, and a tier's choice is stored as the relic's key (1 to 3) in
- * `varbit.league_relic_selection_<tier>`.
+ * Each league's relic tiers, read from its `league_types` struct. A tier's choice is
+ * stored as the relic's key (1 to 3) in `varbit.league_relic_selection_<tier>`.
  *
  * The client treats a second pick, from a relic such as Reloaded, as `league_relic_selection_other`
  * for its tier. It offers one for every tier whose `league_relic_repick` flag is set.
@@ -47,7 +46,7 @@ public class LeagueRelics @Inject constructor() {
     public fun hasStruct(player: Player, struct: Int): Boolean =
         tiers(player).any { tier -> picked(player, tier).any { it.struct == struct } }
 
-    private fun picked(player: Player, tier: RelicTier): List<Relic> =
+    public fun picked(player: Player, tier: RelicTier): List<Relic> =
         listOfNotNull(
             tier.relics[selected(player, tier)],
             tier.relics[player.vars[OTHER_SELECTION_VARBITS[tier.index]]],
