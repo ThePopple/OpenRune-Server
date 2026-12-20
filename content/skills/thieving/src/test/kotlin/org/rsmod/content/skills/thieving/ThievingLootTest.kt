@@ -53,6 +53,15 @@ class ThievingLootTest {
         assertEquals(emptyMap<String, Int>(), player.contents())
     }
 
+    @Test
+    fun `multiplied loot keeps one pouch, pays the rest in coins and notes what it can`() {
+        val pouch = LootDrop(POUCH, 1).multiplied(10, POUCH) { 30 }
+        assertEquals(listOf(LootDrop(POUCH, 1), LootDrop("obj.coins", 270)), pouch)
+        assertEquals(listOf(LootDrop(ORE, 20)), LootDrop(ORE, 2).multiplied(10, POUCH) { 30 })
+        assertEquals(LootDrop("obj.cert_iron_ore", 20), LootDrop("obj.iron_ore", 20).noted())
+        assertEquals(LootDrop("obj.coins", 270), LootDrop("obj.coins", 270).noted())
+    }
+
     private fun player(vararg objs: InvObj, free: Int = 28): Player =
         Player().apply {
             val type = checkNotNull(ServerCacheManager.getInventory("inv.inv".asRSCM()))

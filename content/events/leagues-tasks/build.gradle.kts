@@ -12,8 +12,12 @@ dependencies {
     implementation(projects.content.interfaces.journalTab)
     implementation(projects.content.interfaces.screenHighlight)
     implementation(projects.content.other.treasureTrails)
+    implementation(projects.content.skills.farming)
+    implementation(projects.content.skills.thieving)
     implementation(libs.jackson.databind)
     implementation(libs.jackson.dataformat.toml)
     implementation(libs.jackson.module.kotlin)
+    integrationImplementation(projects.api.death)
     integrationImplementation(projects.api.generated)
+    integrationImplementation(projects.content.skills.farming)
 }

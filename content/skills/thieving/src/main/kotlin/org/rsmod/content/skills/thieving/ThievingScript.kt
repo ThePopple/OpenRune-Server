@@ -6,6 +6,7 @@ import dev.openrune.rscm.RSCMType
 import dev.openrune.types.NpcServerType
 import jakarta.inject.Inject
 import java.util.Locale
+import org.rsmod.api.droptable.DropRollItem
 import org.rsmod.api.droptable.DropTableRegistry
 import org.rsmod.api.droptable.rollCount
 import org.rsmod.api.npc.interact.AiPlayerInteractions
@@ -33,6 +34,7 @@ import org.rsmod.api.script.onOpHeldU
 import org.rsmod.api.script.onOpLoc2
 import org.rsmod.api.script.onOpWorn2
 import org.rsmod.api.script.onPlayerLogin
+import org.rsmod.api.script.onPlayerQueueWithArgs
 import org.rsmod.api.script.onPlayerSoftTimer
 import org.rsmod.api.script.onProtectedEvent
 import org.rsmod.api.server.config.ServerConfig
@@ -54,6 +56,7 @@ import org.rsmod.game.entity.Player
 import org.rsmod.game.hit.HitType
 import org.rsmod.game.inv.isType
 import org.rsmod.game.loc.BoundLocInfo
+import org.rsmod.game.type.uncert
 import org.rsmod.map.CoordGrid
 import org.rsmod.map.zone.ZoneKey
 import org.rsmod.plugin.scripts.PluginScript
@@ -75,6 +78,15 @@ constructor(
     private var lootTrackerEventId = 0
 
     override fun ScriptContext.startup() {
+        onPlayerQueueWithArgs<BoundLocInfo>(REPEAT_STALL_QUEUE) {
+            if (!player.isBusy2) opLoc2(it.args)
+        }
+        onPlayerQueueWithArgs<Npc>(REPEAT_OP1_QUEUE) {
+            if (!player.isBusy2 && it.args.isSlotAssigned) opNpc1(it.args)
+        }
+        onPlayerQueueWithArgs<Npc>(REPEAT_OP3_QUEUE) {
+            if (!player.isBusy2 && it.args.isSlotAssigned) opNpc3(it.args)
+        }
         for (stall in ThievingStallRow.all()) {
             val loc = stall.loc.internalName
             val table =
@@ -140,14 +152,19 @@ constructor(
             return
         }
         if (!stocked(loc, stall)) return
+        val perks = ThievingPerksEvent(player, stall).also { publish(it) }
         val loot =
-            player.rollDrops(table).map { (drop, obj) -> LootDrop(obj, drop.rollCount(random)) }
+            player.rollDrops(table).flatMap { (drop, obj) ->
+                val rolled = LootDrop(obj, drop.rollCount(random))
+                rolled.withPerks(drop, perks, perks.lootMultiplier, pouch = null) { 0 }
+            }
         if (!player.addLoot(inv, loot, commit = false) && player.skillNeedsSpace(THIEVING)) {
             mes(NO_SPACE)
             return
         }
         stall.attemptMessage?.let { mes(it, ChatType.Spam) }
-        val spotter = if (player.skillCanBeCaught(THIEVING)) findSpotter(stall) else null
+        val canBeCaught = player.skillCanBeCaught(THIEVING)
+        val spotter = if (canBeCaught) findSpotter(stall) else null
         if (spotter != null) {
             caughtAtStall(spotter, stall)
             return
@@ -160,31 +177,34 @@ constructor(
         val source = SkillingProductSource.StallThieving(loc)
         val awarded = awardLoot(loot, stall.experience, source) ?: return
         for (drop in awarded.loot) {
-            CollectionLog.grant(player, drop.obj, drop.count)
-            mes("You steal ${describe(drop.obj, drop.count)}.", ChatType.Spam)
+            CollectionLog.grant(player, drop.unnoted(), drop.count)
+            mes("You steal ${describe(drop.unnoted(), drop.count)}.", ChatType.Spam)
         }
         trackStallLoot(loc, awarded.loot)
-        refuseOwners(stall)
+        if (canBeCaught) {
+            refuseOwners(stall)
+        }
         petRewards.rollSkillingPet(player, ROCKY, THIEVING, stall.rockyChance)
         if (awarded.depletes) {
             restock(loc, stall)
         }
-        repeatStallTheft(loc, stall)
+        repeatStallTheft(loc, stall, awarded.depletes, perks)
     }
 
     /**
      * Re-opens the stall the player is standing at, timed to its restock: an emptied stall cannot
      * be robbed again, and its stocked loc is not even there to click while it is out. Nothing
      * routes, since they never left. Being spotted, filling up or walking away all return before
-     * this and end the run.
+     * this and end the run. The weak queue lets any click call it off.
      */
-    private suspend fun ProtectedAccess.repeatStallTheft(
+    private fun ProtectedAccess.repeatStallTheft(
         loc: BoundLocInfo,
         stall: ThievingStallRow,
+        depleted: Boolean,
+        perks: ThievingPerksEvent,
     ) {
-        if (!config.gameplay.autoStallTheft) return
-        delay(stall.restockTicks + 1)
-        opLoc2(loc)
+        if (!config.gameplay.autoStallTheft && !perks.repeats) return
+        weakQueue(REPEAT_STALL_QUEUE, REPEAT_CYCLES + if (depleted) stall.restockTicks else 0, loc)
     }
 
     private class Awarded(val loot: List<LootDrop>, val depletes: Boolean)
@@ -299,12 +319,14 @@ constructor(
             return
         }
         val pouch = target.pouchObj
-        if (pouch != null && inv.count(pouch) >= ThievingEquipment.pouchLimit(player)) {
+        val perks = ThievingPerksEvent(player, stall = null).also { publish(it) }
+        val pouchLimit = ThievingEquipment.pouchLimit(player) * perks.pouchLimitMultiplier
+        if (pouch != null && inv.count(pouch) >= pouchLimit) {
             mes("You need to empty your coin pouches before you can continue pickpocketing.")
             return
         }
         val double = random.of(100) < ThievingEquipment.rogueDoubleChance(player)
-        val loot = rollPickpocketLoot(table, target, double)
+        val loot = rollPickpocketLoot(table, target, double, perks)
         val subject = npc.visType.internalName
         if (!player.addLoot(inv, loot, commit = false) && player.skillNeedsSpace(THIEVING, subject)) {
             mes(NO_SPACE)
@@ -324,7 +346,7 @@ constructor(
         }
         val source = SkillingProductSource.Pickpocketing(npc)
         val awarded = awardLoot(loot, target.experience, source) ?: return
-        awarded.loot.forEach { CollectionLog.grant(player, it.obj, it.count) }
+        awarded.loot.forEach { CollectionLog.grant(player, it.unnoted(), it.count) }
         mes("You pick $owner's pocket.", ChatType.Spam)
         anim(PICKPOCKET_SEQ)
         trackPickpocketLoot(npc, awarded.loot)
@@ -335,29 +357,40 @@ constructor(
             queueHit(delay = 1, type = HitType.Typeless, damage = target.hotPocketDamage)
         }
         petRewards.rollSkillingPet(player, ROCKY, THIEVING, target.rockyChance)
-        repeatPickpocket(npc, target)
+        repeatPickpocket(npc, target, perks)
     }
 
     /**
      * Re-issues the op the player used, so the engine walks them back to the target and runs this
      * handler again two ticks after the last theft. Every refusal above returns before this, which
-     * is what ends the run: a stun, a full inventory, a pouch cap or the target leaving.
+     * is what ends the run: a stun, a full inventory, a pouch cap or the target leaving. The weak
+     * queue lets any click call it off.
      */
-    private fun ProtectedAccess.repeatPickpocket(npc: Npc, target: ThievingPickpocketRow) {
-        if (!config.gameplay.autoPickpocket || !npc.isSlotAssigned) return
-        if (target.op == 1) opNpc1(npc) else opNpc3(npc)
+    private fun ProtectedAccess.repeatPickpocket(
+        npc: Npc,
+        target: ThievingPickpocketRow,
+        perks: ThievingPerksEvent,
+    ) {
+        if ((!config.gameplay.autoPickpocket && !perks.repeats) || !npc.isSlotAssigned) return
+        weakQueue(if (target.op == 1) REPEAT_OP1_QUEUE else REPEAT_OP3_QUEUE, REPEAT_CYCLES, npc)
     }
 
     private fun ProtectedAccess.rollPickpocketLoot(
         table: ThievingDropTable,
         target: ThievingPickpocketRow,
         double: Boolean,
+        perks: ThievingPerksEvent,
     ): List<LootDrop> {
         val loot = mutableListOf<LootDrop>()
         for ((drop, obj) in player.rollDrops(table)) {
             val rolled = LootDrop(obj, drop.rollCount(random))
             loot +=
-                if (double && drop.clue == null) {
+                if (perks.lootMultiplier > 1 || perks.noted) {
+                    val times = perks.lootMultiplier * if (double) 2 else 1
+                    rolled.withPerks(drop, perks, times, target.pouchObj) {
+                        random.of(target.pouchCoins)
+                    }
+                } else if (double && drop.clue == null) {
                     rolled.doubled(target.pouchObj) {
                         target.rogueBonusCoins ?: random.of(target.pouchCoins)
                     }
@@ -367,6 +400,21 @@ constructor(
         }
         return loot
     }
+
+    private fun LootDrop.withPerks(
+        drop: DropRollItem,
+        perks: ThievingPerksEvent,
+        times: Int,
+        pouch: String?,
+        pouchCoins: () -> Int,
+    ): List<LootDrop> {
+        if (drop.clue != null) return listOf(this)
+        val loot = multiplied(times, pouch, pouchCoins)
+        return if (perks.noted) loot.map(LootDrop::noted) else loot
+    }
+
+    private fun LootDrop.unnoted(): String =
+        uncert(checkNotNull(ServerCacheManager.getItem(obj))).internalName
 
     private fun ProtectedAccess.trackPickpocketLoot(npc: Npc, loot: List<LootDrop>) {
         val eventId = nextLootTrackerEventId()
@@ -477,6 +525,11 @@ constructor(
     }
 
     private companion object {
+        /** Counts the tick it is queued on, so this leaves one whole tick that accepts clicks. */
+        const val REPEAT_CYCLES = 2
+        const val REPEAT_STALL_QUEUE = "queue.thieving_repeat_stall"
+        const val REPEAT_OP1_QUEUE = "queue.thieving_repeat_op1"
+        const val REPEAT_OP3_QUEUE = "queue.thieving_repeat_op3"
         const val THIEVING = "stat.thieving"
         const val SPOT_RANGE = 5
         const val KELDAGRIM_CLOTHES_STALL = "loc.dwarf_market_clothes"

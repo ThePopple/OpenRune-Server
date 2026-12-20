@@ -13,6 +13,7 @@ import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.Inventory
+import org.rsmod.game.type.cert
 
 private const val COINS = "obj.coins"
 
@@ -42,6 +43,19 @@ internal fun LootDrop.doubled(pouch: String?, pouchCoins: () -> Int): List<LootD
     } else {
         listOf(copy(count = count * 2))
     }
+
+internal fun LootDrop.multiplied(
+    times: Int,
+    pouch: String?,
+    pouchCoins: () -> Int,
+): List<LootDrop> =
+    when {
+        times <= 1 -> listOf(this)
+        obj == pouch -> listOf(this, LootDrop(COINS, (1..count * (times - 1)).sumOf { pouchCoins() }))
+        else -> listOf(copy(count = count * times))
+    }
+
+internal fun LootDrop.noted(): LootDrop = copy(obj = cert(obj).internalName)
 
 internal fun Player.takeGloveRepairMaterials(inv: Inventory): Boolean =
     invTransaction(inv) {

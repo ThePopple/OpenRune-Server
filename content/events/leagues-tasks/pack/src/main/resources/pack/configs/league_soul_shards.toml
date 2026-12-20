@@ -1,0 +1,13 @@
+# Demonic ashes -> the bones worth the same number of shards.
+[[enum]]
+isServerOnly = true
+id = "enum.league_soul_shard_ashes"
+keyType = "OBJ"
+valueType = "OBJ"
+
+[enum.values]
+"obj.fiendish_ashes" = "obj.bones"
+"obj.vile_ashes" = "obj.big_bones"
+"obj.malicious_ashes" = "obj.dragon_bones"
+"obj.abyssal_ashes" = "obj.hydra_bones"
+"obj.infernal_ashes" = "obj.dragon_bones_superior"

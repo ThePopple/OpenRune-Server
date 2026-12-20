@@ -1,3 +1,8 @@
+[gamevals.queue]
+thieving_repeat_stall = 64487
+thieving_repeat_op1 = 64488
+thieving_repeat_op3 = 64489
+
 [gamevals.category]
 man = 266
 woman = 492

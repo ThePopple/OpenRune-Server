@@ -30,6 +30,8 @@ object RunecraftAction {
     private const val DAEYALT_ESSENCE = EssencePouch.DAEYALT_ESSENCE
     private const val GUARDIAN_ESSENCE = EssencePouch.GUARDIAN_ESSENCE
     private const val DARK_ESSENCE = EssencePouch.DARK_ESSENCE_FRAGMENT
+    private const val SOUL_SHARD = "obj.league_soul_shard"
+    private const val SOUL_SHARDS_PER_CRAFT = 100
     private const val DAEYALT_XP_MULTIPLIER = 1.5
     private const val OURANIA_XP_MULTIPLIER = 1.7
     private const val CORE_RUNE_MULTIPLIER = 11
@@ -123,7 +125,10 @@ object RunecraftAction {
             } else {
                 0
             }
-        val totalEssence = runeEssCount + pureEssCount + guardianEssCount + darkEssCount
+        val shardCount =
+            if (PURE_ESSENCE in validEssence || DARK_ESSENCE in validEssence) countSoulShards() else 0
+        val totalEssence =
+            runeEssCount + pureEssCount + guardianEssCount + darkEssCount + shardCount
         if (totalEssence <= 0) {
             return
         }
@@ -134,6 +139,7 @@ object RunecraftAction {
                 SkillingInput(GUARDIAN_ESSENCE, guardianEssCount),
                 SkillingInput(DARK_ESSENCE, darkEssCount),
                 SkillingInput(RUNE_ESSENCE, runeEssCount),
+                SkillingInput(SOUL_SHARD, shardCount),
             ).filter { it.count > 0 }
 
         val level = player.baseRunecraftingLvl
@@ -149,7 +155,8 @@ object RunecraftAction {
             applyBonus(basePure) +
                 applyBonus(baseGuardian) +
                 applyBonus(baseDark) +
-                applyBonus(baseRune)
+                applyBonus(baseRune) +
+                applyBonus(shardCount * baseMultiplier)
 
         finishEssenceCraft(
             rune,
@@ -242,9 +249,9 @@ object RunecraftAction {
         val checkIds =
             when {
                 acceptsPureSubstitutes ->
-                    validEssenceIds + DAEYALT_ESSENCE + GUARDIAN_ESSENCE
+                    validEssenceIds + DAEYALT_ESSENCE + GUARDIAN_ESSENCE + SOUL_SHARD
                 DARK_ESSENCE in validEssenceIds ->
-                    validEssenceIds
+                    validEssenceIds + SOUL_SHARD
                 else -> validEssenceIds
             }
         val hasEssence = checkIds.any(inv::contains)
@@ -496,15 +503,20 @@ object RunecraftAction {
     }
 
     private fun ProtectedAccess.countPureLikeEssence(): Int =
-        inv.count(PURE_ESSENCE) + inv.count(GUARDIAN_ESSENCE)
+        inv.count(PURE_ESSENCE) + inv.count(GUARDIAN_ESSENCE) + countSoulShards()
+
+    private fun ProtectedAccess.countSoulShards(): Int =
+        inv.count(SOUL_SHARD).coerceAtMost(SOUL_SHARDS_PER_CRAFT)
 
     private fun ProtectedAccess.hasPureLikeEssence(): Boolean = countPureLikeEssence() > 0
 
     private fun ProtectedAccess.pureLikeInputs(amount: Int): List<SkillingInput> {
         val pure = minOf(amount, inv.count(PURE_ESSENCE))
+        val guardian = minOf(amount - pure, inv.count(GUARDIAN_ESSENCE))
         return listOf(
             SkillingInput(PURE_ESSENCE, pure),
-            SkillingInput(GUARDIAN_ESSENCE, amount - pure),
+            SkillingInput(GUARDIAN_ESSENCE, guardian),
+            SkillingInput(SOUL_SHARD, amount - pure - guardian),
         ).filter { it.count > 0 }
     }
 

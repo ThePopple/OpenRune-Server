@@ -50,3 +50,14 @@ Status: **done** = every effect the repo can support, **partial** = some effects
 | Transmute | done | The client swaps in the Alchemic Divergence/Convergence spells; both run through `AlchemyScript` with no level requirement. Ladders come from `dbtable.transmutation`. A noted cast repeats until the stack is gone or the player does something else. Items on no ladder are refused instead of being alchemised; turn the alchemy toggle off to alchemise them. |
 | Conniving Clues | partial | Impling jars do not roll clues at 1/15 (no impling jars exist). A contract goes to the first held clue when several tiers are held, lands within two tiles of the step, and cannot help with steps that have no fixed location. Contracts obey area unlocks and teleport restrictions. Emote outfits and Falo's items are waived, but items for other step types are still needed. |
 | Butler's Bell | stub | The bell is granted; Ring and Check print "Not implemented." Wiki rates for when it is built, per minute and also while offline: ores 8, fish 14, logs 10, flax 50, herbs 10; processed versions at half rate, with XP. The cache has the butler npc (`npc.league_butler`) and his animations. |
+
+## Tier 5
+
+| Relic | Status | Not implemented / differs |
+|---|---|---|
+| Nature's Accord | partial | The fairy mushroom is granted; its teleports print "Not implemented." Tree Gnome Village is not auto-completed on pick. The ×10 noted yield covers patch harvests only: roots, coppiced trees, Tithe Farm and other farming minigames are unchanged. Level requirements are waived for planting and potting saplings. |
+| Larcenist | partial | Covers pickpocketing and stalls. Clue scrolls are never multiplied (the wiki multiplies them). House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
+| Soul Harvest | partial | Shards come from patch harvests and health checks, not from other harvesting (Tithe Farm, hespori-style bosses, Hunter). Shards cannot be split across a craft: up to 100 are added to whatever essence is held. Offering at the libation bowl needs 30 Prayer, like blessed bone shards. |
+
+Shared: theft repeats (`REPEAT_CYCLES` in `ThievingScript`) also apply to the `auto-pickpocket` and
+`auto-stall-theft` settings. They were one tick faster before and could not be interrupted.

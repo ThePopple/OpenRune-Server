@@ -34,8 +34,15 @@ object FarmingSaplings {
 
     internal fun dry(obj: Int): SaplingChain? = dry[obj]
 
-    internal fun sow(player: Player, chain: SaplingChain, seedSlot: Int, potSlot: Int): Boolean {
-        if (player.farmingLvl < chain.level || !player.inv.contains("obj.gardening_trowel")) return false
+    internal fun sow(
+        player: Player,
+        chain: SaplingChain,
+        seedSlot: Int,
+        potSlot: Int,
+        requiresLevel: Boolean = true,
+    ): Boolean {
+        if (requiresLevel && player.farmingLvl < chain.level) return false
+        if (!player.inv.contains("obj.gardening_trowel")) return false
         return player.invTransaction(player.inv) {
             val inv = select(player.inv)
             delete(inv, chain.seed.id, 1, seedSlot)

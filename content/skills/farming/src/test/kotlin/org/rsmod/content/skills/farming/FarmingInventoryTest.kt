@@ -41,6 +41,7 @@ import org.rsmod.game.inv.Inventory
 import org.rsmod.game.loc.BoundLocInfo
 import org.rsmod.game.loc.LocEntity
 import org.rsmod.game.queue.EngineQueueCache
+import org.rsmod.game.type.cert
 import org.rsmod.map.CoordGrid
 import org.rsmod.plugin.scripts.ScriptContext
 
@@ -176,6 +177,25 @@ class FarmingInventoryTest {
         assertEquals(1, f.harvests.size)
         f.op()
         assertEquals(1, f.harvests.size)
+    }
+
+    @Test
+    fun `yield perks note and multiply one pick, or refuse it whole`() {
+        val f = Fixture("guam", rolls = listOf(255))
+        f.perks = { yield = 10; noted = true }
+        val noted = cert(checkNotNull(f.crop.produce)).internalName
+        val ready = f.grown(lives = 1)
+        f.fill()
+        f.op()
+        assertEquals(ready, f.state())
+        assertEquals(0, f.count(noted))
+
+        f.player.inv[0] = null
+        f.op()
+        assertEquals(10, f.count(noted))
+        assertEquals(0, f.count(f.crop.produce))
+        assertEquals(PatchState().empty(), f.state())
+        assertEquals(10, f.harvests.single().count)
     }
 
     @Test
@@ -865,6 +885,7 @@ class FarmingInventoryTest {
         val patchChanges = mutableListOf<FarmingPatchChangeEvent>()
         var onPatchChange: (FarmingPatchChangeEvent) -> Unit = {}
         var onRefresh: (FarmingRefreshEvent) -> Unit = {}
+        var perks: FarmingPerksEvent.() -> Unit = {}
         var onHarvest: (FarmingHarvestEvent) -> Unit = {}
 
         @OptIn(InternalApi::class)
@@ -888,6 +909,7 @@ class FarmingInventoryTest {
         init {
             // Pins the farming clock in the future so growth never replays mid-test.
             VarPlayerIntMapSetter.set(player, "varp.farming_clock", Int.MAX_VALUE)
+            events.subscribeUnbound(FarmingPerksEvent::class.java) { perks(this) }
             events.subscribeUnbound(FarmingPlantEvent::class.java) { plants += this }
             events.subscribeUnbound(FarmingCheckHealthEvent::class.java) { checks += this }
             events.subscribeUnbound(FarmingHarvestEvent::class.java) { onHarvest(this); harvests += this }

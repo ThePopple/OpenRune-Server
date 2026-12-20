@@ -13,7 +13,7 @@ import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-/** Bank Heist, Evil Eye, Map of Alacrity and Butler's Bell: the items are granted but do nothing. */
+/** Bank Heist, Evil Eye, Map of Alacrity, Butler's Bell and the fairy mushroom: the items are granted but do nothing. */
 class UnbuiltRelicsScript @Inject constructor() : PluginScript() {
     override val worldTypes = WorldType.entries.filter { it.isLeague }
 
@@ -43,6 +43,7 @@ class UnbuiltRelicsScript @Inject constructor() : PluginScript() {
         const val EVIL_EYE = "obj.league_evil_eye_necklace"
         const val MAP = "obj.league_agility_map"
         const val BELL = "obj.league_butlers_bell"
+        const val MUSHROOM = "obj.league_trailblazer_fairys_flight_teleport"
 
         val ITEMS =
             mapOf(
@@ -50,7 +51,8 @@ class UnbuiltRelicsScript @Inject constructor() : PluginScript() {
                 "Evil Eye" to EVIL_EYE,
                 "Map of Alacrity" to MAP,
                 "Butler's Bell" to BELL,
+                "Nature's Accord" to MUSHROOM,
             )
-        val WEARABLE = listOf(BRIEFCASE, EVIL_EYE)
+        val WEARABLE = listOf(BRIEFCASE, EVIL_EYE, MUSHROOM)
     }
 }

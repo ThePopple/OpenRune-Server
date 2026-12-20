@@ -20,6 +20,7 @@ import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.loc.BoundLocInfo
+import org.rsmod.game.type.cert
 import org.rsmod.map.CoordGrid
 import org.rsmod.objtx.TransactionResultList
 
@@ -45,6 +46,12 @@ constructor(
                 transmitVarbit(patch.locs[i])?.let { Part(patch, it, patch.coords[i]) }
             }
         }.groupBy(Part::varbit)
+
+    fun perks(player: Player): FarmingPerksEvent =
+        FarmingPerksEvent(player).also(eventBus::publish)
+
+    private fun canPlant(player: Player, crop: Crop): Boolean =
+        player.farmingLvl >= crop.level || !perks(player).requiresLevel
 
     fun refresh(player: Player, millis: Long = System.currentTimeMillis()) {
         grow(player, millis)
@@ -162,7 +169,7 @@ constructor(
                 mes("You can only plant ${crop.name} ${if (sapling) "saplings" else "seeds"} in ${article(crop.kind.label)}.")
             !state.cleared -> mes("This patch needs weeding first.")
             state.crop != null -> mes("There is already something growing in this patch.")
-            player.farmingLvl < crop.level -> mes("You need a Farming level of ${crop.level} to plant ${crop.name}.")
+            !canPlant(player, crop) -> mes("You need a Farming level of ${crop.level} to plant ${crop.name}.")
             !inv.contains(tool) -> mes(if (sapling) "You need a spade to do that." else "You need a seed dibber to plant seeds.")
             inv.count(seed) < crop.seedsPerPlant ->
                 mes("You need ${crop.seedsPerPlant} ${crop.name} seeds to plant this patch.")
@@ -183,14 +190,18 @@ constructor(
         }
         val current = state(player, patch)
         if (!current.cleared || current.crop != null || !inv.contains(tool) ||
-            player.farmingLvl < crop.level || inv.count(seed) < crop.seedsPerPlant ||
+            !canPlant(player, crop) || inv.count(seed) < crop.seedsPerPlant ||
             (sapling && (slot !in inv.indices || inv[slot]?.id != seed.asRSCM(RSCMType.OBJ)))
         ) {
             resetAnim()
             return
         }
+        val savePercent = perks(player).seedSavePercent
+        val saved = savePercent > 0 && random.of(100) < savePercent
         val paid =
-            if (sapling) {
+            if (saved) {
+                true
+            } else if (sapling) {
                 val pot = checkNotNull(ServerCacheManager.getItem(PLANT_POT))
                 invReplaceSlot(inv, slot, 1, pot).success
             } else invDel(inv, seed, crop.seedsPerPlant, strict = true).success
@@ -300,9 +311,12 @@ constructor(
             return true
         }
         val produce = checkNotNull(crop.produce)
-        val amount =
+        val perks = perks(player)
+        val reward = if (perks.noted) cert(produce).internalName else produce
+        val base =
             if (crop.harvest == HarvestModel.BATCH) crop.harvestAmount(player.farmingLvl) { random.of(it) } else 1
-        val transaction = prepareHarvest(player, produce, amount)
+        val amount = base * perks.yield
+        val transaction = prepareHarvest(player, reward, amount)
         if (!transaction.success) {
             mes("You don't have enough inventory space to hold any more produce.")
             return stop()
@@ -312,13 +326,15 @@ constructor(
         transaction.commitAll()
         store(player, patch, next)
         if (crop.kind == PatchKind.HERB) soundSynth(SOUND_PICK)
-        award(patch, crop.harvestXp + if (final) crop.plantXp else 0.0)
-        eventBus.publish(FarmingHarvestEvent(player, patch, crop, produce, amount, final))
+        val plantXp = if (final) crop.plantXp else 0.0
+        award(patch, crop.harvestXp * perks.yield + plantXp)
+        val baseXp = crop.harvestXp + plantXp
+        eventBus.publish(FarmingHarvestEvent(player, patch, crop, produce, amount, final, baseXp))
         if (final) {
             mes("The ${patch.kind.label} is now empty.")
             return stop()
         }
-        if (recorded && !prepareHarvest(player, produce, 1).success) {
+        if (recorded && !prepareHarvest(player, reward, perks.yield).success) {
             spam("You have run out of inventory space.")
             return stop()
         }
@@ -465,7 +481,14 @@ constructor(
         val patches = FarmingPatches.all
         val before = Array(patches.size) { stored(player, patches[it]) }
         val after = before.copyOf()
-        val diseaseFree = BooleanArray(patches.size) { FarmingPatches.diseaseFree(player, patches[it]) }
+        val immortal = perks(player).immortal
+        if (immortal) {
+            for (i in after.indices) {
+                if (after[i].health == Health.DISEASED) after[i] = after[i].copy(health = Health.HEALTHY)
+            }
+        }
+        val diseaseFree =
+            BooleanArray(patches.size) { immortal || FarmingPatches.diseaseFree(player, patches[it]) }
         FarmingGrowth(patches, diseaseFree, random).replay(after, last, now, FarmingClock.offset(player))
         for (i in patches.indices) {
             if (after[i] != before[i]) VarPlayerIntMapSetter.set(player, patches[i].varp, after[i].pack())
