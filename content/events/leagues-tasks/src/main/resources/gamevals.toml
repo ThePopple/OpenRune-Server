@@ -13,6 +13,7 @@ talent_effect_varbits = 63896
 league_area_unlock_thresholds = 5677
 league_area_unlock_spotanims = 63897
 league_soul_shard_ashes = 63894
+league_relic_teleport_coords = 63893
 
 [gamevals.param]
 league_message_colour = 2050

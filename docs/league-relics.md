@@ -39,9 +39,9 @@ Status: **done** = every effect the repo can support, **partial** = some effects
 
 | Relic | Status | Not implemented / differs |
 |---|---|---|
-| Bank Heist | stub | Banker's briefcase is granted; Teleport and Last-destination print "Not implemented." The cache names every destination (`league_relic_teleport_item`, `teleport_generic`) but ships no coordinates, and the client's teleport map screen is not in the osrs-dumps scripts. |
-| Evil Eye | stub | As Bank Heist, for the evil eye. |
-| Map of Alacrity | stub | As Bank Heist, for the map. Shortcut coordinates could come from the Shortest Path transport tables in `content/travel/map-transports`. |
+| Bank Heist | partial | The briefcase teleports to every bank in the cache's list. Coordinates come from `enum.league_relic_teleport_coords` (keyed by the cache's own destination dbrows), mostly taken from the Shortest Path plugin, the rest placed by hand; each landing is the nearest free tile within two tiles. Misthalin destinations are left out, as that region is locked in Demonic Pacts. The menu is a pair of chat menus (region, then destination) instead of the client's teleport map. Destinations in a locked region are greyed and refused; ones outside every region area (most dungeons) are allowed. Wilderness level is ignored but a teleblock still stops it. Hand-placed: about 45 banks, e.g. Trahaearn mine, Hueycoatl, Rionasta and the docks. |
+| Evil Eye | partial | As Bank Heist. Hand-placed: Whisperer, Kalphite Queen, Tombs of Amascut, Dagannoth Kings, Duke Sucellus, Fight Caves, TzHaar-Ket-Rak and the three Moons of Peril (outside each chamber). Not every one was visited. Shares `league_default_teleport_last_destination` with the map. |
+| Map of Alacrity | partial | As Bank Heist, for agility shortcuts. Landings are the shortcut's start tile. |
 
 ## Tier 4
 
@@ -55,7 +55,7 @@ Status: **done** = every effect the repo can support, **partial** = some effects
 
 | Relic | Status | Not implemented / differs |
 |---|---|---|
-| Nature's Accord | partial | The fairy mushroom is granted; its teleports print "Not implemented." Tree Gnome Village is not auto-completed on pick. The ×10 noted yield covers patch harvests only: roots, coppiced trees, Tithe Farm and other farming minigames are unchanged. Level requirements are waived for planting and potting saplings. |
+| Nature's Accord | partial | The fairy mushroom teleports to any fairy ring, spirit tree (planted ones included, house excluded; these obey the Wilderness level 20 limit) or tool leprechaun. Fairy ring quest requirements are not checked. Leprechauns at Champions' Guild, Draynor Manor, Fossil Island, Lumbridge, north of Seth Groats' farm, Varrock and underwater have no coordinates and are not listed. Tree Gnome Village is not auto-completed on pick. The ×10 noted yield covers patch harvests only: roots, coppiced trees, Tithe Farm and other farming minigames are unchanged. Level requirements are waived for planting and potting saplings. |
 | Larcenist | partial | Covers pickpocketing and stalls. Clue scrolls are never multiplied (the wiki multiplies them). House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
 | Soul Harvest | partial | Shards come from patch harvests and health checks, not from other harvesting (Tithe Farm, hespori-style bosses, Hunter). Shards cannot be split across a craft: up to 100 are added to whatever essence is held. Offering at the libation bowl needs 30 Prayer, like blessed bone shards. |
 
@@ -90,3 +90,18 @@ and combat modules know nothing about leagues.
 
 Shared: `PlayerHitEvents.Land` lets a handler turn a queued hit into a 0 as it lands, which is how the
 flask stops hits that were rolled before it was drunk.
+
+## Next steps
+
+Where the relic work stopped. Butler's Bell and Minion are the two bigger pieces still to build.
+
+- Butler's Bell: the cache has the npc (`npc.league_butler`, Collect op), the
+  `butlers_bell_actions` dbtable (action ids, base rates, XP skill), `varbit.butlers_bell_action`,
+  `varbit.butlers_bell_processing`, `inv.butlers_bell_collection` and its display interface
+  (`interface.butlers_bell_collection_display`). Drop weights are on the wiki relic page.
+- Minion: thrall-style follower. The cache has `npc.league_guardian`, the `league_guardian_*`
+  varbits and buff varbits, and the leagues 6 imp thrall spotanims and projectiles
+  (`leagues_6_thrall_imp_*`). The whistle has sub-ops for its toggles.
+- The teleport items only ever had a short in-game pass: every region list, a few hand-placed
+  landings and the worn mushroom ops. The remaining hand-placed coordinates in
+  `league_relic_teleports.toml` are worth visiting.

@@ -136,13 +136,13 @@ Demonic Pacts relics, from [docs/league-relics.md](docs/league-relics.md).
 | 2 | Hotfoot | 🟡 partial | No Agility XP while running (formula unknown) and no Agility course effects (no Agility courses exist). Cooking and Agility rolls always succeed. Ore smelts to the bar it is the main ore of (iron to steel, copper/tin to bronze); coal is left as ore. |
 | 2 | Friendly Forager | 🟡 partial | Hunter gathering does not forage (no Hunter skill). The pouch does not share storage with the silk-lined herb sack, and does not collect herbs picked up from the ground (no herb sack exists). Foraged herbs give that herb's cleaning XP; the wiki only says "a small amount". The 90% secondary save does not stack additively with the herblore goggles; either can save the secondaries. |
 | 2 | Woodsman | 🟡 partial | All Hunter effects are missing, including the "harvest traps to bank" toggle (no Hunter skill). |
-| 3 | Bank Heist | 🔴 item only | Banker's briefcase is granted; Teleport and Last-destination print "Not implemented." The cache names every destination (`league_relic_teleport_item`, `teleport_generic`) but ships no coordinates, and the client's teleport map screen is not in the osrs-dumps scripts. |
-| 3 | Evil Eye | 🔴 item only | As Bank Heist, for the evil eye. |
-| 3 | Map of Alacrity | 🔴 item only | As Bank Heist, for the map. Shortcut coordinates could come from the Shortest Path transport tables in `content/travel/map-transports`. |
+| 3 | Bank Heist | 🟡 partial | The briefcase teleports to every bank in the cache's list. Coordinates come from `enum.league_relic_teleport_coords` (keyed by the cache's own destination dbrows), mostly taken from the Shortest Path plugin, the rest placed by hand; each landing is the nearest free tile within two tiles. Misthalin destinations are left out, as that region is locked in Demonic Pacts. The menu is a pair of chat menus (region, then destination) instead of the client's teleport map. Destinations in a locked region are greyed and refused; ones outside every region area (most dungeons) are allowed. Wilderness level is ignored but a teleblock still stops it. Hand-placed: about 45 banks, e.g. Trahaearn mine, Hueycoatl, Rionasta and the docks. |
+| 3 | Evil Eye | 🟡 partial | As Bank Heist. Hand-placed: Whisperer, Kalphite Queen, Tombs of Amascut, Dagannoth Kings, Duke Sucellus, Fight Caves, TzHaar-Ket-Rak and the three Moons of Peril (outside each chamber). Not every one was visited. Shares `league_default_teleport_last_destination` with the map. |
+| 3 | Map of Alacrity | 🟡 partial | As Bank Heist, for agility shortcuts. Landings are the shortcut's start tile. |
 | 4 | Transmute | 🟢 done | The client swaps in the Alchemic Divergence/Convergence spells; both run through `AlchemyScript` with no level requirement. Ladders come from `dbtable.transmutation`. A noted cast repeats until the stack is gone or the player does something else. Items on no ladder are refused instead of being alchemised; turn the alchemy toggle off to alchemise them. |
 | 4 | Conniving Clues | 🟡 partial | Impling jars do not roll clues at 1/15 (no impling jars exist). A contract goes to the first held clue when several tiers are held, lands within two tiles of the step, and cannot help with steps that have no fixed location. Contracts obey area unlocks and teleport restrictions. Emote outfits and Falo's items are waived, but items for other step types are still needed. |
 | 4 | Butler's Bell | 🔴 item only | The bell is granted; Ring and Check print "Not implemented." Wiki rates for when it is built, per minute and also while offline: ores 8, fish 14, logs 10, flax 50, herbs 10; processed versions at half rate, with XP. The cache has the butler npc (`npc.league_butler`) and his animations. |
-| 5 | Nature's Accord | 🟡 partial | The fairy mushroom is granted; its teleports print "Not implemented." Tree Gnome Village is not auto-completed on pick. The ×10 noted yield covers patch harvests only: roots, coppiced trees, Tithe Farm and other farming minigames are unchanged. Level requirements are waived for planting and potting saplings. |
+| 5 | Nature's Accord | 🟡 partial | The fairy mushroom teleports to any fairy ring, spirit tree (planted ones included, house excluded; these obey the Wilderness level 20 limit) or tool leprechaun. Fairy ring quest requirements are not checked. Leprechauns at Champions' Guild, Draynor Manor, Fossil Island, Lumbridge, north of Seth Groats' farm, Varrock and underwater have no coordinates and are not listed. Tree Gnome Village is not auto-completed on pick. The ×10 noted yield covers patch harvests only: roots, coppiced trees, Tithe Farm and other farming minigames are unchanged. Level requirements are waived for planting and potting saplings. |
 | 5 | Larcenist | 🟡 partial | Covers pickpocketing and stalls. Clue scrolls are never multiplied (the wiki multiplies them). House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
 | 5 | Soul Harvest | 🟡 partial | Shards come from patch harvests and health checks, not from other harvesting (Tithe Farm, hespori-style bosses, Hunter). Shards cannot be split across a craft: up to 100 are added to whatever essence is held. Offering at the libation bowl needs 30 Prayer, like blessed bone shards. |
 | 6 | Grimoire | 🟡 partial | The grimoire does not act as a Book of the Dead (no Kourend teleports from it, and thralls are not implemented). Locked prayers are unlocked on pick by setting the varbit each one reads, including the quest varbits behind Chivalry and Piety, and stay unlocked if the relic is later changed. Only teleport spells check for quests here, so those are the only spells it waives. |
@@ -292,7 +292,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/varlamore` | 1 | 12 | 0 | 0 | 2026-12-18 |
 | `areas/varlamore/cam-torum` | 1 | 90 | 0 | 0 | 2026-12-18 |
 | `areas/varlamore/cam-torum/pack` | 1 | 6 | 0 | 0 | 2026-11-15 |
-| `areas/wilderness` | 22 | 1,548 | 1 | 0 | 2026-12-18 |
+| `areas/wilderness` | 22 | 1,549 | 1 | 0 | 2026-12-18 |
 | `areas/wilderness/pack` | 1 | 6 | 0 | 0 | 2026-10-17 |
 | `areas/zeah` | 4 | 202 | 0 | 0 | 2026-12-18 |
 | `bosses/amoxliatl` | 2 | 387 | 0 | 0 | 2026-12-18 |
@@ -327,7 +327,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/zilyana` | 2 | 164 | 0 | 0 | 2026-12-18 |
 | `drops` | 309 | 15,920 | 4 | 0 | 2026-12-19 |
 | `events/demonic-pacts-league` | 5 | 616 | 1 | 0 | 2026-12-16 |
-| `events/leagues-tasks` | 69 | 5,906 | 14 | 12 | 2026-12-20 |
+| `events/leagues-tasks` | 72 | 6,230 | 14 | 12 | 2026-12-20 |
 | `events/leagues-tasks/pack` | 3 | 411 | 0 | 0 | 2026-12-20 |
 | `events/raging-echoes-league` | 2 | 49 | 0 | 0 | 2026-12-18 |
 | `events/random-events` | 1 | 367 | 1 | 0 | 2026-12-18 |
