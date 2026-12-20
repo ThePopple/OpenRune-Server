@@ -27,7 +27,7 @@ sources:
     resource: repo://content/skills/woodcutting/build.gradle.kts
   - id: openwiki-source-90ee786bcc1c9d8dcf3378a3
     resource: repo://content/skills/woodcutting/src/integration/kotlin/org/rsmod/content/skills/woodcutting/scripts/WoodcuttingScriptTest.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Testing

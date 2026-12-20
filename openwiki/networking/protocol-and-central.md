@@ -27,7 +27,7 @@ sources:
     resource: repo://api/realm/src/main/kotlin/org/rsmod/api/realm/Realm.kt
   - id: openwiki-source-ce0d1c40f560f7b1086cf600
     resource: repo://game.example.yml
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Networking, login and central server link

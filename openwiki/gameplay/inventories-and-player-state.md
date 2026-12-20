@@ -23,7 +23,7 @@ sources:
     resource: repo://content/areas/city/draynor/src/main/kotlin/org/rsmod/content/areas/city/draynor/ErnestLeverPuzzle.kt
   - id: openwiki-source-cbd80468a2644e75ddb1d3e5
     resource: repo://engine/objtx/src/main/kotlin/org/rsmod/objtx/Transaction.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Inventories, vars and player state

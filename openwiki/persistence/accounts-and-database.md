@@ -27,7 +27,7 @@ sources:
     resource: repo://api/db/src/main/kotlin/org/rsmod/api/db/jdbc/EmbeddedSameInstancePostgres.kt
   - id: openwiki-source-5d4d82d1007bf826de159248
     resource: repo://api/game-process/src/main/kotlin/org/rsmod/api/game/process/world/WorldDbSyncProcess.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Accounts and database persistence

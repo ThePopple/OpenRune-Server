@@ -23,7 +23,7 @@ sources:
     resource: repo://docs/boss-dsl.md
   - id: openwiki-source-837bd35c830130715ad594ea
     resource: repo://docs/boss-hp-bar.md
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # NPC AI, hunting and bosses

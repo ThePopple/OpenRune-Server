@@ -21,7 +21,7 @@ sources:
     resource: repo://api/game-process/src/main/kotlin/org/rsmod/api/game/process/player/PlayerPostTickProcess.kt
   - id: openwiki-source-d891ed723963236fa824942b
     resource: repo://server/app/src/main/kotlin/org/rsmod/server/app/GameService.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Game cycle and tick processing

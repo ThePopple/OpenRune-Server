@@ -23,7 +23,7 @@ sources:
     resource: repo://content/other/special-attacks/src/main/kotlin/org/rsmod/content/other/special/attacks/melee/DragonLongswordSpecialAttack.kt
   - id: openwiki-source-02654db23515b6f3a2874a59
     resource: repo://content/other/special-attacks/src/main/kotlin/org/rsmod/content/other/special/attacks/SpecialAttackModule.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Combat system

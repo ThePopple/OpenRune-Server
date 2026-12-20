@@ -424,6 +424,32 @@ function renderMechanics(categories) {
   return L.join('\n')
 }
 
+// Relic status and gaps are kept by hand in docs/league-relics.md, so this only repeats them.
+function renderLeagueRelics() {
+  const file = P('docs', 'league-relics.md')
+  if (!fs.existsSync(file)) return ''
+  const STATUS = { done: GREEN + ' done', partial: '🟡 partial', stub: RED + ' item only' }
+  const rows = []
+  let tier = null
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    tier = line.match(/^## Tier (\d+)/)?.[1] ?? (line.startsWith('## ') ? null : tier)
+    const row = tier && line.match(/^\| (.+?) \| (done|partial|stub) \| (.+) \|$/)
+    if (row) rows.push({ tier, name: row[1], status: row[2], gaps: row[3] })
+  }
+  if (!rows.length) return ''
+  const done = rows.filter((r) => r.status === 'done').length
+  const L = ['### League relics <sup>' + done + '/' + rows.length + '</sup>', '']
+  L.push('Demonic Pacts relics, from [docs/league-relics.md](docs/league-relics.md).')
+  L.push('')
+  L.push('| Tier | Relic | Status | Not implemented / differs |')
+  L.push('|---:|---|---|---|')
+  for (const r of rows) {
+    L.push('| ' + r.tier + ' | ' + r.name + ' | ' + STATUS[r.status] + ' | ' + r.gaps + ' |')
+  }
+  L.push('')
+  return L.join('\n')
+}
+
 function injectReadme(block) {
   const file = P('README.md')
   const text = fs.readFileSync(file, 'utf8')
@@ -524,6 +550,7 @@ fs.writeFileSync(P('PROGRESS.md'), [
   'the module table at the bottom before reading a 0 as "nothing exists".',
   '',
   renderTables(categories),
+  renderLeagueRelics(),
   renderMechanics(categories),
   renderModules(modules),
   '---',

@@ -19,7 +19,7 @@ sources:
     resource: repo://or-cache/src/main/kotlin/dev/openrune/pack/PluginPacks.kt
   - id: openwiki-source-9da3ed90d229316e6512fa52
     resource: repo://or-cache/src/main/kotlin/dev/openrune/ServerCacheManager.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Cache build and gamevals

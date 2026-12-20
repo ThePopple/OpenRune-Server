@@ -21,7 +21,7 @@ sources:
     resource: repo://or-cache/src/main/kotlin/dev/openrune/CacheTools.kt
   - id: openwiki-source-4e493fd0520e2277be56aea3
     resource: repo://or-cache/src/main/kotlin/dev/openrune/pack/PluginPacks.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Interfaces and clientscripts
