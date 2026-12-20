@@ -39,10 +39,7 @@ public fun ProtectedAccess.awardSkillingProduct(product: SkillingProduct): Skill
         return SkillingAwardResult.Cancelled
     }
 
-    val transaction = player.addProduct(product)
-    if (!transaction.success) {
-        return transaction.failureResult(product)
-    }
+    player.deliver(product)?.let { return it }
 
     if (product.grantsExperience && product.experience > 0.0) {
         statAdvance(product.skill, product.experience)
@@ -64,10 +61,7 @@ public fun Player.awardSkillingProduct(
         return SkillingAwardResult.Cancelled
     }
 
-    val transaction = addProduct(product)
-    if (!transaction.success) {
-        return transaction.failureResult(product)
-    }
+    deliver(product)?.let { return it }
 
     if (product.grantsExperience && product.experience > 0.0) {
         statAdvance(product.skill, product.experience)
@@ -81,6 +75,20 @@ public fun Player.awardSkillingProduct(
 /** For an action that failed outright: takes [inputs], all or nothing, and publishes no event. */
 public fun ProtectedAccess.consumeSkillingInputs(inputs: List<SkillingInput>): Boolean =
     player.invConsume(player.inv, inputs.toCosts()).success
+
+/** Takes the inputs and places the product; a non-null result means nothing changed. */
+private fun Player.deliver(product: SkillingProduct): SkillingAwardResult? {
+    val store = product.store
+    if (store != null && product.byproducts.isEmpty() && store.fits(product.item, product.count)) {
+        if (product.inputs.isNotEmpty() && !invConsume(inv, product.inputs.toCosts()).success) {
+            return SkillingAwardResult.Cancelled
+        }
+        store.store(product.item, product.count)
+        return null
+    }
+    val transaction = addProduct(product)
+    return if (transaction.success) null else transaction.failureResult(product)
+}
 
 private fun Player.addProduct(product: SkillingProduct): TransactionResultList<InvObj> {
     val destination = product.destination

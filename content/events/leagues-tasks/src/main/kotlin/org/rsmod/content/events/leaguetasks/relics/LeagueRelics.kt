@@ -38,6 +38,15 @@ public class LeagueRelics @Inject constructor() {
     public fun isTierUnlocked(player: Player, tier: RelicTier): Boolean =
         player.vars["varp.league_points_claimed"] >= tier.points
 
+    public fun has(player: Player, relic: String): Boolean =
+        tiers(player).any { tier ->
+            val picked = tier.relics[selected(player, tier)]
+            picked != null && picked.name == relic
+        }
+
+    public fun hasStruct(player: Player, struct: Int): Boolean =
+        tiers(player).any { tier -> tier.relics[selected(player, tier)]?.struct == struct }
+
     public fun select(player: Player, tier: RelicTier, relic: Relic) {
         VarPlayerIntMapSetter.set(player, selectionVarbit(tier), relic.key)
     }

@@ -71,6 +71,16 @@ fun Player.bankAdd(type: ItemServerType, count: Int): Int {
     return added
 }
 
+/** Whether [bankAdd] would take all [count] of [type]. */
+fun Player.bankFits(type: ItemServerType, count: Int): Boolean {
+    if (type.isCert || count <= 0) return false
+    val bank = invMap.getOrPut("inv.bank")
+    val slot = bankAppendSlot(bank, type)
+    if (slot == -1) return false
+    val existing = bank[slot]?.takeIf { it.id == type.id } ?: return true
+    return existing.count.toLong() + count <= Int.MAX_VALUE
+}
+
 private fun Player.bankAppendSlot(bank: Inventory, type: ItemServerType): Int {
     val placeholder = placeholder(type)
     val existing = bank.indexOfFirst { it?.id == type.id || it?.id == placeholder.id }

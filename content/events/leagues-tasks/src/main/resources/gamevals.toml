@@ -108,6 +108,9 @@ league_counters_13 = 62013
 league_counters_14 = 62014
 league_task_windows = 62015
 league_worn_collections = 62016
+league_knapsack_1 = 62017
+league_knapsack_2 = 62018
+league_knapsack_3 = 62019
 
 [gamevals.varbit]
 league_counter_chop_willow_logs = 62000
@@ -186,3 +189,9 @@ league_worn_god_books = 62073
 league_worn_cerberus_boots = 62074
 league_worn_snelms = 62075
 league_counter_fill_sand_in_rellekka = 62076
+league_knapsack_obj_1 = 62077
+league_knapsack_count_1 = 62078
+league_knapsack_obj_2 = 62079
+league_knapsack_count_2 = 62080
+league_knapsack_obj_3 = 62081
+league_knapsack_count_3 = 62082

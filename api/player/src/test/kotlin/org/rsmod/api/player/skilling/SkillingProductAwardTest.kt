@@ -29,6 +29,7 @@ import org.rsmod.api.player.events.skilling.SkillingInput
 import org.rsmod.api.player.events.skilling.SkillingProduct
 import org.rsmod.api.player.events.skilling.SkillingProductPrepareEvent
 import org.rsmod.api.player.events.skilling.SkillingProductSource
+import org.rsmod.api.player.events.skilling.SkillingProductStore
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.protect.ProtectedAccessContextFactory
 import org.rsmod.coroutine.GameCoroutine
@@ -205,6 +206,58 @@ class SkillingProductAwardTest {
 
     @ParameterizedTest
     @EnumSource(Entry::class)
+    fun `a store with room takes the product and the inputs, not the inventory`(entry: Entry) {
+        val f = Fixture(entry)
+        f.fillWith(IRON_ORE)
+        f.player.inv[0] = InvObj(COINS.asRSCM(), 10)
+        val store = TestStore(room = true)
+        f.onPrepare { product.store = store }
+
+        val result = f.award(f.bar(inputs = listOf(SkillingInput(COINS, 1))))
+
+        assertEquals(SkillingAwardResult.Success, result)
+        assertEquals(9, f.count(COINS))
+        assertEquals(0, f.count(STEEL_BAR))
+        assertEquals(listOf(STEEL_BAR to 1), store.stored)
+        assertEquals(FINE_XP, f.fineXp())
+        assertEquals(1, f.completed.size)
+    }
+
+    @ParameterizedTest
+    @EnumSource(Entry::class)
+    fun `a store without room leaves the product to the inventory`(entry: Entry) {
+        val f = Fixture(entry)
+        f.give(IRON_ORE, 1)
+        f.give(COAL, 2)
+        val store = TestStore(room = false)
+        f.onPrepare { product.store = store }
+
+        val result = f.award(f.bar())
+
+        assertEquals(SkillingAwardResult.Success, result)
+        assertEquals(1, f.count(STEEL_BAR))
+        assertTrue(store.stored.isEmpty())
+    }
+
+    @ParameterizedTest
+    @EnumSource(Entry::class)
+    fun `a store is not used when the inputs are missing`(entry: Entry) {
+        val f = Fixture(entry)
+        f.give(IRON_ORE, 1)
+        val store = TestStore(room = true)
+        f.onPrepare { product.store = store }
+        val before = f.snapshot()
+
+        val result = f.award(f.bar())
+
+        assertEquals(SkillingAwardResult.Cancelled, result)
+        assertEquals(before, f.snapshot())
+        assertTrue(store.stored.isEmpty())
+        assertEquals(0, f.fineXp())
+    }
+
+    @ParameterizedTest
+    @EnumSource(Entry::class)
     fun `a product stack at the int limit keeps its inputs`(entry: Entry) {
         val f = Fixture(entry)
         f.give(COINS, Int.MAX_VALUE)
@@ -315,6 +368,16 @@ class SkillingProductAwardTest {
         assertTrue(enough)
         assertEquals(0, f.player.inv.occupiedSpace())
         assertTrue(f.completed.isEmpty())
+    }
+
+    private class TestStore(private val room: Boolean) : SkillingProductStore {
+        val stored = mutableListOf<Pair<String, Int>>()
+
+        override fun fits(item: String, count: Int): Boolean = room
+
+        override fun store(item: String, count: Int) {
+            stored += item to count
+        }
     }
 
     enum class Entry {

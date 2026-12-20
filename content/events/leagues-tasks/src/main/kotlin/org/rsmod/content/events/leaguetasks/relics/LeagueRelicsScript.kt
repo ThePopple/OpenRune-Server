@@ -10,12 +10,14 @@ import org.rsmod.api.player.output.ClientScripts
 import org.rsmod.api.player.output.runClientScript
 import org.rsmod.api.player.output.soundSynth
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.player.ui.IfScriptArgs
 import org.rsmod.api.player.ui.ifCloseModal
 import org.rsmod.api.player.ui.ifOpenMainModal
 import org.rsmod.api.player.ui.ifSetEvents
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.script.onIfModalButton
 import org.rsmod.api.script.onIfOverlayButton
+import org.rsmod.api.script.onIfScriptTrigger
 import org.rsmod.content.events.leaguetasks.LeagueTasks
 import org.rsmod.content.events.leaguetasks.tutorial.LeagueMenu
 import org.rsmod.content.events.leaguetasks.tutorial.LeagueTutorial
@@ -25,11 +27,15 @@ import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-/** The client draws the relic grid itself; only `clickzones` and `confirm_button` reach the server. */
+/**
+ * The client draws the relic grid itself; only `clickzones`, `confirm_button` and the `toggles`
+ * script trigger (`[clientscript,league_relic_toggle_effect_click]`) reach the server.
+ */
 class LeagueRelicsScript
 @Inject
 constructor(
     private val relics: LeagueRelics,
+    private val toggles: LeagueRelicToggles,
     private val tasks: LeagueTasks,
     private val tutorial: LeagueTutorial,
     private val eventBus: EventBus,
@@ -44,6 +50,9 @@ constructor(
         }
         onIfModalButton("component.league_relics:clickzones") { player.viewRelic(it.comsub) }
         onIfModalButton("component.league_relics:confirm_button") { confirmRelic() }
+        onIfScriptTrigger<ToggleArgs>("component.league_relics:toggles") {
+            toggles.flip(player, it.toggle)
+        }
     }
 
     private fun Player.openRelics() {
@@ -123,6 +132,8 @@ constructor(
         player.midiJingle("jingle.league_relic_jingle")
         eventBus.publish(LeagueRelicUnlockedEvent(player, tier, relic))
     }
+
+    internal class ToggleArgs(val toggle: Int) : IfScriptArgs
 
     private companion object {
         const val VIEW_LOCKED = 0

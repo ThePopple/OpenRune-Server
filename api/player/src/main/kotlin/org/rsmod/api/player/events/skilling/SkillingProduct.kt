@@ -18,7 +18,20 @@ public class SkillingProduct(
     public var byproducts: List<SkillingByproduct> = emptyList(),
     /** Where the item and byproducts go instead of the inventory, such as the bank. */
     public var destination: Inventory? = null,
+    /**
+     * Stores the item somewhere an [Inventory] alone cannot describe, such as the bank with its tabs.
+     * Used only when the product has no byproducts and [SkillingProductStore.fits] says so; the item
+     * otherwise goes where it would without one.
+     */
+    public var store: SkillingProductStore? = null,
 )
+
+public interface SkillingProductStore {
+    public fun fits(item: String, count: Int): Boolean
+
+    /** Called only after [fits] returned true for the same [item] and [count]. */
+    public fun store(item: String, count: Int)
+}
 
 public data class SkillingInput(public val item: String, public val count: Int = 1)
 
