@@ -17,12 +17,15 @@ definition yet.
   the box has not been checked in a client.
 - Defeat a zombie pirate counts only the five Wilderness zombie pirates.
 
+- `FletchingTransactionTest` has 4 failing tests (stack at maximum, full inventory, short stack of
+  shafts, stale clicked slot). They fail the same way with `main`'s fletching code.
+
 ## Next candidates
 
 - Kill tasks still open: snail and Port Sarim prisoner (no attackable npc of that name found), the
   echo boss tasks, Galvek, and the conditional boss kills.
-- Fletching tasks: the main fletching action does not publish `SkillingActionCompleteEvent`, so
-  "product" tasks never see fletched items. Publishing it there would open all ~17 of them.
+- Counted fletching tasks (1000 arrow shafts, 50 willow longbow (u), ...): fletching now publishes
+  `SkillingActionCompleteEvent` with the amount made, so these only need a counter varbit each.
 - Drink tasks (moonlite, lizardkicker, poison chalice): those drinks have no consume handler yet.
 - Make some flour, craft 20 silver items.
 - Enter tasks need a cache area per place.

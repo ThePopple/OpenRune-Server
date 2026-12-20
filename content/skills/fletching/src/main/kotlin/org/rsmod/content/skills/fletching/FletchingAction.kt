@@ -7,6 +7,9 @@ import org.rsmod.api.invtx.add
 import org.rsmod.api.invtx.delete
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
+import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
+import org.rsmod.api.player.events.skilling.SkillingActionContext
+import org.rsmod.api.player.events.skilling.SkillingProductSource
 import org.rsmod.api.player.output.ChatType
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.skillBatches
@@ -259,7 +262,20 @@ private fun ProtectedAccess.fletchOnce(recipe: FletchingRecipe, xpMods: XpModifi
         player.spoolStrings -= fromSpool
     }
 
-    statAdvance("stat.fletching", recipe.xpFor(made) * xpMods.get(player, "stat.fletching"))
+    val xp = recipe.xpFor(made) * xpMods.get(player, "stat.fletching")
+    statAdvance("stat.fletching", xp)
+    publish(
+        SkillingActionCompleteEvent(
+            player,
+            SkillingActionContext.Product(
+                skill = "stat.fletching",
+                item = recipe.output.gameval,
+                count = made,
+                experienceGranted = xp,
+                source = SkillingProductSource.Fletching,
+            ),
+        )
+    )
     if (recipe.message.isNotEmpty()) {
         mes(recipe.message.replace("{count}", made.toString()), ChatType.Spam)
     }

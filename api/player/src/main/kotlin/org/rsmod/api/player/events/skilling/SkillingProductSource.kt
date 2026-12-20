@@ -99,6 +99,8 @@ public sealed class SkillingProductSource {
 
     public data object TiaraBinding : SkillingProductSource()
 
+    public data object Fletching : SkillingProductSource()
+
     /** [section] is the recipe group, such as "Spinning". [failed] marks a ruined craft. */
     public data class Crafting(
         public val section: String,
