@@ -16,12 +16,13 @@ definition yet.
   barracks stairs lead into (x 1600-1663, z 9536-9599). The cache has no area for the barracks and
   the box has not been checked in a client.
 - Defeat a zombie pirate counts only the five Wilderness zombie pirates.
+- Equip radiant oathplate counts any one radiant piece, not the full set; the wiki task text
+  was not checked.
 
 ## Next candidates
 
 - Kill tasks still open: snail and Port Sarim prisoner (no attackable npc of that name found), the
   echo boss tasks, Galvek, and the conditional boss kills.
-- Equip: black armour, trident of the seas, ice sceptre, oathplate.
 - Product: the fletching tasks, make an attack potion, make some flour, craft 20 silver items.
 - Enter tasks need a cache area per place.
 - About 100 "complete ..." tasks (agility courses, random events, minigames) and the Hunter

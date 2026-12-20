@@ -21,3 +21,43 @@ obj = "obj.twinflame_staff"
 [[league_task_equip_the_ancient_sceptre]]
 trigger = "equip"
 obj = "obj.ancient_sceptre"
+
+[[league_task_equip_some_black_armour]]
+trigger = "equip"
+obj = [
+    "obj.black_full_helm",
+    "obj.black_med_helm",
+    "obj.black_platebody",
+    "obj.black_chainbody",
+    "obj.black_platelegs",
+    "obj.black_plateskirt",
+    "obj.black_kiteshield",
+    "obj.black_sq_shield",
+]
+
+[[league_task_equip_a_trident_of_the_seas]]
+trigger = "equip"
+obj = [
+    "obj.tots",
+    "obj.tots_charged",
+    "obj.tots_i_charged",
+    "obj.tots_charged_orn",
+    "obj.tots_orn",
+    "obj.tots_i_charged_orn",
+]
+
+[[league_task_equip_ice_sceptre]]
+trigger = "equip"
+obj = "obj.ancient_sceptre_ice"
+
+[[league_task_equip_oathplate_piece]]
+trigger = "equip"
+obj = ["obj.oathplate_helm", "obj.oathplate_chest", "obj.oathplate_legs"]
+
+[[league_task_equip_radiant_oathplate]]
+trigger = "equip"
+obj = [
+    "obj.radiant_oathplate_helm",
+    "obj.radiant_oathplate_chest",
+    "obj.radiant_oathplate_legs",
+]
