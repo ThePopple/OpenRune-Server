@@ -14,6 +14,9 @@ import org.rsmod.game.entity.Player
  * Each league's relic tiers, read from its `league_types` struct. A `league_relics:clickzones` slot
  * is `tier * 3 + (relic - 1)`, and a tier's choice is stored as the relic's key (1 to 3) in
  * `varbit.league_relic_selection_<tier>`.
+ *
+ * The client treats a second pick, from a relic such as Reloaded, as `league_relic_selection_other`
+ * for its tier. It offers one for every tier whose `league_relic_repick` flag is set.
  */
 @Singleton
 public class LeagueRelics @Inject constructor() {
@@ -39,13 +42,37 @@ public class LeagueRelics @Inject constructor() {
         player.vars["varp.league_points_claimed"] >= tier.points
 
     public fun has(player: Player, relic: String): Boolean =
-        tiers(player).any { tier ->
-            val picked = tier.relics[selected(player, tier)]
-            picked != null && picked.name == relic
-        }
+        tiers(player).any { tier -> picked(player, tier).any { it.name == relic } }
 
     public fun hasStruct(player: Player, struct: Int): Boolean =
-        tiers(player).any { tier -> tier.relics[selected(player, tier)]?.struct == struct }
+        tiers(player).any { tier -> picked(player, tier).any { it.struct == struct } }
+
+    private fun picked(player: Player, tier: RelicTier): List<Relic> =
+        listOfNotNull(
+            tier.relics[selected(player, tier)],
+            tier.relics[player.vars[OTHER_SELECTION_VARBITS[tier.index]]],
+        )
+
+    /** Whether [player] can take [relic] as well as the tier's first pick. */
+    public fun canRepick(player: Player, tier: RelicTier, relic: Relic): Boolean =
+        player.vars[REPICK_VARBITS[tier.index]] != 0 &&
+            selected(player, tier) != 0 &&
+            selected(player, tier) != relic.key
+
+    /** Lets [player] take one more relic from any tier below [tier]. */
+    public fun offerRepick(player: Player, tier: RelicTier) {
+        for (lower in tiers(player).filter { it.index < tier.index }) {
+            VarPlayerIntMapSetter.set(player, REPICK_VARBITS[lower.index], 1)
+        }
+    }
+
+    /** Spends the offer from [offerRepick] on [relic]. */
+    public fun repick(player: Player, tier: RelicTier, relic: Relic) {
+        for (varbit in REPICK_VARBITS) {
+            VarPlayerIntMapSetter.set(player, varbit, 0)
+        }
+        VarPlayerIntMapSetter.set(player, OTHER_SELECTION_VARBITS[tier.index], relic.key)
+    }
 
     public fun select(player: Player, tier: RelicTier, relic: Relic) {
         VarPlayerIntMapSetter.set(player, selectionVarbit(tier), relic.key)
@@ -66,6 +93,30 @@ public class LeagueRelics @Inject constructor() {
 
     private companion object {
         const val RELICS_PER_TIER = 3
+
+        val REPICK_VARBITS =
+            listOf(
+                "varbit.league_relic_repick_0",
+                "varbit.league_relic_repick_1",
+                "varbit.league_relic_repick_2",
+                "varbit.league_relic_repick_3",
+                "varbit.league_relic_repick_4",
+                "varbit.league_relic_repick_5",
+                "varbit.league_relic_repick_6",
+                "varbit.league_relic_repick_7",
+            )
+
+        val OTHER_SELECTION_VARBITS =
+            listOf(
+                "varbit.league_relic_selection_other_0",
+                "varbit.league_relic_selection_other_1",
+                "varbit.league_relic_selection_other_2",
+                "varbit.league_relic_selection_other_3",
+                "varbit.league_relic_selection_other_4",
+                "varbit.league_relic_selection_other_5",
+                "varbit.league_relic_selection_other_6",
+                "varbit.league_relic_selection_other_7",
+            )
 
         fun loadAll(): Map<Int, List<RelicTier>> {
             val tiersParam = "param.league_relic_tiers".asRSCM(RSCMType.PARAM)

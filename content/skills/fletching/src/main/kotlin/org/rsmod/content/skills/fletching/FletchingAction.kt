@@ -10,6 +10,7 @@ import org.rsmod.api.invtx.select
 import org.rsmod.api.player.output.ChatType
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.skillBatches
+import org.rsmod.api.player.stat.skillCycles
 import org.rsmod.api.script.onPlayerQueueWithArgs
 import org.rsmod.api.stats.xpmod.XpModifiers
 import org.rsmod.api.table.QuestRow
@@ -132,7 +133,11 @@ suspend fun ProtectedAccess.startFletching(
     }
 
     beginCycle(recipe, looping = capped > 1)
-    weakQueue(FLETCH_QUEUE, recipe.firstTicks.coerceAtLeast(1), FletchingTask(recipe, capped, 0))
+    weakQueue(
+        FLETCH_QUEUE,
+        fletchCycles(recipe, recipe.firstTicks).coerceAtLeast(1),
+        FletchingTask(recipe, capped, 0),
+    )
 }
 
 /**
@@ -282,7 +287,10 @@ private fun ProtectedAccess.processFletchTick(task: FletchingTask, xpMods: XpMod
     // cycle, so a re-queue arrives a cycle sooner than the opening one in startFletching.
     weakQueue(
         FLETCH_QUEUE,
-        recipe.repeatTicks(created, hasFletchingKnife()) + 1,
+        fletchCycles(recipe, recipe.repeatTicks(created, hasFletchingKnife())) + 1,
         FletchingTask(recipe, task.amount, created),
     )
 }
+
+private fun ProtectedAccess.fletchCycles(recipe: FletchingRecipe, ticks: Int): Int =
+    player.skillCycles("stat.fletching", ticks, recipe.output.internalName)

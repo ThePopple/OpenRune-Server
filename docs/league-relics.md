@@ -72,3 +72,10 @@ Shared: theft repeats (`REPEAT_CYCLES` in `ThievingScript`) also apply to the `a
 
 The slayer perks are plain varbits on `varp.slayer_perks`, set at login and on pick, so the slayer
 and combat modules know nothing about leagues.
+
+## Tier 7
+
+| Relic | Status | Not implemented / differs |
+|---|---|---|
+| Flow State | partial | Caps the `cycles` of `PlayerSkillAttemptEvent` at 2 for the skills the wiki lists. Minigame actions (Wintertodt, Tempoross, stealing valuables, dense essence) do not read that event. Superheat Item is not implemented as a spell. Soul shard and blessed bone shard offerings are sped up too, because they share the Prayer hook. Guild and minigame processing that schedules its own delays is unchanged. |
+| Reloaded | done | Uses the client's own state: `league_relic_repick_<tier>` marks the tiers on offer, and the extra pick is stored in `league_relic_selection_other_<tier>`. |

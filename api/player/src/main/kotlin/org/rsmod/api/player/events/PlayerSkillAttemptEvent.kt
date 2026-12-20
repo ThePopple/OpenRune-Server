@@ -11,7 +11,8 @@ import org.rsmod.game.inv.InvObj
  * must only set fields. Set whichever apply; a skill only reads the ones it uses.
  *
  * - [cycles] is the ticks between attempts, 0 when the skill is checking something else. It is read
- *   by gathering, cooking, firemaking, herblore, prayer, smithing, crafting and alchemy.
+ *   by gathering, farming, cooking, firemaking, herblore, prayer, smithing, fletching, crafting
+ *   and alchemy.
  * - [tool] is the best tool found, or null. Set it to let the skill work without one: a substitute is
  *   used for the success rate and animation but is never added to the player. Fishing only checks
  *   that it is not null, because its animation comes from the method. Read by woodcutting, mining

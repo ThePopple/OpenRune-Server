@@ -11,6 +11,7 @@ import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.farmingLvl
+import org.rsmod.api.player.stat.skillCycles
 import org.rsmod.api.player.stat.statAdvance
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.random.GameRandom
@@ -182,7 +183,12 @@ constructor(
         val tool = if (sapling) SPADE else DIBBER
         anim(if (sapling) ANIM_DIG else ANIM_PLANT)
         soundSynth(if (sapling) SOUND_DIG else SOUND_PLANT)
-        delay(if (sapling) SAPLING_PLANT_TICKS else PLANT_TICKS)
+        delay(
+            player.skillCycles(
+                "stat.farming",
+                if (sapling) SAPLING_PLANT_TICKS else PLANT_TICKS,
+            )
+        )
         siteAccess.denial(player, patch)?.let {
             resetAnim()
             mes(it)
@@ -304,7 +310,7 @@ constructor(
         if (actionDelay != mapClock) {
             if (!active) {
                 if (crop.harvest == HarvestModel.LIVES) spam("You begin to harvest the ${patch.kind.label}.")
-                actionDelay = mapClock + if (recorded) 1 else HARVEST_TICKS
+                actionDelay = mapClock + if (recorded) 1 else player.skillCycles("stat.farming", HARVEST_TICKS)
                 pickAnim(spade)
             }
             opLoc1(bound)
@@ -338,7 +344,7 @@ constructor(
             spam("You have run out of inventory space.")
             return stop()
         }
-        actionDelay = mapClock + HARVEST_TICKS
+        actionDelay = mapClock + player.skillCycles("stat.farming", HARVEST_TICKS)
         pickAnim(spade)
         opLoc1(bound)
         return true

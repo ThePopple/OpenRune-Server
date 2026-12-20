@@ -100,6 +100,7 @@ constructor(
         return when {
             selected == relic.key -> VIEW_SELECTED
             selected == 0 && relics.isTierUnlocked(this, tier) -> VIEW_AVAILABLE
+            relics.canRepick(this, tier, relic) -> VIEW_AVAILABLE
             else -> VIEW_LOCKED
         }
     }
@@ -108,10 +109,13 @@ constructor(
         val slot = vars["varbit.league_relic_last_viewed"]
         val tier = relics.tierAt(player, slot) ?: return
         val relic = relics.relicAt(player, slot) ?: return
-        if (relics.selected(player, tier) != 0 || !relics.isTierUnlocked(player, tier)) {
+        if (relics.canRepick(player, tier, relic)) {
+            relics.repick(player, tier, relic)
+        } else if (relics.selected(player, tier) == 0 && relics.isTierUnlocked(player, tier)) {
+            relics.select(player, tier, relic)
+        } else {
             return
         }
-        relics.select(player, tier, relic)
         player.ifCloseModal("interface.league_relics", eventBus)
         player.soundSynth("synth.relic_unlock_pulsing", delay = 8)
         player.soundSynth("synth.relic_unlock_spinning_hover", delay = 44)
