@@ -24,8 +24,6 @@ import org.rsmod.api.script.onPlayerSkillAttempt
 import org.rsmod.api.table.PotionRow
 import org.rsmod.content.events.leaguetasks.relics.LeagueRelicUnlockedEvent
 import org.rsmod.content.events.leaguetasks.relics.LeagueRelics
-import org.rsmod.content.interfaces.bank.bankAdd
-import org.rsmod.content.interfaces.bank.bankFits
 import org.rsmod.game.entity.Player
 import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
@@ -49,7 +47,7 @@ constructor(
     override fun ScriptContext.startup() {
         onEvent<LeagueRelicUnlockedEvent> {
             if (relic.name == RELIC) {
-                player.grantPouch()
+                player.grantRelicItem(POUCH)
             }
         }
 
@@ -160,25 +158,11 @@ constructor(
         invDel(event.inventory, POUCH, count = event.obj.count, slot = event.slot)
     }
 
-    private fun Player.grantPouch() {
-        if (POUCH in inv || POUCH in worn || POUCH in invMap.getOrPut(BANK)) {
-            return
-        }
-        if (invAdd(inv, POUCH).success) {
-            return
-        }
-        val type = checkNotNull(ServerCacheManager.getItem(POUCH))
-        if (bankFits(type, 1)) {
-            bankAdd(type, 1)
-        }
-    }
-
     private fun name(obj: Int): String = ServerCacheManager.getItem(obj)?.name ?: "unknown"
 
     private companion object {
         const val RELIC = "Friendly Forager"
         const val POUCH = "obj.foragers_pouch"
-        const val BANK = "inv.bank"
         const val HERBLORE = "stat.herblore"
         const val LEVEL_REACH = 25
         const val FULL_DOSES = 4

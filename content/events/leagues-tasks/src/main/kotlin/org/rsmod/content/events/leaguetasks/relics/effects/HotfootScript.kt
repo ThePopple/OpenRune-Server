@@ -1,10 +1,8 @@
 package org.rsmod.content.events.leaguetasks.relics.effects
 
-import dev.openrune.ServerCacheManager
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
-import org.rsmod.api.invtx.invAdd
 import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
 import org.rsmod.api.player.events.skilling.SkillingActionContext
 import org.rsmod.api.player.events.skilling.SkillingProduct
@@ -17,8 +15,6 @@ import org.rsmod.api.table.cooking.CookingFoodsRow
 import org.rsmod.api.table.smithing.SmithingBarsRow
 import org.rsmod.content.events.leaguetasks.relics.LeagueRelicUnlockedEvent
 import org.rsmod.content.events.leaguetasks.relics.LeagueRelics
-import org.rsmod.content.interfaces.bank.bankAdd
-import org.rsmod.content.interfaces.bank.bankFits
 import org.rsmod.game.entity.Player
 import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
@@ -50,7 +46,7 @@ class HotfootScript @Inject constructor(private val relics: LeagueRelics) : Plug
     override fun ScriptContext.startup() {
         onEvent<LeagueRelicUnlockedEvent> {
             if (relic.name == RELIC) {
-                player.grantBoots()
+                player.grantRelicItem(BOOTS)
             }
         }
 
@@ -97,23 +93,9 @@ class HotfootScript @Inject constructor(private val relics: LeagueRelics) : Plug
 
     private fun Player.isHeated(): Boolean = BOOTS in worn && relics.has(this, RELIC)
 
-    private fun Player.grantBoots() {
-        if (BOOTS in inv || BOOTS in worn || BOOTS in invMap.getOrPut(BANK)) {
-            return
-        }
-        if (invAdd(inv, BOOTS).success) {
-            return
-        }
-        val type = checkNotNull(ServerCacheManager.getItem(BOOTS))
-        if (bankFits(type, 1)) {
-            bankAdd(type, 1)
-        }
-    }
-
     private companion object {
         const val RELIC = "Hotfoot"
         const val BOOTS = "obj.league_relic_agility_boots"
-        const val BANK = "inv.bank"
         const val COAL = "obj.coal"
         const val COOKING = "stat.cooking"
         const val SMITHING = "stat.smithing"
