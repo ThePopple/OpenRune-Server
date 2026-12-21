@@ -9,6 +9,7 @@ import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import org.rsmod.api.area.checker.AreaChecker
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
+import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.api.table.RegionDataRow
 import org.rsmod.game.entity.Player
 import org.rsmod.map.CoordGrid
@@ -20,9 +21,15 @@ import org.rsmod.map.CoordGrid
  *
  * Selection slot N opens once `varbit.league_total_tasks_completed` reaches the N-th threshold of
  * `enum.league_area_unlock_thresholds`, the same walk the client does in `[proc,script3682]`.
+ *
+ * `gameplay.leagues.all-regions-unlocked` opens every region and stops new picks, leaving the saved
+ * selections alone.
  */
 @Singleton
-public class LeagueRegions @Inject constructor(private val areas: AreaChecker) {
+public class LeagueRegions
+@Inject
+constructor(private val areas: AreaChecker, config: ServerConfig) {
+    private val allUnlocked = config.gameplay.leagues.allRegionsUnlocked
     private val areaByRegion: Map<Int, Int> =
         enum<Int, Int>("league_region_areas").filterValuesNotNull().backing
     private val rowByRegion: Map<Int, RegionDataRow> =
@@ -41,9 +48,12 @@ public class LeagueRegions @Inject constructor(private val areas: AreaChecker) {
     public fun unlockSpotanim(regionId: Int): String? = unlockSpotanims[regionId]
 
     public fun isUnlocked(player: Player, region: Int): Boolean =
-        SELECTIONS.any { player.vars[it] == region }
+        allUnlocked || SELECTIONS.any { player.vars[it] == region }
 
     public fun lockedRegion(player: Player, coords: CoordGrid): RegionDataRow? {
+        if (allUnlocked) {
+            return null
+        }
         var locked: Int? = null
         for ((region, area) in areaByRegion) {
             if (!areas.inArea(area, coords)) {
@@ -58,6 +68,9 @@ public class LeagueRegions @Inject constructor(private val areas: AreaChecker) {
     }
 
     public fun pendingSlot(player: Player): Int? {
+        if (allUnlocked) {
+            return null
+        }
         val total = player.vars["varbit.league_total_tasks_completed"]
         for ((slot, threshold) in slotThresholds.withIndex()) {
             if (total < threshold) {

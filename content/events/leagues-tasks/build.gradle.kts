@@ -24,10 +24,12 @@ dependencies {
     implementation(libs.jackson.databind)
     implementation(libs.jackson.dataformat.toml)
     implementation(libs.jackson.module.kotlin)
+    integrationImplementation(projects.api.areaChecker)
     integrationImplementation(projects.api.combat.combatWeapon)
     integrationImplementation(projects.api.death)
     integrationImplementation(projects.api.generated)
     integrationImplementation(projects.api.hitPlugin)
+    integrationImplementation(projects.api.serverConfig)
     integrationImplementation(projects.content.skills.farming)
     integrationImplementation(projects.content.skills.slayer)
 }

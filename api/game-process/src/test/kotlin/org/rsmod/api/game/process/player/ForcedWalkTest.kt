@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
 import org.junit.jupiter.api.parallel.ResourceLock
+import org.rsmod.api.player.events.PlayerStepValidateEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.protect.ProtectedAccessContext
 import org.rsmod.api.player.protect.forcedWalk
@@ -153,6 +154,19 @@ class ForcedWalkTest {
         }
     }
 
+    @Test
+    fun `a refused crossing never starts`() {
+        val f = Fixture()
+        f.events.subscribeUnbound(PlayerStepValidateEvent::class.java) { refusal = "Locked." }
+
+        f.walk(listOf(f.start.translate(2, 0)), crossTiles = 2)
+        repeat(6) { f.tick() }
+
+        assertEquals(f.start, f.player.coords)
+        assertNull(f.player.activeCoroutine)
+        f.assertMovementReleased()
+    }
+
     private class Fixture {
         val start = CoordGrid(3200, 3200)
         val collision = CollisionFlagMap()
@@ -162,7 +176,7 @@ class ForcedWalkTest {
             processedMapClock = 0
             moveSpeed = MoveSpeed.Walk
         }
-        private val events = EventBus()
+        val events = EventBus()
         private val movement =
             PlayerMovementProcessor(collision, RouteFactory(collision), StepFactory(collision), events)
         private val context =

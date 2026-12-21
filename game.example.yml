@@ -76,6 +76,11 @@ gameplay:
     drain-denominator: 1
     # Run energy never drains while true.
     infinite: false
+  leagues:
+    # Let every league player visit every region without unlocking it. Region choices already made
+    # stay saved and apply again when this is false, which is live behaviour. The client's own area
+    # map still draws unchosen regions as locked.
+    all-regions-unlocked: false
 
 central:
   same-instance: true

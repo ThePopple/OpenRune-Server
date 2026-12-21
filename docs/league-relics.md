@@ -102,8 +102,6 @@ Every relic is built; what is left is small.
   - Larcenist does not cover house valuables.
   - The fairy mushroom ignores fairy ring quest requirements, and seven Misthalin leprechauns
     have no coordinates.
-  - Region locks do not cover most dungeons, so relic teleports can reach them while their region
-    is locked.
   - Yama's Lair: only the two scholars stand on wiki tiles, everyone else's tile is a guess. The
     imps have no overhead chat and the lair's Agility stones are missing.
   - The Leagues Tutor's rewards can be browsed but not bought, as on a live Leagues world. His

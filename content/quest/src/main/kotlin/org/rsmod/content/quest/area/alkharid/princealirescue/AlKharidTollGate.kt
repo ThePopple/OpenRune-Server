@@ -5,6 +5,7 @@ import jakarta.inject.Inject
 import org.rsmod.api.player.dialogue.Dialogue
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.protect.forcedWalk
+import org.rsmod.api.player.protect.walkRefused
 import org.rsmod.api.repo.loc.LocRepository
 import org.rsmod.api.script.onOpLoc1
 import org.rsmod.api.script.onOpLoc4
@@ -120,6 +121,9 @@ constructor(private val princeAli: PrinceAliRescueQuest, private val locRepo: Lo
     }
 
     private suspend fun ProtectedAccess.payAndPass() {
+        if (walkRefused(farSide())) {
+            return
+        }
         if (invDel(inv, COINS, TOLL_PRICE).failure) {
             startDialogue {
                 chatPlayer(sad, "Oh dear, I don't actually seem to have enough money.")
@@ -131,6 +135,9 @@ constructor(private val princeAli: PrinceAliRescueQuest, private val locRepo: Lo
     }
 
     private suspend fun ProtectedAccess.passThrough() {
+        if (walkRefused(farSide())) {
+            return
+        }
         val eastbound = coords.x < GATE_X
         val z = coords.z.coerceIn(GATE_MIN_Z, GATE_MAX_Z)
         val approach = CoordGrid(if (eastbound) GATE_X - 1 else GATE_X, z, 0)
@@ -140,6 +147,9 @@ constructor(private val princeAli: PrinceAliRescueQuest, private val locRepo: Lo
         swingOpen()
         forcedWalk(CoordGrid(if (eastbound) GATE_X else GATE_X - 1, z, 0), 1)
     }
+
+    private fun ProtectedAccess.farSide(): CoordGrid =
+        CoordGrid(if (coords.x < GATE_X) GATE_X else GATE_X - 1, GATE_MIN_Z, 0)
 
     private fun ProtectedAccess.swingOpen() {
         for (z in GATE_MIN_Z..GATE_MAX_Z) {

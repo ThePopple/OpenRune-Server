@@ -96,6 +96,21 @@ These run on every world type, so they matter most in review.
 - `PlayerTravelEvent` fires when a shortcut, vehicle or teleport item gets a player somewhere.
 - Auto pickpocketing and stall theft repeat one tick slower than before and can be interrupted.
 
+## Region locks
+
+Details: [docs/league-regions.md](docs/league-regions.md)
+
+- Region bounds redrawn from the wiki: every dungeon with npcs or transports is covered, and
+  wrongly placed surface areas (Entrana, Trollheim, Piscatoris, Musa Point and others) are fixed.
+- Walking or running into a locked region now stops at the border.
+- Dying, and leaving Death's Office, goes to the league's home when Lumbridge is locked.
+- `gameplay.leagues.all-regions-unlocked` opens every region to everyone. Off by default.
+- The Al Kharid toll gate no longer charges a player it will not let through.
+- For other content: `PlayerStepValidateEvent` can refuse a step, and a `PlayerRespawnHook` can be
+  marked as a fallback.
+
+[DIARIES.md](DIARIES.md) looks at what achievement diaries would take. Nothing from it is built.
+
 ## Known problems
 
 - Other doors and shortcuts that need an item in the live game still open for free.

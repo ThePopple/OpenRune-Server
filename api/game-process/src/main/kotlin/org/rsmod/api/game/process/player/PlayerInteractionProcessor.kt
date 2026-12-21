@@ -115,7 +115,11 @@ constructor(
                 player.abortRoute()
             }
 
-            movement.process(player)
+            val refused = movement.process(player)
+            if (refused) {
+                player.clearInteraction()
+                return
+            }
 
             val didNotMove = !player.hasMovedThisCycle && interaction != null
             if (didNotMove && player.routeDestination.isEmpty()) {

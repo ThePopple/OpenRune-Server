@@ -18,8 +18,8 @@ definition yet.
   barracks stairs lead into (x 1600-1663, z 9536-9599). The cache has no area for the barracks and
   the box has not been checked in a client.
 - Defeat a zombie pirate counts only the five Wilderness zombie pirates.
-- Region areas are placeholder rectangles (`.data/raw-cache/map/area/league_regions.toml`). Kandarin
-  is cut short of Karamja so north Brimhaven no longer counts as both.
+- Region areas are in `.data/raw-cache/map/area/league_regions.toml`; see
+  [league-regions.md](league-regions.md). The smaller areas in that file are placeholder boxes.
 - Counters: Jagex's own varbit is used where the cache has one that fits (Fletch 250 redwood logs
   into arrow shafts uses `league_redwood_logs_made_into_arrow_shafts`). Every other counted task
   uses our server-only varbits in `league_task_counters.toml`. Jagex's `league_task_kandarin_longbow`
