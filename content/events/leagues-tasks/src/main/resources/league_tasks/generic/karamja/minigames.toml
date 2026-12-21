@@ -1,0 +1,7 @@
+[[league_task_receive_an_agility_arena_ticket]]
+trigger = "obtain"
+obj = ["obj.agilityarena_ticket", "obj.agilityarena_ticket_new"]
+
+[[league_task_buy_a_snapdragon_from_pirate_jackie_the_fruit]]
+trigger = "shop_buy"
+obj = "obj.snapdragon_seed"

@@ -1,0 +1,11 @@
+[[league_task_visit_port_phasmatys]]
+trigger = "enter"
+area = "area.league_port_phasmatys"
+
+[[league_task_visit_harmony_island]]
+trigger = "enter"
+area = "area.league_harmony_island"
+
+[[league_task_visit_mos_leharmless]]
+trigger = "enter"
+area = "area.league_mos_leharmless"

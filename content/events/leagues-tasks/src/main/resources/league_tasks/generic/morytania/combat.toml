@@ -1,0 +1,480 @@
+[[action_defeat_araxxor]]
+trigger = "var"
+value = 1
+varp = "varp.total_araxxor_kills"
+
+[[league_task_50_araxxor_kills]]
+trigger = "var"
+value = 50
+varp = "varp.total_araxxor_kills"
+
+[[league_task_150_araxxor_kills]]
+trigger = "var"
+value = 150
+varp = "varp.total_araxxor_kills"
+
+[[league_task_300_araxxor_kills]]
+trigger = "var"
+value = 300
+varp = "varp.total_araxxor_kills"
+
+[[league_task_defeat_the_nightmare_25_times]]
+trigger = "var"
+value = 25
+varp = "varp.total_nightmare_kills"
+
+[[league_task_defeat_the_nightmare_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_nightmare_kills"
+
+[[league_task_defeat_the_nightmare_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_nightmare_kills"
+
+[[league_task_defeat_the_grotesque_guardians_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_gargboss_kills"
+
+[[league_task_defeat_the_grotesque_guardians_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_gargboss_kills"
+
+[[league_task_defeat_the_nightmare]]
+trigger = "var"
+value = 1
+varp = "varp.total_nightmare_kills"
+
+[[league_task_defeat_the_grotesque_guardians]]
+trigger = "var"
+value = 1
+varp = "varp.total_gargboss_kills"
+
+[[league_task_defeat_a_fiyr_shade]]
+trigger = "kill"
+npc = "npc.shade_level5"
+
+[[league_task_defeat_a_vyrewatch_sentinel]]
+trigger = "kill"
+npc = [
+    "npc.myq5_vyrewatch_elite_1",
+    "npc.myq5_vyrewatch_elite_2",
+    "npc.myq5_vyrewatch_elite_3",
+    "npc.myq5_vyrewatch_elite_4",
+    "npc.myq5_vyrewatch_elite_5",
+    "npc.myq5_vyrewatch_elite_6",
+    "npc.vyrewatch_elite_1",
+    "npc.vyrewatch_elite_2",
+    "npc.vyrewatch_elite_3",
+    "npc.vyrewatch_elite_4",
+    "npc.vyrewatch_elite_5",
+    "npc.vyrewatch_elite_6",
+    "npc.vyrewatch_elite_7",
+    "npc.vyrewatch_elite_8",
+    "npc.myq6_vyrewatch_elite_1_postquest_vis",
+    "npc.myq6_vyrewatch_elite_2_postquest_vis",
+    "npc.myq6_vyrewatch_elite",
+    "npc.myq6_vyrewatch_elite_2",
+    "npc.myq6_defending_ivan_vyrewatch_elite_1",
+    "npc.myq6_defending_ivan_vyrewatch_elite_2",
+    "npc.myq6_defending_ivan_vyrewatch_elite_3",
+    "npc.myq6_defending_ivan_vyrewatch_elite_4",
+]
+
+[[league_task_defeat_a_urium_shade]]
+trigger = "kill"
+npc = "npc.shade_level6"
+
+[[action_defeat_phosanis_nightmare]]
+trigger = "kill"
+npc = [
+    "npc.nightmare_challenge_dead",
+    "npc.nightmare_challenge_phase_01",
+    "npc.nightmare_challenge_phase_02",
+    "npc.nightmare_challenge_phase_03",
+    "npc.nightmare_challenge_weak_phase_01",
+    "npc.nightmare_challenge_weak_phase_02",
+    "npc.nightmare_challenge_weak_phase_03",
+    "npc.nightmare_challenge_blast",
+    "npc.nightmare_challenge_initial",
+    "npc.nightmare_challenge_dying",
+    "npc.nightmare_challenge_phase_04",
+    "npc.nightmare_challenge_phase_05",
+    "npc.nightmare_challenge_weak_phase_04",
+]
+
+[[league_task_assemble_a_slayer_helm]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.slayer_helm"
+
+[[league_task_equip_aranea_boots]]
+trigger = "equip"
+obj = "obj.aranea_boots"
+
+[[league_task_equip_a_nightmare_staff]]
+trigger = "equip"
+obj = "obj.nightmare_staff"
+
+[[league_task_equip_a_ghrazi_rapier]]
+trigger = "equip"
+obj = "obj.ghrazi_rapier"
+
+[[league_task_equip_a_sanguinesti_staff]]
+trigger = "equip"
+obj = "obj.sanguinesti_staff"
+
+[[league_task_equip_an_avernic_defender]]
+trigger = "equip"
+obj = "obj.infernal_defender"
+
+[[league_task_equip_an_inquisitors_mace]]
+trigger = "equip"
+obj = "obj.inquisitors_mace"
+
+[[league_task_equip_the_amulet_of_rancour]]
+trigger = "equip"
+obj = "obj.amulet_of_rancour"
+
+[[league_task_equip_the_noxious_halberd]]
+trigger = "equip"
+obj = "obj.noxious_halberd"
+
+[[league_task_equip_a_granite_hammer_or_granite_ring]]
+trigger = "equip"
+obj = ["obj.granite_hammer", "obj.granite_ring"]
+
+[[league_task_equip_a_piece_of_zealots_robes]]
+trigger = "equip"
+obj = [
+    "obj.shades_prayer_top",
+    "obj.shades_prayer_bottom",
+    "obj.shades_prayer_helm",
+    "obj.shades_prayer_boots",
+]
+
+[[league_task_equip_a_piece_of_any_barrows_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.barrows_ahrim_head",
+    "obj.barrows_ahrim_body",
+    "obj.barrows_ahrim_legs",
+    "obj.barrows_dharok_head",
+    "obj.barrows_dharok_body",
+    "obj.barrows_dharok_legs",
+    "obj.barrows_guthan_head",
+    "obj.barrows_guthan_body",
+    "obj.barrows_guthan_legs",
+    "obj.barrows_karil_head",
+    "obj.barrows_karil_body",
+    "obj.barrows_karil_legs",
+    "obj.barrows_torag_head",
+    "obj.barrows_torag_body",
+    "obj.barrows_torag_legs",
+    "obj.barrows_verac_head",
+    "obj.barrows_verac_body",
+    "obj.barrows_verac_legs",
+    "obj.barrows_ahrim_head_100",
+    "obj.barrows_ahrim_head_75",
+    "obj.barrows_ahrim_head_50",
+    "obj.barrows_ahrim_head_25",
+    "obj.barrows_ahrim_head_broken",
+    "obj.barrows_ahrim_body_100",
+    "obj.barrows_ahrim_body_75",
+    "obj.barrows_ahrim_body_50",
+    "obj.barrows_ahrim_body_25",
+    "obj.barrows_ahrim_body_broken",
+    "obj.barrows_ahrim_legs_100",
+    "obj.barrows_ahrim_legs_75",
+    "obj.barrows_ahrim_legs_50",
+    "obj.barrows_ahrim_legs_25",
+    "obj.barrows_ahrim_legs_broken",
+    "obj.barrows_dharok_head_100",
+    "obj.barrows_dharok_head_75",
+    "obj.barrows_dharok_head_50",
+    "obj.barrows_dharok_head_25",
+    "obj.barrows_dharok_head_broken",
+    "obj.barrows_dharok_body_100",
+    "obj.barrows_dharok_body_75",
+    "obj.barrows_dharok_body_50",
+    "obj.barrows_dharok_body_25",
+    "obj.barrows_dharok_body_broken",
+    "obj.barrows_dharok_legs_100",
+    "obj.barrows_dharok_legs_75",
+    "obj.barrows_dharok_legs_50",
+    "obj.barrows_dharok_legs_25",
+    "obj.barrows_dharok_legs_broken",
+    "obj.barrows_guthan_head_100",
+    "obj.barrows_guthan_head_75",
+    "obj.barrows_guthan_head_50",
+    "obj.barrows_guthan_head_25",
+    "obj.barrows_guthan_head_broken",
+    "obj.barrows_guthan_body_100",
+    "obj.barrows_guthan_body_75",
+    "obj.barrows_guthan_body_50",
+    "obj.barrows_guthan_body_25",
+    "obj.barrows_guthan_body_broken",
+    "obj.barrows_guthan_legs_100",
+    "obj.barrows_guthan_legs_75",
+    "obj.barrows_guthan_legs_50",
+    "obj.barrows_guthan_legs_25",
+    "obj.barrows_guthan_legs_broken",
+    "obj.barrows_karil_head_100",
+    "obj.barrows_karil_head_75",
+    "obj.barrows_karil_head_50",
+    "obj.barrows_karil_head_25",
+    "obj.barrows_karil_head_broken",
+    "obj.barrows_karil_body_100",
+    "obj.barrows_karil_body_75",
+    "obj.barrows_karil_body_50",
+    "obj.barrows_karil_body_25",
+    "obj.barrows_karil_body_broken",
+    "obj.barrows_karil_legs_100",
+    "obj.barrows_karil_legs_75",
+    "obj.barrows_karil_legs_50",
+    "obj.barrows_karil_legs_25",
+    "obj.barrows_karil_legs_broken",
+    "obj.barrows_torag_head_100",
+    "obj.barrows_torag_head_75",
+    "obj.barrows_torag_head_50",
+    "obj.barrows_torag_head_25",
+    "obj.barrows_torag_head_broken",
+    "obj.barrows_torag_body_100",
+    "obj.barrows_torag_body_75",
+    "obj.barrows_torag_body_50",
+    "obj.barrows_torag_body_25",
+    "obj.barrows_torag_body_broken",
+    "obj.barrows_torag_legs_100",
+    "obj.barrows_torag_legs_75",
+    "obj.barrows_torag_legs_50",
+    "obj.barrows_torag_legs_25",
+    "obj.barrows_torag_legs_broken",
+    "obj.barrows_verac_head_100",
+    "obj.barrows_verac_head_75",
+    "obj.barrows_verac_head_50",
+    "obj.barrows_verac_head_25",
+    "obj.barrows_verac_head_broken",
+    "obj.barrows_verac_body_100",
+    "obj.barrows_verac_body_75",
+    "obj.barrows_verac_body_50",
+    "obj.barrows_verac_body_25",
+    "obj.barrows_verac_body_broken",
+    "obj.barrows_verac_legs_100",
+    "obj.barrows_verac_legs_75",
+    "obj.barrows_verac_legs_50",
+    "obj.barrows_verac_legs_25",
+    "obj.barrows_verac_legs_broken",
+]
+
+[[league_task_equip_full_ahrims_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.barrows_ahrim_head",
+    "obj.barrows_ahrim_head_100",
+    "obj.barrows_ahrim_head_75",
+    "obj.barrows_ahrim_head_50",
+    "obj.barrows_ahrim_head_25",
+    "obj.barrows_ahrim_head_broken",
+    "obj.barrows_ahrim_body",
+    "obj.barrows_ahrim_body_100",
+    "obj.barrows_ahrim_body_75",
+    "obj.barrows_ahrim_body_50",
+    "obj.barrows_ahrim_body_25",
+    "obj.barrows_ahrim_body_broken",
+    "obj.barrows_ahrim_legs",
+    "obj.barrows_ahrim_legs_100",
+    "obj.barrows_ahrim_legs_75",
+    "obj.barrows_ahrim_legs_50",
+    "obj.barrows_ahrim_legs_25",
+    "obj.barrows_ahrim_legs_broken",
+    "obj.barrows_ahrim_weapon",
+    "obj.barrows_ahrim_weapon_100",
+    "obj.barrows_ahrim_weapon_75",
+    "obj.barrows_ahrim_weapon_50",
+    "obj.barrows_ahrim_weapon_25",
+    "obj.barrows_ahrim_weapon_broken",
+]
+times = 4
+
+[[league_task_equip_full_dharoks_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.barrows_dharok_head",
+    "obj.barrows_dharok_head_100",
+    "obj.barrows_dharok_head_75",
+    "obj.barrows_dharok_head_50",
+    "obj.barrows_dharok_head_25",
+    "obj.barrows_dharok_head_broken",
+    "obj.barrows_dharok_body",
+    "obj.barrows_dharok_body_100",
+    "obj.barrows_dharok_body_75",
+    "obj.barrows_dharok_body_50",
+    "obj.barrows_dharok_body_25",
+    "obj.barrows_dharok_body_broken",
+    "obj.barrows_dharok_legs",
+    "obj.barrows_dharok_legs_100",
+    "obj.barrows_dharok_legs_75",
+    "obj.barrows_dharok_legs_50",
+    "obj.barrows_dharok_legs_25",
+    "obj.barrows_dharok_legs_broken",
+    "obj.barrows_dharok_weapon",
+    "obj.barrows_dharok_weapon_100",
+    "obj.barrows_dharok_weapon_75",
+    "obj.barrows_dharok_weapon_50",
+    "obj.barrows_dharok_weapon_25",
+    "obj.barrows_dharok_weapon_broken",
+]
+times = 4
+
+[[league_task_equip_full_guthans_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.barrows_guthan_head",
+    "obj.barrows_guthan_head_100",
+    "obj.barrows_guthan_head_75",
+    "obj.barrows_guthan_head_50",
+    "obj.barrows_guthan_head_25",
+    "obj.barrows_guthan_head_broken",
+    "obj.barrows_guthan_body",
+    "obj.barrows_guthan_body_100",
+    "obj.barrows_guthan_body_75",
+    "obj.barrows_guthan_body_50",
+    "obj.barrows_guthan_body_25",
+    "obj.barrows_guthan_body_broken",
+    "obj.barrows_guthan_legs",
+    "obj.barrows_guthan_legs_100",
+    "obj.barrows_guthan_legs_75",
+    "obj.barrows_guthan_legs_50",
+    "obj.barrows_guthan_legs_25",
+    "obj.barrows_guthan_legs_broken",
+    "obj.barrows_guthan_weapon",
+    "obj.barrows_guthan_weapon_100",
+    "obj.barrows_guthan_weapon_75",
+    "obj.barrows_guthan_weapon_50",
+    "obj.barrows_guthan_weapon_25",
+    "obj.barrows_guthan_weapon_broken",
+]
+times = 4
+
+[[league_task_equip_full_karils_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.barrows_karil_head",
+    "obj.barrows_karil_head_100",
+    "obj.barrows_karil_head_75",
+    "obj.barrows_karil_head_50",
+    "obj.barrows_karil_head_25",
+    "obj.barrows_karil_head_broken",
+    "obj.barrows_karil_body",
+    "obj.barrows_karil_body_100",
+    "obj.barrows_karil_body_75",
+    "obj.barrows_karil_body_50",
+    "obj.barrows_karil_body_25",
+    "obj.barrows_karil_body_broken",
+    "obj.barrows_karil_legs",
+    "obj.barrows_karil_legs_100",
+    "obj.barrows_karil_legs_75",
+    "obj.barrows_karil_legs_50",
+    "obj.barrows_karil_legs_25",
+    "obj.barrows_karil_legs_broken",
+    "obj.barrows_karil_weapon",
+    "obj.barrows_karil_weapon_100",
+    "obj.barrows_karil_weapon_75",
+    "obj.barrows_karil_weapon_50",
+    "obj.barrows_karil_weapon_25",
+    "obj.barrows_karil_weapon_broken",
+]
+times = 4
+
+[[league_task_equip_full_torags_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.barrows_torag_head",
+    "obj.barrows_torag_head_100",
+    "obj.barrows_torag_head_75",
+    "obj.barrows_torag_head_50",
+    "obj.barrows_torag_head_25",
+    "obj.barrows_torag_head_broken",
+    "obj.barrows_torag_body",
+    "obj.barrows_torag_body_100",
+    "obj.barrows_torag_body_75",
+    "obj.barrows_torag_body_50",
+    "obj.barrows_torag_body_25",
+    "obj.barrows_torag_body_broken",
+    "obj.barrows_torag_legs",
+    "obj.barrows_torag_legs_100",
+    "obj.barrows_torag_legs_75",
+    "obj.barrows_torag_legs_50",
+    "obj.barrows_torag_legs_25",
+    "obj.barrows_torag_legs_broken",
+    "obj.barrows_torag_weapon",
+    "obj.barrows_torag_weapon_100",
+    "obj.barrows_torag_weapon_75",
+    "obj.barrows_torag_weapon_50",
+    "obj.barrows_torag_weapon_25",
+    "obj.barrows_torag_weapon_broken",
+]
+times = 4
+
+[[league_task_equip_full_veracs_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.barrows_verac_head",
+    "obj.barrows_verac_head_100",
+    "obj.barrows_verac_head_75",
+    "obj.barrows_verac_head_50",
+    "obj.barrows_verac_head_25",
+    "obj.barrows_verac_head_broken",
+    "obj.barrows_verac_body",
+    "obj.barrows_verac_body_100",
+    "obj.barrows_verac_body_75",
+    "obj.barrows_verac_body_50",
+    "obj.barrows_verac_body_25",
+    "obj.barrows_verac_body_broken",
+    "obj.barrows_verac_legs",
+    "obj.barrows_verac_legs_100",
+    "obj.barrows_verac_legs_75",
+    "obj.barrows_verac_legs_50",
+    "obj.barrows_verac_legs_25",
+    "obj.barrows_verac_legs_broken",
+    "obj.barrows_verac_weapon",
+    "obj.barrows_verac_weapon_100",
+    "obj.barrows_verac_weapon_75",
+    "obj.barrows_verac_weapon_50",
+    "obj.barrows_verac_weapon_25",
+    "obj.barrows_verac_weapon_broken",
+]
+times = 4
+
+[[league_task_equip_a_full_inquisitors_set]]
+trigger = "equip"
+obj = ["obj.inquisitors_helm", "obj.inquisitors_body", "obj.inquisitors_skirt"]
+times = 3
+
+[[league_task_equip_a_piece_of_the_inquisitors_set]]
+trigger = "equip"
+obj = ["obj.inquisitors_helm", "obj.inquisitors_body", "obj.inquisitors_skirt"]
+
+[[league_task_equip_a_full_justiciar_set]]
+trigger = "equip"
+obj = ["obj.justiciar_faceguard", "obj.justiciar_chestguard", "obj.justiciar_leg_guards"]
+times = 3
+
+[[league_task_equip_a_piece_of_the_justiciar_set]]
+trigger = "equip"
+obj = ["obj.justiciar_faceguard", "obj.justiciar_chestguard", "obj.justiciar_leg_guards"]
+
+[[league_task_equip_some_guardian_boots]]
+trigger = "equip"
+obj = "obj.guardian_boots"
+
+[[league_task_equip_a_nightmare_staff_with_an_orb]]
+trigger = "equip"
+obj = [
+    "obj.nightmare_staff_harmonised",
+    "obj.nightmare_staff_volatile",
+    "obj.nightmare_staff_eldritch",
+]

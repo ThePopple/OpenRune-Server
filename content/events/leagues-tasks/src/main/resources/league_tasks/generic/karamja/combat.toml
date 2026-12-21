@@ -1,0 +1,32 @@
+[[league_task_equip_a_toktzketxil]]
+trigger = "equip"
+obj = "obj.tzhaar_spikeshield"
+
+[[league_task_equip_a_toktzxilak]]
+trigger = "equip"
+obj = "obj.tzhaar_splitsword"
+
+[[league_task_equip_a_toktzxilek]]
+trigger = "equip"
+obj = "obj.tzhaar_knife"
+
+[[league_task_equip_an_obsidian_cape]]
+trigger = "equip"
+obj = "obj.tzhaar_cape_obsidian"
+
+[[league_task_equip_a_fire_cape]]
+trigger = "equip"
+obj = ["obj.tzhaar_cape_fire", "obj.tzhaar_cape_fire_dummy"]
+
+[[league_task_equip_an_infernal_cape]]
+trigger = "equip"
+obj = ["obj.infernal_cape", "obj.infernal_cape_dummy"]
+
+[[league_task_equip_some_dragon_platelegs_or_a_dragon_plateskirt]]
+trigger = "equip"
+obj = ["obj.dragon_platelegs", "obj.dragon_plateskirt"]
+
+[[league_task_equip_a_full_obsidian_armour_set]]
+trigger = "equip"
+obj = ["obj.obsidian_helmet", "obj.obsidian_platebody", "obj.obsidian_platelegs"]
+times = 3

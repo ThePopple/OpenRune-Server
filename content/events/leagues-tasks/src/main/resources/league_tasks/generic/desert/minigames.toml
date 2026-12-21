@@ -1,0 +1,56 @@
+[[league_task_equip_the_colossal_blade]]
+trigger = "equip"
+obj = "obj.giants_foundry_colossal_blade"
+
+[[league_task_equip_the_tome_of_water]]
+trigger = "equip"
+obj = "obj.tome_of_water"
+
+[[league_task_obtain_the_big_harpoonfish]]
+trigger = "obtain"
+obj = "obj.poh_trophydrop_harpoonfish"
+
+[[league_task_obtain_the_fish_barrel]]
+trigger = "obtain"
+obj = "obj.fish_barrel_closed"
+
+[[league_task_giants_foundry_10_handins]]
+trigger = "var"
+value = 10
+varp = "varp.giants_foundry_swords_made"
+
+[[league_task_giants_foundry_25_handins]]
+trigger = "var"
+value = 25
+varp = "varp.giants_foundry_swords_made"
+
+[[league_task_giants_foundry_50_handins]]
+trigger = "var"
+value = 50
+varp = "varp.giants_foundry_swords_made"
+
+[[league_task_giants_foundry_50_quality_sword]]
+trigger = "var"
+value = 50
+varp = "varp.giants_foundry_best_quality"
+
+[[league_task_giants_foundry_125_quality_sword]]
+trigger = "var"
+value = 125
+varp = "varp.giants_foundry_best_quality"
+
+[[league_task_giants_foundry_150_quality_sword]]
+trigger = "var"
+value = 150
+varp = "varp.giants_foundry_best_quality"
+
+[[league_task_equip_a_full_set_of_the_smiths_outfit]]
+trigger = "equip"
+obj = [
+    "obj.smithing_uniform_torso",
+    "obj.smithing_uniform_legs",
+    "obj.smithing_uniform_boots",
+    "obj.smithing_uniform_gloves",
+    "obj.smithing_uniform_gloves_ice",
+]
+times = 4

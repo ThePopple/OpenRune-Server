@@ -1,0 +1,128 @@
+[[league_task_defeat_leviathan_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_leviathan_kills"
+
+[[league_task_defeat_leviathan_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_leviathan_kills"
+
+[[league_task_defeat_leviathan_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_leviathan_kills"
+
+[[league_task_defeat_the_kalphite_queen_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_kalphite_kills"
+
+[[league_task_defeat_the_kalphite_queen_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_kalphite_kills"
+
+[[league_task_defeat_leviathan]]
+trigger = "var"
+value = 1
+varp = "varp.total_leviathan_kills"
+
+[[league_task_defeat_the_kalphite_queen]]
+trigger = "var"
+value = 1
+varp = "varp.total_kalphite_kills"
+
+[[league_task_kill_a_billy_goat]]
+trigger = "kill"
+npc = ["npc.desert_goat_black3", "npc.desert_goat_white3"]
+
+[[league_task_defeat_an_al_kharid_warrior]]
+trigger = "kill"
+npc = "npc.al_kharid_warrior"
+
+[[league_task_defeat_a_kalphite_guardian]]
+trigger = "kill"
+npc = ["npc.kalphite_lord", "npc.kalphite_lord_strongholdcave", "npc.kalphite_lord_chamber"]
+
+[[league_task_defeat_a_scarab_mage]]
+trigger = "kill"
+npc = [
+    "npc.contact_insectoid_mage",
+    "npc.contact_insectoid_mage_b",
+    "npc.bcs_scarab_mage",
+    "npc.bcs_scarab_mage_friendly_n",
+    "npc.bcs_scarab_mage_friendly_s",
+]
+
+[[league_task_equip_the_lightbearer]]
+trigger = "equip"
+obj = "obj.lightbearer"
+
+[[league_task_equip_a_mages_book]]
+trigger = "equip"
+obj = "obj.magictraining_bookofmagic"
+
+[[league_task_equip_a_master_wand]]
+trigger = "equip"
+obj = "obj.magictraining_wand_master"
+
+[[league_task_equip_osmumtens_fang]]
+trigger = "equip"
+obj = "obj.osmumtens_fang"
+
+[[league_task_equip_the_venator_ring]]
+trigger = "equip"
+obj = "obj.venator_ring"
+
+[[league_task_equip_osmumtens_fang_or]]
+trigger = "equip"
+obj = "obj.osmumtens_fang_ornament"
+
+[[league_task_equip_a_full_set_of_masori]]
+trigger = "equip"
+obj = [
+    "obj.masori_mask",
+    "obj.masori_mask_fortified",
+    "obj.masori_body",
+    "obj.masori_body_fortified",
+    "obj.masori_chaps",
+    "obj.masori_chaps_fortified",
+]
+times = 3
+
+[[league_task_equip_a_piece_of_masori_armour]]
+trigger = "equip"
+obj = [
+    "obj.masori_mask",
+    "obj.masori_body",
+    "obj.masori_chaps",
+    "obj.masori_mask_fortified",
+    "obj.masori_body_fortified",
+    "obj.masori_chaps_fortified",
+]
+
+[[league_task_equip_a_full_infinity_robe_set]]
+trigger = "equip"
+obj = [
+    "obj.magictraining_infinityhat",
+    "obj.magictraining_infinitytop",
+    "obj.magictraining_infinitybottom",
+    "obj.magictraining_infinitygloves",
+    "obj.magictraining_infinityboots",
+]
+times = 5
+
+[[league_task_equip_a_piece_of_the_infinity_robe_set]]
+trigger = "equip"
+obj = [
+    "obj.magictraining_infinitytop",
+    "obj.magictraining_infinityhat",
+    "obj.magictraining_infinityboots",
+    "obj.magictraining_infinitygloves",
+    "obj.magictraining_infinitybottom",
+]
+
+[[league_task_equip_the_elidinis_ward]]
+trigger = "equip"
+obj = ["obj.elidinis_ward", "obj.elidinis_ward_fortified"]

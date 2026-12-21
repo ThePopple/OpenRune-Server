@@ -1,0 +1,195 @@
+[[league_task_1_amoxliatl_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_amoxliatl_kills"
+
+[[league_task_50_amoxliatl_kills]]
+trigger = "var"
+value = 50
+varp = "varp.total_amoxliatl_kills"
+
+[[league_task_1_hueycoatl_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_huey_kills"
+
+[[league_task_50_hueycoatl_kills]]
+trigger = "var"
+value = 50
+varp = "varp.total_huey_kills"
+
+[[league_task_defeat_vardorvis_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_vardorvis_kills"
+
+[[league_task_defeat_vardorvis_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_vardorvis_kills"
+
+[[league_task_defeat_vardorvis_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_vardorvis_kills"
+
+[[league_task_defeat_sol_heredit_5_times]]
+trigger = "var"
+value = 5
+varp = "varp.total_sol_kills"
+
+[[league_task_defeat_sol_heredit_10_times]]
+trigger = "var"
+value = 10
+varp = "varp.total_sol_kills"
+
+[[league_task_subdue_the_moons_of_peril_10_times]]
+trigger = "var"
+value = 10
+varp = "varp.total_pmoon_chests"
+
+[[league_task_subdue_the_moons_of_peril_25_times]]
+trigger = "var"
+value = 25
+varp = "varp.total_pmoon_chests"
+
+[[league_task_subdue_the_moons_of_peril_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_pmoon_chests"
+
+[[league_task_defeat_vardorvis]]
+trigger = "var"
+value = 1
+varp = "varp.total_vardorvis_kills"
+
+[[league_task_kill_a_buffalo]]
+trigger = "kill"
+npc = [
+    "npc.varlamore_buffalo",
+    "npc.varlamore_buffalo_unattackable",
+    "npc.varlamore_buffalo_gear_unattackable",
+]
+
+[[league_task_kill_a_dire_wolf]]
+trigger = "kill"
+npc = ["npc.direwolf", "npc.gwenith_white_wolf", "npc.mag_direwolf_minion"]
+
+[[action_kill_an_imp_in_a_basement]]
+trigger = "kill"
+npc = "npc.ic_basement_imp"
+
+[[league_task_kill_10_frost_crabs]]
+trigger = "kill"
+npc = ["npc.frostcrab", "npc.frostcrab_small"]
+times = 10
+counter = "varbit.league_task_kill_frost_crabs"
+
+[[league_task_equip_earthbound_tecpatl]]
+trigger = "equip"
+obj = "obj.earthbound_tecpatl"
+
+[[league_task_equip_glacial_temotli]]
+trigger = "equip"
+obj = "obj.glacial_temotli"
+
+[[league_task_equip_pendant_of_ates]]
+trigger = "equip"
+obj = "obj.pendant_of_ates"
+
+[[league_task_equip_sulphur_blades]]
+trigger = "equip"
+obj = "obj.sulphur_blades"
+
+[[league_task_equip_echo_boots]]
+trigger = "equip"
+obj = "obj.echo_boots"
+
+[[league_task_equip_tonalztics_of_ralos]]
+trigger = "equip"
+obj = "obj.tonalztics_of_ralos_charged"
+
+[[league_task_equip_the_ultor_ring]]
+trigger = "equip"
+obj = "obj.ultor_ring"
+
+[[league_task_equip_blessed_dizanas_quiver]]
+trigger = "equip"
+obj = "obj.dizanas_quiver_infinite"
+
+[[league_task_equip_full_sunfire_fanatic]]
+trigger = "equip"
+obj = ["obj.sunfire_helm", "obj.sunfire_body", "obj.sunfire_legs"]
+times = 3
+
+[[league_task_equip_a_piece_of_sunfire_fanatic]]
+trigger = "equip"
+obj = ["obj.sunfire_helm", "obj.sunfire_body", "obj.sunfire_legs"]
+
+[[league_task_equip_full_blood_moon_armour]]
+trigger = "equip"
+obj = [
+    "obj.blood_moon_helm",
+    "obj.blood_moon_helm_degraded",
+    "obj.blood_moon_chestplate",
+    "obj.blood_moon_chestplate_degraded",
+    "obj.blood_moon_tassets",
+    "obj.blood_moon_tassets_degraded",
+]
+times = 3
+
+[[league_task_equip_full_blue_moon_armour]]
+trigger = "equip"
+obj = [
+    "obj.frost_moon_helm",
+    "obj.frost_moon_helm_degraded",
+    "obj.frost_moon_chestplate",
+    "obj.frost_moon_chestplate_degraded",
+    "obj.frost_moon_tassets",
+    "obj.frost_moon_tassets_degraded",
+]
+times = 3
+
+[[league_task_equip_full_eclipse_moon_armour]]
+trigger = "equip"
+obj = [
+    "obj.eclipse_moon_helm",
+    "obj.eclipse_moon_helm_degraded",
+    "obj.eclipse_moon_chestplate",
+    "obj.eclipse_moon_chestplate_degraded",
+    "obj.eclipse_moon_tassets",
+    "obj.eclipse_moon_tassets_degraded",
+]
+times = 3
+
+[[action_equip_any_piece_of_moons_of_peril_armour]]
+trigger = "equip"
+obj = [
+    "obj.eclipse_moon_chestplate",
+    "obj.eclipse_moon_tassets",
+    "obj.eclipse_moon_helm",
+    "obj.frost_moon_chestplate",
+    "obj.frost_moon_tassets",
+    "obj.frost_moon_helm",
+    "obj.blood_moon_chestplate",
+    "obj.blood_moon_tassets",
+    "obj.blood_moon_helm",
+    "obj.eclipse_moon_chestplate_degraded",
+    "obj.eclipse_moon_tassets_degraded",
+    "obj.eclipse_moon_helm_degraded",
+    "obj.frost_moon_chestplate_degraded",
+    "obj.frost_moon_tassets_degraded",
+    "obj.frost_moon_helm_degraded",
+    "obj.blood_moon_chestplate_degraded",
+    "obj.blood_moon_tassets_degraded",
+    "obj.blood_moon_helm_degraded",
+]
+
+[[league_task_equip_full_hueycoatl_armour]]
+trigger = "equip"
+obj = ["obj.huey_coif", "obj.huey_body", "obj.huey_chaps", "obj.huey_vambraces"]
+times = 4
+
+[[league_task_equip_a_piece_of_hueycoatl_armour]]
+trigger = "equip"
+obj = ["obj.huey_coif", "obj.huey_body", "obj.huey_chaps", "obj.huey_vambraces"]

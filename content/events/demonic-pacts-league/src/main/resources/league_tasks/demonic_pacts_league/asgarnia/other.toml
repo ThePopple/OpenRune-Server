@@ -1,0 +1,11 @@
+[[league_task_talk_to_the_mysterious_old_man_in_falador]]
+trigger = "interact"
+npc = [
+    "npc.macro_cubenpc",
+    "npc.macro_mysterious_old_man",
+    "npc.macro_mysterious_old_man_underwater",
+    "npc.macro_maze_invitation",
+    "npc.macro_mime_invitation",
+]
+area = "area.league_region_asgarnia"
+option = 1

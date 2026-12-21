@@ -1,0 +1,156 @@
+[[league_task_fill_5_easy_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_easy_treasure_trails"
+value = 5
+
+[[league_task_fill_20_easy_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_easy_treasure_trails"
+value = 20
+
+[[league_task_fill_50_easy_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_easy_treasure_trails"
+value = 50
+
+[[league_task_fill_5_medium_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_medium_treasure_trails"
+value = 5
+
+[[league_task_fill_20_medium_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_medium_treasure_trails"
+value = 20
+
+[[league_task_fill_40_medium_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_medium_treasure_trails"
+value = 40
+
+[[league_task_fill_3_hard_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_hard_treasure_trails",
+    "dbrow.collection_log_category_hard_treasure_trails_rare",
+]
+value = 3
+
+[[league_task_fill_15_hard_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_hard_treasure_trails",
+    "dbrow.collection_log_category_hard_treasure_trails_rare",
+]
+value = 15
+
+[[league_task_fill_30_hard_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_hard_treasure_trails",
+    "dbrow.collection_log_category_hard_treasure_trails_rare",
+]
+value = 30
+
+[[league_task_fill_3_elite_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_elite_treasure_trails",
+    "dbrow.collection_log_category_elite_treasure_trails_rare",
+]
+value = 3
+
+[[league_task_fill_10_elite_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_elite_treasure_trails",
+    "dbrow.collection_log_category_elite_treasure_trails_rare",
+]
+value = 10
+
+[[league_task_fill_25_elite_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_elite_treasure_trails",
+    "dbrow.collection_log_category_elite_treasure_trails_rare",
+]
+value = 25
+
+[[league_task_fill_5_master_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_master_treasure_trails",
+    "dbrow.collection_log_category_master_treasure_trails_rare",
+]
+value = 5
+
+[[league_task_fill_25_master_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_master_treasure_trails",
+    "dbrow.collection_log_category_master_treasure_trails_rare",
+]
+value = 25
+
+[[league_task_equip_the_forestry_basket]]
+trigger = "equip"
+obj = "obj.forestry_basket_closed"
+
+[[league_task_equip_some_ranger_boots]]
+trigger = "equip"
+obj = "obj.boots_ranger"
+
+[[league_task_equip_a_twohanded_axe]]
+trigger = "equip"
+obj = [
+    "obj.bronze_axe_2h",
+    "obj.iron_axe_2h",
+    "obj.steel_axe_2h",
+    "obj.black_axe_2h",
+    "obj.mithril_axe_2h",
+    "obj.adamant_axe_2h",
+    "obj.rune_axe_2h",
+    "obj.dragon_axe_2h",
+    "obj.3a_axe_2h",
+    "obj.crystal_axe_2h",
+]
+
+[[league_task_equip_a_gilded_or_trimmed_wizard_item]]
+trigger = "equip"
+obj = [
+    "obj.rune_full_helm_goldplate",
+    "obj.rune_platebody_goldplate",
+    "obj.rune_platelegs_goldplate",
+    "obj.rune_plateskirt_goldplate",
+    "obj.rune_kiteshield_goldplate",
+    "obj.rune_med_helm_gold",
+    "obj.rune_chainbody_gold",
+    "obj.rune_sq_shield_gold",
+    "obj.rune_boots_gold",
+    "obj.trail_gilded_dhide_coif",
+    "obj.trail_gilded_dhide_top",
+    "obj.trail_gilded_dhide_chaps",
+    "obj.trail_gilded_dhide_vambraces",
+    "obj.bluewizhat_trim",
+    "obj.wizards_robe_trim",
+    "obj.blue_skirt_trim",
+    "obj.blackwizhat_trim",
+    "obj.black_wizards_robe_trim",
+    "obj.black_skirt_trim",
+]
+
+[[league_task_equip_a_trimmed_amulet]]
+trigger = "equip"
+obj = [
+    "obj.trail_amulet_of_glory_4",
+    "obj.trail_amulet_of_glory_3",
+    "obj.trail_amulet_of_glory_2",
+    "obj.trail_amulet_of_glory_1",
+    "obj.trail_amulet_of_glory",
+    "obj.trail_amulet_of_strength",
+    "obj.trail_amulet_of_magic",
+    "obj.trail_amulet_of_glory_6",
+    "obj.trail_amulet_of_glory_5",
+    "obj.amulet_of_defence_t",
+    "obj.trail_power_ammy",
+]

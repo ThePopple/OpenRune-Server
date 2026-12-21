@@ -1,0 +1,4 @@
+[[league_task_pray_at_the_elidinis_statuette]]
+trigger = "interact"
+loc = "loc.elid_statuette_placed"
+option = 1

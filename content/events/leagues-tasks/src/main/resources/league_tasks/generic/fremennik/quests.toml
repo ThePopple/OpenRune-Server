@@ -1,0 +1,9 @@
+[[league_task_complete_royal_trouble]]
+trigger = "var"
+value = 30
+varbit = "varbit.royal_quest"
+
+[[league_task_complete_throne_of_miscellania]]
+trigger = "var"
+value = 100
+varp = "varp.misc_quest"

@@ -1,0 +1,35 @@
+[[league_task_5_collection_log_slots]]
+trigger = "collection_slots"
+value = 5
+
+[[league_task_15_collection_log_slots]]
+trigger = "collection_slots"
+value = 15
+
+[[league_task_30_collection_log_slots]]
+trigger = "collection_slots"
+value = 30
+
+[[league_task_50_collection_log_slots]]
+trigger = "collection_slots"
+value = 50
+
+[[league_task_100_collection_log_slots]]
+trigger = "collection_slots"
+value = 100
+
+[[league_task_200_collection_log_slots]]
+trigger = "collection_slots"
+value = 200
+
+[[league_task_350_collection_log_slots]]
+trigger = "collection_slots"
+value = 350
+
+[[league_task_500_collection_log_slots]]
+trigger = "collection_slots"
+value = 500
+
+[[league_task_750_collection_log_slots]]
+trigger = "collection_slots"
+value = 750

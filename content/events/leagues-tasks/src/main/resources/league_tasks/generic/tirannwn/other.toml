@@ -1,0 +1,27 @@
+[[league_task_equip_a_crystal_crown]]
+trigger = "equip"
+obj = [
+    "obj.crystal_crown_ithell",
+    "obj.crystal_crown_iorwerth",
+    "obj.crystal_crown_trahaearn",
+    "obj.crystal_crown_cadarn",
+    "obj.crystal_crown_crwys",
+    "obj.crystal_crown_meilyr",
+    "obj.crystal_crown_hefin",
+    "obj.crystal_crown_amlodd",
+]
+
+[[league_task_open_the_enhanced_crystal_chest]]
+trigger = "interact"
+loc = "loc.prif_crystal_chest_closed"
+option = 1
+
+[[league_task_equip_a_piece_of_the_dragonstone_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.dragonstone_helmet",
+    "obj.dragonstone_platebody",
+    "obj.dragonstone_platelegs",
+    "obj.dragonstone_armoured_boots",
+    "obj.dragonstone_gauntlets",
+]

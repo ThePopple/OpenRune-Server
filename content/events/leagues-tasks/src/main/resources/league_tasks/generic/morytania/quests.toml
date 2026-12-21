@@ -1,0 +1,14 @@
+[[action_complete_haunted_mine]]
+trigger = "var"
+value = 11
+varp = "varp.hauntedmine"
+
+[[action_complete_faithful_servants]]
+trigger = "var"
+value = 10
+varbit = "varbit.hfs"
+
+[[action_complete_sins_of_the_father]]
+trigger = "var"
+value = 138
+varbit = "varbit.myq5"

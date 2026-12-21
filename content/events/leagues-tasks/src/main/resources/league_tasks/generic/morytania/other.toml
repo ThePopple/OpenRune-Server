@@ -1,0 +1,13 @@
+[[league_task_equip_a_salve_amulet_e]]
+trigger = "equip"
+obj = "obj.lotr_crystalshard_necklace_upgrade"
+
+[[league_task_pet_frank]]
+trigger = "interact"
+npc = "npc.darkm_bloodveld_pet"
+option = 1
+
+[[league_task_equip_a_full_set_of_vyre_noble]]
+trigger = "equip"
+obj = ["obj.vyrelord_shoes", "obj.vyrelord_legs", "obj.vyrelord_torso"]
+times = 3

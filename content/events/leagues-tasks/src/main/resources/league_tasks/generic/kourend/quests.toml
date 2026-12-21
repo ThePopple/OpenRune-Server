@@ -1,0 +1,4 @@
+[[league_task_complete_the_garden_of_death]]
+trigger = "var"
+value = 56
+varbit = "varbit.tgod"

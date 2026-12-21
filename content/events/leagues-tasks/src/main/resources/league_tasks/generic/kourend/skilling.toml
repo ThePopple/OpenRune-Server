@@ -1,0 +1,79 @@
+[[league_task_1_wintertodt_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_wintertodt_kills"
+
+[[league_task_10_wintertodt_kills]]
+trigger = "var"
+value = 10
+varp = "varp.total_wintertodt_kills"
+
+[[league_task_25_wintertodt_kills]]
+trigger = "var"
+value = 25
+varp = "varp.total_wintertodt_kills"
+
+[[league_task_50_wintertodt_kills]]
+trigger = "var"
+value = 50
+varp = "varp.total_wintertodt_kills"
+
+[[league_task_cook_100_anglerfish]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.anglerfish"
+times = 100
+counter = "varbit.league_counter_cook_anglerfish"
+
+[[league_task_craft_100_aether_runes]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.aetherrune"
+times = 100
+counter = "varbit.league_task_craft_aether_runes"
+
+[[league_task_burn_200_redwood_logs]]
+trigger = "firemaking"
+obj = "obj.redwood_logs"
+times = 200
+counter = "varbit.league_counter_burn_redwood_logs"
+
+[[league_task_catch_150_anglerfish]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_anglerfish"
+times = 150
+counter = "varbit.league_task_catch_anglerfish"
+
+[[league_task_equip_a_pearl_fishing_rod]]
+trigger = "equip"
+obj = "obj.fishingrod_pearl"
+
+[[league_task_equip_a_golden_tench]]
+trigger = "equip"
+obj = "obj.golden_tench"
+
+[[league_task_mine_50_volcanic_sulphur]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.lovakengj_sulphur"
+times = 50
+counter = "varbit.league_task_mine_sulphur"
+
+[[league_task_smith_shayzien_1]]
+trigger = "product"
+stat = "stat.smithing"
+obj = [
+    "obj.shayzien_gloves_1",
+    "obj.shayzien_boots_1",
+    "obj.shayzien_helm_1",
+    "obj.shayzien_legs_1",
+    "obj.shayzien_body_1",
+]
+
+[[league_task_chop_25_juniper_logs]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.juniper_logs"
+times = 25
+counter = "varbit.league_task_chop_juniper_logs"

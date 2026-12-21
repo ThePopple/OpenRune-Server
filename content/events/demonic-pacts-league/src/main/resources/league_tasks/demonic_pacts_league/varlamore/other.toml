@@ -1,0 +1,11 @@
+[[league_task_fill_a_bucket_with_sand_at_the_sunset_coast]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.bucket_sand"
+area = "area.league_region_varlamore"
+
+[[league_task_pet_xolo_in_civitas]]
+trigger = "interact"
+npc = ["npc.varlamore_dog_xolo", "npc.varlamore_dog_xolo_indoors"]
+area = "area.league_region_varlamore"
+option = 1

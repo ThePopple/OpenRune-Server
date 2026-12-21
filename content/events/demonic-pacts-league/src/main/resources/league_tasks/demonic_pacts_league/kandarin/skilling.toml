@@ -1,0 +1,54 @@
+[[league_task_catch_a_monkfish]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_monkfish"
+area = "area.league_piscatoris"
+
+[[league_task_fletch_100_maple_longbow_u_in_kandarin]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_maple_longbow"
+times = 100
+counter = "varbit.league_counter_fletch_maple_longbow_u_in_kandarin"
+area = "area.league_region_kandarin"
+
+[[league_task_steal_from_a_fur_stall]]
+trigger = "steal"
+loc = [
+    "loc.furmarket",
+    "loc.viking_fur_market",
+    "loc.icthalarins_furmarket",
+    "loc.furthiefstall",
+    "loc.contact_furmarket",
+    "loc.vikingexile_fur_market",
+    "loc.fortis_market_stall_fur",
+    "loc.barracuda_market_stall_fur",
+    "loc.port_roberts_market_stall_fur",
+]
+area = "area.league_region_kandarin"
+
+[[league_task_steal_from_a_silver_stall]]
+trigger = "steal"
+loc = [
+    "loc.silvermarket",
+    "loc.dwarf_market_silver",
+    "loc.silverthiefstall",
+    "loc.prif_marketstall_silver",
+    "loc.silverthiefstall_noop",
+    "loc.tortugan_stall_silver",
+    "loc.port_roberts_market_stall_silver",
+]
+area = "area.league_region_kandarin"
+
+[[league_task_steal_from_a_spice_stall]]
+trigger = "steal"
+loc = [
+    "loc.spicemarket",
+    "loc.icthalarins_spicemarket",
+    "loc.spicethiefstall",
+    "loc.contact_spicemarket",
+    "loc.prif_marketstall_spice",
+    "loc.fortis_market_stall_spice",
+    "loc.port_roberts_market_stall_spice",
+]
+area = "area.league_region_kandarin"

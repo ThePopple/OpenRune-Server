@@ -1,0 +1,166 @@
+[[league_task_defeat_zalcano_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_zalcano_kills"
+
+[[league_task_defeat_zalcano_100_times]]
+trigger = "var"
+value = 100
+varp = "varp.total_zalcano_kills"
+
+[[league_task_defeat_zulrah_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_snakeboss_kills"
+
+[[league_task_defeat_zulrah_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_snakeboss_kills"
+
+[[league_task_defeat_zulrah_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_snakeboss_kills"
+
+[[league_task_defeat_zalcano]]
+trigger = "var"
+value = 1
+varp = "varp.total_zalcano_kills"
+
+[[league_task_defeat_zulrah]]
+trigger = "var"
+value = 1
+varp = "varp.total_snakeboss_kills"
+
+[[league_task_equip_a_crystal_bow]]
+trigger = "equip"
+obj = ["obj.crystal_bow", "obj.crystal_bow_2500"]
+
+[[league_task_equip_a_crystal_shield]]
+trigger = "equip"
+obj = ["obj.crystal_shield", "obj.crystal_shield_2500"]
+
+[[league_task_equip_a_crystal_grail]]
+trigger = "equip"
+obj = "obj.prif_crystal_grail"
+
+[[league_task_equip_a_serpentine_helm]]
+trigger = "equip"
+obj = "obj.serpentine_helm_charged"
+
+[[league_task_obtain_a_crystal_tool_seed]]
+trigger = "obtain"
+obj = "obj.prif_tool_seed"
+
+[[league_task_equip_a_corrupted_weapon]]
+trigger = "equip"
+obj = [
+    "obj.blade_of_saeldor_infinite",
+    "obj.blade_of_saeldor_infinite_ithell",
+    "obj.blade_of_saeldor_infinite_iorwerth",
+    "obj.blade_of_saeldor_infinite_trahaearn",
+    "obj.blade_of_saeldor_infinite_cadarn",
+    "obj.blade_of_saeldor_infinite_crwys",
+    "obj.blade_of_saeldor_infinite_meilyr",
+    "obj.blade_of_saeldor_infinite_amlodd",
+    "obj.bow_of_faerdhinen_infinite",
+    "obj.bow_of_faerdhinen_infinite_ithell",
+    "obj.bow_of_faerdhinen_infinite_iorwerth",
+    "obj.bow_of_faerdhinen_infinite_trahaearn",
+    "obj.bow_of_faerdhinen_infinite_cadarn",
+    "obj.bow_of_faerdhinen_infinite_crwys",
+    "obj.bow_of_faerdhinen_infinite_meilyr",
+    "obj.bow_of_faerdhinen_infinite_amlodd",
+]
+
+[[league_task_equip_a_full_crystal_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.crystal_helmet",
+    "obj.crystal_helmet_hefin",
+    "obj.crystal_helmet_ithell",
+    "obj.crystal_helmet_iorwerth",
+    "obj.crystal_helmet_trahaearn",
+    "obj.crystal_helmet_cadarn",
+    "obj.crystal_helmet_crwys",
+    "obj.crystal_helmet_amlodd",
+    "obj.crystal_helmet_deadman",
+    "obj.crystal_chestplate",
+    "obj.crystal_chestplate_hefin",
+    "obj.crystal_chestplate_ithell",
+    "obj.crystal_chestplate_iorwerth",
+    "obj.crystal_chestplate_trahaearn",
+    "obj.crystal_chestplate_cadarn",
+    "obj.crystal_chestplate_crwys",
+    "obj.crystal_chestplate_amlodd",
+    "obj.crystal_chestplate_deadman",
+    "obj.crystal_platelegs",
+    "obj.crystal_platelegs_hefin",
+    "obj.crystal_platelegs_ithell",
+    "obj.crystal_platelegs_iorwerth",
+    "obj.crystal_platelegs_trahaearn",
+    "obj.crystal_platelegs_cadarn",
+    "obj.crystal_platelegs_crwys",
+    "obj.crystal_platelegs_amlodd",
+    "obj.crystal_platelegs_deadman",
+]
+times = 3
+
+[[league_task_equip_any_piece_of_crystal_armour]]
+trigger = "equip"
+obj = [
+    "obj.crystal_helmet",
+    "obj.crystal_chestplate",
+    "obj.crystal_platelegs",
+    "obj.crystal_chestplate_hefin",
+    "obj.crystal_platelegs_hefin",
+    "obj.crystal_helmet_hefin",
+    "obj.crystal_chestplate_ithell",
+    "obj.crystal_platelegs_ithell",
+    "obj.crystal_helmet_ithell",
+    "obj.crystal_chestplate_iorwerth",
+    "obj.crystal_platelegs_iorwerth",
+    "obj.crystal_helmet_iorwerth",
+    "obj.crystal_chestplate_trahaearn",
+    "obj.crystal_platelegs_trahaearn",
+    "obj.crystal_helmet_trahaearn",
+    "obj.crystal_chestplate_cadarn",
+    "obj.crystal_platelegs_cadarn",
+    "obj.crystal_helmet_cadarn",
+    "obj.crystal_chestplate_crwys",
+    "obj.crystal_platelegs_crwys",
+    "obj.crystal_helmet_crwys",
+    "obj.crystal_chestplate_amlodd",
+    "obj.crystal_platelegs_amlodd",
+    "obj.crystal_helmet_amlodd",
+    "obj.crystal_chestplate_deadman",
+    "obj.crystal_platelegs_deadman",
+    "obj.crystal_helmet_deadman",
+]
+
+[[league_task_equip_an_enhanced_crystal_weapon]]
+trigger = "equip"
+obj = [
+    "obj.blade_of_saeldor",
+    "obj.blade_of_saeldor_infinite",
+    "obj.blade_of_saeldor_infinite_dummy",
+    "obj.blade_of_saeldor_infinite_ithell",
+    "obj.blade_of_saeldor_infinite_iorwerth",
+    "obj.blade_of_saeldor_infinite_trahaearn",
+    "obj.blade_of_saeldor_infinite_cadarn",
+    "obj.blade_of_saeldor_infinite_crwys",
+    "obj.blade_of_saeldor_infinite_meilyr",
+    "obj.blade_of_saeldor_infinite_amlodd",
+    "obj.bow_of_faerdhinen",
+    "obj.bow_of_faerdhinen_infinite",
+    "obj.bow_of_faerdhinen_infinite_dummy",
+    "obj.bow_of_faerdhinen_infinite_ithell",
+    "obj.bow_of_faerdhinen_infinite_iorwerth",
+    "obj.bow_of_faerdhinen_infinite_trahaearn",
+    "obj.bow_of_faerdhinen_infinite_cadarn",
+    "obj.bow_of_faerdhinen_infinite_crwys",
+    "obj.bow_of_faerdhinen_infinite_meilyr",
+    "obj.bow_of_faerdhinen_infinite_amlodd",
+    "obj.bow_of_faerdhinen_infinite_deadman",
+]

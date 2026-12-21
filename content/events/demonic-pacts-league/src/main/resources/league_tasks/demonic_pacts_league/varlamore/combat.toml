@@ -1,0 +1,4 @@
+[[league_task_kill_an_icefiend_in_varlamore]]
+trigger = "kill"
+npc = ["npc.godwars_icefiend_1", "npc.slayer_icefiend_1", "npc.raids_icefiend"]
+area = "area.league_region_varlamore"

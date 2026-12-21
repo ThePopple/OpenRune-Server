@@ -1,0 +1,17 @@
+[[league_task_fill_up_20_buckets_of_sand_in_rellekka]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.bucket_sand"
+area = "area.league_region_fremennik"
+times = 20
+counter = "varbit.league_counter_fill_sand_in_rellekka"
+
+[[league_task_use_the_bank_on_jatizso]]
+trigger = "interface"
+area = "area.league_jatizso_bank"
+interface = "interface.bankmain"
+
+[[league_task_use_the_bank_on_neitiznot]]
+trigger = "interface"
+area = "area.league_neitiznot_bank"
+interface = "interface.bankmain"

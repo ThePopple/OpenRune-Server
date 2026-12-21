@@ -1,0 +1,283 @@
+[[league_task_defeat_callisto_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_callisto_kills"
+
+[[league_task_defeat_callisto_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_callisto_kills"
+
+[[league_task_defeat_callisto_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_callisto_kills"
+
+[[league_task_defeat_venenatis_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_venenatis_kills"
+
+[[league_task_defeat_venenatis_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_venenatis_kills"
+
+[[league_task_defeat_venenatis_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_venenatis_kills"
+
+[[league_task_defeat_vetion_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_vetion_kills"
+
+[[league_task_defeat_vetion_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_vetion_kills"
+
+[[league_task_defeat_vetion_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_vetion_kills"
+
+[[league_task_defeat_the_chaos_fanatic]]
+trigger = "var"
+value = 1
+varp = "varp.total_chaosfanatic_kills"
+
+[[league_task_defeat_the_crazy_archaeologist]]
+trigger = "var"
+value = 1
+varp = "varp.total_crazyarchaeologist_kills"
+
+[[league_task_defeat_callisto]]
+trigger = "var"
+value = 1
+varp = "varp.total_callisto_kills"
+
+[[league_task_defeat_scorpia]]
+trigger = "var"
+value = 1
+varp = "varp.total_scorpia_kills"
+
+[[league_task_defeat_venenatis]]
+trigger = "var"
+value = 1
+varp = "varp.total_venenatis_kills"
+
+[[league_task_defeat_vetion]]
+trigger = "var"
+value = 1
+varp = "varp.total_vetion_kills"
+
+[[league_task_defeat_the_chaos_elemental]]
+trigger = "var"
+value = 1
+varp = "varp.total_chaosele_kills"
+
+[[action_defeat_the_corporeal_beast]]
+trigger = "var"
+value = 1
+varp = "varp.total_corp_kills"
+
+[[league_task_defeat_a_chaos_dwarf_in_the_wilderness]]
+trigger = "kill"
+npc = ["npc.dwarf_chaos", "npc.forget_cutscene_chaos_dwarf"]
+area = "area.wilderness"
+
+[[league_task_defeat_a_fire_giant_in_the_wilderness]]
+trigger = "kill"
+npc = [
+    "npc.firegiant_big",
+    "npc.firegiant_big2",
+    "npc.firegiant_big3",
+    "npc.firegiant",
+    "npc.firegiant2",
+    "npc.firegiant3",
+    "npc.firegiant_strongholdcave_1",
+    "npc.firegiant_strongholdcave_2",
+    "npc.firegiant_strongholdcave_3",
+    "npc.firegiant_strongholdcave_4",
+    "npc.kourend_firegiant1",
+    "npc.kourend_firegiant2",
+]
+area = "area.wilderness"
+
+[[league_task_defeat_a_green_dragon_in_the_wilderness]]
+trigger = "kill"
+npc = [
+    "npc.green_dragon",
+    "npc.green_dragon2",
+    "npc.green_dragon3",
+    "npc.green_dragon4",
+    "npc.green_dragon5",
+    "npc.wild_cave_green_dragon",
+    "npc.wild_cave_green_dragon2",
+    "npc.wild_cave_green_dragon3",
+    "npc.ds2_green_dragon_flying",
+    "npc.ds2_green_dragon_cutscene_flying",
+    "npc.ds2_green_dragon",
+    "npc.green_dragon_myth_guild",
+    "npc.green_dragon_myth_guild_2",
+]
+area = "area.wilderness"
+
+[[league_task_defeat_a_lava_dragon_in_the_wilderness]]
+trigger = "kill"
+npc = ["npc.lava_dragon", "npc.lava_dragon2", "npc.lava_dragon3"]
+area = "area.wilderness"
+
+[[league_task_defeat_a_runite_golem]]
+trigger = "kill"
+npc = "npc.wilderness_rune_golem"
+
+[[action_defeat_the_king_black_dragon]]
+trigger = "kill"
+npc = "npc.king_dragon"
+
+[[league_task_equip_a_bracelet_of_ethereum]]
+trigger = "equip"
+obj = "obj.wild_cave_bracelet_charged"
+
+[[league_task_equip_a_fedora]]
+trigger = "equip"
+obj = "obj.fedora"
+
+[[league_task_equip_a_malediction_ward]]
+trigger = "equip"
+obj = ["obj.malediction_ward", "obj.malediction_ward_pretty"]
+
+[[league_task_equip_an_odium_ward]]
+trigger = "equip"
+obj = ["obj.odium_ward", "obj.odium_ward_pretty"]
+
+[[league_task_equip_craws_bow]]
+trigger = "equip"
+obj = "obj.wild_cave_bow_charged"
+
+[[league_task_equip_viggoras_chainmace]]
+trigger = "equip"
+obj = "obj.wild_cave_chainmace_charged"
+
+[[league_task_equip_a_blessed_spirit_shield]]
+trigger = "equip"
+obj = "obj.blessed_spirit_shield"
+
+[[league_task_equip_a_ring_of_the_gods]]
+trigger = "equip"
+obj = "obj.rotg"
+
+[[league_task_equip_a_thammarons_sceptre]]
+trigger = "equip"
+obj = "obj.wild_cave_sceptre_charged"
+
+[[league_task_equip_a_treasonous_ring]]
+trigger = "equip"
+obj = "obj.sharp_ring"
+
+[[league_task_equip_a_tyrannical_ring]]
+trigger = "equip"
+obj = "obj.heavy_ring"
+
+[[league_task_equip_the_accursed_sceptre]]
+trigger = "equip"
+obj = "obj.wild_cave_accursed_charged"
+
+[[league_task_equip_the_ursine_chainmace]]
+trigger = "equip"
+obj = "obj.wild_cave_ursine_charged"
+
+[[league_task_equip_the_voidwaker]]
+trigger = "equip"
+obj = "obj.voidwaker"
+
+[[league_task_equip_an_elysian_spirit_shield]]
+trigger = "equip"
+obj = ["obj.elysian", "obj.mm2_crushed_elysian"]
+
+[[league_task_open_one_of_larrans_chests]]
+trigger = "interact"
+loc = ["loc.slayer_larran_chest_small_closed", "loc.slayer_larran_chest_big_closed"]
+option = 1
+
+[[league_task_open_15_larrans_chests]]
+trigger = "interact"
+loc = ["loc.slayer_larran_chest_small_closed", "loc.slayer_larran_chest_big_closed"]
+times = 15
+counter = "varbit.league_counter_open_larrans_chests"
+option = 1
+
+[[league_task_open_50_larrans_chests]]
+trigger = "interact"
+loc = ["loc.slayer_larran_chest_small_closed", "loc.slayer_larran_chest_big_closed"]
+times = 50
+counter = "varbit.league_counter_open_larrans_chests"
+option = 1
+
+[[league_task_open_1_zombie_pirate_locker]]
+trigger = "interact"
+loc = "loc.wildy_pirate_boat_locker"
+option = 1
+
+[[league_task_open_15_zombie_pirate_lockers]]
+trigger = "interact"
+loc = "loc.wildy_pirate_boat_locker"
+times = 15
+counter = "varbit.league_counter_open_zombie_pirate_lockers"
+option = 1
+
+[[league_task_open_50_zombie_pirate_lockers]]
+trigger = "interact"
+loc = "loc.wildy_pirate_boat_locker"
+times = 50
+counter = "varbit.league_counter_open_zombie_pirate_lockers"
+option = 1
+
+[[league_task_open_1_muddy_chest]]
+trigger = "interact"
+loc = "loc.muddy_chestclosed"
+option = 1
+
+[[league_task_open_10_muddy_chests]]
+trigger = "interact"
+loc = "loc.muddy_chestclosed"
+times = 10
+counter = "varbit.league_counter_open_muddy_chests"
+option = 1
+
+[[league_task_obtain_an_ecumenical_key]]
+trigger = "obtain"
+obj = "obj.ecumenical_key"
+
+[[league_task_equip_a_god_cape]]
+trigger = "equip"
+obj = ["obj.saradomin_cape", "obj.guthix_cape", "obj.zamorak_cape"]
+
+[[league_task_equip_a_full_dagonhai_set]]
+trigger = "equip"
+obj = ["obj.dagonhai_hat", "obj.dagonhai_robe_top", "obj.dagonhai_robe_bottom"]
+times = 3
+
+[[league_task_equip_a_piece_of_the_dagonhai_set]]
+trigger = "equip"
+obj = ["obj.dagonhai_hat", "obj.dagonhai_robe_top", "obj.dagonhai_robe_bottom"]
+
+[[league_task_equip_full_elder_chaos_robe]]
+trigger = "equip"
+obj = ["obj.elderchaos_hood", "obj.elderchaos_top", "obj.elderchaos_bottom"]
+times = 3
+
+[[league_task_equip_the_webweaver]]
+trigger = "equip"
+obj = "obj.wild_cave_webweaver_charged"
+
+[[league_task_equip_a_spectral_or_arcane_spirit_shield]]
+trigger = "equip"
+obj = ["obj.spectral", "obj.arcane"]
+
+[[league_task_equip_an_enchanted_slayer_staff]]
+trigger = "equip"
+obj = "obj.slayer_staff_enchanted"

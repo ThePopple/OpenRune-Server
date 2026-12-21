@@ -1,0 +1,93 @@
+[[league_task_defeat_a_moss_giant_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.mossgiant",
+    "npc.mossgiant2",
+    "npc.mossgiant3",
+    "npc.mossgiant4",
+    "npc.lunar_mossgiant",
+    "npc.lunar_mossgiant2",
+    "npc.kourend_mossgiant",
+    "npc.prif_mossgiant",
+    "npc.tlati_mossgiant01",
+    "npc.tlati_mossgiant02",
+    "npc.tlati_mossgiant03",
+    "npc.tlati_mossgiant04",
+    "npc.crypt_of_tonali_mossgiant",
+]
+area = "area.league_region_tirannwn"
+
+[[league_task_kill_a_black_dragon_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.black_dragon",
+    "npc.black_dragon2",
+    "npc.black_dragon3",
+    "npc.black_dragon4",
+    "npc.black_dragon5",
+    "npc.black_dragon_strongholdcave_1",
+    "npc.black_dragon_strongholdcave_2",
+    "npc.black_dragon_strongholdcave_3",
+    "npc.wild_cave_black_dragon",
+    "npc.wild_cave_black_dragon2",
+    "npc.wild_cave_black_dragon3",
+    "npc.ds2_black_dragon_cutscene",
+    "npc.ds2_black_dragon",
+    "npc.black_dragon_echokbd",
+    "npc.league_6_kbd",
+]
+area = "area.league_region_tirannwn"
+
+[[league_task_defeat_a_bloodveld_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.slayer_bloodveld",
+    "npc.slayer_bloodveld_baby",
+    "npc.slayer_bloodveld_strongholdcave",
+    "npc.slayer_bloodveld_baby_strongholdcave",
+    "npc.godwars_bloodveld",
+]
+area = "area.league_region_tirannwn"
+
+[[league_task_defeat_a_kurask_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.slayer_kursk_1",
+    "npc.slayer_kursk_2",
+    "npc.poh_mounted_kurask_mahogany",
+    "npc.poh_mounted_kurask_gilded",
+]
+area = "area.league_region_tirannwn"
+
+[[league_task_defeat_a_dark_beast_in_tirannwn]]
+trigger = "kill"
+npc = ["npc.mourning_dark_beast", "npc.kourend_dark_beast"]
+area = "area.league_region_tirannwn"
+
+[[league_task_defeat_a_nechryael_in_tirannwn]]
+trigger = "kill"
+npc = ["npc.slayer_nechryael", "npc.slayer_nechryael_strongholdcave"]
+area = "area.league_region_tirannwn"
+
+[[league_task_defeat_an_elf_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.mourning_guard_melee",
+    "npc.mourning_guard_melee2",
+    "npc.mourning_guard_range",
+    "npc.mourning_guard_range2",
+]
+area = "area.league_region_tirannwn"
+counter = "varbit.league_counter_kill_elves_in_tirannwn"
+
+[[league_task_kill_50_elves_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.mourning_guard_melee",
+    "npc.mourning_guard_melee2",
+    "npc.mourning_guard_range",
+    "npc.mourning_guard_range2",
+]
+area = "area.league_region_tirannwn"
+times = 50
+counter = "varbit.league_counter_kill_elves_in_tirannwn"

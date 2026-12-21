@@ -1,0 +1,22 @@
+[[league_task_equip_amys_saw]]
+trigger = "equip"
+obj = "obj.wearable_saw"
+
+[[league_task_open_an_ornate_lockbox]]
+trigger = "interact"
+loc = "loc.camdozaal_vault_chest_large_available"
+option = 1
+
+[[league_task_obtain_the_plank_sack]]
+trigger = "obtain"
+obj = "obj.plank_sack"
+
+[[league_task_equip_a_full_set_of_the_carpenters_outfit]]
+trigger = "equip"
+obj = [
+    "obj.construction_hat",
+    "obj.construction_shirt",
+    "obj.construction_trousers",
+    "obj.construction_boots",
+]
+times = 4

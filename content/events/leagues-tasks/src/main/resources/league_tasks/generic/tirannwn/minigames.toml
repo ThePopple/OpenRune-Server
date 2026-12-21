@@ -1,0 +1,19 @@
+[[league_task_complete_the_gauntlet]]
+trigger = "var"
+value = 1
+varp = "varp.total_completed_gauntlet"
+
+[[league_task_complete_the_corrupted_gauntlet]]
+trigger = "var"
+value = 1
+varp = "varp.total_completed_gauntlet_hm"
+
+[[league_task_complete_the_corrupted_gauntlet_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_completed_gauntlet_hm"
+
+[[league_task_complete_the_corrupted_gauntlet_100_times]]
+trigger = "var"
+value = 100
+varp = "varp.total_completed_gauntlet_hm"

@@ -1,0 +1,130 @@
+[[league_task_butter_a_potato]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.potato_butter"
+
+[[league_task_equip_a_willow_shield]]
+trigger = "equip"
+obj = "obj.willow_shield"
+
+[[league_task_equip_an_iron_dagger]]
+trigger = "equip"
+obj = ["obj.iron_dagger", "obj.iron_dagger_p", "obj.iron_dagger_p+", "obj.iron_dagger_p++"]
+
+[[league_task_talk_to_any_port_master]]
+trigger = "interact"
+npc = [
+    "npc.port_task_master_port_sarim",
+    "npc.port_task_master_musa_point",
+    "npc.port_task_master_pandemonium",
+    "npc.port_task_master_catherby",
+    "npc.port_task_master_entrana",
+    "npc.port_task_master_ardougne",
+    "npc.port_task_master_brimhaven",
+    "npc.port_task_master_port_khazard",
+    "npc.port_task_master_corsair_cove",
+    "npc.port_task_master_ruins_of_unkah",
+    "npc.port_task_master_port_piscarillius",
+    "npc.port_task_master_civitas_illa_fortis",
+    "npc.port_task_master_rellekka",
+    "npc.port_task_master_lands_end",
+    "npc.port_task_master_hosidius",
+    "npc.port_task_master_cairn_isle",
+    "npc.port_task_master_sunset_coast",
+    "npc.port_task_master_the_summer_shore",
+    "npc.port_task_master_aldarin",
+    "npc.port_task_master_void_knights_outpost",
+    "npc.port_task_master_port_roberts",
+    "npc.port_task_master_red_rock",
+    "npc.port_task_master_mos_leharmless",
+    "npc.port_task_master_etceteria",
+    "npc.port_task_master_port_tyras",
+    "npc.port_task_master_deepfin_point",
+    "npc.port_task_master_jatizso",
+    "npc.port_task_master_neitiznot",
+    "npc.port_task_master_prifddinas",
+    "npc.port_task_master_piscatoris",
+    "npc.port_task_master_lunar_isle",
+]
+option = 1
+
+[[league_task_pick_6_flax]]
+trigger = "pick"
+obj = "obj.flax"
+times = 6
+counter = "varbit.league_task_flax_picked"
+
+[[league_task_pick_6_wheat_6_cabbages_and_6_potatoes]]
+trigger = "pick"
+obj = "obj.grain"
+times = 6
+counter = "varbit.league_task_wheat_picked"
+
+[[league_task_pick_6_wheat_6_cabbages_and_6_potatoes]]
+trigger = "pick"
+obj = "obj.cabbage"
+times = 6
+counter = "varbit.league_task_cabbage_picked"
+
+[[league_task_pick_6_wheat_6_cabbages_and_6_potatoes]]
+trigger = "pick"
+obj = "obj.potato"
+times = 6
+counter = "varbit.league_task_potatoes_picked"
+
+[[league_task_equip_some_steel_armour]]
+trigger = "equip"
+obj = ["obj.steel_platelegs", "obj.steel_platebody", "obj.steel_full_helm"]
+
+[[league_task_equip_a_piece_of_beekeepers_outfit]]
+trigger = "equip"
+obj = [
+    "obj.beekeeper_hat",
+    "obj.beekeeper_top",
+    "obj.beekeeper_legs",
+    "obj.beekeeper_gloves",
+    "obj.beekeeper_boots",
+]
+
+[[league_task_equip_a_piece_of_camouflage_outfit]]
+trigger = "equip"
+obj = ["obj.drill_top", "obj.drill_bottoms", "obj.drill_helm"]
+
+[[league_task_equip_a_piece_of_mime_outfit]]
+trigger = "equip"
+obj = [
+    "obj.macro_mime_mask",
+    "obj.macro_mime_top",
+    "obj.macro_mime_legs",
+    "obj.macro_mime_gloves",
+    "obj.macro_mime_boots",
+]
+
+[[league_task_equip_a_piece_of_zombie_outfit]]
+trigger = "equip"
+obj = [
+    "obj.macro_digger_shirt",
+    "obj.macro_digger_legs",
+    "obj.macro_digger_mask",
+    "obj.macro_digger_gloves",
+    "obj.macro_digger_boots",
+]
+
+[[league_task_eat_an_onion]]
+trigger = "consume"
+obj = "obj.onion"
+
+[[league_task_eat_a_rabbit]]
+trigger = "consume"
+obj = "obj.cooked_rabbit"
+
+[[league_task_feed_a_dog_some_bones]]
+trigger = "use_on"
+npc = [
+    "npc.dog_stray",
+    "npc.dog_stray2",
+    "npc.varlamore_dog_chiribaya_1",
+    "npc.varlamore_dog_chiribaya_2",
+    "npc.varlamore_dog_chiribaya_1_indoors",
+]
+category = "category.bones"

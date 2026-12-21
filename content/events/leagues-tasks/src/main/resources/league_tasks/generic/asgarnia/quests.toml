@@ -1,0 +1,9 @@
+[[league_task_complete_a_porcine_of_interest]]
+trigger = "var"
+value = 40
+varbit = "varbit.porcine"
+
+[[league_task_complete_witchs_potion]]
+trigger = "var"
+value = 3
+varp = "varp.hetty"

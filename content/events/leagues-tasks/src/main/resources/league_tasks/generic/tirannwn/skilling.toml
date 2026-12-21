@@ -1,0 +1,88 @@
+[[league_task_craft_a_piece_of_crystal_armour]]
+trigger = "product"
+stat = "stat.smithing"
+obj = [
+    "obj.crystal_helmet",
+    "obj.crystal_chestplate",
+    "obj.crystal_platelegs",
+    "obj.crystal_helmet_inactive",
+    "obj.crystal_chestplate_inactive",
+    "obj.crystal_platelegs_inactive",
+]
+
+[[league_task_craft_50_death_runes]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.deathrune"
+times = 50
+counter = "varbit.league_counter_craft_death_runes"
+
+[[league_task_equip_an_elven_signet]]
+trigger = "equip"
+obj = "obj.elven_signet"
+
+[[league_task_make_100_antivenom_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = ["obj.antivenom1", "obj.antivenom2", "obj.antivenom3", "obj.antivenom4"]
+times = 100
+counter = "varbit.league_task_create_antivenom_potions"
+
+[["league_task_make_50_antivenom+_potions"]]
+trigger = "product"
+stat = "stat.herblore"
+obj = ["obj.antivenom+1", "obj.antivenom+2", "obj.antivenom+3", "obj.antivenom+4"]
+times = 50
+counter = "varbit.league_task_create_antivenom_plus_potions"
+
+[[league_task_create_25_divine_super_attack_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1dosedivineattack",
+    "obj.2dosedivineattack",
+    "obj.3dosedivineattack",
+    "obj.4dosedivineattack",
+]
+times = 25
+counter = "varbit.league_task_create_divine_super_attack_potions"
+
+[[league_task_create_25_divine_super_strength_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1dosedivinestrength",
+    "obj.2dosedivinestrength",
+    "obj.3dosedivinestrength",
+    "obj.4dosedivinestrength",
+]
+times = 25
+counter = "varbit.league_task_create_divine_super_strength_potions"
+
+[[league_task_create_100_divine_ranging_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1dosedivinerange",
+    "obj.2dosedivinerange",
+    "obj.3dosedivinerange",
+    "obj.4dosedivinerange",
+]
+times = 100
+counter = "varbit.league_counter_make_divine_ranging_potions"
+
+[[league_task_create_100_divine_super_combat_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1dosedivinecombat",
+    "obj.2dosedivinecombat",
+    "obj.3dosedivinecombat",
+    "obj.4dosedivinecombat",
+]
+times = 100
+counter = "varbit.league_counter_make_divine_super_combat_potions"
+
+[[league_task_obtain_a_zalcano_shard]]
+trigger = "obtain"
+obj = "obj.zalcano_pickaxe_kit"

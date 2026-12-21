@@ -1,0 +1,11 @@
+[[league_task_equip_a_red_topaz_machete]]
+trigger = "equip"
+obj = "obj.machette_redtopaz"
+
+[[league_task_purchase_an_onyx_in_mor_ul_rek]]
+trigger = "shop_buy"
+obj = "obj.onyx"
+
+[[league_task_enter_the_brimhaven_dungeon]]
+trigger = "enter"
+area = "area.brimhaven_dungeon"

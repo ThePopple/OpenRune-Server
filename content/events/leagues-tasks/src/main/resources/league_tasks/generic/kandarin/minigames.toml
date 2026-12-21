@@ -1,0 +1,3 @@
+[[league_task_defeat_the_penance_queen]]
+trigger = "kill"
+npc = "npc.barbassault_pen_queen_new"

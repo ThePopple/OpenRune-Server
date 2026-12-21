@@ -1,0 +1,8 @@
+[[league_task_use_the_bank_at_the_mage_arena]]
+trigger = "interface"
+area = "area.league_mage_arena_bank"
+interface = "interface.bankmain"
+
+[[league_task_enter_the_wilderness_resource_area]]
+trigger = "enter"
+area = "area.league_wilderness_resource_area"

@@ -1,0 +1,59 @@
+[[league_task_equip_a_full_set_of_yakhide_armour]]
+trigger = "equip"
+obj = ["obj.yak_hide_armour_body", "obj.yak_hide_armour_greaves"]
+times = 2
+
+[[league_task_craft_50_astral_runes]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.astralrune"
+times = 50
+counter = "varbit.league_counter_craft_astral_runes"
+
+[[league_task_make_50_forgotten_brews]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1doseforgottenbrew",
+    "obj.2doseforgottenbrew",
+    "obj.3doseforgottenbrew",
+    "obj.4doseforgottenbrew",
+]
+times = 50
+counter = "varbit.league_counter_make_forgotten_brews"
+
+[[league_task_mine_1000_ancient_essence]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.ancient_essence"
+times = 1000
+counter = "varbit.league_task_mine_1000_ancient_essence"
+
+[[league_task_steal_a_fish]]
+trigger = "steal"
+loc = [
+    "loc.viking_fish_market",
+    "loc.misc_fish_market",
+    "loc.etc_fish_market",
+    "loc.fish_stall_warrens",
+    "loc.vikingexile_fish_market",
+    "loc.barracuda_market_stall_fish",
+    "loc.tortugan_stall_fish",
+    "loc.pandemonium_fishing_stall",
+    "loc.port_roberts_market_stall_fish",
+]
+
+[[league_task_steal_a_wooden_stock]]
+trigger = "steal"
+obj = "obj.xbows_crossbow_stock_wood"
+loc = "loc.xbows_dwarf_market"
+
+[[league_task_steal_a_chisel]]
+trigger = "steal"
+obj = "obj.chisel"
+loc = ["loc.mm_stall_crafting", "loc.dwarf_market_crafting", "loc.tortugan_stall_crafting"]
+
+[[league_task_chop_down_an_arctic_pine_tree]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.arctic_pine_log"

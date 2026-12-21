@@ -1,0 +1,7 @@
+[[league_task_visit_the_tree_gnome_stronghold]]
+trigger = "enter"
+area = "area.league_gnome_stronghold"
+
+[[league_task_visit_the_tree_gnome_village]]
+trigger = "enter"
+area = "area.league_gnome_village"
