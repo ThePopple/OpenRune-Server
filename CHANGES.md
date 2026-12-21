@@ -1,0 +1,84 @@
+# Changes on this branch
+
+What `feat/leagues` adds on top of `main`, for Leagues 6 (Demonic Pacts). Per-feature caveats and
+remaining gaps are in the docs linked from each section.
+
+## Starting point
+
+The branch was started from a-thoren's `feat/leagues-tasks`. That work, not ours, supplies the
+base: task completion and most task triggers, the task, relic, area unlock and pact menus, region
+locks on teleports, the tutorial, home teleport and the relic tier passives. Everything below was
+added after it. `main` has been merged in twice since.
+
+## Relics
+
+Details: [docs/league-relics.md](docs/league-relics.md)
+
+| Tier | Added |
+|---|---|
+| 1 | Endless Harvest, Barbarian Gathering, Abundance |
+| 2 | Hotfoot, Friendly Forager, Woodsman |
+| 3 | Bank Heist, Evil Eye, Map of Alacrity, with working teleports |
+| 4 | Transmute, Conniving Clues |
+| 5 | Nature's Accord (with fairy mushroom teleports), Larcenist, Soul Harvest |
+| 6 | Grimoire, Eternal Sustenance, Culling Spree |
+| 7 | Flow State, Reloaded |
+| 8 | Executioner, Flask of Fervour |
+
+- Butler's Bell (tier 4) and Minion (tier 8) only give their item so far.
+- Fixed tier 8 relics not being pickable, and relics picked through Reloaded not showing as
+  unlocked.
+
+## Tasks
+
+Details: [docs/league-tasks.md](docs/league-tasks.md)
+
+- Added tasks for kills, equipment, fletching, farming, potions, food and one-off activities. Of
+  1,594 Demonic Pacts tasks, 422 still have no definition.
+- Added counters for "do this N times" tasks. Jagex's own varbit is used where one fits, otherwise
+  ours.
+- Added an `activity` trigger for one-off actions such as a haircut or the shot put, and farming
+  triggers for planting, checking and harvesting. Most new tasks are plain TOML as a result.
+- Grouped the task files by area, and stopped the Kandarin area overlapping Karamja.
+
+## Demonic Pacts
+
+Details: [docs/league-pacts.md](docs/league-pacts.md)
+
+Unlocking a pact now changes combat:
+
+- **Attack:** accuracy, speed, range, damage, minimum hits, prayer penetration, and saving runes,
+  ammo, charges and special energy.
+- **Regenerate:** saved runes and charges heal, restore prayer, or boost Magic, Defence or the next
+  spell.
+- **Extra hits:** ranged echoes, light weapon double hits, Blindbag, thrown second target, fire
+  burn and bounce.
+- **Defence:** Thorns, reflect, healing off a block, permanent Defence levels.
+
+Reflect, two-handed echoes, bow stacks, prayer penetration, overheal spending, powered staff pacts
+and the air, water and earth spell effects still need checking in a client. Resetting the pact tree
+is not implemented.
+
+## Fixes outside leagues
+
+- An npc finished off by burn damage raised an error and never published its kill event.
+- Corporeal Beast kills were not counted.
+- Cellar stairs outside Falador, including the Deep Wilderness Dungeon, did nothing. The fix has
+  not been checked in a client.
+- The amulet of chemistry did not turn a 3-dose strength potion into a 4-dose one.
+
+## Shared code changed
+
+These run on every world type, so they matter most in review.
+
+- New player events for skilling products, attempts and activities, plus `PlayerHitEvents.Land`,
+  which can turn a hit into a 0 as it lands.
+- The combat formulas read worn and prayer pacts through `CombatPacts`, which does nothing while
+  the pact varbits are 0.
+- Auto pickpocketing and stall theft repeat one tick slower than before and can be interrupted.
+
+## Known problems
+
+- The Taverley Dungeon gate opens without a dusty key.
+- The Tai Bwo Wannai hardwood grove does not charge its 100 trading sticks.
+- `FletchingTransactionTest` has 4 failing tests, which also fail on `main`.
