@@ -1,0 +1,4 @@
+[[league_task_make_an_attack_potion]]
+trigger = "product"
+stat = "stat.herblore"
+obj = "obj.3dose1attack"

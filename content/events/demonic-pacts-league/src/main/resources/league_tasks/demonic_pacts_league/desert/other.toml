@@ -1,4 +1,0 @@
-[[league_task_use_the_bank_in_nardah]]
-trigger = "interface"
-area = "area.league_nardah_bank"
-interface = "interface.bankmain"

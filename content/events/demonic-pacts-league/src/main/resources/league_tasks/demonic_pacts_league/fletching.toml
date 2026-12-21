@@ -1,0 +1,105 @@
+[[league_task_fletch_some_arrow_shafts]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.arrow_shaft"
+
+[[league_task_fletch_an_oak_shortbow]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.oak_shortbow"
+
+[[league_task_fletch_a_willow_shortbow_u]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_willow_shortbow"
+
+[[league_task_fletch_a_magic_shield]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.magic_shield"
+
+[[league_task_fletch_a_rune_crossbow]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.xbows_crossbow_runite"
+
+[[league_task_fletch_some_broad_arrows_or_bolts]]
+trigger = "product"
+stat = "stat.fletching"
+obj = ["obj.slayer_broad_arrows", "obj.slayer_broad_bolt", "obj.slayer_broad_bolt_amethyst"]
+
+[[league_task_fletch_200_dragon_darts]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.dragon_dart"
+times = 200
+counter = "varbit.league_counter_fletch_dragon_darts"
+
+[[league_task_fletch_1000_arrow_shafts]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.arrow_shaft"
+times = 1000
+counter = "varbit.league_counter_fletch_arrow_shafts"
+
+[[league_task_fletch_150_iron_arrows]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.iron_arrow"
+times = 150
+counter = "varbit.league_counter_fletch_iron_arrows"
+
+[[league_task_fletch_25_maple_longbow_u]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_maple_longbow"
+times = 25
+counter = "varbit.league_counter_fletch_maple_longbow_u"
+
+[[league_task_fletch_25_oak_stocks]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.xbows_crossbow_stock_oak"
+times = 25
+counter = "varbit.league_counter_fletch_oak_stocks"
+
+[[league_task_fletch_50_willow_longbow_u]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_willow_longbow"
+times = 50
+counter = "varbit.league_counter_fletch_willow_longbow_u"
+
+[[league_task_fletch_50_yew_longbow_u]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_yew_longbow"
+times = 50
+counter = "varbit.league_counter_fletch_yew_longbow_u"
+
+[[league_task_fletch_200_magic_longbow_u]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_magic_longbow"
+times = 200
+counter = "varbit.league_counter_fletch_magic_longbow_u"
+
+[[league_task_fletch_100_dragon_javelins]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.dragon_javelin"
+times = 100
+counter = "varbit.league_counter_fletch_dragon_javelins"
+
+[[league_task_fletch_100_maple_longbow_u_in_kandarin]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_maple_longbow"
+times = 100
+counter = "varbit.league_counter_fletch_maple_longbow_u_in_kandarin"
+area = "area.league_region_kandarin"
+
+[[action_fletch_some_atlatl_darts]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.atlatl_dart"

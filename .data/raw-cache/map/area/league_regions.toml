@@ -18,10 +18,7 @@ area_id = "area.league_region_kandarin"
 levels = [0, 1, 2, 3]
 
 [[area.polygons]]
-vertices = [[2368, 2944], [2687, 2944], [2687, 3583], [2368, 3583]]
-
-[[area.polygons]]
-vertices = [[2688, 3264], [2879, 3264], [2879, 3583], [2688, 3583]]
+vertices = [[2368, 2944], [2879, 2944], [2879, 3583], [2368, 3583]]
 
 [[area]]
 name = "League region: Karamja"
