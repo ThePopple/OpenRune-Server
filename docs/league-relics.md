@@ -49,7 +49,7 @@ Status: **done** = every effect the repo can support, **partial** = some effects
 |---|---|---|
 | Transmute | done | The client swaps in the Alchemic Divergence/Convergence spells; both run through `AlchemyScript` with no level requirement. Ladders come from `dbtable.transmutation`. A noted cast repeats until the stack is gone or the player does something else. Items on no ladder are refused instead of being alchemised; turn the alchemy toggle off to alchemise them. |
 | Conniving Clues | partial | Impling jars do not roll clues at 1/15 (no impling jars exist). A contract goes to the first held clue when several tiers are held, lands within two tiles of the step, and cannot help with steps that have no fixed location. Contracts obey area unlocks and teleport restrictions. Emote outfits and Falo's items are waived, but items for other step types are still needed. |
-| Butler's Bell | stub | The bell is granted; Ring and Check print "Not implemented." Wiki rates for when it is built, per minute and also while offline: ores 8, fish 14, logs 10, flax 50, herbs 10; processed versions at half rate, with XP. The cache has the butler npc (`npc.league_butler`) and his animations. |
+| Butler's Bell | partial | Ring summons him for a minute; he works by the real-time clock, so logging out or a restart does not stop him. Rates come from `dbtable.butlers_bell_actions`, drop weights from `dbtable.league_butler_resource` (wiki). His bell dialogue is ours, as no transcript of it exists. Collect sends everything to the bank, and changing his duties banks what he has first; where the live game puts it is unknown. XP from offline work is given on login. The butlers that wander Yama's Lair are not placed. |
 
 ## Tier 5
 
@@ -93,12 +93,8 @@ flask stops hits that were rolled before it was drunk.
 
 ## Next steps
 
-Where the relic work stopped. Butler's Bell and Minion are the two bigger pieces still to build.
+Where the relic work stopped. Minion is the bigger piece still to build.
 
-- Butler's Bell: the cache has the npc (`npc.league_butler`, Collect op), the
-  `butlers_bell_actions` dbtable (action ids, base rates, XP skill), `varbit.butlers_bell_action`,
-  `varbit.butlers_bell_processing`, `inv.butlers_bell_collection` and its display interface
-  (`interface.butlers_bell_collection_display`). Drop weights are on the wiki relic page.
 - Minion: thrall-style follower. The cache has `npc.league_guardian`, the `league_guardian_*`
   varbits and buff varbits, and the leagues 6 imp thrall spotanims and projectiles
   (`leagues_6_thrall_imp_*`). The whistle has sub-ops for its toggles.

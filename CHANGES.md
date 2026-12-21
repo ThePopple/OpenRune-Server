@@ -19,13 +19,13 @@ Details: [docs/league-relics.md](docs/league-relics.md)
 | 1 | Endless Harvest, Barbarian Gathering, Abundance |
 | 2 | Hotfoot, Friendly Forager, Woodsman |
 | 3 | Bank Heist, Evil Eye, Map of Alacrity, with working teleports |
-| 4 | Transmute, Conniving Clues |
+| 4 | Transmute, Conniving Clues, Butler's Bell |
 | 5 | Nature's Accord (with fairy mushroom teleports), Larcenist, Soul Harvest |
 | 6 | Grimoire, Eternal Sustenance, Culling Spree |
 | 7 | Flow State, Reloaded |
 | 8 | Executioner, Flask of Fervour |
 
-- Butler's Bell (tier 4) and Minion (tier 8) only give their item so far.
+- Minion (tier 8) only gives its item so far.
 - Fixed tier 8 relics not being pickable, and relics picked through Reloaded not showing as
   unlocked.
 

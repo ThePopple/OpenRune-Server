@@ -8,5 +8,6 @@ class LeagueTasksPluginPack : PluginPack() {
         listOf(
             LeagueTutorialHintTable.hints(),
             LeagueRelicPassiveTable.passives(),
+            LeagueButlerResourceTable.resources(),
         )
 }

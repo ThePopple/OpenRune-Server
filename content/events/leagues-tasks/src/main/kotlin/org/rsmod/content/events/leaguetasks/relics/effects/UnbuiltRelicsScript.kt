@@ -13,33 +13,31 @@ import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-/** Relics whose items are granted but do nothing. */
+/** The Minion relic, whose whistle is granted but does nothing. */
 class UnbuiltRelicsScript @Inject constructor() : PluginScript() {
     override val worldTypes = WorldType.entries.filter { it.isLeague }
 
     override fun ScriptContext.startup() {
         onEvent<LeagueRelicUnlockedEvent> {
-            ITEMS[relic.name]?.let { player.grantRelicItem(it) }
+            if (relic.name == RELIC) {
+                player.grantRelicItem(WHISTLE)
+            }
         }
 
-        for (item in ITEMS.values) {
-            onOpHeld1(item) { notImplemented() }
-            onOpHeld3(item) { notImplemented() }
-            onOpHeld5(item) { destroyRelicItem(it) }
-        }
+        onOpHeld1(WHISTLE) { notImplemented() }
         onOpHeld2(WHISTLE) { notImplemented() }
+        onOpHeld3(WHISTLE) { notImplemented() }
         onOpHeld4(WHISTLE) { notImplemented() }
+        onOpHeld5(WHISTLE) { destroyRelicItem(it) }
     }
 
-    // TODO: the bell's butler and the minion, see docs/league-relics.md
+    // TODO: the minion, see docs/league-relics.md
     private fun ProtectedAccess.notImplemented() {
         mes("Not implemented.")
     }
 
     private companion object {
-        const val BELL = "obj.league_butlers_bell"
+        const val RELIC = "Minion"
         const val WHISTLE = "obj.league_guardian_summon"
-
-        val ITEMS = mapOf("Butler's Bell" to BELL, "Minion" to WHISTLE)
     }
 }
