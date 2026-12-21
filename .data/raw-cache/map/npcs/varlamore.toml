@@ -2178,3 +2178,32 @@ coords = "0_26_148_32_14"
 
 ## Varlamore Temple Crypt End
 
+## Civitas illa Fortis charter
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_man3"
+coords = "0_27_48_14_61"
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_woman3"
+coords = "0_27_49_13_1"
+
+## Aldarin charter
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_man1"
+coords = "0_22_46_47_25"
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_woman1"
+coords = "0_22_46_44_24"
+
+## Sunset Coast charter
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_man2"
+coords = "0_23_46_42_28"
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_woman2"
+coords = "0_23_46_43_31"

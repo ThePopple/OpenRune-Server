@@ -11,6 +11,8 @@ import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.api.player.events.PlayerActivity
 import org.rsmod.api.player.events.PlayerActivityEvent
+import org.rsmod.api.player.events.PlayerObjTakePrepareEvent
+import org.rsmod.api.player.events.skilling.SkillingProductStore
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.farmingLvl
 import org.rsmod.api.player.stat.skillCycles
@@ -327,14 +329,16 @@ constructor(
         val base =
             if (crop.harvest == HarvestModel.BATCH) crop.harvestAmount(player.farmingLvl) { random.of(it) } else 1
         val amount = base * perks.yield
-        val transaction = prepareHarvest(player, reward, amount)
-        if (!transaction.success) {
+        val herbStore = herbStoreFor(reward, amount)
+        val transaction = if (herbStore == null) prepareHarvest(player, reward, amount) else null
+        if (transaction?.success == false) {
             mes("You don't have enough inventory space to hold any more produce.")
             return stop()
         }
         val next = nextAfterHarvest(current, crop, patch)
         val final = next.cropIndex == 0
-        transaction.commitAll()
+        transaction?.commitAll()
+        herbStore?.store(reward, amount)
         store(player, patch, next)
         if (crop.kind == PatchKind.HERB) soundSynth(SOUND_PICK)
         val plantXp = if (final) crop.plantXp else 0.0
@@ -345,7 +349,10 @@ constructor(
             mes("The ${patch.kind.label} is now empty.")
             return stop()
         }
-        if (recorded && !prepareHarvest(player, reward, perks.yield).success) {
+        val fitsNext =
+            herbStoreFor(reward, perks.yield) != null ||
+                prepareHarvest(player, reward, perks.yield).success
+        if (recorded && !fitsNext) {
             spam("You have run out of inventory space.")
             return stop()
         }
@@ -358,6 +365,13 @@ constructor(
     private fun ProtectedAccess.pickAnim(spade: Boolean) {
         anim(if (spade) ANIM_DIG else ANIM_HARVEST)
         if (spade) soundSynth(SOUND_DIG)
+    }
+
+    private fun ProtectedAccess.herbStoreFor(produce: String, amount: Int): SkillingProductStore? {
+        val type = checkNotNull(ServerCacheManager.getItem(produce.asRSCM(RSCMType.OBJ)))
+        val prepare = PlayerObjTakePrepareEvent(player, type, amount)
+        publish(prepare)
+        return prepare.store?.takeIf { it.fits(produce, amount) }
     }
 
     private fun prepareHarvest(player: Player, produce: String, amount: Int): TransactionResultList<InvObj> =

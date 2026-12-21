@@ -1,4 +1,4 @@
-package org.rsmod.content.events.leaguetasks.relics.effects
+package org.rsmod.content.slayer.items
 
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
@@ -7,9 +7,9 @@ import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.table.herblore.HerbloreCleaningRow
 import org.rsmod.game.entity.Player
 
-/** Friendly Forager's pouch: up to [CAPACITY] of each grimy herb, held in permanent varbits. */
+/** The grimy herbs shared by the herb sacks and the forager's pouch, held in permanent varbits. */
 @Singleton
-class ForagerPouch {
+class HerbSack {
     data class Herb(val obj: Int, val varbit: String, val cleaning: HerbloreCleaningRow) {
         val level: Int = cleaning.statReq.firstOrNull()?.t1 ?: 1
     }
@@ -28,7 +28,8 @@ class ForagerPouch {
 
     fun count(player: Player, herb: Herb): Int = player.vars[herb.varbit]
 
-    fun room(player: Player, herb: Herb): Int = CAPACITY - count(player, herb)
+    fun room(player: Player, herb: Herb, capacity: Int = LARGE_CAPACITY): Int =
+        (capacity - count(player, herb)).coerceAtLeast(0)
 
     fun total(player: Player): Int = herbs.sumOf { count(player, it) }
 
@@ -46,26 +47,33 @@ class ForagerPouch {
         return taken
     }
 
+    fun clear(player: Player) {
+        for (herb in herbs) {
+            VarPlayerIntMapSetter.set(player, herb.varbit, 0)
+        }
+    }
+
     companion object {
-        const val CAPACITY = 100
+        const val CAPACITY = 30
+        const val LARGE_CAPACITY = 100
 
         private val HERBS =
             listOf(
-                "obj.unidentified_guam" to "varbit.league_forager_pouch_guam",
-                "obj.unidentified_marentill" to "varbit.league_forager_pouch_marentill",
-                "obj.unidentified_tarromin" to "varbit.league_forager_pouch_tarromin",
-                "obj.unidentified_harralander" to "varbit.league_forager_pouch_harralander",
-                "obj.unidentified_ranarr" to "varbit.league_forager_pouch_ranarr",
-                "obj.unidentified_toadflax" to "varbit.league_forager_pouch_toadflax",
-                "obj.unidentified_irit" to "varbit.league_forager_pouch_irit",
-                "obj.unidentified_avantoe" to "varbit.league_forager_pouch_avantoe",
-                "obj.unidentified_kwuarm" to "varbit.league_forager_pouch_kwuarm",
-                "obj.unidentified_huasca" to "varbit.league_forager_pouch_huasca",
-                "obj.unidentified_snapdragon" to "varbit.league_forager_pouch_snapdragon",
-                "obj.unidentified_cadantine" to "varbit.league_forager_pouch_cadantine",
-                "obj.unidentified_lantadyme" to "varbit.league_forager_pouch_lantadyme",
-                "obj.unidentified_dwarf_weed" to "varbit.league_forager_pouch_dwarf_weed",
-                "obj.unidentified_torstol" to "varbit.league_forager_pouch_torstol",
+                "obj.unidentified_guam" to "varbit.herb_sack_guam",
+                "obj.unidentified_marentill" to "varbit.herb_sack_marentill",
+                "obj.unidentified_tarromin" to "varbit.herb_sack_tarromin",
+                "obj.unidentified_harralander" to "varbit.herb_sack_harralander",
+                "obj.unidentified_ranarr" to "varbit.herb_sack_ranarr",
+                "obj.unidentified_toadflax" to "varbit.herb_sack_toadflax",
+                "obj.unidentified_irit" to "varbit.herb_sack_irit",
+                "obj.unidentified_avantoe" to "varbit.herb_sack_avantoe",
+                "obj.unidentified_kwuarm" to "varbit.herb_sack_kwuarm",
+                "obj.unidentified_huasca" to "varbit.herb_sack_huasca",
+                "obj.unidentified_snapdragon" to "varbit.herb_sack_snapdragon",
+                "obj.unidentified_cadantine" to "varbit.herb_sack_cadantine",
+                "obj.unidentified_lantadyme" to "varbit.herb_sack_lantadyme",
+                "obj.unidentified_dwarf_weed" to "varbit.herb_sack_dwarf_weed",
+                "obj.unidentified_torstol" to "varbit.herb_sack_torstol",
             )
     }
 }

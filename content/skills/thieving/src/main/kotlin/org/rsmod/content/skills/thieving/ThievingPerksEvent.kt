@@ -6,7 +6,7 @@ import org.rsmod.game.entity.Player
 
 /**
  * Published as a theft begins, before its loot is rolled. [stall] is null for a pickpocket.
- * [lootMultiplier] gives one coin pouch and the rest of its share as coins, and leaves clues alone.
+ * [lootMultiplier] gives one coin pouch and the rest of its share as coins.
  * [repeats] goes on stealing without another click.
  */
 class ThievingPerksEvent(

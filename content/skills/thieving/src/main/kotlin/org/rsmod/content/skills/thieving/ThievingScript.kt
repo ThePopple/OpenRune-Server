@@ -410,7 +410,7 @@ constructor(
         pouch: String?,
         pouchCoins: () -> Int,
     ): List<LootDrop> {
-        if (drop.clue != null) return listOf(this)
+        if (drop.clue != null) return listOf(copy(count = count * perks.lootMultiplier))
         val loot = multiplied(times, pouch, pouchCoins)
         return if (perks.noted) loot.map(LootDrop::noted) else loot
     }

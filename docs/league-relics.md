@@ -32,7 +32,7 @@ Status: **done** = every effect the repo can support, **partial** = some effects
 | Relic | Status | Not implemented / differs |
 |---|---|---|
 | Hotfoot | partial | No Agility XP while running (formula unknown) and no Agility course effects (no Agility courses exist). Cooking and Agility rolls always succeed. Ore smelts to the bar it is the main ore of (iron to steel, copper/tin to bronze); coal is left as ore. |
-| Friendly Forager | partial | Hunter gathering does not forage (no Hunter skill). The pouch does not share storage with the silk-lined herb sack, and does not collect herbs picked up from the ground (no herb sack exists). Foraged herbs give that herb's cleaning XP; the wiki only says "a small amount". The 90% secondary save does not stack additively with the herblore goggles; either can save the secondaries. |
+| Friendly Forager | partial | Hunter gathering does not forage (no Hunter skill). The pouch works as a silk-lined herb sack and shares its storage: while open it takes foraged, harvested and picked up herbs. Foraged herbs give that herb's cleaning XP; the wiki only says "a small amount". The 90% secondary save does not stack additively with the herblore goggles; either can save the secondaries. |
 | Woodsman | partial | All Hunter effects are missing, including the "harvest traps to bank" toggle (no Hunter skill). |
 
 ## Tier 3
@@ -56,7 +56,7 @@ Status: **done** = every effect the repo can support, **partial** = some effects
 | Relic | Status | Not implemented / differs |
 |---|---|---|
 | Nature's Accord | partial | The fairy mushroom teleports to any fairy ring, spirit tree (planted ones included, house excluded; these obey the Wilderness level 20 limit) or tool leprechaun. Fairy ring quest requirements are not checked. Leprechauns at Champions' Guild, Draynor Manor, Fossil Island, Lumbridge, north of Seth Groats' farm, Varrock and underwater have no coordinates and are not listed. Tree Gnome Village is not auto-completed on pick. The ×10 noted yield covers patch harvests only: roots, coppiced trees, Tithe Farm and other farming minigames are unchanged. Level requirements are waived for planting and potting saplings. |
-| Larcenist | partial | Covers pickpocketing and stalls. Clue scrolls are never multiplied (the wiki multiplies them). House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
+| Larcenist | partial | Covers pickpocketing and stalls. Clue boxes from thieving are multiplied (not seen in a client). House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
 | Soul Harvest | partial | Shards come from patch harvests and health checks, not from other harvesting (Tithe Farm, hespori-style bosses, Hunter). Shards cannot be split across a craft: up to 100 are added to whatever essence is held. Offering at the libation bowl needs 30 Prayer, like blessed bone shards. |
 
 Shared: theft repeats (`REPEAT_CYCLES` in `ThievingScript`) also apply to the `auto-pickpocket` and
@@ -68,7 +68,7 @@ Shared: theft repeats (`REPEAT_CYCLES` in `ThievingScript`) also apply to the `a
 |---|---|---|
 | Grimoire | partial | The grimoire does not act as a Book of the Dead (no Kourend teleports from it, and thralls are not implemented). Locked prayers are unlocked on pick by setting the varbit each one reads, including the quest varbits behind Chivalry and Piety, and stay unlocked if the relic is later changed. Only teleport spells check for quests here, so those are the only spells it waives. |
 | Eternal Sustenance | done | Food is never used up. Potions are. |
-| Culling Spree | partial | Every Slayer master offers three tasks, one of them a boss only for masters whose list has boss tasks. Counts run from 5 to 200 for all three. The built-in slayer helmet covers the combat bonus and creature protection, not the helmet's other uses. The rune pouch, herb sack and looting bag are free, but the herb sack itself does nothing yet. |
+| Culling Spree | partial | Every Slayer master offers three tasks, one of them a boss only for masters whose list has boss tasks. Counts run from 5 to 200 for all three. The built-in slayer helmet covers the combat bonus and creature protection, not the helmet's other uses. The rune pouch, herb sack and looting bag are free. |
 
 The slayer perks are plain varbits on `varp.slayer_perks`, set at login and on pick, so the slayer
 and combat modules know nothing about leagues.
@@ -99,15 +99,16 @@ Every relic is built; what is left is small.
   - Nature's Accord does not complete Tree Gnome Village on pick. The quest is not in the server
     and the cache has no progress var for it; the default quest policy (`assume-completed`)
     already counts it as done, so spirit trees and the mushroom work regardless.
-  - Larcenist never multiplies clue scrolls.
+  - Larcenist does not cover house valuables.
   - The fairy mushroom ignores fairy ring quest requirements, and seven Misthalin leprechauns
     have no coordinates.
   - Region locks do not cover most dungeons, so relic teleports can reach them while their region
     is locked.
-  - The Leagues Tutor in Yama's Lair replaces lost relic items, but his pets, rewards, combat
-    achievement and vial smashing options are missing, and his exact tile is a guess (beside the
-    Info Board). The Sage and the lair's other inhabitants are not spawned.
-  - Culling Spree's herb sack and Grimoire's Book of the Dead teleports and thralls do nothing.
+  - Yama's Lair: only the two scholars stand on wiki tiles, everyone else's tile is a guess. The
+    imps have no overhead chat and the lair's Agility stones are missing.
+  - The Leagues Tutor's rewards can be browsed but not bought, as on a live Leagues world. His
+    combat achievement rewards, megarare voucher and max cape options are missing.
+  - Grimoire's Book of the Dead side needs thralls, which are not implemented.
 - The teleport items only ever had a short in-game pass: every region list, a few hand-placed
   landings and the worn mushroom ops. The remaining hand-placed coordinates in
   `league_relic_teleports.toml` are worth visiting.

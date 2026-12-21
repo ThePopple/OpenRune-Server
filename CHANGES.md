@@ -25,7 +25,9 @@ Details: [docs/league-relics.md](docs/league-relics.md)
 | 7 | Flow State, Reloaded |
 | 8 | Executioner, Flask of Fervour, Minion |
 
-- Added the Leagues Tutor in Yama's Lair, who explains the league and replaces lost relic items.
+- Added the Leagues Tutor in Yama's Lair, who explains the league, replaces lost relic items, opens
+  the pet and reward windows and toggles vial smashing.
+- Added Yama, the Sage, the guards, scholars, butler and imps to the lair, with dialogue.
 - Fixed tier 8 relics not being pickable, and relics picked through Reloaded not showing as
   unlocked.
 
@@ -72,6 +74,12 @@ and the air, water and earth spell effects still need checking in a client.
   which did nothing before, opens with the jailer's key.
 - The Tai Bwo Wannai hardwood grove did not charge its 100 trading sticks.
 - The end pieces of the Isafdar tripwires did nothing when clicked.
+- Closing the charter ship map stopped the chat box taking typed text until relogging.
+- Port Piscarilius, Land's End, Civitas illa Fortis, Aldarin and Sunset Coast had no charter crew,
+  so nobody could sail from them.
+- The herb sack did nothing. It now fills, checks, empties, collects herbs while open and takes the
+  silk upgrade.
+- Empty vials are smashed when that setting is on.
 - Four `FletchingTransactionTest` tests failed because of mistakes in the tests.
 - The amulet of chemistry did not turn a 3-dose strength potion into a 4-dose one.
 
@@ -85,6 +93,8 @@ These run on every world type, so they matter most in review.
   the pact varbits are 0.
 - Map transports use a new `TeleportType.Shortcut`, so Wilderness level limits, teleport blocks and
   the special attack delay no longer stop ladders and shortcuts. Locked league regions still do.
+- `PlayerObjTakePrepareEvent` lets a container such as the herb sack take a ground pickup before it
+  reaches the inventory.
 - `PlayerTravelEvent` fires when a shortcut, vehicle or teleport item gets a player somewhere.
 - Auto pickpocketing and stall theft repeat one tick slower than before and can be interrupted.
 

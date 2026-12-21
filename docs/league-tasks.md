@@ -50,8 +50,8 @@ definition yet.
   a `PlayerTravelEvent`; so far that is every map transport row, charter ships, carpets, minecarts,
   `teleport_route` boats and Xeric's talisman.
 - Have Drew create 500 buckets counts sandstone as it is ground, in buckets, not buckets collected.
-- The charter ship tasks, the Colossal pouch, the Moon chest, the frozen cache from a cache and the
-  Isafdar traps have not been checked in game.
+- Not checked in game: the charter from Prifddinas to Port Tyras, the frozen cache from a cache and
+  the Deep Wilderness Dungeon stairs.
 
 ## Next candidates
 

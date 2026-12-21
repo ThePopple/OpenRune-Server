@@ -27,7 +27,7 @@ the module table at the bottom before reading a 0 as "nothing exists".
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Magic_icon.png?334cf" height="20" alt=""> [Magic](content/skills/magic) | 4,350 loc | [wiki](https://oldschool.runescape.wiki/w/Magic) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Prayer_icon.png?7e70b" height="20" alt=""> [Prayer](content/skills/prayer) | 2,632 loc | [wiki](https://oldschool.runescape.wiki/w/Prayer) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Runecraft_icon.png?c278c" height="20" alt=""> [Runecraft](content/skills/runecrafting) | 2,811 loc | [wiki](https://oldschool.runescape.wiki/w/Runecraft) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Slayer_icon.png?cd34f" height="20" alt=""> [Slayer](content/skills/slayer) | 6,169 loc | [wiki](https://oldschool.runescape.wiki/w/Slayer) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Slayer_icon.png?cd34f" height="20" alt=""> [Slayer](content/skills/slayer) | 6,428 loc | [wiki](https://oldschool.runescape.wiki/w/Slayer) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Mining_icon.png?00870" height="20" alt=""> [Mining](content/skills/mining) | 1,229 loc | [wiki](https://oldschool.runescape.wiki/w/Mining) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Smithing_icon.png?d26c5" height="20" alt=""> [Smithing](content/skills/smithing) | 2,157 loc | [wiki](https://oldschool.runescape.wiki/w/Smithing) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Woodcutting_icon.png?6ead4" height="20" alt=""> [Woodcutting](content/skills/woodcutting) | 617 loc | [wiki](https://oldschool.runescape.wiki/w/Woodcutting) |
@@ -40,7 +40,7 @@ the module table at the bottom before reading a 0 as "nothing exists".
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Crafting_icon.png?a1f71" height="20" alt=""> [Crafting](content/skills/crafting) | 6,166 loc | [wiki](https://oldschool.runescape.wiki/w/Crafting) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Fletching_icon.png?15cda" height="20" alt=""> [Fletching](content/skills/fletching) | 4,119 loc | [wiki](https://oldschool.runescape.wiki/w/Fletching) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Construction_icon.png?f9bf7" height="20" alt=""> Construction | no module, code in content/areas/city | [wiki](https://oldschool.runescape.wiki/w/Construction) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Farming_icon.png?558fa" height="20" alt=""> [Farming](content/skills/farming) | 3,451 loc | [wiki](https://oldschool.runescape.wiki/w/Farming) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Farming_icon.png?558fa" height="20" alt=""> [Farming](content/skills/farming) | 3,465 loc | [wiki](https://oldschool.runescape.wiki/w/Farming) |
 | 🔴 | <img src="https://oldschool.runescape.wiki/images/Hunter_icon.png?8762f" height="20" alt=""> Hunter | nothing yet | [wiki](https://oldschool.runescape.wiki/w/Hunter) |
 
 ### Bosses <sup>38/179</sup>
@@ -134,7 +134,7 @@ Demonic Pacts relics, from [docs/league-relics.md](docs/league-relics.md).
 | 1 | Barbarian Gathering | 🟡 partial | Knapsack contents are kept in permanent varbits because the cache's knapsack inventory is temporary. Hunter-related effects are missing (no Hunter skill). |
 | 1 | Abundance | 🟢 done | — |
 | 2 | Hotfoot | 🟡 partial | No Agility XP while running (formula unknown) and no Agility course effects (no Agility courses exist). Cooking and Agility rolls always succeed. Ore smelts to the bar it is the main ore of (iron to steel, copper/tin to bronze); coal is left as ore. |
-| 2 | Friendly Forager | 🟡 partial | Hunter gathering does not forage (no Hunter skill). The pouch does not share storage with the silk-lined herb sack, and does not collect herbs picked up from the ground (no herb sack exists). Foraged herbs give that herb's cleaning XP; the wiki only says "a small amount". The 90% secondary save does not stack additively with the herblore goggles; either can save the secondaries. |
+| 2 | Friendly Forager | 🟡 partial | Hunter gathering does not forage (no Hunter skill). The pouch works as a silk-lined herb sack and shares its storage: while open it takes foraged, harvested and picked up herbs. Foraged herbs give that herb's cleaning XP; the wiki only says "a small amount". The 90% secondary save does not stack additively with the herblore goggles; either can save the secondaries. |
 | 2 | Woodsman | 🟡 partial | All Hunter effects are missing, including the "harvest traps to bank" toggle (no Hunter skill). |
 | 3 | Bank Heist | 🟡 partial | The briefcase teleports to every bank in the cache's list. Coordinates come from `enum.league_relic_teleport_coords` (keyed by the cache's own destination dbrows), mostly taken from the Shortest Path plugin, the rest placed by hand; each landing is the nearest free tile within two tiles. Misthalin destinations are left out, as that region is locked in Demonic Pacts. The menu is a pair of chat menus (region, then destination) instead of the client's teleport map. Destinations in a locked region are greyed and refused; ones outside every region area (most dungeons) are allowed. Wilderness level is ignored but a teleblock still stops it. Hand-placed: about 45 banks, e.g. Trahaearn mine, Hueycoatl, Rionasta and the docks. |
 | 3 | Evil Eye | 🟡 partial | As Bank Heist. Hand-placed: Whisperer, Kalphite Queen, Tombs of Amascut, Dagannoth Kings, Duke Sucellus, Fight Caves, TzHaar-Ket-Rak and the three Moons of Peril (outside each chamber). Not every one was visited. Shares `league_default_teleport_last_destination` with the map. |
@@ -143,11 +143,11 @@ Demonic Pacts relics, from [docs/league-relics.md](docs/league-relics.md).
 | 4 | Conniving Clues | 🟡 partial | Impling jars do not roll clues at 1/15 (no impling jars exist). A contract goes to the first held clue when several tiers are held, lands within two tiles of the step, and cannot help with steps that have no fixed location. Contracts obey area unlocks and teleport restrictions. Emote outfits and Falo's items are waived, but items for other step types are still needed. |
 | 4 | Butler's Bell | 🟡 partial | Ring summons him for a minute; he works by the real-time clock, so logging out or a restart does not stop him. Rates come from `dbtable.butlers_bell_actions`, drop weights from `dbtable.league_butler_resource` (wiki). His bell dialogue is ours, as no transcript of it exists. Collect sends everything to the bank, and changing his duties banks what he has first; where the live game puts it is unknown. XP from offline work is given on login. The butlers that wander Yama's Lair are not placed. |
 | 5 | Nature's Accord | 🟡 partial | The fairy mushroom teleports to any fairy ring, spirit tree (planted ones included, house excluded; these obey the Wilderness level 20 limit) or tool leprechaun. Fairy ring quest requirements are not checked. Leprechauns at Champions' Guild, Draynor Manor, Fossil Island, Lumbridge, north of Seth Groats' farm, Varrock and underwater have no coordinates and are not listed. Tree Gnome Village is not auto-completed on pick. The ×10 noted yield covers patch harvests only: roots, coppiced trees, Tithe Farm and other farming minigames are unchanged. Level requirements are waived for planting and potting saplings. |
-| 5 | Larcenist | 🟡 partial | Covers pickpocketing and stalls. Clue scrolls are never multiplied (the wiki multiplies them). House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
+| 5 | Larcenist | 🟡 partial | Covers pickpocketing and stalls. Clue boxes from thieving are multiplied (not seen in a client). House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
 | 5 | Soul Harvest | 🟡 partial | Shards come from patch harvests and health checks, not from other harvesting (Tithe Farm, hespori-style bosses, Hunter). Shards cannot be split across a craft: up to 100 are added to whatever essence is held. Offering at the libation bowl needs 30 Prayer, like blessed bone shards. |
 | 6 | Grimoire | 🟡 partial | The grimoire does not act as a Book of the Dead (no Kourend teleports from it, and thralls are not implemented). Locked prayers are unlocked on pick by setting the varbit each one reads, including the quest varbits behind Chivalry and Piety, and stay unlocked if the relic is later changed. Only teleport spells check for quests here, so those are the only spells it waives. |
 | 6 | Eternal Sustenance | 🟢 done | Food is never used up. Potions are. |
-| 6 | Culling Spree | 🟡 partial | Every Slayer master offers three tasks, one of them a boss only for masters whose list has boss tasks. Counts run from 5 to 200 for all three. The built-in slayer helmet covers the combat bonus and creature protection, not the helmet's other uses. The rune pouch, herb sack and looting bag are free, but the herb sack itself does nothing yet. |
+| 6 | Culling Spree | 🟡 partial | Every Slayer master offers three tasks, one of them a boss only for masters whose list has boss tasks. Counts run from 5 to 200 for all three. The built-in slayer helmet covers the combat bonus and creature protection, not the helmet's other uses. The rune pouch, herb sack and looting bag are free. |
 | 7 | Flow State | 🟡 partial | Caps the `cycles` of `PlayerSkillAttemptEvent` at 2 for the skills the wiki lists. Minigame actions (Wintertodt, Tempoross, stealing valuables, dense essence) do not read that event. Superheat Item is not implemented as a spell. Soul shard and blessed bone shard offerings are sped up too, because they share the Prayer hook. Guild and minigame processing that schedules its own delays is unchanged. |
 | 7 | Reloaded | 🟢 done | Uses the client's own state: `league_relic_repick_<tier>` marks the tiers on offer, and the extra pick is stored in `league_relic_selection_other_<tier>`. |
 | 8 | Executioner | 🟢 done | Executes monsters only; players take a normal hit. Npcs that force a max hit, and the `::maxhit` admin toggle, skip the damage roll event and so are not executed. The wiki does not say how a miss behaves, so here an execution never misses. |
@@ -264,7 +264,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/city/rellekka/pack` | 1 | 6 | 0 | 0 | 2026-10-22 |
 | `areas/city/rimmington` | 6 | 781 | 1 | 0 | 2026-12-18 |
 | `areas/city/rimmington/pack` | 1 | 6 | 0 | 0 | 2026-09-22 |
-| `areas/city/taverley` | 4 | 209 | 0 | 0 | 2026-12-18 |
+| `areas/city/taverley` | 4 | 209 | 0 | 0 | 2026-12-21 |
 | `areas/city/varrock` | 18 | 1,733 | 2 | 4 | 2026-12-18 |
 | `areas/city/varrock/pack` | 2 | 929 | 0 | 0 | 2026-12-01 |
 | `areas/godwars` | 2 | 154 | 0 | 0 | 2026-12-18 |
@@ -327,7 +327,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/zilyana` | 2 | 164 | 0 | 0 | 2026-12-18 |
 | `drops` | 309 | 15,920 | 4 | 0 | 2026-12-19 |
 | `events/demonic-pacts-league` | 6 | 830 | 1 | 0 | 2026-12-21 |
-| `events/leagues-tasks` | 91 | 8,933 | 18 | 11 | 2026-12-21 |
+| `events/leagues-tasks` | 91 | 9,383 | 18 | 11 | 2026-12-21 |
 | `events/leagues-tasks/pack` | 4 | 492 | 0 | 0 | 2026-12-21 |
 | `events/raging-echoes-league` | 2 | 49 | 0 | 0 | 2026-12-18 |
 | `events/random-events` | 1 | 367 | 1 | 0 | 2026-12-18 |
@@ -356,7 +356,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `interfaces/menu` | 1 | 23 | 0 | 1 | 2026-12-18 |
 | `interfaces/omnishop` | 3 | 342 | 1 | 0 | 2026-12-18 |
 | `interfaces/prayer-tab` | 10 | 802 | 1 | 0 | 2026-12-18 |
-| `interfaces/screen-highlight` | 3 | 232 | 0 | 0 | 2026-11-09 |
+| `interfaces/screen-highlight` | 3 | 232 | 0 | 0 | 2026-12-21 |
 | `interfaces/settings` | 10 | 1,126 | 2 | 0 | 2026-12-18 |
 | `interfaces/settings/pack` | 2 | 222 | 0 | 0 | 2026-10-21 |
 | `interfaces/skill-guides` | 1 | 130 | 0 | 0 | 2026-12-19 |
@@ -370,7 +370,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/bots` | 9 | 1,236 | 1 | 0 | 2026-12-18 |
 | `other/bots/pack` | 3 | 686 | 0 | 0 | 2026-11-10 |
 | `other/commands` | 5 | 1,578 | 0 | 0 | 2026-12-18 |
-| `other/consumables` | 42 | 8,832 | 6 | 0 | 2026-12-18 |
+| `other/consumables` | 42 | 8,846 | 6 | 0 | 2026-12-18 |
 | `other/dave/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
 | `other/discord` | 2 | 80 | 0 | 0 | 2026-12-18 |
 | `other/dwarf-multicannon` | 1 | 923 | 0 | 0 | 2026-12-18 |
@@ -381,7 +381,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/login` | 1 | 187 | 0 | 0 | 2026-12-18 |
 | `other/mapclock` | 1 | 63 | 0 | 0 | 2026-12-18 |
 | `other/moon-sets` | 7 | 628 | 0 | 0 | 2026-12-18 |
-| `other/pets` | 100 | 7,874 | 0 | 0 | 2026-12-21 |
+| `other/pets` | 100 | 7,875 | 0 | 0 | 2026-12-21 |
 | `other/pets/pack` | 7 | 1,270 | 0 | 0 | 2026-12-15 |
 | `other/plank-sack` | 4 | 164 | 0 | 0 | 2026-12-18 |
 | `other/sandstorm` | 2 | 371 | 0 | 0 | 2026-12-21 |
@@ -405,7 +405,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/cooking/pack` | 1 | 6 | 0 | 0 | 2026-12-14 |
 | `skills/crafting` | 29 | 3,471 | 3 | 0 | 2026-12-18 |
 | `skills/crafting/pack` | 2 | 2,695 | 0 | 0 | 2026-11-28 |
-| `skills/farming` | 22 | 2,478 | 13 | 2 | 2026-12-21 |
+| `skills/farming` | 22 | 2,492 | 13 | 2 | 2026-12-21 |
 | `skills/farming/pack` | 8 | 973 | 0 | 0 | 2026-12-09 |
 | `skills/firemaking` | 6 | 712 | 1 | 0 | 2026-12-18 |
 | `skills/firemaking/pack` | 1 | 6 | 0 | 0 | 2026-12-18 |
@@ -426,7 +426,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/prayer` | 29 | 2,632 | 3 | 1 | 2026-12-21 |
 | `skills/runecrafting` | 25 | 2,805 | 1 | 0 | 2026-12-21 |
 | `skills/runecrafting/pack` | 1 | 6 | 0 | 0 | 2026-10-25 |
-| `skills/slayer` | 53 | 6,163 | 13 | 1 | 2026-12-20 |
+| `skills/slayer` | 56 | 6,422 | 14 | 1 | 2026-12-20 |
 | `skills/slayer/pack` | 1 | 6 | 0 | 0 | 2026-12-20 |
 | `skills/smithing` | 14 | 2,157 | 3 | 1 | 2026-12-18 |
 | `skills/thieving` | 9 | 1,309 | 5 | 0 | 2026-12-21 |
@@ -443,7 +443,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `travel/spirit-trees/pack` | 2 | 105 | 0 | 0 | 2026-11-11 |
 | `travel/teleport-jewellery` | 4 | 601 | 3 | 0 | 2026-12-21 |
 | `travel/teleport-jewellery/pack` | 2 | 752 | 0 | 0 | 2026-12-09 |
-| `travel/teleports` | 15 | 2,131 | 3 | 0 | 2026-12-21 |
+| `travel/teleports` | 15 | 2,134 | 3 | 0 | 2026-12-21 |
 | `travel/teleports/pack` | 4 | 1,448 | 0 | 0 | 2026-12-14 |
 
 ---

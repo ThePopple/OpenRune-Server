@@ -20,6 +20,7 @@ import org.rsmod.api.table.herblore.HerbloreFinishedRow
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.api.testing.scope.GameTestScope
 import org.rsmod.content.events.leaguetasks.relics.LeagueRelicUnlockedEvent
+import org.rsmod.content.slayer.items.HerbSack
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.InvObj
 
@@ -47,11 +48,11 @@ class FriendlyForagerScriptTest {
             deps.pick(player, RELIC)
             player.clearInv()
             player.inv[0] = InvObj(POUCH)
-            val pouch = ForagerPouch()
+            val pouch = HerbSack()
             val reachable = pouch.herbs.filter { it.level <= 1 + 25 }
             val ranarr = pouch.herb("obj.unidentified_ranarr".asRSCM())!!
             for (herb in reachable - ranarr) {
-                pouch.add(player, herb, ForagerPouch.CAPACITY)
+                pouch.add(player, herb, HerbSack.LARGE_CAPACITY)
             }
 
             assertEquals(SkillingAwardResult.Success, award(catch(player)))
@@ -71,7 +72,7 @@ class FriendlyForagerScriptTest {
 
             award(catch(player))
 
-            assertEquals(0, ForagerPouch().total(player))
+            assertEquals(0, HerbSack().total(player))
         }
 
     @Test
@@ -82,14 +83,14 @@ class FriendlyForagerScriptTest {
             repeat(3) { player.inv[1 + it] = InvObj(GUAM) }
             player.inv[4] = InvObj(MARENTILL)
             player.inv[5] = InvObj("obj.logs")
-            val pouch = ForagerPouch()
+            val pouch = HerbSack()
             val guam = pouch.herb(GUAM.asRSCM())!!
-            pouch.add(player, guam, ForagerPouch.CAPACITY - 1)
+            pouch.add(player, guam, HerbSack.LARGE_CAPACITY - 1)
 
             player.withProtectedAccess { opHeld4(0) }
             advance()
 
-            assertEquals(ForagerPouch.CAPACITY, pouch.count(player, guam))
+            assertEquals(HerbSack.LARGE_CAPACITY, pouch.count(player, guam))
             assertEquals(2L, player.inv.total(GUAM))
             assertEquals(1, pouch.count(player, pouch.herb(MARENTILL.asRSCM())!!))
             assertEquals(0L, player.inv.total(MARENTILL))
@@ -102,7 +103,7 @@ class FriendlyForagerScriptTest {
             player.fillInv(InvObj("obj.logs"))
             player.inv[0] = InvObj(POUCH)
             repeat(4) { player.inv[1 + it] = null }
-            val pouch = ForagerPouch()
+            val pouch = HerbSack()
             val guam = pouch.herb(GUAM.asRSCM())!!
             pouch.add(player, guam, 10)
 

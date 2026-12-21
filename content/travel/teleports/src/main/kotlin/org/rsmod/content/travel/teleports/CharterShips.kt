@@ -6,7 +6,9 @@ import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCMType
 import java.util.Locale
 import org.rsmod.api.player.events.PlayerTravelEvent
+import org.rsmod.api.player.output.ClientScripts
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.script.onIfClose
 import org.rsmod.api.script.onIfModalButton
 import org.rsmod.api.script.onOpNpc1
 import org.rsmod.api.script.onOpNpc2
@@ -36,7 +38,7 @@ import org.rsmod.plugin.scripts.ScriptContext
  */
 object CharterShips {
     private const val NETWORK = "charter"
-    private const val MAP = "interface.sailing_menu"
+    const val MAP = "interface.sailing_menu"
     private const val SIDE = "interface.chartering_menu_side"
     const val MAP_MARKERS = "component.sailing_menu:content"
     const val SIDE_LIST = "component.chartering_menu_side:list_content"
@@ -176,6 +178,7 @@ class CharterShipScript : PluginScript() {
         for ((crew, slot) in CharterShips.crewsWithOp { it.startsWith("Charter-to") }) {
             onNpcOp(crew, slot) { with(CharterShips) { charterToPrevious() } }
         }
+        onIfClose(CharterShips.MAP) { ClientScripts.chatDefaultRestoreInput(player) }
         onIfModalButton(CharterShips.MAP_MARKERS) { with(CharterShips) { pickSlot(it.comsub) } }
         onIfModalButton(CharterShips.SIDE_LIST) { with(CharterShips) { pickSlot(it.comsub) } }
     }

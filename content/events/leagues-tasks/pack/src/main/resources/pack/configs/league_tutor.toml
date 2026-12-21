@@ -1,4 +1,64 @@
 [[npc]]
+id = "npc.league6_yama_throne"
+inherit = "npc.league6_yama_throne"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league_sage"
+inherit = "npc.league_sage"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_greater_demon_guard_01"
+inherit = "npc.league6_greater_demon_guard_01"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_greater_demon_guard_02"
+inherit = "npc.league6_greater_demon_guard_02"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_judge_of_yama"
+inherit = "npc.league6_judge_of_yama"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_greater_demon_study_01"
+inherit = "npc.league6_greater_demon_study_01"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_greater_demon_study_02"
+inherit = "npc.league6_greater_demon_study_02"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_imp_relic_tinker_1"
+inherit = "npc.league6_imp_relic_tinker_1"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_imp_reading_1"
+inherit = "npc.league6_imp_reading_1"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_imp_jumping_1"
+inherit = "npc.league6_imp_jumping_1"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
 id = "npc.league_6_tutor"
 inherit = "npc.league_6_tutor"
 moveRestrict = "NoMove"

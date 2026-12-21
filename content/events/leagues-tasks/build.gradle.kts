@@ -15,6 +15,7 @@ dependencies {
     implementation(projects.content.interfaces.collectionLog)
     implementation(projects.content.interfaces.journalTab)
     implementation(projects.content.interfaces.screenHighlight)
+    implementation(projects.content.other.pets)
     implementation(projects.content.other.treasureTrails)
     implementation(projects.content.skills.farming)
     implementation(projects.content.skills.magic.spellTeleports)
@@ -28,4 +29,5 @@ dependencies {
     integrationImplementation(projects.api.generated)
     integrationImplementation(projects.api.hitPlugin)
     integrationImplementation(projects.content.skills.farming)
+    integrationImplementation(projects.content.skills.slayer)
 }

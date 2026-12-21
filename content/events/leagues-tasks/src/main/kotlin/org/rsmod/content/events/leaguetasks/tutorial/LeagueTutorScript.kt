@@ -13,6 +13,8 @@ import org.rsmod.content.events.leaguetasks.openLeagueAreas
 import org.rsmod.content.events.leaguetasks.openLeagueRelics
 import org.rsmod.content.events.leaguetasks.pacts.LeaguePacts
 import org.rsmod.content.events.leaguetasks.relics.effects.LostRelicItems
+import org.rsmod.content.other.pets.PetInsurance
+import org.rsmod.content.other.pets.openPetInsurance
 import org.rsmod.events.EventBus
 import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
@@ -24,6 +26,7 @@ constructor(
     private val lostItems: LostRelicItems,
     private val pacts: LeaguePacts,
     private val tutorial: LeagueTutorial,
+    private val insurance: PetInsurance,
     private val eventBus: EventBus,
 ) : PluginScript() {
     override val worldTypes = WorldType.entries.filter { it.isLeague }
@@ -39,9 +42,9 @@ constructor(
                 topics()
             }
         }
-        onOpNpc3(TUTOR) { mes("Not implemented.") }
+        onOpNpc3(TUTOR) { openPetInsurance(insurance) }
         onOpNpc4(TUTOR) { collect() }
-        onOpNpc5(TUTOR) { mes("Not implemented.") }
+        onOpNpc5(TUTOR) { ifOpenMainModal("interface.league_rewards") }
     }
 
     private fun ProtectedAccess.collect() {
@@ -58,8 +61,8 @@ constructor(
 
     private tailrec suspend fun Dialogue.topics(page: Int = 0) {
         val topic =
-            if (page == 0) {
-                choice5(
+            when (page) {
+                0 -> choice5(
                     "What changes have been made for this League?",
                     Topic.Changes,
                     "Can you tell me about Demonic Pacts?",
@@ -71,12 +74,23 @@ constructor(
                     "I have some more questions.",
                     Topic.NextPage,
                 )
-            } else {
-                choice4(
+                1 -> choice5(
                     "What are Relics?",
                     Topic.Relics,
+                    "Can I claim some Combat rewards?",
+                    Topic.CombatRewards,
+                    "Tell me about League rewards.",
+                    Topic.Rewards,
+                    "Let's talk about pets.",
+                    Topic.Pets,
+                    "I have some more questions.",
+                    Topic.LastPage,
+                )
+                else -> choice4(
                     "Do I have any League items to collect?",
                     Topic.Items,
+                    "Can you help me smash vials?",
+                    Topic.Vials,
                     "Let's circle back.",
                     Topic.FirstPage,
                     "I'm good, thanks.",
@@ -85,6 +99,7 @@ constructor(
             }
         when (topic) {
             Topic.NextPage -> return topics(page = 1)
+            Topic.LastPage -> return topics(page = 2)
             Topic.FirstPage -> return topics()
             Topic.Items -> {
                 chatPlayer(quiz, "Do I have any League items to collect?")
@@ -95,6 +110,29 @@ constructor(
                 chatPlayer(happy, "I'm good, thanks.")
                 chatNpc(neutral, "Very well. I'll be here if you ever need to know anything more.")
                 return
+            }
+            Topic.CombatRewards -> {
+                chatPlayer(quiz, "Can I claim some combat achievement rewards?")
+                chatNpc(
+                    neutral,
+                    "You do not appear to have any combat achievement rewards available to claim.",
+                )
+                return topics()
+            }
+            Topic.Rewards -> {
+                if (aboutRewards()) {
+                    access.ifOpenMainModal("interface.league_rewards")
+                    return
+                }
+                return topics()
+            }
+            Topic.Pets -> {
+                aboutPets()
+                return topics()
+            }
+            Topic.Vials -> {
+                toggleVialSmashing()
+                return topics()
             }
             Topic.Changes -> aboutChanges()
             Topic.Pacts -> aboutPacts()
@@ -293,6 +331,88 @@ constructor(
         chatNpc(neutral, "Would you like to take a look at the Relics for this League?")
     }
 
+    private suspend fun Dialogue.aboutRewards(): Boolean {
+        chatPlayer(quiz, "Tell me about League rewards.")
+        chatNpc(
+            neutral,
+            "As well as letting you unlock new areas, completing tasks in the League will " +
+                "earn you League Points. The more League Points you have, the more Relic " +
+                "tiers you have available.",
+        )
+        chatNpc(
+            neutral,
+            "However, alongside allowing you to unlock Relics, League Points can also be " +
+                "used to buy rewards from the Leagues Reward Shop.",
+        )
+        chatPlayer(quiz, "What rewards can I buy?")
+        chatNpc(
+            neutral,
+            "Oh, all sorts of things. New cosmetic kits, an alternative Home Teleport " +
+                "animation, some rather stylish outfits... and much more.",
+        )
+        chatNpc(
+            neutral,
+            "Many of these rewards can be traded with your fellow mortals, so if you wish, " +
+                "you can earn some money by selling them on. Of course, you might prefer to " +
+                "keep them for yourself instead.",
+        )
+        chatPlayer(happy, "I see. That all sounds good to me.")
+        objbox(
+            ICON,
+            "Currently, you are playing on your Leagues profile. The Leagues Reward Shop can " +
+                "only be used to buy items on your main profile, although you can still " +
+                "browse the shop within the League.",
+        )
+        chatNpc(neutral, "Would you like to look at the rewards shop?")
+        if (choice2("Yes.", true, "Not right now.", false, title = "Open rewards shop?")) {
+            return true
+        }
+        objbox(
+            ICON,
+            "You can access your main profile by switching to any normal Old School RuneScape " +
+                "world. The world switcher in the logout menu can be used to switch worlds.",
+        )
+        chatNpc(neutral, "You can use this shop to buy previous League rewards, too.")
+        chatNpc(neutral, "Now, is there anything else you need from me?")
+        return false
+    }
+
+    private suspend fun Dialogue.aboutPets() {
+        chatPlayer(neutral, "Let's talk about pets.")
+        chatPlayer(quiz, "Can you tell me how pets work in Leagues?")
+        chatNpc(
+            neutral,
+            "But of course. If you're lucky enough to obtain a pet during a League, it will " +
+                "automatically be insured for you.",
+        )
+        chatNpc(
+            neutral,
+            "This means that if you lose it somehow you can talk to me and I'll give it back " +
+                "to you. Insurance and reclaiming is all free of charge.",
+        )
+        chatNpc(
+            neutral,
+            "Additionally, each pet you obtain will be transferred to the next League. I'll " +
+                "take good care of it until you're ready to reclaim it.",
+        )
+        chatPlayer(happy, "Okay! Thank you.")
+        chatNpc(
+            neutral,
+            "Come back to me once you have some pets and you can view your collection. Now, is " +
+                "there anything else you need from me?",
+        )
+    }
+
+    private suspend fun Dialogue.toggleVialSmashing() {
+        chatPlayer(quiz, "Can you help me smash vials?")
+        val enabled = access.vars[AUTO_SMASH] == 0
+        access.vars[AUTO_SMASH] = if (enabled) 1 else 0
+        val result =
+            if (enabled) "You will now automatically smash vials."
+            else "You will no longer smash vials automatically."
+        chatNpc(neutral, "With all of my power, this is something I can manage. $result")
+    }
+
     private enum class Topic {
         Changes,
         Pacts,
@@ -300,12 +420,19 @@ constructor(
         Areas,
         Relics,
         Items,
+        CombatRewards,
+        Rewards,
+        Pets,
+        Vials,
         NextPage,
+        LastPage,
         FirstPage,
         Leave,
     }
 
     private companion object {
         const val TUTOR = "npc.league_6_tutor"
+        const val ICON = "obj.league_tutor_icon_dummy"
+        const val AUTO_SMASH = "varbit.auto_smash_vials"
     }
 }

@@ -12,6 +12,14 @@ internal object SlayerRewardShop {
     private val PERK_ITEMS =
         setOf("obj.bh_rune_pouch", "obj.slayer_herb_sack", "obj.looting_bag")
 
+    private val HERB_SACKS =
+        listOf(
+            "obj.slayer_herb_sack",
+            "obj.slayer_herb_sack_open",
+            "obj.slayer_herb_sack_silk",
+            "obj.slayer_herb_sack_silk_open",
+        )
+
     fun handleBuyReward(
         access: ProtectedAccess,
         shopIndex: Int,
@@ -90,7 +98,7 @@ internal object SlayerRewardShop {
                     access.mes("You need a Herblore level of at least 58 to buy a herb sack.")
                     return false
                 }
-                if (access.playerContainsObj("obj.slayer_herb_sack")) {
+                if (HERB_SACKS.any(access::playerContainsObj)) {
                     access.mes("You can only own one herb sack at a time!")
                     return false
                 }
