@@ -24,8 +24,6 @@ definition yet.
   into arrow shafts uses `league_redwood_logs_made_into_arrow_shafts`). Every other counted task
   uses our server-only varbits in `league_task_counters.toml`. Jagex's `league_task_kandarin_longbow`
   holds only 63, so Fletch 100 maple longbow (u) in Kandarin has its own.
-- `FletchingTransactionTest` has 4 failing tests (stack at maximum, full inventory, short stack of
-  shafts, stale clicked slot). They fail the same way with `main`'s fletching code.
 - Farming tasks use the `farming_plant`, `farming_check` and `farming_harvest` triggers. Only
   allotments, flowers, herbs and regular trees can be grown, so the fruit tree, cactus, calquat,
   crystal, redwood, spirit tree and hardwood tasks are blocked.
