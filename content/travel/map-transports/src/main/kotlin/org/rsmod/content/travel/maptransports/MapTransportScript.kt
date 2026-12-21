@@ -4,7 +4,9 @@ import com.github.michaelbull.logging.InlineLogger
 import jakarta.inject.Inject
 import org.rsmod.api.player.events.interact.LocUnimplementedEvents
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.script.onApLoc1
 import org.rsmod.api.script.onProtectedEvent
+import org.rsmod.game.loc.BoundLocInfo
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
@@ -30,6 +32,14 @@ class MapTransportScript @Inject constructor(private val table: MapTransportTabl
                 else -> onProtectedEvent<LocUnimplementedEvents.Op5>(locId) { use(transports) }
             }
         }
+        val gaps = table.rows.filter { it.loc in GAP_LOCS }
+        for (loc in GAP_LOCS) {
+            onApLoc1(loc) {
+                if (isWithinApRange(it.loc, GAP_RANGE)) {
+                    use(gaps.filter { gap -> isNear(gap, it.loc) })
+                }
+            }
+        }
         logger.debug {
             "Map transports: ${table.rows.size} rows, ${table.byLocAndOp.size} loc ops served."
         }
@@ -37,4 +47,24 @@ class MapTransportScript @Inject constructor(private val table: MapTransportTabl
 
     private suspend fun ProtectedAccess.use(transports: List<MapTransport>) =
         with(table) { travel(transports) }
+
+    private fun isNear(gap: MapTransport, loc: BoundLocInfo): Boolean =
+        gap.origin.level == loc.coords.level &&
+            gap.origin.chebyshevDistance(loc.coords) <= GAP_WIDTH
+
+    private companion object {
+        const val GAP_RANGE = 3
+        const val GAP_WIDTH = 5
+
+        /** Stones and pillars out in water or a chasm, which nobody can stand next to. */
+        val GAP_LOCS =
+            listOf(
+                "loc.shilo_river_steppingstone",
+                "loc.wilderness_chaos_temple_shortcut",
+                "loc.wilderness_lava_dragons_shortcut",
+                "loc.wilderness_lava_maze_northern_shortcut",
+                "loc.wild_cave_agility_jump",
+                "loc.wild_cave_agility_falloff_edge_left",
+            )
+    }
 }

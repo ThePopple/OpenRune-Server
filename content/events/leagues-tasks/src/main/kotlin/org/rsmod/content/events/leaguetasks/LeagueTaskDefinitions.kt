@@ -166,6 +166,8 @@ constructor(private val tasks: LeagueTasks, config: ServerConfig) {
                             it.name.equals(name.replace("_", ""), ignoreCase = true)
                         } ?: error("$where: unknown activity '$name'.")
                     },
+                origins = ids(toml.origin, RSCMType.DBROW),
+                destinations = ids(toml.destination, RSCMType.DBROW),
             )
         check(toml.times >= 1) { "$where: times must be at least 1." }
         check(trigger != LeagueTaskTrigger.Emote || toml.emote != null) {
@@ -173,6 +175,10 @@ constructor(private val tasks: LeagueTasks, config: ServerConfig) {
         }
         check(trigger != LeagueTaskTrigger.Activity || toml.activity != null) {
             "$where: an activity requirement needs an activity."
+        }
+        val placed = toml.loc.size + toml.destination.size > 0
+        check(trigger != LeagueTaskTrigger.Travel || placed) {
+            "$where: a travel requirement needs a loc or destination."
         }
         check(trigger != LeagueTaskTrigger.Interface || toml.interf != null) {
             "$where: an interface requirement needs an interface."

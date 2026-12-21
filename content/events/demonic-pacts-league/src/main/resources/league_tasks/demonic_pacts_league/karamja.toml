@@ -145,3 +145,7 @@ value = 1
 trigger = "var"
 varbit = "varbit.karamja_diary_elite_complete"
 value = 1
+
+[[league_task_take_a_shortcut_across_the_shilo_village_river]]
+trigger = "travel"
+loc = "loc.shilo_river_steppingstone"

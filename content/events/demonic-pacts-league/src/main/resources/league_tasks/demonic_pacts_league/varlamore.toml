@@ -138,3 +138,27 @@ stat = "stat.thieving"
 obj = "obj.varlamore_thieving_house_key"
 times = 15
 counter = "varbit.league_counter_steal_house_keys"
+
+[[league_task_create_100_jugs_of_blessed_sunfire_wine]]
+trigger = "activity"
+activity = "bless_sunfire_wine"
+times = 100
+counter = "varbit.league_counter_bless_sunfire_wine"
+
+[[action_witness_gemstone_crab_burrow]]
+trigger = "activity"
+activity = "witness_gemstone_crab_burrow"
+
+[[league_task_open_the_varlamore_moon_chest]]
+trigger = "activity"
+activity = "open_moon_chest"
+
+[[league_task_store_10k_bowstrings_inside_a_bowstring_spool]]
+trigger = "var"
+varbit = "varbit.bowstring_spool_charges"
+value = 10000
+
+[[league_task_charter_a_ship_from_sunset_coast_to_civitas]]
+trigger = "travel"
+origin = "dbrow.chartering_destination_sunsetcoast"
+destination = "dbrow.chartering_destination_fortis"

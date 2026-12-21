@@ -122,7 +122,14 @@ public enum class LeagueTaskTrigger(public val isState: Boolean) {
      * The `activity` (a `PlayerActivity`, in snake case) is done with an amount of at least `value`,
      * and one of the `obj` items when the requirement lists any. Progress advances by the amount.
      */
-    Activity(isState = false);
+    Activity(isState = false),
+
+    /**
+     * The player arrives through one of the `loc` shortcuts or entrances, or at one of the
+     * `destination` stops, having left one of the `origin` stops when the requirement lists any.
+     * Stops are the dbrows of their travel network.
+     */
+    Travel(isState = false);
 
     public companion object {
         private val BY_NAME = entries.associateBy { it.name.lowercase() }

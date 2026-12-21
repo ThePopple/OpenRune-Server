@@ -57,3 +57,11 @@ value = 1
 trigger = "var"
 varp = "varp.total_corp_kills"
 value = 50
+
+[[league_task_cross_the_chaos_temple_stone_shortcut]]
+trigger = "travel"
+loc = "loc.wilderness_chaos_temple_shortcut"
+
+[[league_task_cross_pillar_shortcut_revenant_caves]]
+trigger = "travel"
+loc = ["loc.wild_cave_agility_jump", "loc.wild_cave_agility_falloff_edge_left"]

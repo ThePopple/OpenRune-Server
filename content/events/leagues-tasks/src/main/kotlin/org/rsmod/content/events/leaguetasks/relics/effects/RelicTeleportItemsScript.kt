@@ -46,7 +46,7 @@ class RelicTeleportItemsScript @Inject constructor(private val teleports: RelicT
     ) {
         with(teleports) {
             val list =
-                if (region == null) chooseList(item.relic, lists) else lists.getOrNull(region - 1)
+                if (region == null) chooseList(item.relic, lists) else lists.getOrNull(region)
             val destination = list?.let { choose(it) } ?: return
             travel(item, destination)
         }

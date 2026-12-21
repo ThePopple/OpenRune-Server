@@ -3,6 +3,8 @@ package org.rsmod.content.other.sandstorm
 import dev.openrune.types.ItemServerType
 import org.rsmod.api.config.Constants
 import org.rsmod.api.enums.NamedEnums.drew_sandstone_amounts
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.vars.intVarBit
 import org.rsmod.api.script.onOpLoc1
@@ -88,6 +90,7 @@ internal data class SandstoneDeposit(
 internal fun ProtectedAccess.depositSandstone(): SandstoneDeposit {
     var remaining = (MAX_STORED - player.sandstormBucketsSand).coerceAtLeast(0)
     var deposited = 0
+    var ground = 0
     var overflowed = false
 
     drew_sandstone_amounts.filterValuesNotNull().forEach { (obj, sandPerItem) ->
@@ -109,9 +112,13 @@ internal fun ProtectedAccess.depositSandstone(): SandstoneDeposit {
         val sandAmount = deposit * sandPerItem
         player.sandstormBucketsSand += sandAmount
         remaining -= sandAmount
+        ground += sandAmount
         deposited += deposit
     }
 
+    if (ground > 0) {
+        publish(PlayerActivityEvent(player, PlayerActivity.GrindSandstone, ground))
+    }
     return SandstoneDeposit(deposited, overflowed)
 }
 

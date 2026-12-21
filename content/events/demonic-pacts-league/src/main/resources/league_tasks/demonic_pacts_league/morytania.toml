@@ -163,3 +163,16 @@ value = 1
 trigger = "var"
 varbit = "varbit.morytania_diary_elite_complete"
 value = 1
+
+[[league_task_craft_a_rune_using_daeyalt_essence]]
+trigger = "activity"
+activity = "craft_daeyalt_rune"
+
+[[league_task_enter_haunted_mine]]
+trigger = "travel"
+loc = [
+    "loc.hauntedmine_main_entrance",
+    "loc.hauntedmine_secondary_entrance",
+    "loc.hauntedmine_back_entrance1",
+    "loc.hauntedmine_back_entrance2",
+]

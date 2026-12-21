@@ -5,6 +5,8 @@ import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
+import org.rsmod.api.player.events.PlayerTravelEvent
+import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.protect.ProtectedAccess
 
 /**
@@ -43,7 +45,11 @@ class MapTransportTable @Inject constructor() {
             }
         }
         arriveDelay()
-        telejump(transport.destination)
+        telejump(transport.destination, TeleportType.Shortcut)
+        if (coords != transport.destination) {
+            return
+        }
+        publish(PlayerTravelEvent(player, loc = transport.loc.asRSCM(RSCMType.LOC)))
     }
 
     private fun read(file: String): String =

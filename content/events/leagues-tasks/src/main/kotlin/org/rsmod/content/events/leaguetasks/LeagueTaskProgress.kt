@@ -165,7 +165,8 @@ constructor(
             LeagueTaskTrigger.FarmingPlant,
             LeagueTaskTrigger.FarmingCheck,
             LeagueTaskTrigger.FarmingHarvest,
-            LeagueTaskTrigger.Activity ->
+            LeagueTaskTrigger.Activity,
+            LeagueTaskTrigger.Travel ->
                 row.counter?.let { player.vars[it] >= row.count } ?: false
         }
     }

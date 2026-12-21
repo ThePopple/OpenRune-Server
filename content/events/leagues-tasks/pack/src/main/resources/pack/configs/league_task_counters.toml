@@ -683,3 +683,26 @@ id = "varbit.league_counter_ferment_wine"
 varp = "varp.league_counters_19"
 startBit = 24
 endBit = 30
+
+[[varp]]
+id = "varp.league_counters_20"
+scope = "Perm"
+transmit = "Never"
+
+[[varbit]]
+id = "varbit.league_counter_grind_sandstone"
+varp = "varp.league_counters_20"
+startBit = 0
+endBit = 8
+
+[[varbit]]
+id = "varbit.league_counter_trade_minnows"
+varp = "varp.league_counters_20"
+startBit = 9
+endBit = 18
+
+[[varbit]]
+id = "varbit.league_counter_bless_sunfire_wine"
+varp = "varp.league_counters_20"
+startBit = 19
+endBit = 25

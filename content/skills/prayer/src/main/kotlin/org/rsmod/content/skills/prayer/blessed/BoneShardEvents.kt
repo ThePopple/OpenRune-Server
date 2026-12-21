@@ -1,5 +1,7 @@
 package org.rsmod.content.skills.prayer.blessed
 
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.output.soundSynth
 import org.rsmod.api.player.protect.ProtectedAccess
@@ -130,6 +132,9 @@ class BoneShardEvents : PluginScript() {
 
         repeat(toConvert) {
             invReplace(inv, wine, 1, blessedWine)
+        }
+        if (wine == "obj.jug_sunfire_wine" && toConvert > 0) {
+            publish(PlayerActivityEvent(player, PlayerActivity.BlessSunfireWine, toConvert))
         }
 
         mes("You bless $toConvert jug${if (toConvert == 1) "" else "s"} of wine on the altar.")

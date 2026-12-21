@@ -2,6 +2,7 @@ package org.rsmod.content.travel.teleports
 
 import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCMType
+import org.rsmod.api.player.events.PlayerTravelEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.script.onOpLoc1
 import org.rsmod.api.script.onOpLoc2
@@ -51,6 +52,9 @@ class BoatRouteScript : PluginScript() {
         }
         val route = if (open.size == 1) open.single() else choose(open) ?: return
         ride(route.destination(), DEPART_MESSAGE)
+        if (coords == route.destination) {
+            publish(PlayerTravelEvent(player, destination = route.rowId))
+        }
     }
 
     private fun TeleportRouteRow.destination(): TeleportDestination =

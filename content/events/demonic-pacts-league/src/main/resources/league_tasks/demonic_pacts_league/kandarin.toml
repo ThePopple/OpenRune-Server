@@ -192,3 +192,9 @@ value = 1
 [[league_task_enter_the_myths_guild]]
 trigger = "enter"
 area = "area.league_myths_guild"
+
+[[league_task_trade_in_1000_minnows]]
+trigger = "activity"
+activity = "trade_minnows"
+times = 1000
+counter = "varbit.league_counter_trade_minnows"

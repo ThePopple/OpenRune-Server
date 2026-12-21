@@ -146,3 +146,11 @@ counter = "varbit.league_counter_smith_rune_dart_tips"
 trigger = "interface"
 interface = "interface.bankmain"
 area = "area.league_lands_end_bank"
+
+[[league_task_teleport_to_xerics_honour]]
+trigger = "travel"
+destination = "dbrow.teleport_jewellery_xeric_honour"
+
+[[league_task_travel_to_molch_island]]
+trigger = "travel"
+destination = "dbrow.teleport_route_64"

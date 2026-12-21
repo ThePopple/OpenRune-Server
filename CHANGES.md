@@ -33,7 +33,7 @@ Details: [docs/league-relics.md](docs/league-relics.md)
 Details: [docs/league-tasks.md](docs/league-tasks.md)
 
 - Added tasks for kills, equipment, fletching, farming, potions, food and one-off activities. Of
-  1,594 Demonic Pacts tasks, 422 still have no definition.
+  1,594 Demonic Pacts tasks, 401 still have no definition.
 - Added counters for "do this N times" tasks. Jagex's own varbit is used where one fits, otherwise
   ours.
 - Added an `activity` trigger for one-off actions such as a haircut or the shot put, and farming
@@ -64,6 +64,9 @@ is not implemented.
 - Corporeal Beast kills were not counted.
 - Cellar stairs outside Falador, including the Deep Wilderness Dungeon, did nothing. The fix has
   not been checked in a client.
+- Stepping stones and pillars over water or gaps said "I can't reach that!". The Shilo Village
+  river, Chaos Temple and Revenant Caves ones now work. The Lava Maze and Lava Dragon Isle ones
+  have the same fix but have not been checked in a client.
 - The amulet of chemistry did not turn a 3-dose strength potion into a 4-dose one.
 
 ## Shared code changed
@@ -74,6 +77,9 @@ These run on every world type, so they matter most in review.
   which can turn a hit into a 0 as it lands.
 - The combat formulas read worn and prayer pacts through `CombatPacts`, which does nothing while
   the pact varbits are 0.
+- Map transports use a new `TeleportType.Shortcut`, so Wilderness level limits, teleport blocks and
+  the special attack delay no longer stop ladders and shortcuts. Locked league regions still do.
+- `PlayerTravelEvent` fires when a shortcut, vehicle or teleport item gets a player somewhere.
 - Auto pickpocketing and stall theft repeat one tick slower than before and can be interrupted.
 
 ## Known problems

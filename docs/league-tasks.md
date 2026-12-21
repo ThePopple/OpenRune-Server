@@ -9,7 +9,7 @@ combat, skilling, quests, achievements, minigames, then other.
 The loader reads every file under a league's folder, so the layout does not change what loads. Tasks that need more than one trigger and its filters are Kotlin handlers in the league's
 module (`demonicpacts/tasks/`).
 
-The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 422 have no
+The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 401 have no
 definition yet.
 
 ## Caveats
@@ -50,14 +50,19 @@ definition yet.
 
 - The Taverley Dungeon gate (`loc.deepdungeondoor`) opens without a dusty key.
 - The Tai Bwo Wannai hardwood grove does not charge its 100 trading sticks.
+- The `travel` trigger covers arriving through a shortcut, vehicle or teleport item. Content publishes
+  a `PlayerTravelEvent`; so far that is every map transport row, charter ships, carpets, minecarts,
+  `teleport_route` boats and Xeric's talisman.
+- Have Drew create 500 buckets counts sandstone as it is ground, in buckets, not buckets collected.
+- The outer pieces of the Isafdar tripwires do nothing when clicked; only the middle piece works.
+- The charter ship tasks, the Colossal pouch, the Moon chest, the frozen cache from a cache and the
+  Isafdar traps have not been checked in game.
 
 ## Next candidates
 
-- Needs a success signal from `MapTransportTable.travel`: Shilo Village river and Chaos Temple
-  shortcuts. Charter ship, magic carpet, Molch boat and Xeric's Honour tasks need an arrival event.
-- Needs a small hook: 500 buckets from Drew, 1,000 minnows, frozen caches, herring on the mighty
-  tree, blessed sunfire wine, daeyalt runes, gemstone crab burrow, prayer near an altar, elite clue
-  from a hero.
+- Needs a small hook: herring on the mighty tree, prayer near an altar, elite clue from a hero,
+  the third level of the Chasm of Fire (its lift loc serves two levels), Deep Wilderness Dungeon
+  (its staircase loc is shared).
 - Tombs of Amascut counts need a requirement that adds two varps (normal and expert).
 - Ornament kit item needs a list of every ornamented item.
 - Awakened Whisperer and Leviathan have no awakened mode; the god spells cannot be cast.

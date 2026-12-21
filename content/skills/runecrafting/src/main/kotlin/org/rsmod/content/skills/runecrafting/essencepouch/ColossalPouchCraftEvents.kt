@@ -2,6 +2,8 @@ package org.rsmod.content.skills.runecrafting.essencepouch
 
 import org.rsmod.api.invtx.invAdd
 import org.rsmod.api.invtx.invDel
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.events.interact.HeldUEvents
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.baseCraftingLvl
@@ -82,6 +84,7 @@ class ColossalPouchCraftEvents : PluginScript() {
         }
 
         statAdvance("stat.crafting", CRAFTING_XP)
+        publish(PlayerActivityEvent(player, PlayerActivity.CreateColossalPouch))
 
         val capacity = EssencePouch.colossalCapacity(player.baseRunecraftingLvl)
         mes(

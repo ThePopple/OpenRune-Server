@@ -177,3 +177,12 @@ value = 1
 trigger = "interface"
 interface = "interface.bankmain"
 area = "area.league_lunar_isle_bank"
+
+[[league_task_open_a_frozen_cache]]
+trigger = "activity"
+activity = "open_frozen_cache"
+
+[[league_task_obtain_a_frozen_cache_from_a_cache]]
+trigger = "activity"
+activity = "open_frozen_cache"
+obj = "obj.frozen_cache"

@@ -3,6 +3,8 @@ package org.rsmod.content.skills.runecrafting.action
 import dev.openrune.types.ItemServerType
 import kotlin.math.floor
 import org.rsmod.api.enums.NamedEnums
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.events.skilling.SkillingInput
 import org.rsmod.api.player.events.skilling.SkillingProduct
 import org.rsmod.api.player.events.skilling.SkillingProductSource
@@ -103,6 +105,7 @@ object RunecraftAction {
             ouraniaAltar,
             produced,
         )
+        publishDaeyaltCraft(daeyaltEssCount)
     }
 
     private suspend fun ProtectedAccess.craftStandardEssence(
@@ -299,6 +302,13 @@ object RunecraftAction {
         val xpMultiplier = DAEYALT_XP_MULTIPLIER * OURANIA_XP_MULTIPLIER
         craftOuraniaBatch(daeyaltCount, xpMultiplier = xpMultiplier, xpMods = xpMods) {
             listOf(SkillingInput(DAEYALT_ESSENCE, it))
+        }
+        publishDaeyaltCraft(daeyaltCount)
+    }
+
+    private fun ProtectedAccess.publishDaeyaltCraft(heldBefore: Int) {
+        if (inv.count(DAEYALT_ESSENCE) < heldBefore) {
+            publish(PlayerActivityEvent(player, PlayerActivity.CraftDaeyaltRune))
         }
     }
 

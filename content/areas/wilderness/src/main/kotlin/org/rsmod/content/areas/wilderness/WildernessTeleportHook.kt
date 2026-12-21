@@ -14,6 +14,10 @@ public class WildernessTeleportHook @Inject constructor() : PlayerTeleportValida
         type: TeleportType,
         areaChecker: AreaChecker,
     ): String? {
+        if (type == TeleportType.Shortcut) {
+            return null
+        }
+
         val level = player.coords.wildernessLevel(areaChecker)
         if (level < 0) {
             return null
@@ -42,6 +46,7 @@ public class WildernessTeleportHook @Inject constructor() : PlayerTeleportValida
                 TeleportType.AnyWildernessLevel,
                 TeleportType.Chronicle,
                 TeleportType.Minigame,
+                TeleportType.Shortcut,
                 TeleportType.Exempt,
                 -> return null
             }

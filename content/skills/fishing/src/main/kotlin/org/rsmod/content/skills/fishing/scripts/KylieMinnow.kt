@@ -1,6 +1,8 @@
 package org.rsmod.content.skills.fishing.scripts
 
 import org.rsmod.api.player.dialogue.Dialogue
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.script.onOpNpc1
 import org.rsmod.api.script.onOpNpc3
@@ -63,6 +65,7 @@ class KylieMinnow : PluginScript() {
         }
 
         if (given > 0) {
+            access.publish(PlayerActivityEvent(player, PlayerActivity.TradeMinnows, given * 40))
             chatNpc(happy, "There you go! Enjoy your shark${if (given == 1) "" else "s"}!")
         } else {
             chatNpc(neutral, "I can't trade you any sharks while you don't have any space for them!")

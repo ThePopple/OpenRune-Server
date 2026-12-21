@@ -169,3 +169,18 @@ value = 1
 trigger = "pick"
 obj = "obj.cabbage"
 area = "area.league_citharede_cabbage_patch"
+
+[[league_task_have_drew_create_500_buckets]]
+trigger = "activity"
+activity = "grind_sandstone"
+times = 500
+counter = "varbit.league_counter_grind_sandstone"
+
+[[league_task_create_the_colossal_rune_pouch]]
+trigger = "activity"
+activity = "create_colossal_pouch"
+
+[[league_task_take_a_carpet_ride_from_pollnivneach_to_sophanem]]
+trigger = "travel"
+origin = "dbrow.teleport_dest_carpet_pollnivneach_0"
+destination = "dbrow.teleport_dest_carpet_pollnivneach_2"

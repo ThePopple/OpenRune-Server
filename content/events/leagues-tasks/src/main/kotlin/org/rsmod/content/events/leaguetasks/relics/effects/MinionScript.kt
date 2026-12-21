@@ -193,8 +193,9 @@ constructor(
         const val TIMER = "timer.league_minion"
         const val MAX_OFFERINGS = LeagueMinion.MAX_OFFERINGS
 
-        const val SUBOP_AREA = 1
-        const val SUBOP_FOLLOW = 2
-        const val SUBOP_LOOTING = 3
+        // The client numbers subops from zero; the obj config lists them from one.
+        const val SUBOP_AREA = 0
+        const val SUBOP_FOLLOW = 1
+        const val SUBOP_LOOTING = 2
     }
 }

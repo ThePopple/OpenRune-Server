@@ -29,6 +29,8 @@ internal data class RequirementToml(
     val emote: String? = null,
     val slayerTask: Int? = null,
     val activity: String? = null,
+    val origin: List<String> = emptyList(),
+    val destination: List<String> = emptyList(),
 )
 
 internal class LeagueTaskSource(val path: String, val text: String)

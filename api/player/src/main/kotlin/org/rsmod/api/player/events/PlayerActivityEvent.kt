@@ -33,6 +33,22 @@ public enum class PlayerActivity {
     /** Amount: yards thrown. */
     ShotPut,
     GiveThurgoPie,
+
+    /** Amount: buckets of sand ground. */
+    GrindSandstone,
+
+    /** Amount: minnows given. */
+    TradeMinnows,
+
+    /** Obj: the first reward. */
+    OpenFrozenCache,
+
+    /** Amount: jugs blessed. */
+    BlessSunfireWine,
+    CraftDaeyaltRune,
+    CreateColossalPouch,
+    WitnessGemstoneCrabBurrow,
+    OpenMoonChest,
     FailPickpocket,
 }
 

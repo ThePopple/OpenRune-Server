@@ -5,6 +5,7 @@ import dev.openrune.definition.type.widget.IfEvent
 import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCMType
 import java.util.Locale
+import org.rsmod.api.player.events.PlayerTravelEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.script.onIfModalButton
 import org.rsmod.api.script.onOpNpc1
@@ -155,6 +156,7 @@ object CharterShips {
         minimapReset()
         fadeOverlay(0, 0, 0, 255, FADE_CYCLES)
         closeFadeOverlay(cycles = CLOSE_TICKS)
+        publish(PlayerTravelEvent(player, origin?.rowId, row.rowId))
     }
 
     /** Every npc type with an op matching [matches], paired with the op's slot (1-5). */

@@ -34,6 +34,8 @@ public class LeagueTaskRequirement(
     /** `dbtable.collection_log_categories` rows; empty means the whole log. */
     public val collections: List<Int> = emptyList(),
     public val activity: PlayerActivity? = null,
+    public val origins: List<Int> = emptyList(),
+    public val destinations: List<Int> = emptyList(),
 ) {
     public val baseVarp: Int?
         get() = varbit?.varp ?: varp?.id
