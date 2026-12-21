@@ -67,8 +67,12 @@ and the air, water and earth spell effects still need checking in a client.
 - Cellar stairs outside Falador, including the Deep Wilderness Dungeon, did nothing. The fix has
   not been checked in a client.
 - Stepping stones and pillars over water or gaps said "I can't reach that!". The Shilo Village
-  river, Chaos Temple and Revenant Caves ones now work. The Lava Maze and Lava Dragon Isle ones
-  have the same fix but have not been checked in a client.
+  river, Chaos Temple, Revenant Caves, Lava Maze and Lava Dragon Isle ones now work.
+- The Taverley Dungeon gate opened without a dusty key. Velrak now hands one out, and his cell door,
+  which did nothing before, opens with the jailer's key.
+- The Tai Bwo Wannai hardwood grove did not charge its 100 trading sticks.
+- The end pieces of the Isafdar tripwires did nothing when clicked.
+- Four `FletchingTransactionTest` tests failed because of mistakes in the tests.
 - The amulet of chemistry did not turn a 3-dose strength potion into a 4-dose one.
 
 ## Shared code changed
@@ -86,6 +90,4 @@ These run on every world type, so they matter most in review.
 
 ## Known problems
 
-- The Taverley Dungeon gate opens without a dusty key.
-- The Tai Bwo Wannai hardwood grove does not charge its 100 trading sticks.
-- `FletchingTransactionTest` has 4 failing tests, which also fail on `main`.
+- Other doors and shortcuts that need an item in the live game still open for free.

@@ -104,9 +104,21 @@ area = "area.southquidamortem"
 interface = "interface.bankmain"
 
 [[league_task_use_the_mine_cart_transportation_system]]
-trigger = "interact"
-loc = "loc.lovakengj_minecart"
-option = 1
+trigger = "travel"
+destination = [
+    "dbrow.teleport_dest_lovakengj_minecart_0",
+    "dbrow.teleport_dest_lovakengj_minecart_1",
+    "dbrow.teleport_dest_lovakengj_minecart_2",
+    "dbrow.teleport_dest_lovakengj_minecart_3",
+    "dbrow.teleport_dest_lovakengj_minecart_4",
+    "dbrow.teleport_dest_lovakengj_minecart_5",
+    "dbrow.teleport_dest_lovakengj_minecart_6",
+    "dbrow.teleport_dest_lovakengj_minecart_7",
+    "dbrow.teleport_dest_lovakengj_minecart_8",
+    "dbrow.teleport_dest_lovakengj_minecart_9",
+    "dbrow.teleport_dest_lovakengj_minecart_10",
+    "dbrow.teleport_dest_lovakengj_minecart_11",
+]
 
 [[league_task_kourend_and_kebos_easy_diary_tasks]]
 trigger = "var"

@@ -38,23 +38,20 @@ definition yet.
 - Craft 200/2,500 essence counts every input of a basic rune craft and leaves out combination runes.
 - The pickpocket a Citizen streak resets on a failed pickpocket of any target.
 - Restore 75 prayer points counts the altars in `PrayerAltarScript`, not the Ancient altar.
-- Hardwood Grove, Warriors' Guild dummy and mine cart tasks use `interact`, so leaving the grove, a
-  swing in the wrong style or a cancelled cart ride also counts.
+- The Warriors' Guild dummy task uses `interact`, so a swing in the wrong style also counts.
 - 100 mahogany planks in Prifddinas uses `obtain`, so planks bought or picked up there count too.
 - Burn some coloured logs works, but nothing makes the coloured logs yet.
 - Fortis Salute needs 20,000 Colosseum glory, which nothing awards yet.
 - Myths' Guild, Lunar Isle bank, Land's End bank, Citharede cabbage patch, Catherby wheat field and
   the Troll Stronghold and Weiss herb patches are small boxes in `league_regions.toml`.
 
-## Known bugs to fix
-
-- The Taverley Dungeon gate (`loc.deepdungeondoor`) opens without a dusty key.
-- The Tai Bwo Wannai hardwood grove does not charge its 100 trading sticks.
+- Of the Shortest Path item requirements, only the Taverley Dungeon dusty key and the hardwood
+  grove's 100 trading sticks are enforced (`MapTransportTable`). Other doors that need an item in
+  the live game still open for free.
 - The `travel` trigger covers arriving through a shortcut, vehicle or teleport item. Content publishes
   a `PlayerTravelEvent`; so far that is every map transport row, charter ships, carpets, minecarts,
   `teleport_route` boats and Xeric's talisman.
 - Have Drew create 500 buckets counts sandstone as it is ground, in buckets, not buckets collected.
-- The outer pieces of the Isafdar tripwires do nothing when clicked; only the middle piece works.
 - The charter ship tasks, the Colossal pouch, the Moon chest, the frozen cache from a cache and the
   Isafdar traps have not been checked in game.
 

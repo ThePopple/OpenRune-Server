@@ -9,13 +9,14 @@ data class MapTransport(
     val loc: String,
     val skills: List<Pair<String, Int>>,
     val duration: Int,
+    val item: Pair<String, Int>? = null,
 )
 
 /**
  * Reads the Shortest Path plugin's transport tables: tab-separated rows whose columns are named
  * by the `# Origin Destination ...` header, which each file orders differently. Only the
  * columns a click needs are read. The cache importer replaces loc IDs and skill names with
- * gamevals. Item, quest and var conditions remain metadata for the transport fallback.
+ * gamevals. Quest, var and combined item conditions remain metadata for the transport fallback.
  */
 object MapTransports {
     fun parse(text: String): List<MapTransport> {
@@ -26,6 +27,7 @@ object MapTransports {
         val destination = columns.indexOf("destination")
         val menu = columns.indexOfFirst { it.startsWith("menuoption") }
         val skills = columns.indexOf("skills")
+        val items = columns.indexOf("items")
         val duration = columns.indexOf("duration")
         return lines.mapNotNull { line ->
             if (line.isBlank() || line.startsWith("#")) return@mapNotNull null
@@ -43,6 +45,7 @@ object MapTransports {
                 loc = loc,
                 skills = skillsOf(cells.getOrNull(skills)),
                 duration = cells.getOrNull(duration)?.trim()?.toIntOrNull() ?: 1,
+                item = itemOf(cells.getOrNull(items)),
             )
         }
     }
@@ -66,6 +69,14 @@ object MapTransports {
             val skill = parts.getOrNull(1) ?: return@mapNotNull null
             if (skill.startsWith("stat.")) skill to level else null
         }
+
+    /** A lone `obj.x=n`, after any `UNLOCK_X=1||` that would waive it. */
+    private fun itemOf(cell: String?): Pair<String, Int>? {
+        val (item, count) = cell.orEmpty().trim().substringAfterLast("||").split('=')
+            .takeIf { it.size == 2 } ?: return null
+        val amount = count.toIntOrNull() ?: return null
+        return if (item.startsWith("obj.")) item to amount else null
+    }
 
     private fun distance(a: CoordGrid, b: CoordGrid): Int =
         (a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z) + if (a.level == b.level) 0 else 1_000_000

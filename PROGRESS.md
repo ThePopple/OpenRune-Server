@@ -264,7 +264,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/city/rellekka/pack` | 1 | 6 | 0 | 0 | 2026-10-22 |
 | `areas/city/rimmington` | 6 | 781 | 1 | 0 | 2026-12-18 |
 | `areas/city/rimmington/pack` | 1 | 6 | 0 | 0 | 2026-09-22 |
-| `areas/city/taverley` | 2 | 101 | 0 | 0 | 2026-12-18 |
+| `areas/city/taverley` | 4 | 209 | 0 | 0 | 2026-12-18 |
 | `areas/city/varrock` | 18 | 1,733 | 2 | 4 | 2026-12-18 |
 | `areas/city/varrock/pack` | 2 | 929 | 0 | 0 | 2026-12-01 |
 | `areas/godwars` | 2 | 154 | 0 | 0 | 2026-12-18 |
@@ -436,7 +436,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `travel/canoe` | 6 | 1,122 | 1 | 2 | 2026-12-18 |
 | `travel/fairy-rings` | 1 | 326 | 0 | 0 | 2026-12-18 |
 | `travel/fairy-rings/pack` | 2 | 128 | 0 | 0 | 2026-11-11 |
-| `travel/map-transports` | 3 | 215 | 1 | 0 | 2026-12-21 |
+| `travel/map-transports` | 3 | 256 | 2 | 0 | 2026-12-21 |
 | `travel/skillcape-teleports` | 1 | 116 | 0 | 0 | 2026-12-18 |
 | `travel/skillcape-teleports/pack` | 2 | 357 | 0 | 0 | 2026-12-07 |
 | `travel/spirit-trees` | 1 | 190 | 0 | 0 | 2026-12-18 |

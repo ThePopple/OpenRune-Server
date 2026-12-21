@@ -1,3 +1,9 @@
+[[npc]]
+id = "npc.league_6_tutor"
+inherit = "npc.league_6_tutor"
+moveRestrict = "NoMove"
+wanderRange = 0
+
 # What the Leagues Tutor hands back, by the relic that grants it.
 [[enum]]
 isServerOnly = true

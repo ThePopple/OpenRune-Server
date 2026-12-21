@@ -1,10 +1,12 @@
 package org.rsmod.content.travel.maptransports
 
 import com.github.michaelbull.logging.InlineLogger
+import dev.openrune.ServerCacheManager
 import jakarta.inject.Inject
 import org.rsmod.api.player.events.interact.LocUnimplementedEvents
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.script.onApLoc1
+import org.rsmod.api.script.onOpLoc1
 import org.rsmod.api.script.onProtectedEvent
 import org.rsmod.game.loc.BoundLocInfo
 import org.rsmod.plugin.scripts.PluginScript
@@ -40,6 +42,10 @@ class MapTransportScript @Inject constructor(private val table: MapTransportTabl
                 }
             }
         }
+        val tripwires = table.rows.filter { it.loc == TRIPWIRE }
+        onOpLoc1(checkNotNull(ServerCacheManager.getObject(TRIPWIRE_SIDE))) {
+            use(tripwires.filter { wire -> isNear(wire, it.loc) })
+        }
         logger.debug {
             "Map transports: ${table.rows.size} rows, ${table.byLocAndOp.size} loc ops served."
         }
@@ -53,6 +59,10 @@ class MapTransportScript @Inject constructor(private val table: MapTransportTabl
             gap.origin.chebyshevDistance(loc.coords) <= GAP_WIDTH
 
     private companion object {
+        const val TRIPWIRE = "loc.regicide_trap_tripwire"
+
+        // The wire's two end pieces have no gameval name.
+        const val TRIPWIRE_SIDE = 3920
         const val GAP_RANGE = 3
         const val GAP_WIDTH = 5
 

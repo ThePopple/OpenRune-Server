@@ -22,6 +22,7 @@ import org.rsmod.api.player.dialogue.align.TextAlignment
 import org.rsmod.api.player.events.PlayerQueueEvents
 import org.rsmod.api.player.events.interact.HeldUEvents
 import org.rsmod.api.player.input.ResumePauseButtonInput
+import org.rsmod.api.player.interact.HeldUInteractions
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.protect.ProtectedAccessContextFactory
 import org.rsmod.api.stats.xpmod.XpModifiers
@@ -58,9 +59,9 @@ class FletchingTransactionTest {
     @Test
     fun `a short stack of shafts makes a partial arrow set and pays xp pro rata`() {
         val f = Fixture()
-        f.give(0, HEADLESS, 7)
-        f.give(7, BRONZE_HEADS, 7)
-        f.use(0, 7)
+        f.giveStack(0, HEADLESS, 7)
+        f.giveStack(1, BRONZE_HEADS, 7)
+        f.use(0, 1)
         f.drain()
 
         assertEquals(7, f.count(BRONZE_ARROW))
@@ -73,8 +74,8 @@ class FletchingTransactionTest {
     @Test
     fun `a full inventory with no room for the output leaves every item untouched`() {
         val f = Fixture()
-        f.give(0, KNIFE)
-        f.give(1, LOGS)
+        f.giveStack(0, HEADLESS, 20)
+        f.giveStack(1, BRONZE_HEADS, 20)
         f.fillRemaining(SPADE)
         val before = f.snapshot()
 
@@ -82,20 +83,19 @@ class FletchingTransactionTest {
         f.drain()
 
         assertEquals(before, f.snapshot())
-        assertEquals(1, f.count(LOGS))
-        assertEquals(0, f.count(SHAFT))
+        assertEquals(0, f.count(BRONZE_ARROW))
         assertEquals(0, f.fineXp(FLETCHING))
     }
 
     @Test
     fun `an output stack at the maximum rolls the whole craft back`() {
         val f = Fixture()
-        f.give(0, HEADLESS, 15)
-        f.give(15, BRONZE_HEADS, 15)
-        f.giveStack(20, BRONZE_ARROW, Int.MAX_VALUE)
+        f.giveStack(0, HEADLESS, 15)
+        f.giveStack(1, BRONZE_HEADS, 15)
+        f.giveStack(2, BRONZE_ARROW, Int.MAX_VALUE)
         val before = f.snapshot()
 
-        f.use(0, 15)
+        f.use(0, 1)
         f.drain()
 
         assertEquals(before, f.snapshot())
@@ -109,7 +109,7 @@ class FletchingTransactionTest {
         f.give(0, KNIFE)
         f.give(1, LOGS)
 
-        f.use(0, 1, slotOfB = 5)
+        f.interact(0, 1, targetSlot = 5)
         f.drain()
 
         assertEquals(1, f.count(LOGS))
@@ -301,14 +301,22 @@ class FletchingTransactionTest {
             return buildList { while (iterator.hasNext()) add(iterator.next()) }
         }
 
-        fun use(a: Int, b: Int, slotOfA: Int = a, slotOfB: Int = b) {
+        fun interact(a: Int, b: Int, targetSlot: Int) {
+            val used = checkNotNull(ServerCacheManager.getItem(checkNotNull(player.inv[a]).id))
+            val target = checkNotNull(ServerCacheManager.getItem(checkNotNull(player.inv[b]).id))
+            start {
+                HeldUInteractions(events).interact(this, inv, used, a, target, targetSlot)
+            }
+        }
+
+        fun use(a: Int, b: Int) {
             val first = checkNotNull(player.inv[a]).id
             val second = checkNotNull(player.inv[b]).id
             val key = EventBus.composeLongKey(first, second)
             val forward = events.contains(HeldUEvents.Type::class.java, key)
             val (x, xSlot, y, ySlot) =
-                if (forward) listOf(first, slotOfA, second, slotOfB)
-                else listOf(second, slotOfB, first, slotOfA)
+                if (forward) listOf(first, a, second, b)
+                else listOf(second, b, first, a)
             val xType = checkNotNull(ServerCacheManager.getItem(x))
             val yType = checkNotNull(ServerCacheManager.getItem(y))
             start { events.publish(this, HeldUEvents.Type(xType, xSlot, yType, ySlot)) }

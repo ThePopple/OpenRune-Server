@@ -44,10 +44,20 @@ class MapTransportTable @Inject constructor() {
                 return
             }
         }
+        val item = transport.item?.first
+        val count = transport.item?.second ?: 0
+        val refusal = REFUSALS[item]
+        if (item != null && refusal != null && invTotal(inv, item) < count) {
+            mes(refusal)
+            return
+        }
         arriveDelay()
         telejump(transport.destination, TeleportType.Shortcut)
         if (coords != transport.destination) {
             return
+        }
+        if (item == TRADING_STICKS) {
+            invDel(inv, item, count)
         }
         publish(PlayerTravelEvent(player, loc = transport.loc.asRSCM(RSCMType.LOC)))
     }
@@ -59,6 +69,16 @@ class MapTransportTable @Inject constructor() {
             .orEmpty()
 
     private companion object {
+        const val TRADING_STICKS = "obj.village_trade_sticks"
+
+        /** The item requirements that are enforced; the rest of the column is not. */
+        // UNVERIFIED: wording.
+        val REFUSALS =
+            mapOf(
+                "obj.dusty_key" to "The gate is locked.",
+                TRADING_STICKS to "You need to pay 100 trading sticks to enter the grove.",
+            )
+
         val FILES =
             listOf(
                 "transports.tsv",
