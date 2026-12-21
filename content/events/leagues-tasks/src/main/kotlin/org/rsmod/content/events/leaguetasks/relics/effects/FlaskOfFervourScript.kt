@@ -3,18 +3,12 @@ package org.rsmod.content.events.leaguetasks.relics.effects
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
-import org.rsmod.api.area.checker.AreaChecker
 import org.rsmod.api.config.constants
-import org.rsmod.api.death.NpcAttackValidateHook
-import org.rsmod.api.death.NpcAttackValidateResult
 import org.rsmod.api.mechanics.toxins.impl.PlayerBleed
 import org.rsmod.api.mechanics.toxins.impl.PlayerPoison
 import org.rsmod.api.mechanics.toxins.impl.PlayerVenom
 import org.rsmod.api.npc.hit.modifier.NpcHitModifier
 import org.rsmod.api.npc.hit.queueHit
-import org.rsmod.api.npc.isValidTarget
-import org.rsmod.api.npc.vars.intVarn
-import org.rsmod.api.npc.vars.typePlayerUidVarn
 import org.rsmod.api.player.events.PlayerHitEvents
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.baseHitpointsLvl
@@ -23,7 +17,6 @@ import org.rsmod.api.player.stat.hitpoints
 import org.rsmod.api.player.stat.prayerLvl
 import org.rsmod.api.player.stat.statHeal
 import org.rsmod.api.player.vars.intVarp
-import org.rsmod.api.repo.npc.NpcRepository
 import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onOpHeld1
 import org.rsmod.api.script.onOpHeld3
@@ -31,14 +24,12 @@ import org.rsmod.api.script.onOpHeld5
 import org.rsmod.api.script.onPlayerAttackImpact
 import org.rsmod.api.script.onPlayerLogin
 import org.rsmod.api.specials.energy.SpecialAttackEnergy
+import org.rsmod.content.events.leaguetasks.LeagueNearbyTargets
 import org.rsmod.content.events.leaguetasks.relics.LeagueRelicUnlockedEvent
-import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
 import org.rsmod.game.hit.HitType
-import org.rsmod.game.interact.InteractionOp
 import org.rsmod.game.queue.WorldQueueList
 import org.rsmod.game.world.WorldType
-import org.rsmod.map.zone.ZoneKey
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
@@ -48,20 +39,15 @@ class FlaskOfFervourScript
 @Inject
 constructor(
     private val energy: SpecialAttackEnergy,
-    private val npcs: NpcRepository,
-    private val areas: AreaChecker,
+    private val nearby: LeagueNearbyTargets,
     private val worldQueues: WorldQueueList,
     private val npcHitModifier: NpcHitModifier,
-    private val attackHooks: Set<NpcAttackValidateHook>,
 ) : PluginScript() {
     override val worldTypes = WorldType.entries.filter { it.isLeague }
 
     private val Player.clock by intVarp("varp.map_clock")
     private var Player.readyAt by intVarp(COOLDOWN_VARP)
     private var Player.activeUntil by intVarp("varp.league_flask_active_until")
-
-    private val Npc.lastCombat by intVarn("varn.lastcombat")
-    private val Npc.aggressivePlayer by typePlayerUidVarn("varn.aggressive_player")
 
     private val unaffected by lazy {
         UNAFFECTED.mapTo(mutableSetOf()) { it.asRSCM(RSCMType.NPC) }
@@ -147,28 +133,11 @@ constructor(
         }
         spotanim("spotanim.trailblazer_undying_retribution_spotanim_01")
         val damage = basePrayerLvl * PRAYER_PERCENT / 100
-        val targets =
-            npcs
-                .findAll(ZoneKey.from(coords), zoneRadius = 1)
-                .filter { it.level == level && isWithinDistance(it, RADIUS) && canHit(it) }
-                .toList()
+        val targets = nearby.find(this, this, RADIUS).filter { it.visType.id !in unaffected }
         for (npc in targets) {
             npc.queueHit(this, 1, HitType.Typeless, damage, npcHitModifier)
         }
     }
-
-    private fun Player.canHit(npc: Npc): Boolean =
-        npc.isValidTarget() &&
-            npc.visType.hasOp(InteractionOp.Op2.slot) &&
-            npc.visType.id !in unaffected &&
-            isFreeToFight(npc) &&
-            attackHooks.none { it.validate(this, npc) is NpcAttackValidateResult.Deny }
-
-    private fun Player.isFreeToFight(npc: Npc): Boolean =
-        areas.inArea("area.multiway", npc.coords) ||
-            npc.lastCombat + constants.combat_activecombat_delay <= currentMapClock ||
-            npc.aggressivePlayer == null ||
-            npc.aggressivePlayer == uid
 
     private fun formatCycles(cycles: Int): String {
         val seconds = (cycles * 3 + 4) / 5

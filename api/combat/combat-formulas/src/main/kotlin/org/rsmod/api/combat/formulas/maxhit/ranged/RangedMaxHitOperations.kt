@@ -9,6 +9,7 @@ import org.rsmod.api.combat.formulas.attributes.CombatNpcAttributes
 import org.rsmod.api.combat.formulas.attributes.CombatRangedAttributes
 import org.rsmod.api.combat.formulas.scale
 import org.rsmod.api.combat.maxhit.player.PlayerRangedMaxHit
+import org.rsmod.api.player.bonus.CombatPacts
 import org.rsmod.api.player.stat.stat
 import org.rsmod.api.player.worn.EquipmentChecks
 import org.rsmod.game.entity.Player
@@ -192,7 +193,11 @@ public object RangedMaxHitOperations {
         attackStyle: RangedAttackStyle?,
     ): Int {
         val styleBonus = attackStyle.styleBonus()
-        val prayerBonus = vars.prayerBonus()
+        val prayerBonus =
+            CombatPacts.modifyRangedPrayer(
+                buffed = vars["varbit.talent_buffed_ranged_prayers"] > 0,
+                multiplier = vars.prayerBonus(),
+            )
         val voidBonus = worn.voidBonus()
         return PlayerRangedMaxHit.calculateEffectiveRanged(
             visibleRangedLvl = visLevel,

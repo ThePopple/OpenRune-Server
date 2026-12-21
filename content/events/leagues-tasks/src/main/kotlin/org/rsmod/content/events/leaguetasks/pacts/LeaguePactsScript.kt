@@ -2,6 +2,7 @@ package org.rsmod.content.events.leaguetasks.pacts
 
 import jakarta.inject.Inject
 import org.rsmod.api.config.constants
+import org.rsmod.api.player.events.PlayerLevelEvents
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.ui.IfScriptArgs
@@ -9,6 +10,7 @@ import org.rsmod.api.player.ui.ifCloseOverlay
 import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onIfOverlayButton
 import org.rsmod.api.script.onIfScriptTrigger
+import org.rsmod.api.script.onPlayerLogin
 import org.rsmod.content.events.leaguetasks.LeagueTaskCompletedEvent
 import org.rsmod.content.events.leaguetasks.tutorial.LeagueMenu
 import org.rsmod.content.events.leaguetasks.tutorial.LeagueTutorial
@@ -24,6 +26,7 @@ constructor(
     private val pacts: LeaguePacts,
     private val tutorial: LeagueTutorial,
     private val eventBus: EventBus,
+    private val defence: PactDefenceBoost,
 ) : PluginScript() {
     override val worldTypes = WorldType.entries.filter { it.isLeague }
 
@@ -33,6 +36,10 @@ constructor(
                 player.awardPact()
             }
         }
+
+        onPlayerLogin { defence.topUp(player) }
+        onEvent<LeaguePactsSpentEvent> { defence.topUp(player) }
+        onEvent<PlayerLevelEvents.Advanced> { defence.topUp(player) }
 
         onIfOverlayButton("component.league_side_panel:mastery_button") {
             if (!tutorial.takesMenuButton(player, LeagueMenu.Pacts)) {

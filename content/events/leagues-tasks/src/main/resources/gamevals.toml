@@ -38,6 +38,9 @@ league_penguin_window = 63443
 league_area_notification = 63444
 league_tutorial_resume = 63445
 league_infinite_run = 63446
+league_pact_magic_boost = 63447
+league_pact_defence_boost = 63448
+league_pact_prayer_restore = 63449
 
 [gamevals.queue]
 league_home_teleport = 64480
@@ -54,6 +57,8 @@ script9431 = 9431
 
 [gamevals.category]
 bones = 6
+shield = 18
+crystal_shield = 107
 
 [gamevals.area]
 league_region_asgarnia = 32640
@@ -122,6 +127,7 @@ league_counters_16 = 62025
 league_counters_17 = 62026
 league_counters_18 = 62027
 league_counters_19 = 62028
+league_pact_state = 62029
 league_task_windows = 62015
 league_worn_collections = 62016
 league_knapsack_1 = 62017
@@ -229,6 +235,10 @@ league_counter_craft_essence = 62119
 league_counter_silver_items = 62120
 league_counter_cook_pies = 62121
 league_counter_ferment_wine = 62122
+league_pact_magic_levels = 62123
+league_pact_defence_levels = 62124
+league_pact_next_spell_damage = 62125
+league_pact_burned_health_damage = 62126
 league_knapsack_obj_1 = 62077
 league_knapsack_count_1 = 62078
 league_knapsack_obj_2 = 62079

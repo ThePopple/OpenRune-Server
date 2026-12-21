@@ -4,9 +4,9 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.api.pluginCommons)
     implementation(projects.content.events.leaguesTasks.leaguesTasksPack)
     implementation(projects.api.spellsAutocast)
+    implementation(projects.api.mechanics.burn)
     implementation(projects.api.dropTablePlugin)
     implementation(projects.api.specials)
     implementation(projects.api.weapons)
@@ -22,6 +22,7 @@ dependencies {
     implementation(libs.jackson.databind)
     implementation(libs.jackson.dataformat.toml)
     implementation(libs.jackson.module.kotlin)
+    integrationImplementation(projects.api.combat.combatWeapon)
     integrationImplementation(projects.api.death)
     integrationImplementation(projects.api.generated)
     integrationImplementation(projects.api.hitPlugin)
