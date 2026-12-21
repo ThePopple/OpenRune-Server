@@ -143,7 +143,7 @@ Demonic Pacts relics, from [docs/league-relics.md](docs/league-relics.md).
 | 4 | Conniving Clues | 🟡 partial | Impling jars do not roll clues at 1/15 (no impling jars exist). A contract goes to the first held clue when several tiers are held, lands within two tiles of the step, and cannot help with steps that have no fixed location. Contracts obey area unlocks and teleport restrictions. Emote outfits and Falo's items are waived, but items for other step types are still needed. |
 | 4 | Butler's Bell | 🟡 partial | Ring summons him for a minute; he works by the real-time clock, so logging out or a restart does not stop him. Rates come from `dbtable.butlers_bell_actions`, drop weights from `dbtable.league_butler_resource` (wiki). His bell dialogue is ours, as no transcript of it exists. Collect sends everything to the bank, and changing his duties banks what he has first; where the live game puts it is unknown. XP from offline work is given on login. The butlers that wander Yama's Lair are not placed. |
 | 5 | Nature's Accord | 🟡 partial | The fairy mushroom teleports to any fairy ring, spirit tree (planted ones included, house excluded; these obey the Wilderness level 20 limit) or tool leprechaun. Fairy ring quest requirements are not checked. Leprechauns at Champions' Guild, Draynor Manor, Fossil Island, Lumbridge, north of Seth Groats' farm, Varrock and underwater have no coordinates and are not listed. Tree Gnome Village is not auto-completed on pick. The ×10 noted yield covers patch harvests only: roots, coppiced trees, Tithe Farm and other farming minigames are unchanged. Level requirements are waived for planting and potting saplings. |
-| 5 | Larcenist | 🟡 partial | Covers pickpocketing and stalls. Clue boxes from thieving are multiplied (not seen in a client). House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
+| 5 | Larcenist | 🟡 partial | Covers pickpocketing and stalls. Clue boxes from thieving are multiplied. House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
 | 5 | Soul Harvest | 🟡 partial | Shards come from patch harvests and health checks, not from other harvesting (Tithe Farm, hespori-style bosses, Hunter). Shards cannot be split across a craft: up to 100 are added to whatever essence is held. Offering at the libation bowl needs 30 Prayer, like blessed bone shards. |
 | 6 | Grimoire | 🟡 partial | The grimoire does not act as a Book of the Dead (no Kourend teleports from it, and thralls are not implemented). Locked prayers are unlocked on pick by setting the varbit each one reads, including the quest varbits behind Chivalry and Piety, and stay unlocked if the relic is later changed. Only teleport spells check for quests here, so those are the only spells it waives. |
 | 6 | Eternal Sustenance | 🟢 done | Food is never used up. Potions are. |
@@ -370,7 +370,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/bots` | 9 | 1,236 | 1 | 0 | 2026-12-18 |
 | `other/bots/pack` | 3 | 686 | 0 | 0 | 2026-11-10 |
 | `other/commands` | 5 | 1,578 | 0 | 0 | 2026-12-18 |
-| `other/consumables` | 42 | 8,846 | 6 | 0 | 2026-12-18 |
+| `other/consumables` | 42 | 8,846 | 6 | 0 | 2026-12-21 |
 | `other/dave/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
 | `other/discord` | 2 | 80 | 0 | 0 | 2026-12-18 |
 | `other/dwarf-multicannon` | 1 | 923 | 0 | 0 | 2026-12-18 |
@@ -426,8 +426,8 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/prayer` | 29 | 2,632 | 3 | 1 | 2026-12-21 |
 | `skills/runecrafting` | 25 | 2,805 | 1 | 0 | 2026-12-21 |
 | `skills/runecrafting/pack` | 1 | 6 | 0 | 0 | 2026-10-25 |
-| `skills/slayer` | 56 | 6,422 | 14 | 1 | 2026-12-20 |
-| `skills/slayer/pack` | 1 | 6 | 0 | 0 | 2026-12-20 |
+| `skills/slayer` | 56 | 6,422 | 14 | 1 | 2026-12-21 |
+| `skills/slayer/pack` | 1 | 6 | 0 | 0 | 2026-12-21 |
 | `skills/smithing` | 14 | 2,157 | 3 | 1 | 2026-12-18 |
 | `skills/thieving` | 9 | 1,309 | 5 | 0 | 2026-12-21 |
 | `skills/thieving/pack` | 3 | 1,503 | 0 | 0 | 2026-12-19 |
@@ -443,7 +443,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `travel/spirit-trees/pack` | 2 | 105 | 0 | 0 | 2026-11-11 |
 | `travel/teleport-jewellery` | 4 | 601 | 3 | 0 | 2026-12-21 |
 | `travel/teleport-jewellery/pack` | 2 | 752 | 0 | 0 | 2026-12-09 |
-| `travel/teleports` | 15 | 2,134 | 3 | 0 | 2026-12-21 |
+| `travel/teleports` | 15 | 2,185 | 3 | 0 | 2026-12-21 |
 | `travel/teleports/pack` | 4 | 1,448 | 0 | 0 | 2026-12-14 |
 
 ---

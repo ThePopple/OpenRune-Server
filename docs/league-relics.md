@@ -56,7 +56,7 @@ Status: **done** = every effect the repo can support, **partial** = some effects
 | Relic | Status | Not implemented / differs |
 |---|---|---|
 | Nature's Accord | partial | The fairy mushroom teleports to any fairy ring, spirit tree (planted ones included, house excluded; these obey the Wilderness level 20 limit) or tool leprechaun. Fairy ring quest requirements are not checked. Leprechauns at Champions' Guild, Draynor Manor, Fossil Island, Lumbridge, north of Seth Groats' farm, Varrock and underwater have no coordinates and are not listed. Tree Gnome Village is not auto-completed on pick. The ×10 noted yield covers patch harvests only: roots, coppiced trees, Tithe Farm and other farming minigames are unchanged. Level requirements are waived for planting and potting saplings. |
-| Larcenist | partial | Covers pickpocketing and stalls. Clue boxes from thieving are multiplied (not seen in a client). House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
+| Larcenist | partial | Covers pickpocketing and stalls. Clue boxes from thieving are multiplied. House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
 | Soul Harvest | partial | Shards come from patch harvests and health checks, not from other harvesting (Tithe Farm, hespori-style bosses, Hunter). Shards cannot be split across a craft: up to 100 are added to whatever essence is held. Offering at the libation bowl needs 30 Prayer, like blessed bone shards. |
 
 Shared: theft repeats (`REPEAT_CYCLES` in `ThievingScript`) also apply to the `auto-pickpocket` and
@@ -109,6 +109,6 @@ Every relic is built; what is left is small.
   - The Leagues Tutor's rewards can be browsed but not bought, as on a live Leagues world. His
     combat achievement rewards, megarare voucher and max cape options are missing.
   - Grimoire's Book of the Dead side needs thralls, which are not implemented.
-- The teleport items only ever had a short in-game pass: every region list, a few hand-placed
-  landings and the worn mushroom ops. The remaining hand-placed coordinates in
+- The teleport items only ever had a short in-game pass: every region list, the right-click region
+  menus, a few hand-placed landings and the worn mushroom ops. The remaining hand-placed coordinates in
   `league_relic_teleports.toml` are worth visiting.

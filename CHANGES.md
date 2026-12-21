@@ -59,15 +59,11 @@ Unlocking a pact now changes combat:
 
 The tree can be reset, with two free resets per player.
 
-Reflect, two-handed echoes, bow stacks, prayer penetration, overheal spending, powered staff pacts
-and the air, water and earth spell effects still need checking in a client.
-
 ## Fixes outside leagues
 
 - An npc finished off by burn damage raised an error and never published its kill event.
 - Corporeal Beast kills were not counted.
-- Cellar stairs outside Falador, including the Deep Wilderness Dungeon, did nothing. The fix has
-  not been checked in a client.
+- Cellar stairs outside Falador, including the Deep Wilderness Dungeon, did nothing.
 - Stepping stones and pillars over water or gaps said "I can't reach that!". The Shilo Village
   river, Chaos Temple, Revenant Caves, Lava Maze and Lava Dragon Isle ones now work.
 - The Taverley Dungeon gate opened without a dusty key. Velrak now hands one out, and his cell door,
@@ -77,6 +73,8 @@ and the air, water and earth spell effects still need checking in a client.
 - Closing the charter ship map stopped the chat box taking typed text until relogging.
 - Port Piscarilius, Land's End, Civitas illa Fortis, Aldarin and Sunset Coast had no charter crew,
   so nobody could sail from them.
+- With quests assumed done, the charter map still hid Port Tyras, Prifddinas, Port Phasmatys, Mos
+  Le'Harmless and the Ship Yard, because the client checks quest progress itself.
 - The herb sack did nothing. It now fills, checks, empties, collects herbs while open and takes the
   silk upgrade.
 - Empty vials are smashed when that setting is on.

@@ -3,11 +3,17 @@ package org.rsmod.content.travel.teleports
 import dev.openrune.ServerCacheManager
 import dev.openrune.definition.type.widget.IfEvent
 import dev.openrune.rscm.RSCM
+import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
+import dev.openrune.types.varp.baseVar
+import dev.openrune.types.varp.bits
 import java.util.Locale
+import kotlin.math.max
 import org.rsmod.api.player.events.PlayerTravelEvent
 import org.rsmod.api.player.output.ClientScripts
+import org.rsmod.api.player.output.VarpSync
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.player.vars.resyncVar
 import org.rsmod.api.script.onIfClose
 import org.rsmod.api.script.onIfModalButton
 import org.rsmod.api.script.onOpNpc1
@@ -19,9 +25,11 @@ import org.rsmod.api.table.CharterFaresRow
 import org.rsmod.api.table.CharteringDestinationsRow
 import org.rsmod.content.quest.manager.QuestRequirements
 import org.rsmod.content.travel.teleports.TravelRequirements.checkReach
+import org.rsmod.game.entity.Player
 import org.rsmod.map.CoordGrid
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
+import org.rsmod.utils.bits.withBits
 
 /**
  * Charter ships, on the live interfaces: `Charter` opens the sea map (`sailing_menu`) with its
@@ -53,6 +61,19 @@ object CharterShips {
     private const val AGAIN = 2
     private const val CANCEL = 3
 
+    private class ClientGate(val progress: String, val stage: Int, val quest: String)
+
+    /** The progress `chartering_allow_travel` (script 9104) asks for before it shows a port. */
+    private val CLIENT_GATES =
+        listOf(
+            ClientGate("varp.fever_quest", 140, "quest_cabinfever"),
+            ClientGate("varp.priestperil", 61, "quest_priestinperil"),
+            ClientGate("varp.mm_main", 2, "quest_monkeymadness1"),
+            ClientGate("varp.grandtree", 160, "quest_grandtree"),
+            ClientGate("varp.regicide_quest", 15, "quest_regicide"),
+            ClientGate("varbit.sote", 200, "quest_songoftheelves"),
+        )
+
     private val rows: List<CharteringDestinationsRow> by lazy { CharteringDestinationsRow.all() }
     private val ports: Map<String, TeleportDestination> by lazy {
         TeleportNetworks.of(NETWORK).associateBy { it.name }
@@ -71,10 +92,37 @@ object CharterShips {
 
     fun ProtectedAccess.chooseCharter() {
         vars[SAILING_CONTENT] = 1
+        showAssumedQuests(player)
         ifOpenMainSidePair(MAP, SIDE)
         val slots = 0 until rows.size * 2
         ifSetEvents(MAP_MARKERS, slots, IfEvent.Op1)
         ifSetEvents(SIDE_LIST, slots, IfEvent.Op1)
+    }
+
+    /**
+     * The map's client script hides ports by reading quest progress itself, so a quest the server
+     * only treats as done would hide its port. This shows the client that progress while the map is
+     * open. The player's saved progress is not touched, and [hideAssumedQuests] puts it back.
+     */
+    private fun showAssumedQuests(player: Player) {
+        for (gate in CLIENT_GATES) {
+            if (!QuestRequirements.hasCompleted(player, gate.quest)) {
+                continue
+            }
+            val stage = max(player.vars[gate.progress], gate.stage)
+            if (gate.progress.startsWith("varbit.")) {
+                val varbit = ServerCacheManager.getVarbit(gate.progress.asRSCM()) ?: continue
+                val packed = player.vars[varbit.baseVar].withBits(varbit.bits, stage)
+                VarpSync.writeVarp(player, varbit.baseVar, packed)
+            } else {
+                val varp = ServerCacheManager.getVarp(gate.progress) ?: continue
+                VarpSync.writeVarp(player, varp, stage)
+            }
+        }
+    }
+
+    fun hideAssumedQuests(player: Player) {
+        CLIENT_GATES.forEach { player.resyncVar(it.progress) }
     }
 
     /** Map markers are sub 2k+1 and list rows sub 2k for row k, so both halve to the row. */
@@ -178,7 +226,10 @@ class CharterShipScript : PluginScript() {
         for ((crew, slot) in CharterShips.crewsWithOp { it.startsWith("Charter-to") }) {
             onNpcOp(crew, slot) { with(CharterShips) { charterToPrevious() } }
         }
-        onIfClose(CharterShips.MAP) { ClientScripts.chatDefaultRestoreInput(player) }
+        onIfClose(CharterShips.MAP) {
+            CharterShips.hideAssumedQuests(player)
+            ClientScripts.chatDefaultRestoreInput(player)
+        }
         onIfModalButton(CharterShips.MAP_MARKERS) { with(CharterShips) { pickSlot(it.comsub) } }
         onIfModalButton(CharterShips.SIDE_LIST) { with(CharterShips) { pickSlot(it.comsub) } }
     }

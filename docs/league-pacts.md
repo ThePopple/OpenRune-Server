@@ -19,7 +19,7 @@ until a node for it is unlocked.
 The first six only run on league worlds. The formulas call `CombatPacts` everywhere, but it is
 inert at 0.
 
-## Differs or not verified
+## Differs
 
 - "Max accuracy" (5% per attack plus 5% per tile) is treated as a guaranteed hit.
 - A Regenerated rune is a rune that was not spent. Staff pacts that "also Regenerate" a rune give
@@ -37,6 +37,7 @@ inert at 0.
 - Extra attacks do not work against players. Accuracy, damage and speed do.
 - Burn ticks have no recorded attacker, so burn damage does not count towards who gets the drop.
 
+- Not checked in game: earth spells lowering the target's Defence, which nothing on screen shows.
 - Resetting asks for confirmation once. The live wording is not recorded.
 
 ## Not implemented

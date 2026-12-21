@@ -6,6 +6,7 @@ plugins {
 
 dependencies {
     implementation(projects.content.quest)
+    implementation(projects.engine.utilsBits)
 
     testImplementation(projects.api.invPlugin)
     testImplementation(projects.api.invStorage)
