@@ -52,3 +52,8 @@ value = 1
 trigger = "var"
 varbit = "varbit.wilderness_diary_hard_complete"
 value = 1
+
+[[action_defeat_the_corporeal_beast_50_times]]
+trigger = "var"
+varp = "varp.total_corp_kills"
+value = 50

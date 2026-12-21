@@ -6501,6 +6501,7 @@ inherit = "npc.steel_dragon_strongholdcave"
 id = "npc.corp_beast"
 inherit = "npc.corp_beast"
 [npc.params]
+"param.killcount_varp"="varp.total_corp_kills"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=10
 

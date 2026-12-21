@@ -661,6 +661,7 @@ option = 1
 trigger = "product"
 stat = "stat.herblore"
 obj = [
+    "obj.strength4",
     "obj.4dose1attack",
     "obj.4doseantipoison",
     "obj.4dosestatrestore",

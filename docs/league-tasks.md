@@ -9,7 +9,7 @@ combat, skilling, quests, achievements, minigames, then other.
 The loader reads every file under a league's folder, so the layout does not change what loads. Tasks that need more than one trigger and its filters are Kotlin handlers in the league's
 module (`demonicpacts/tasks/`).
 
-The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 423 have no
+The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 422 have no
 definition yet.
 
 ## Caveats
@@ -48,14 +48,6 @@ definition yet.
 
 ## Known bugs to fix
 
-- Corporeal Beast kills are not counted: `npc.corp_beast` has no `param.killcount_varp`
-  (`varp.total_corp_kills`) in `.data/raw-cache/server/npcs.toml`. The existing Corporeal Beast task
-  cannot complete, and the 50 kills task waits on this.
-- The Deep Wilderness Dungeon stairs do nothing. `DwarvenMineLocScript` claims every
-  `loc.stairs_cellar` but only handles the Falador one, so the copies at (3044, 3927),
-  (2606, 3078) and (2723, 3375) never reach the map transports.
-- `AmuletOfChemistry.upgradeOutput` turns `obj.3dose1strength` into `obj.4dose1strength`, which does
-  not exist; the item is `obj.strength4`. Add it to the 4-dose potion task once fixed.
 - The Taverley Dungeon gate (`loc.deepdungeondoor`) opens without a dusty key.
 - The Tai Bwo Wannai hardwood grove does not charge its 100 trading sticks.
 
