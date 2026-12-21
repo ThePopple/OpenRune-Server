@@ -15,6 +15,7 @@ league_area_unlock_spotanims = 63897
 league_soul_shard_ashes = 63894
 league_relic_teleport_coords = 63893
 league_minion_offerings = 63892
+league_tutor_items = 63891
 
 [gamevals.param]
 league_message_colour = 2050

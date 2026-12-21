@@ -104,7 +104,9 @@ Every relic is built; what is left is small.
     have no coordinates.
   - Region locks do not cover most dungeons, so relic teleports can reach them while their region
     is locked.
-  - Lost relic items cannot be reclaimed from the Leagues Tutor.
+  - The Leagues Tutor in Yama's Lair replaces lost relic items, but his pets, rewards, combat
+    achievement and vial smashing options are missing, and his exact tile is a guess (beside the
+    Info Board). The Sage and the lair's other inhabitants are not spawned.
   - Culling Spree's herb sack and Grimoire's Book of the Dead teleports and thralls do nothing.
 - The teleport items only ever had a short in-game pass: every region list, a few hand-placed
   landings and the worn mushroom ops. The remaining hand-placed coordinates in

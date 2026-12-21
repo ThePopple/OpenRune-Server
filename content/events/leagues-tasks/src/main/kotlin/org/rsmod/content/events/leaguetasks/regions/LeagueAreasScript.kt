@@ -1,6 +1,5 @@
 package org.rsmod.content.events.leaguetasks.regions
 
-import dev.openrune.definition.type.widget.IfEvent
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
@@ -11,8 +10,6 @@ import org.rsmod.api.player.output.runClientScript
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.ui.IfModalButton
 import org.rsmod.api.player.ui.ifCloseModal
-import org.rsmod.api.player.ui.ifOpenMainModal
-import org.rsmod.api.player.ui.ifSetEvents
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onIfModalButton
@@ -22,6 +19,7 @@ import org.rsmod.api.script.onProtectedEvent
 import org.rsmod.api.table.RegionDataRow
 import org.rsmod.content.events.leaguetasks.LeagueTaskCompletedEvent
 import org.rsmod.content.events.leaguetasks.LeagueTasks
+import org.rsmod.content.events.leaguetasks.openLeagueAreas
 import org.rsmod.content.events.leaguetasks.tutorial.LeagueMenu
 import org.rsmod.content.events.leaguetasks.tutorial.LeagueTutorial
 import org.rsmod.events.EventBus
@@ -48,7 +46,7 @@ constructor(
     override fun ScriptContext.startup() {
         onIfOverlayButton("component.league_side_panel:areas_button") {
             if (!tutorial.takesMenuButton(player, LeagueMenu.Areas)) {
-                player.openAreas()
+                player.openLeagueAreas(eventBus)
             }
         }
 
@@ -73,11 +71,6 @@ constructor(
 
         onIfModalButton("component.trailblazer_areas:select_button") { teleportToViewed() }
         onIfModalButton("component.trailblazer_areas:confirm_button") { unlockViewed() }
-    }
-
-    private fun Player.openAreas() {
-        ifOpenMainModal("interface.trailblazer_areas", eventBus, colour = -1, transparency = -3)
-        ifSetEvents("component.trailblazer_areas:league_menu_frame", 10..18, IfEvent.Op1)
     }
 
     private fun announceNewArea(player: Player) {
@@ -177,7 +170,7 @@ constructor(
         val name = region.name
         mes("Congratulations, you've unlocked a new area: ${league.messageColour}$name</col>.")
         tasks.updateProgressBar(player)
-        player.openAreas()
+        player.openLeagueAreas(eventBus)
         ClientScripts.notificationDisplay(
             player,
             "Area Unlocked!",

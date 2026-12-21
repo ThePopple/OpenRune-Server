@@ -25,6 +25,7 @@ Details: [docs/league-relics.md](docs/league-relics.md)
 | 7 | Flow State, Reloaded |
 | 8 | Executioner, Flask of Fervour, Minion |
 
+- Added the Leagues Tutor in Yama's Lair, who explains the league and replaces lost relic items.
 - Fixed tier 8 relics not being pickable, and relics picked through Reloaded not showing as
   unlocked.
 
@@ -54,9 +55,10 @@ Unlocking a pact now changes combat:
   burn and bounce.
 - **Defence:** Thorns, reflect, healing off a block, permanent Defence levels.
 
+The tree can be reset, with two free resets per player.
+
 Reflect, two-handed echoes, bow stacks, prayer penetration, overheal spending, powered staff pacts
-and the air, water and earth spell effects still need checking in a client. Resetting the pact tree
-is not implemented.
+and the air, water and earth spell effects still need checking in a client.
 
 ## Fixes outside leagues
 

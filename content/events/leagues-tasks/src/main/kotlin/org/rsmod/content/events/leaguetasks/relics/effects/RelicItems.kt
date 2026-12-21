@@ -11,19 +11,27 @@ import org.rsmod.game.entity.Player
 
 private const val BANK = "inv.bank"
 
-/** Gives a relic's item unless the player already has one in their inventory, worn or bank. */
-internal fun Player.grantRelicItem(item: String) {
-    if (item in inv || item in worn || item in invMap.getOrPut(BANK)) {
-        return
+/**
+ * Gives a relic's item, to the bank if the inventory is full, unless the player already has it or
+ * one of its [otherForms]. Returns whether they have it now.
+ */
+internal fun Player.grantRelicItem(item: String, vararg otherForms: String): Boolean {
+    if (ownsItem(item) || otherForms.any(::ownsItem)) {
+        return true
     }
     if (invAdd(inv, item).success) {
-        return
+        return true
     }
     val type = checkNotNull(ServerCacheManager.getItem(item))
-    if (bankFits(type, 1)) {
-        bankAdd(type, 1)
+    if (!bankFits(type, 1)) {
+        return false
     }
+    bankAdd(type, 1)
+    return true
 }
+
+internal fun Player.ownsItem(item: String): Boolean =
+    item in inv || item in worn || item in invMap.getOrPut(BANK)
 
 internal suspend fun ProtectedAccess.destroyRelicItem(event: HeldObjEvents.Op5) {
     val item = event.type.gameval

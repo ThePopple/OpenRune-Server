@@ -292,9 +292,9 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/varlamore` | 1 | 12 | 0 | 0 | 2026-12-18 |
 | `areas/varlamore/cam-torum` | 1 | 90 | 0 | 0 | 2026-12-18 |
 | `areas/varlamore/cam-torum/pack` | 1 | 6 | 0 | 0 | 2026-11-15 |
-| `areas/wilderness` | 22 | 1,554 | 1 | 0 | 2026-12-20 |
+| `areas/wilderness` | 22 | 1,554 | 1 | 0 | 2026-12-21 |
 | `areas/wilderness/pack` | 1 | 6 | 0 | 0 | 2026-10-17 |
-| `areas/zeah` | 4 | 205 | 0 | 0 | 2026-12-18 |
+| `areas/zeah` | 4 | 205 | 0 | 0 | 2026-12-21 |
 | `bosses/amoxliatl` | 2 | 387 | 0 | 0 | 2026-12-18 |
 | `bosses/araxxor` | 10 | 1,811 | 0 | 0 | 2026-12-18 |
 | `bosses/araxxor/pack` | 0 | 0 | 0 | 0 | 2026-11-15 |
@@ -307,7 +307,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/demonic-gorilla` | 1 | 318 | 0 | 0 | 2026-12-18 |
 | `bosses/doom-of-mokhaiotl` | 20 | 3,249 | 3 | 0 | 2026-12-18 |
 | `bosses/duke-sucellus` | 3 | 1,298 | 1 | 0 | 2026-12-20 |
-| `bosses/gemstone-crab` | 6 | 667 | 0 | 0 | 2026-12-18 |
+| `bosses/gemstone-crab` | 6 | 667 | 0 | 0 | 2026-12-21 |
 | `bosses/graardor` | 2 | 166 | 0 | 0 | 2026-12-18 |
 | `bosses/kbd` | 2 | 143 | 0 | 1 | 2026-12-18 |
 | `bosses/kraken` | 4 | 710 | 0 | 0 | 2026-12-18 |
@@ -318,7 +318,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/mad-angel/pack` | 1 | 6 | 0 | 0 | 2026-12-15 |
 | `bosses/moons-of-peril` | 38 | 5,222 | 7 | 1 | 2026-12-18 |
 | `bosses/moons-of-peril/pack` | 2 | 123 | 0 | 0 | 2026-11-15 |
-| `bosses/muspah` | 4 | 1,295 | 0 | 0 | 2026-12-18 |
+| `bosses/muspah` | 4 | 1,295 | 0 | 0 | 2026-12-21 |
 | `bosses/scurrius` | 3 | 650 | 0 | 0 | 2026-12-18 |
 | `bosses/spindel` | 2 | 522 | 0 | 0 | 2026-12-18 |
 | `bosses/tormented-demon` | 2 | 532 | 0 | 0 | 2026-12-18 |
@@ -327,7 +327,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/zilyana` | 2 | 164 | 0 | 0 | 2026-12-18 |
 | `drops` | 309 | 15,920 | 4 | 0 | 2026-12-19 |
 | `events/demonic-pacts-league` | 6 | 830 | 1 | 0 | 2026-12-21 |
-| `events/leagues-tasks` | 88 | 8,502 | 17 | 11 | 2026-12-21 |
+| `events/leagues-tasks` | 91 | 8,933 | 18 | 11 | 2026-12-21 |
 | `events/leagues-tasks/pack` | 4 | 492 | 0 | 0 | 2026-12-21 |
 | `events/raging-echoes-league` | 2 | 49 | 0 | 0 | 2026-12-18 |
 | `events/random-events` | 1 | 367 | 1 | 0 | 2026-12-18 |
@@ -384,7 +384,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/pets` | 100 | 7,874 | 0 | 0 | 2026-12-21 |
 | `other/pets/pack` | 7 | 1,270 | 0 | 0 | 2026-12-15 |
 | `other/plank-sack` | 4 | 164 | 0 | 0 | 2026-12-18 |
-| `other/sandstorm` | 2 | 371 | 0 | 0 | 2026-12-18 |
+| `other/sandstorm` | 2 | 371 | 0 | 0 | 2026-12-21 |
 | `other/sawmill` | 4 | 273 | 1 | 0 | 2026-12-21 |
 | `other/sawmill/pack` | 3 | 111 | 0 | 0 | 2026-10-13 |
 | `other/spawn` | 1 | 333 | 0 | 0 | 2026-12-18 |
@@ -409,7 +409,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/farming/pack` | 8 | 973 | 0 | 0 | 2026-12-09 |
 | `skills/firemaking` | 6 | 712 | 1 | 0 | 2026-12-18 |
 | `skills/firemaking/pack` | 1 | 6 | 0 | 0 | 2026-12-18 |
-| `skills/fishing` | 15 | 1,582 | 5 | 0 | 2026-12-18 |
+| `skills/fishing` | 15 | 1,582 | 5 | 0 | 2026-12-21 |
 | `skills/fishing/pack` | 3 | 206 | 0 | 0 | 2026-12-18 |
 | `skills/fletching` | 13 | 1,333 | 1 | 0 | 2026-12-21 |
 | `skills/fletching/pack` | 2 | 2,786 | 0 | 0 | 2026-12-18 |
@@ -424,7 +424,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/magic/telekinetic-grab/pack` | 1 | 6 | 0 | 0 | 2026-12-11 |
 | `skills/mining` | 13 | 1,229 | 1 | 0 | 2026-12-20 |
 | `skills/prayer` | 29 | 2,632 | 3 | 1 | 2026-12-21 |
-| `skills/runecrafting` | 25 | 2,805 | 1 | 0 | 2026-12-20 |
+| `skills/runecrafting` | 25 | 2,805 | 1 | 0 | 2026-12-21 |
 | `skills/runecrafting/pack` | 1 | 6 | 0 | 0 | 2026-10-25 |
 | `skills/slayer` | 53 | 6,163 | 13 | 1 | 2026-12-20 |
 | `skills/slayer/pack` | 1 | 6 | 0 | 0 | 2026-12-20 |
@@ -436,14 +436,14 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `travel/canoe` | 6 | 1,122 | 1 | 2 | 2026-12-18 |
 | `travel/fairy-rings` | 1 | 326 | 0 | 0 | 2026-12-18 |
 | `travel/fairy-rings/pack` | 2 | 128 | 0 | 0 | 2026-11-11 |
-| `travel/map-transports` | 3 | 215 | 1 | 0 | 2026-12-19 |
+| `travel/map-transports` | 3 | 215 | 1 | 0 | 2026-12-21 |
 | `travel/skillcape-teleports` | 1 | 116 | 0 | 0 | 2026-12-18 |
 | `travel/skillcape-teleports/pack` | 2 | 357 | 0 | 0 | 2026-12-07 |
 | `travel/spirit-trees` | 1 | 190 | 0 | 0 | 2026-12-18 |
 | `travel/spirit-trees/pack` | 2 | 105 | 0 | 0 | 2026-11-11 |
-| `travel/teleport-jewellery` | 4 | 601 | 3 | 0 | 2026-12-18 |
+| `travel/teleport-jewellery` | 4 | 601 | 3 | 0 | 2026-12-21 |
 | `travel/teleport-jewellery/pack` | 2 | 752 | 0 | 0 | 2026-12-09 |
-| `travel/teleports` | 15 | 2,131 | 3 | 0 | 2026-12-20 |
+| `travel/teleports` | 15 | 2,131 | 3 | 0 | 2026-12-21 |
 | `travel/teleports/pack` | 4 | 1,448 | 0 | 0 | 2026-12-14 |
 
 ---

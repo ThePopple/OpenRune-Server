@@ -37,7 +37,10 @@ constructor(
             }
         }
 
-        onPlayerLogin { defence.topUp(player) }
+        onPlayerLogin {
+            pacts.grantFreeResets(player)
+            defence.topUp(player)
+        }
         onEvent<LeaguePactsSpentEvent> { defence.topUp(player) }
         onEvent<PlayerLevelEvents.Advanced> { defence.topUp(player) }
 
@@ -54,6 +57,9 @@ constructor(
         }
 
         onIfScriptTrigger<SpendArgs>("component.talent_tree:data_layer") { spend(it.nodes) }
+        onIfScriptTrigger<ResetArgs>("component.talent_tree:perm_floating_panel_content") {
+            reset()
+        }
     }
 
     private fun Player.awardPact() {
@@ -83,6 +89,24 @@ constructor(
         vars[BUSY] = 0
         publish(LeaguePactsSpentEvent(player, nodes))
     }
+
+    private suspend fun ProtectedAccess.reset() {
+        if (!pacts.canReset(player)) {
+            mes("You have no pacts to reset.")
+            return
+        }
+        // UNVERIFIED: the league asks for confirmation, but its wording is not recorded.
+        val confirmed = choice2("Yes, reset them.", true, "No.", false, "Reset all of your pacts?")
+        val defenceLevels = defence.levels(player)
+        if (!confirmed || !pacts.reset(player)) {
+            return
+        }
+        defence.remove(player, defenceLevels)
+        mes("Your pacts have been reset. You have ${pacts.available(player)} to spend.")
+        pacts.openTree(player)
+    }
+
+    internal class ResetArgs : IfScriptArgs
 
     internal class SpendArgs(val nodes: IntArray) : IfScriptArgs
 

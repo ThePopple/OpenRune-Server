@@ -1,6 +1,5 @@
 package org.rsmod.content.events.leaguetasks.relics
 
-import dev.openrune.definition.type.widget.IfEvent
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
@@ -12,13 +11,12 @@ import org.rsmod.api.player.output.soundSynth
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.ui.IfScriptArgs
 import org.rsmod.api.player.ui.ifCloseModal
-import org.rsmod.api.player.ui.ifOpenMainModal
-import org.rsmod.api.player.ui.ifSetEvents
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.script.onIfModalButton
 import org.rsmod.api.script.onIfOverlayButton
 import org.rsmod.api.script.onIfScriptTrigger
 import org.rsmod.content.events.leaguetasks.LeagueTasks
+import org.rsmod.content.events.leaguetasks.openLeagueRelics
 import org.rsmod.content.events.leaguetasks.tutorial.LeagueMenu
 import org.rsmod.content.events.leaguetasks.tutorial.LeagueTutorial
 import org.rsmod.events.EventBus
@@ -45,7 +43,7 @@ constructor(
     override fun ScriptContext.startup() {
         onIfOverlayButton("component.league_side_panel:relics_button") {
             if (!tutorial.takesMenuButton(player, LeagueMenu.Relics)) {
-                player.openRelics()
+                player.openLeagueRelics(eventBus)
             }
         }
         onIfModalButton("component.league_relics:clickzones") { player.viewRelic(it.comsub) }
@@ -53,13 +51,6 @@ constructor(
         onIfScriptTrigger<ToggleArgs>("component.league_relics:toggles") {
             toggles.flip(player, it.toggle)
         }
-    }
-
-    private fun Player.openRelics() {
-        ifOpenMainModal("interface.league_relics", eventBus, colour = -1, transparency = -3)
-        ifSetEvents("component.league_relics:clickzones", 0..23, IfEvent.Op1)
-        ifSetEvents("component.league_relics:league_menu_frame", 10..20, IfEvent.Op1)
-        ifSetEvents("component.league_relics:toggles", -1..-1, IfEvent.ScriptTrigger)
     }
 
     private fun Player.viewRelic(slot: Int) {

@@ -78,6 +78,40 @@ public class LeaguePacts @Inject constructor(private val eventBus: EventBus) {
         return true
     }
 
+    public fun canReset(player: Player): Boolean =
+        player.vars[RESETS] > 0 && player.vars["varp.talent_points_spent"] > 0
+
+    /** Uses one reset to lock every node again and refund the points spent on them. */
+    public fun reset(player: Player): Boolean {
+        if (!canReset(player)) {
+            return false
+        }
+        VarPlayerIntMapSetter.set(player, RESETS, player.vars[RESETS] - 1)
+        for (varp in UNLOCK_VARPS) {
+            VarPlayerIntMapSetter.set(player, varp, 0)
+        }
+        for (varbit in effectVarbits.values) {
+            VarPlayerIntMapSetter.set(player, varbit, 0)
+        }
+        VarPlayerIntMapSetter.set(player, "varp.talent_points_spent", 0)
+        return true
+    }
+
+    public fun grantFreeResets(player: Player) {
+        for (claimed in FREE_RESETS) {
+            grantReset(player, claimed)
+        }
+    }
+
+    /** Adds a reset unless [claimed], the varbit recording this source, is already set. */
+    private fun grantReset(player: Player, claimed: String) {
+        if (player.vars[claimed] != 0) {
+            return
+        }
+        VarPlayerIntMapSetter.set(player, claimed, 1)
+        VarPlayerIntMapSetter.set(player, RESETS, player.vars[RESETS] + 1)
+    }
+
     public fun openTree(player: Player) {
         player.ifOpenOverlay("interface.talent_tree", eventBus)
         player.ifSetEvents("component.talent_tree:frame", CLOSE_SUB..CLOSE_SUB, IfEvent.Op1)
@@ -134,6 +168,8 @@ public class LeaguePacts @Inject constructor(private val eventBus: EventBus) {
         const val NODES_PER_VARP = 32
         const val CLOSE_SUB = 11
         const val TREE_INIT_MODE = 1
+        const val RESETS = "varbit.talent_resets_available"
+        val FREE_RESETS = listOf("varbit.talent_free_reset_1", "varbit.talent_free_reset_2")
         val UNLOCK_VARPS =
             listOf(
                 "varp.combat_mastery_perm_0",

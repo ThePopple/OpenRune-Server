@@ -1,10 +1,8 @@
 package org.rsmod.content.events.leaguetasks.relics.effects
 
-import dev.openrune.ServerCacheManager
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
-import org.rsmod.api.invtx.invAdd
 import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
 import org.rsmod.api.player.events.skilling.SkillingActionContext
 import org.rsmod.api.player.events.skilling.SkillingProductPrepareEvent
@@ -17,8 +15,6 @@ import org.rsmod.api.script.onPlayerSkillAttempt
 import org.rsmod.api.script.onPlayerSkillRollModify
 import org.rsmod.content.events.leaguetasks.relics.LeagueRelicUnlockedEvent
 import org.rsmod.content.events.leaguetasks.relics.LeagueRelics
-import org.rsmod.content.interfaces.bank.bankAdd
-import org.rsmod.content.interfaces.bank.bankFits
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.world.WorldType
@@ -37,7 +33,7 @@ constructor(
     override fun ScriptContext.startup() {
         onEvent<LeagueRelicUnlockedEvent> {
             if (relic.name == RELIC) {
-                player.grantKnapsack()
+                player.grantRelicItem(KNAPSACK_OPEN, KNAPSACK_CLOSED)
             }
         }
 
@@ -79,19 +75,6 @@ constructor(
         }
     }
 
-    private fun Player.grantKnapsack() {
-        if (KNAPSACKS.any { it in inv || it in invMap.getOrPut(BANK) }) {
-            return
-        }
-        if (invAdd(inv, KNAPSACK_OPEN).success) {
-            return
-        }
-        val type = checkNotNull(ServerCacheManager.getItem(KNAPSACK_OPEN))
-        if (bankFits(type, 1)) {
-            bankAdd(type, 1)
-        }
-    }
-
     private fun SkillingProductSource.isGathering(): Boolean =
         this is SkillingProductSource.Woodcutting ||
             this is SkillingProductSource.Mining ||
@@ -109,13 +92,12 @@ constructor(
     private companion object {
         const val RELIC = "Barbarian Gathering"
         const val KNAPSACK_OPEN = "obj.barbarian_knapsack"
+        const val KNAPSACK_CLOSED = "obj.barbarian_knapsack_closed"
         const val BANK = "inv.bank"
         const val FISHING = "stat.fishing"
         const val STRENGTH = "stat.strength"
         const val AGILITY = "stat.agility"
         const val BONUS_XP_FRACTION = 0.1
-
-        val KNAPSACKS = listOf("obj.barbarian_knapsack", "obj.barbarian_knapsack_closed")
 
         val BARE_HANDS =
             mapOf(

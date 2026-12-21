@@ -37,7 +37,11 @@ inert at 0.
 - Extra attacks do not work against players. Accuracy, damage and speed do.
 - Burn ticks have no recorded attacker, so burn damage does not count towards who gets the drop.
 
+- Resetting asks for confirmation once. The live wording is not recorded.
+
 ## Not implemented
 
-- Resetting the tree (`talent_resets_available`, `talent_free_reset_*`).
+- Four of the six tree resets. The two free ones are given at login; the live league also gives one
+  for the first Hueycoatl kill (`talent_huey_pact_reset`) and one for each region's echo boss, and
+  neither kind of boss is in the server yet.
 - Enum entries with no node in the current tree: 21, 22, 27, 28, 54, 63 and 74.
