@@ -1,0 +1,144 @@
+[[league_task_use_the_special_attack_of_a_dragon_axe]]
+trigger = "special_attack"
+obj = [
+    "obj.dragon_axe",
+    "obj.trailblazer_axe_no_infernal",
+    "obj.trailblazer_reloaded_axe_no_infernal",
+    "obj.dragon_axe_2h",
+]
+
+[[league_task_defeat_a_cockatrice_in_the_fremennik_province]]
+trigger = "kill"
+npc = [
+    "npc.slayer_cockatrice",
+    "npc.slayer_cockatrice_daddy",
+    "npc.poh_mounted_cockatrice_teak",
+    "npc.poh_mounted_cockatrice_mahogany",
+    "npc.poh_mounted_cockatrice_gilded",
+]
+area = "area.league_region_fremennik"
+
+[[league_task_defeat_a_pyrefiend_in_the_fremennik_province]]
+trigger = "kill"
+npc = [
+    "npc.slayer_pyrefiend_1",
+    "npc.slayer_pyrefiend_2",
+    "npc.slayer_pyrefiend_3",
+    "npc.slayer_pyrefiend_4",
+    "npc.godwars_pyrefiend_1",
+]
+area = "area.league_region_fremennik"
+
+[[league_task_defeat_a_rock_crab_in_the_fremennik_province]]
+trigger = "kill"
+npc = ["npc.horror_rockcrab", "npc.horror_rockcrab_small"]
+area = "area.league_region_fremennik"
+
+[[league_task_defeat_a_dagannoth_in_the_fremennik_province]]
+trigger = "kill"
+npc = [
+    "npc.poh_dagganoth",
+    "npc.horror_dagganoth_jr",
+    "npc.horror_dagganoth_jr_darker",
+    "npc.horror_dagganoth_jr_lighter",
+    "npc.horror_dagannoth_medium",
+    "npc.horror_dagannoth_medium_darker",
+    "npc.horror_dagannoth_medium_lighter",
+    "npc.horror_dagannoth_jr1",
+    "npc.horror_dagannoth_jr2",
+    "npc.horror_dagannoth_jr3",
+    "npc.horror_dagannoth_jr4",
+    "npc.dungeon_dagganoth_lighter",
+    "npc.dungeon_dagganoth_mainroom",
+    "npc.dungeon_dagganoth_lighter_deeper",
+    "npc.dungeon_dagganoth_mainroom_deeper",
+    "npc.kourend_dagannoth1",
+    "npc.kourend_dagannoth2",
+]
+area = "area.league_region_fremennik"
+
+[[league_task_defeat_a_jelly_in_the_fremennik_province]]
+trigger = "kill"
+npc = [
+    "npc.slayer_jelly_1",
+    "npc.slayer_jelly_2",
+    "npc.slayer_jelly_3",
+    "npc.slayer_jelly_4",
+    "npc.slayer_jelly_5",
+    "npc.slayer_jelly_6",
+    "npc.slayer_kurask_troll",
+    "npc.wild_cave_jelly_1",
+    "npc.wild_cave_jelly_2",
+    "npc.wild_cave_jelly_3",
+    "npc.wild_cave_jelly_4",
+    "npc.wild_cave_jelly_5",
+    "npc.tfa_jelly_minion",
+]
+area = "area.league_region_fremennik"
+
+[[league_task_defeat_a_kurask_in_the_fremennik_province]]
+trigger = "kill"
+npc = [
+    "npc.slayer_kursk_1",
+    "npc.slayer_kursk_2",
+    "npc.poh_mounted_kurask_mahogany",
+    "npc.poh_mounted_kurask_gilded",
+]
+area = "area.league_region_fremennik"
+
+[[league_task_defeat_a_troll_in_the_fremennik_province]]
+trigger = "kill"
+npc = [
+    "npc.poh_troll",
+    "npc.my2arm_flashback_troll_1",
+    "npc.my2arm_flashback_troll_2",
+    "npc.my2arm_flashback_troll_3",
+    "npc.my2arm_flashback_troll_4",
+]
+area = "area.league_region_fremennik"
+
+[[league_task_defeat_a_turoth_in_the_fremennik_province]]
+trigger = "kill"
+npc = [
+    "npc.slayer_turoth",
+    "npc.slayer_turoth_dad",
+    "npc.slayer_turoth_mum",
+    "npc.slayer_turoth_child",
+    "npc.slayer_turoth_baby",
+    "npc.slayer_turoth_dad2",
+    "npc.slayer_turoth_dad3",
+]
+area = "area.league_region_fremennik"
+
+[[league_task_kill_a_wallasalki]]
+trigger = "kill"
+npc = [
+    "npc.dungeon_dagganoth_magic_monster",
+    "npc.dungeon_dagganoth_magic_monster_deeper",
+]
+
+[[league_task_equip_the_ancient_sceptre]]
+trigger = "equip"
+obj = "obj.ancient_sceptre"
+
+[[league_task_equip_ice_sceptre]]
+trigger = "equip"
+obj = "obj.ancient_sceptre_ice"
+
+[[league_task_fill_up_20_buckets_of_sand_in_rellekka]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.bucket_sand"
+area = "area.league_region_fremennik"
+times = 20
+counter = "varbit.league_counter_fill_sand_in_rellekka"
+
+[[league_task_use_the_bank_on_jatizso]]
+trigger = "interface"
+area = "area.league_jatizso_bank"
+interface = "interface.bankmain"
+
+[[league_task_use_the_bank_on_neitiznot]]
+trigger = "interface"
+area = "area.league_neitiznot_bank"
+interface = "interface.bankmain"

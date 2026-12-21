@@ -1,0 +1,123 @@
+[[league_task_kill_a_snake_in_karamja]]
+trigger = "kill"
+npc = [
+    "npc.harmless_island_snake",
+    "npc.snake",
+    "npc.feud_desert_snake",
+    "npc.feud_charmers_snake",
+    "npc.mm_jungle_snake",
+    "npc.feud_desert_snake_outside",
+    "npc.varlamore_snake_savannah",
+    "npc.varlamore_snake_rainforest",
+]
+area = "area.league_region_karamja"
+
+[[league_task_defeat_a_black_demon_on_karamja]]
+trigger = "kill"
+npc = [
+    "npc.black_demon_strongholdcave_1",
+    "npc.grandtree_blackdemon",
+    "npc.black_demon",
+    "npc.black_demon2",
+    "npc.black_demon3",
+    "npc.black_demon4",
+    "npc.black_demon5",
+    "npc.black_demon_strongholdcave_2",
+    "npc.black_demon_strongholdcave_3",
+    "npc.black_demon_strongholdcave_4",
+    "npc.black_demon_strongholdcave_5",
+    "npc.nzone_grandtree_blackdemon_normal",
+    "npc.kourend_black_demon_1",
+    "npc.kourend_black_demon_2",
+    "npc.wild_cave_black_demon",
+    "npc.wild_cave_black_demon2",
+    "npc.wild_cave_black_demon3",
+    "npc.dt2_scar_black_demon_1",
+]
+area = "area.league_region_karamja"
+
+[[league_task_defeat_a_steel_dragon_on_karamja]]
+trigger = "kill"
+npc = [
+    "npc.poh_steel_dragon",
+    "npc.steel_dragon",
+    "npc.steel_dragon_strongholdcave",
+    "npc.kourend_steel_dragon",
+    "npc.ds2_steel_dragon",
+]
+area = "area.league_region_karamja"
+
+[[league_task_defeat_a_tzhaar]]
+trigger = "kill"
+npc = [
+    "npc.tzhaar_ket1",
+    "npc.tzhaar_ket2",
+    "npc.tzhaar_ket3",
+    "npc.tzhaar_ket4",
+    "npc.tzhaar_ket5",
+    "npc.tzhaar_ket6",
+    "npc.tzhaar_ket7",
+    "npc.tzhaar_xil1",
+    "npc.tzhaar_xil2",
+    "npc.tzhaar_xil3",
+    "npc.tzhaar_xil4",
+    "npc.tzhaar_xil5",
+    "npc.tzhaar_xil6",
+    "npc.tzhaar_mej1",
+    "npc.tzhaar_mej2",
+    "npc.tzhaar_mej3",
+    "npc.tzhaar_mej4",
+    "npc.tzhaar_mej5",
+    "npc.tzhaar_mej6",
+    "npc.tzhaar_mej7",
+    "npc.tzhaar_hur1",
+    "npc.tzhaar_hur2",
+    "npc.tzhaar_hur3",
+    "npc.tzhaar_hur4",
+    "npc.tzhaar_hur5",
+    "npc.tzhaar_hur6",
+    "npc.tzhaar_ket_strong",
+    "npc.tzhaar_hur_city1",
+    "npc.tzhaar_hur_city2",
+    "npc.tzhaar_hur_city3",
+    "npc.tzhaar_hur_city4",
+    "npc.tzhaar_hur_city5",
+    "npc.tzhaar_hur_city6",
+]
+
+[[league_task_equip_karambwan_poisoned_spear]]
+trigger = "equip"
+obj = [
+    "obj.brut_bronze_spear_kp",
+    "obj.brut_iron_spear_kp",
+    "obj.brut_steel_spear_kp",
+    "obj.brut_mithril_spear_kp",
+    "obj.brut_adamant_spear_kp",
+    "obj.brut_rune_spear_kp",
+    "obj.brut_dragon_spear_kp",
+]
+
+[[league_task_catch_a_karambwanji]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.tbwt_raw_karambwanji"
+area = "area.league_region_karamja"
+
+[[league_task_catch_a_salmon_on_karamja]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_salmon"
+area = "area.league_region_karamja"
+
+[[league_task_catch_50_karambwan]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.tbwt_raw_karambwan"
+area = "area.league_region_karamja"
+times = 50
+counter = "varbit.league_counter_catch_karambwan_on_karamja"
+
+[[league_task_pick_a_pineapple_on_karamja]]
+trigger = "pick"
+obj = "obj.pineapple"
+area = "area.league_region_karamja"

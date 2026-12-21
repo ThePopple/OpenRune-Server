@@ -1,0 +1,39 @@
+[[league_task_defeat_a_mammoth]]
+trigger = "kill"
+npc = "npc.wilderness_mammoth"
+
+[[league_task_defeat_a_revenant_dragon]]
+trigger = "kill"
+npc = "npc.wild_cave_dragon"
+
+[[league_task_defeat_a_zombie_pirate]]
+trigger = "kill"
+npc = [
+    "npc.wildy_zombie_pirate_1",
+    "npc.wildy_zombie_pirate_2",
+    "npc.wildy_zombie_pirate_3",
+    "npc.wildy_zombie_pirate_4",
+    "npc.wildy_zombie_pirate_5",
+]
+
+[[league_task_mine_runite_dragon_pickaxe_in_wilderness]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.runite_ore"
+tool = [
+    "obj.dragon_pickaxe",
+    "obj.dragon_pickaxe_pretty",
+    "obj.zalcano_pickaxe",
+    "obj.trailblazer_pickaxe_no_infernal",
+    "obj.trailblazer_reloaded_pickaxe_no_infernal",
+]
+area = "area.wilderness"
+
+[[league_task_use_the_bank_at_the_mage_arena]]
+trigger = "interface"
+area = "area.league_mage_arena_bank"
+interface = "interface.bankmain"
+
+[[league_task_enter_the_wilderness_resource_area]]
+trigger = "enter"
+area = "area.league_wilderness_resource_area"

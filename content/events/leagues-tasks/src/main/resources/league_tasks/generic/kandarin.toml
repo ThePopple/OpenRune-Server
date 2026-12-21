@@ -1,0 +1,271 @@
+[[league_task_defeat_the_kraken_boss_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_kraken_boss_kills"
+
+[[league_task_defeat_the_kraken_boss_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_kraken_boss_kills"
+
+[[league_task_defeat_the_kraken_boss_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_kraken_boss_kills"
+
+[[league_task_defeat_the_thermonuclear_smoke_devil]]
+trigger = "var"
+value = 1
+varp = "varp.total_thermy_kills"
+
+[[league_task_kill_salarin_the_twisted]]
+trigger = "kill"
+npc = "npc.salarin_the_twisted"
+
+[[league_task_kill_a_frogeel]]
+trigger = "kill"
+npc = "npc.tol_frogeel"
+
+[[league_task_kill_a_newtroost]]
+trigger = "kill"
+npc = "npc.tol_newtroost"
+
+[[league_task_kill_a_swordchick]]
+trigger = "kill"
+npc = "npc.tol_swordchick"
+
+[[league_task_defeat_a_cave_kraken]]
+trigger = "kill"
+npc = "npc.slayer_kraken"
+
+[[league_task_defeat_a_demonic_gorilla]]
+trigger = "kill"
+npc = [
+    "npc.mm2_demon_gorilla_1_melee",
+    "npc.mm2_demon_gorilla_1_ranged",
+    "npc.mm2_demon_gorilla_1_magic",
+    "npc.mm2_demon_gorilla_2_melee",
+    "npc.mm2_demon_gorilla_2_ranged",
+    "npc.mm2_demon_gorilla_2_magic",
+    "npc.mm2_demon_gorilla_noncombat",
+]
+
+[[league_task_defeat_a_mithril_dragon]]
+trigger = "kill"
+npc = ["npc.brut_mithril_dragon", "npc.ds2_mithril_dragon_cutscene", "npc.ds2_mithril_dragon"]
+
+[[league_task_defeat_a_smoke_devil]]
+trigger = "kill"
+npc = [
+    "npc.smoke_devil",
+    "npc.smoke_pet",
+    "npc.poh_smoke_pet",
+    "npc.poh_smoke_pet_old",
+    "npc.smoke_pet_old",
+]
+
+[[league_task_defeat_150_demonic_gorillas]]
+trigger = "kill"
+npc = [
+    "npc.mm2_demon_gorilla_1_melee",
+    "npc.mm2_demon_gorilla_1_ranged",
+    "npc.mm2_demon_gorilla_1_magic",
+    "npc.mm2_demon_gorilla_2_melee",
+    "npc.mm2_demon_gorilla_2_ranged",
+    "npc.mm2_demon_gorilla_2_magic",
+    "npc.mm2_demon_gorilla_noncombat",
+]
+times = 150
+counter = "varbit.league_counter_kill_demonic_gorillas"
+
+[[league_task_defeat_300_demonic_gorillas]]
+trigger = "kill"
+npc = [
+    "npc.mm2_demon_gorilla_1_melee",
+    "npc.mm2_demon_gorilla_1_ranged",
+    "npc.mm2_demon_gorilla_1_magic",
+    "npc.mm2_demon_gorilla_2_melee",
+    "npc.mm2_demon_gorilla_2_ranged",
+    "npc.mm2_demon_gorilla_2_magic",
+    "npc.mm2_demon_gorilla_noncombat",
+]
+times = 300
+counter = "varbit.league_counter_kill_demonic_gorillas"
+
+[[league_task_defeat_500_demonic_gorillas]]
+trigger = "kill"
+npc = [
+    "npc.mm2_demon_gorilla_1_melee",
+    "npc.mm2_demon_gorilla_1_ranged",
+    "npc.mm2_demon_gorilla_1_magic",
+    "npc.mm2_demon_gorilla_2_melee",
+    "npc.mm2_demon_gorilla_2_ranged",
+    "npc.mm2_demon_gorilla_2_magic",
+    "npc.mm2_demon_gorilla_noncombat",
+]
+times = 500
+counter = "varbit.league_counter_kill_demonic_gorillas"
+
+[[league_task_equip_a_dragon_scimitar]]
+trigger = "equip"
+obj = "obj.dragon_scimitar"
+
+[[league_task_equip_a_warped_sceptre]]
+trigger = "equip"
+obj = "obj.warped_sceptre"
+
+[[league_task_equip_a_fighter_torso]]
+trigger = "equip"
+obj = "obj.barbassault_penance_fighter_torso"
+
+[[league_task_equip_a_heavy_ballista]]
+trigger = "equip"
+obj = "obj.heavy_ballista"
+
+[[league_task_equip_a_light_ballista]]
+trigger = "equip"
+obj = "obj.light_ballista"
+
+[[league_task_equip_an_abyssal_tentacle]]
+trigger = "equip"
+obj = "obj.abyssal_tentacle"
+
+[[league_task_equip_an_occult_necklace]]
+trigger = "equip"
+obj = "obj.occult_necklace"
+
+[[league_task_equip_a_dragon_full_helm]]
+trigger = "equip"
+obj = "obj.brut_dragon_full_helm"
+
+[[league_task_equip_a_marksman_chompy_hat]]
+trigger = "equip"
+obj = "obj.cbhat6"
+
+[[league_task_equip_an_ogre_forester_chompy_hat]]
+trigger = "equip"
+obj = "obj.cbhat9"
+
+[[league_task_equip_an_ogre_expert_chompy_hat]]
+trigger = "equip"
+obj = "obj.cbhat13"
+
+[[league_task_equip_a_dragon_archer_chompy_hat]]
+trigger = "equip"
+obj = "obj.cbhat16"
+
+[[league_task_equip_some_zenyte_jewelry]]
+trigger = "equip"
+obj = [
+    "obj.zenyte_bracelet_enchanted",
+    "obj.zenyte_necklace_enchanted",
+    "obj.zenyte_ring_enchanted",
+    "obj.zenyte_amulet_enchanted",
+    "obj.nzone_zenyte_ring_enchanted",
+    "obj.zenyte_amulet_ornament",
+    "obj.nzone_zenyte_ring_enchanted_recoil",
+    "obj.zenyte_necklace_ornament",
+    "obj.zenyte_bracelet_enchanted_ornament",
+]
+
+[[league_task_craft_a_wrath_rune]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.wrathrune"
+
+[[league_task_equip_a_full_anglers_outfit]]
+trigger = "equip"
+obj = [
+    "obj.trawler_reward_hat",
+    "obj.trawler_reward_top",
+    "obj.trawler_reward_legs",
+    "obj.trawler_reward_boots",
+    "obj.spirit_angler_hat",
+    "obj.krill_angler_hat",
+    "obj.spirit_angler_top",
+    "obj.spirit_angler_legs",
+    "obj.spirit_angler_boots",
+]
+times = 4
+
+[[league_task_equip_a_spottier_cape]]
+trigger = "equip"
+obj = ["obj.hunting_lighter_cape", "obj.hunting_lighter_cape_worn"]
+
+[[league_task_equip_a_monkey_backpack]]
+trigger = "equip"
+obj = [
+    "obj.mm2_monkey",
+    "obj.mm2_monkey_karamja",
+    "obj.mm2_monkey_maniacal",
+    "obj.mm2_monkey_awowogei",
+    "obj.mm2_monkey_skeleton",
+    "obj.mm2_monkey_zombie",
+]
+
+[[league_task_equip_a_karamja_monkey_backpack]]
+trigger = "equip"
+obj = "obj.mm2_monkey_karamja"
+
+[[league_task_equip_a_maniacal_monkey_backpack]]
+trigger = "equip"
+obj = "obj.mm2_monkey_maniacal"
+
+[[league_task_pickpocket_a_knight_of_ardougne_50_times]]
+trigger = "pickpocket"
+npc = [
+    "npc.knight_of_ardougne",
+    "npc.knight_of_ardougne2",
+    "npc.knight_of_ardougne_west_vis",
+    "npc.knight_of_ardougne_f_west_vis",
+    "npc.knight_of_ardougne_f",
+]
+times = 50
+counter = "varbit.league_counter_pickpocket_knights_of_ardougne"
+
+[[league_task_enter_the_fishing_guild]]
+trigger = "enter"
+area = "area.fishing_guild"
+
+[[league_task_complete_fishing_contest]]
+trigger = "var"
+value = 5
+varp = "varp.fishingcompo"
+
+[[league_task_complete_monks_friend]]
+trigger = "var"
+value = 80
+varp = "varp.drunkmonkquest"
+
+[[league_task_complete_sea_slug]]
+trigger = "var"
+value = 12
+varp = "varp.seaslugquest"
+
+[[league_task_complete_tower_of_life]]
+trigger = "var"
+value = 18
+varbit = "varbit.tol_prog"
+
+[[league_task_complete_the_observatory_quest]]
+trigger = "var"
+value = 7
+varp = "varp.itgronigen"
+
+[[league_task_complete_elemental_workshop_ii]]
+trigger = "var"
+value = 11
+varbit = "varbit.elemental_quest_2_main"
+
+[[league_task_complete_path_of_glouphrie]]
+trigger = "var"
+value = 50
+varbit = "varbit.pog"
+
+[[league_task_defeat_the_penance_queen]]
+trigger = "kill"
+npc = "npc.barbassault_pen_queen_new"
+
+[[league_task_bury_ourg_bone]]
+trigger = "bury"
+obj = "obj.zogre_ancestral_bones_ourg"

@@ -1,0 +1,358 @@
+[[league_task_1_sarachnis_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_sarachnis_kills"
+
+[[league_task_50_sarachnis_kills]]
+trigger = "var"
+value = 50
+varp = "varp.total_sarachnis_kills"
+
+[[league_task_150_sarachnis_kills]]
+trigger = "var"
+value = 150
+varp = "varp.total_sarachnis_kills"
+
+[[league_task_300_sarachnis_kills]]
+trigger = "var"
+value = 300
+varp = "varp.total_sarachnis_kills"
+
+[[league_task_1_skotizo_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_cata_boss_kills"
+
+[[league_task_1_yama_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_yama_kills"
+
+[[league_task_50_yama_kills]]
+trigger = "var"
+value = 50
+varp = "varp.total_yama_kills"
+
+[[league_task_150_yama_kills]]
+trigger = "var"
+value = 150
+varp = "varp.total_yama_kills"
+
+[[action_defeat_the_alchemical_hydra]]
+trigger = "var"
+value = 1
+varp = "varp.total_hydraboss_kills"
+
+[[league_task_50_alchemical_hydra_kills]]
+trigger = "var"
+value = 50
+varp = "varp.total_hydraboss_kills"
+
+[[league_task_150_alchemical_hydra_kills]]
+trigger = "var"
+value = 150
+varp = "varp.total_hydraboss_kills"
+
+[[league_task_300_alchemical_hydra_kills]]
+trigger = "var"
+value = 300
+varp = "varp.total_hydraboss_kills"
+
+[[league_task_1_mimic_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_mimic_kills"
+
+[[league_task_5_mimic_kills]]
+trigger = "var"
+value = 5
+varp = "varp.total_mimic_kills"
+
+[[league_task_defeat_a_drake]]
+trigger = "kill"
+npc = ["npc.duck_update_on_land_drake", "npc.drake", "npc.drake_death"]
+
+[[league_task_kill_a_king_sand_crab]]
+trigger = "kill"
+npc = "npc.kourend_rockcrab"
+
+[[league_task_defeat_a_hydra]]
+trigger = "kill"
+npc = "npc.hydra"
+
+[[league_task_kill_a_moss_fire_hill_giant_in_kourend]]
+trigger = "kill"
+npc = "npc.kourend_mossgiant"
+counter = "varbit.league_killed_moss_giant_kourend"
+
+[[league_task_kill_a_moss_fire_hill_giant_in_kourend]]
+trigger = "kill"
+npc = ["npc.kourend_firegiant1", "npc.kourend_firegiant2"]
+counter = "varbit.league_killed_fire_giant_kourend"
+
+[[league_task_kill_a_moss_fire_hill_giant_in_kourend]]
+trigger = "kill"
+npc = "npc.kourend_hillgiant"
+counter = "varbit.league_killed_hill_giant_kourend"
+
+[[league_task_50_lizardmen_shaman_kills]]
+trigger = "kill"
+npc = [
+    "npc.zeah_lizardshaman_1",
+    "npc.zeah_lizardshaman_2",
+    "npc.raids_lizardshaman_a",
+    "npc.raids_lizardshaman_b",
+    "npc.lizardman_cave_shaman_1",
+    "npc.lizardman_cave_shaman_2",
+    "npc.molch_lizardshaman_1",
+]
+times = 50
+counter = "varbit.league_counter_kill_lizardman_shamans"
+
+[[league_task_150_lizardmen_shaman_kills]]
+trigger = "kill"
+npc = [
+    "npc.zeah_lizardshaman_1",
+    "npc.zeah_lizardshaman_2",
+    "npc.raids_lizardshaman_a",
+    "npc.raids_lizardshaman_b",
+    "npc.lizardman_cave_shaman_1",
+    "npc.lizardman_cave_shaman_2",
+    "npc.molch_lizardshaman_1",
+]
+times = 150
+counter = "varbit.league_counter_kill_lizardman_shamans"
+
+[[league_task_300_lizardmen_shaman_kills]]
+trigger = "kill"
+npc = [
+    "npc.zeah_lizardshaman_1",
+    "npc.zeah_lizardshaman_2",
+    "npc.raids_lizardshaman_a",
+    "npc.raids_lizardshaman_b",
+    "npc.lizardman_cave_shaman_1",
+    "npc.lizardman_cave_shaman_2",
+    "npc.molch_lizardshaman_1",
+]
+times = 300
+counter = "varbit.league_counter_kill_lizardman_shamans"
+
+[[league_task_equip_xerics_talisman]]
+trigger = "equip"
+obj = "obj.xeric_talisman"
+
+[[league_task_equip_the_cursed_amulet_of_magic]]
+trigger = "equip"
+obj = "obj.amulet_of_magic_cursed"
+
+[[league_task_equip_boots_of_brimstone]]
+trigger = "equip"
+obj = "obj.boots_of_brimstone"
+
+[[league_task_equip_dinhs_bulwark]]
+trigger = "equip"
+obj = "obj.dinhs_bulwark"
+
+[[league_task_equip_ferocious_gloves]]
+trigger = "equip"
+obj = "obj.ferocious_gloves"
+
+[[league_task_equip_a_brimstone_ring]]
+trigger = "equip"
+obj = "obj.brimstone_ring"
+
+[[league_task_equip_a_dragon_hunter_crossbow]]
+trigger = "equip"
+obj = "obj.dragonhunter_xbow"
+
+[[league_task_equip_a_dragon_hunter_lance]]
+trigger = "equip"
+obj = "obj.dragonhunter_lance"
+
+[[league_task_equip_a_dragon_warhammer]]
+trigger = "equip"
+obj = "obj.dragon_warhammer"
+
+[[league_task_equip_a_kodai_wand]]
+trigger = "equip"
+obj = "obj.kodai_wand"
+
+[[league_task_equip_a_twisted_buckler]]
+trigger = "equip"
+obj = "obj.twisted_buckler"
+
+[[league_task_equip_an_elder_maul]]
+trigger = "equip"
+obj = "obj.elder_maul"
+
+[[league_task_obtain_the_temple_key]]
+trigger = "obtain"
+obj = "obj.hosdun_temple_key"
+
+[[league_task_equip_full_oathplate]]
+trigger = "equip"
+obj = ["obj.oathplate_helm", "obj.oathplate_chest", "obj.oathplate_legs"]
+times = 3
+
+[[league_task_equip_a_full_set_of_ancestral]]
+trigger = "equip"
+obj = ["obj.ancestral_hat", "obj.ancestral_robe_top", "obj.ancestral_robe_bottom"]
+times = 3
+
+[[league_task_equip_any_ancestral_piece]]
+trigger = "equip"
+obj = ["obj.ancestral_hat", "obj.ancestral_robe_top", "obj.ancestral_robe_bottom"]
+
+[[league_task_equip_a_pair_of_dragon_claws]]
+trigger = "equip"
+obj = "obj.dragon_claws"
+
+[[league_task_open_1_grubby_chest]]
+trigger = "var"
+value = 1
+varp = "varp.kc_grubby_chest"
+
+[[league_task_open_10_grubby_chests]]
+trigger = "var"
+value = 10
+varp = "varp.kc_grubby_chest"
+
+[[league_task_open_25_grubby_chests]]
+trigger = "var"
+value = 25
+varp = "varp.kc_grubby_chest"
+
+[[league_task_1_wintertodt_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_wintertodt_kills"
+
+[[league_task_10_wintertodt_kills]]
+trigger = "var"
+value = 10
+varp = "varp.total_wintertodt_kills"
+
+[[league_task_25_wintertodt_kills]]
+trigger = "var"
+value = 25
+varp = "varp.total_wintertodt_kills"
+
+[[league_task_50_wintertodt_kills]]
+trigger = "var"
+value = 50
+varp = "varp.total_wintertodt_kills"
+
+[[league_task_cook_100_anglerfish]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.anglerfish"
+times = 100
+counter = "varbit.league_counter_cook_anglerfish"
+
+[[league_task_craft_100_aether_runes]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.aetherrune"
+times = 100
+counter = "varbit.league_task_craft_aether_runes"
+
+[[league_task_burn_200_redwood_logs]]
+trigger = "firemaking"
+obj = "obj.redwood_logs"
+times = 200
+counter = "varbit.league_counter_burn_redwood_logs"
+
+[[league_task_catch_150_anglerfish]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_anglerfish"
+times = 150
+counter = "varbit.league_task_catch_anglerfish"
+
+[[league_task_equip_a_pearl_fishing_rod]]
+trigger = "equip"
+obj = "obj.fishingrod_pearl"
+
+[[league_task_equip_a_golden_tench]]
+trigger = "equip"
+obj = "obj.golden_tench"
+
+[[league_task_mine_50_volcanic_sulphur]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.lovakengj_sulphur"
+times = 50
+counter = "varbit.league_task_mine_sulphur"
+
+[[league_task_smith_shayzien_1]]
+trigger = "product"
+stat = "stat.smithing"
+obj = [
+    "obj.shayzien_gloves_1",
+    "obj.shayzien_boots_1",
+    "obj.shayzien_helm_1",
+    "obj.shayzien_legs_1",
+    "obj.shayzien_body_1",
+]
+
+[[league_task_chop_25_juniper_logs]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.juniper_logs"
+times = 25
+counter = "varbit.league_task_chop_juniper_logs"
+
+[[league_task_complete_the_garden_of_death]]
+trigger = "var"
+value = 56
+varbit = "varbit.tgod"
+
+[[league_task_purchase_a_seed_box]]
+trigger = "shop_buy"
+obj = "obj.seed_box"
+
+[[league_task_equip_the_pyromancers_garb]]
+trigger = "equip"
+obj = ["obj.pyromancer_hood", "obj.pyromancer_top", "obj.pyromancer_bottom", "obj.pyromancer_boots"]
+times = 4
+
+[[league_task_equip_the_farmers_outfit]]
+trigger = "equip"
+obj = [
+    "obj.tithe_reward_hat_male",
+    "obj.tithe_reward_hat_female",
+    "obj.tithe_reward_hat_male_dummy",
+    "obj.tithe_reward_hat_female_dummy",
+    "obj.tithe_reward_torso_male",
+    "obj.tithe_reward_torso_female",
+    "obj.tithe_reward_legs_male",
+    "obj.tithe_reward_legs_female",
+    "obj.tithe_reward_feet_male",
+    "obj.tithe_reward_feet_female",
+]
+times = 4
+
+[[league_task_headbang_with_ketsal_kuk]]
+trigger = "emote"
+npc = "npc.molch_altar_shaman"
+emote = "Headbang"
+
+[[league_task_equip_a_protest_banner]]
+trigger = "equip"
+obj = "obj.akd_protest_banner"
+
+[[league_task_talk_to_the_voice_of_yama]]
+trigger = "interact"
+npc = ["npc.voice_of_yama_1op", "npc.voice_of_yama_2op", "npc.voice_of_yama_3op"]
+option = 1
+
+[[league_task_equip_tier_5_shayzien_armour]]
+trigger = "equip"
+obj = [
+    "obj.shayzien_gloves_5",
+    "obj.shayzien_boots_5",
+    "obj.shayzien_helm_5",
+    "obj.shayzien_legs_5",
+    "obj.shayzien_body_5",
+]
+times = 5
