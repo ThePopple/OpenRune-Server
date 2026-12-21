@@ -85,7 +85,7 @@ and combat modules know nothing about leagues.
 | Relic | Status | Not implemented / differs |
 |---|---|---|
 | Executioner | done | Executes monsters only; players take a normal hit. Npcs that force a max hit, and the `::maxhit` admin toggle, skip the damage roll event and so are not executed. The wiki does not say how a miss behaves, so here an execution never misses. |
-| Minion | stub | The whistle is granted; Blow, Banish, Rules and Check print "Not implemented." For when it is built: the cache has the npc (`npc.league_guardian`), its toggles and looting varbits (`league_guardian_*`) and the 30 minute buff (`buff_league_guardian_active_start`/`_duration`). Wiki stats: hits 3-10, attacks every 3 ticks, 45,000 accuracy, +2 max hit for each of up to 5 unique Zamorak items fed to it, uses the style the target is weakest to, hits an area in multi-combat with magic or ranged, loots kills, ignores thrall immunity, no PvP and no Yama. |
+| Minion | partial | Shown as the leagues 6 greater imps and changes imp with its style. The 30 minutes are lost on logout and the buff bar timer is not shown. The style is the one with the lowest defence roll. It picks up what a kill drops on the npc's own tiles, so drops placed elsewhere are left, as is ammunition that missed those tiles or lands after the kill. Items without a market price are always picked up. The minimum value applies to the whole stack. Only Yama and the Gemstone Crab are excluded. Heraldic helms and kiteshields, the Zamorak rune scimitar and banner are not accepted yet, and echo items have no refusal of their own. The refusal lines other than the wiki's are our wording. |
 | Flask of Fervour | partial | Explosions do not hurt players (30% of Prayer level in PvP on the wiki). It cannot be drunk after reaching 0 hitpoints. Explosions land 1, 2 and 4 ticks after drinking; the wiki only says three over four ticks. The drinking animation and explosion graphic are guesses. Only Yama and the Moons of Peril are excluded: the Fragment of Seren, tier 3+ vampyres and the Nightmare's adds are not. Damage that does not arrive as a queued hit is not blocked. The cooldown is stored on the server's map clock, so it is shortened or cleared by a restart. Entering the Gauntlet does not reset it. |
 
 Shared: `PlayerHitEvents.Land` lets a handler turn a queued hit into a 0 as it lands, which is how the
@@ -93,11 +93,8 @@ flask stops hits that were rolled before it was drunk.
 
 ## Next steps
 
-Where the relic work stopped. Minion is the bigger piece still to build.
+Every relic is built; what is left is small.
 
-- Minion: thrall-style follower. The cache has `npc.league_guardian`, the `league_guardian_*`
-  varbits and buff varbits, and the leagues 6 imp thrall spotanims and projectiles
-  (`leagues_6_thrall_imp_*`). The whistle has sub-ops for its toggles.
 - Small gaps, each self-contained:
   - Nature's Accord does not complete Tree Gnome Village on pick. The quest is not in the server
     and the cache has no progress var for it; the default quest policy (`assume-completed`)

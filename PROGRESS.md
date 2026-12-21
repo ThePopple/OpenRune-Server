@@ -151,7 +151,7 @@ Demonic Pacts relics, from [docs/league-relics.md](docs/league-relics.md).
 | 7 | Flow State | 🟡 partial | Caps the `cycles` of `PlayerSkillAttemptEvent` at 2 for the skills the wiki lists. Minigame actions (Wintertodt, Tempoross, stealing valuables, dense essence) do not read that event. Superheat Item is not implemented as a spell. Soul shard and blessed bone shard offerings are sped up too, because they share the Prayer hook. Guild and minigame processing that schedules its own delays is unchanged. |
 | 7 | Reloaded | 🟢 done | Uses the client's own state: `league_relic_repick_<tier>` marks the tiers on offer, and the extra pick is stored in `league_relic_selection_other_<tier>`. |
 | 8 | Executioner | 🟢 done | Executes monsters only; players take a normal hit. Npcs that force a max hit, and the `::maxhit` admin toggle, skip the damage roll event and so are not executed. The wiki does not say how a miss behaves, so here an execution never misses. |
-| 8 | Minion | 🔴 item only | The whistle is granted; Blow, Banish, Rules and Check print "Not implemented." For when it is built: the cache has the npc (`npc.league_guardian`), its toggles and looting varbits (`league_guardian_*`) and the 30 minute buff (`buff_league_guardian_active_start`/`_duration`). Wiki stats: hits 3-10, attacks every 3 ticks, 45,000 accuracy, +2 max hit for each of up to 5 unique Zamorak items fed to it, uses the style the target is weakest to, hits an area in multi-combat with magic or ranged, loots kills, ignores thrall immunity, no PvP and no Yama. |
+| 8 | Minion | 🟡 partial | Shown as the leagues 6 greater imps and changes imp with its style. The 30 minutes are lost on logout and the buff bar timer is not shown. The style is the one with the lowest defence roll. It picks up what a kill drops on the npc's own tiles, so drops placed elsewhere are left, as is ammunition that missed those tiles or lands after the kill. Items without a market price are always picked up. The minimum value applies to the whole stack. Only Yama and the Gemstone Crab are excluded. Heraldic helms and kiteshields, the Zamorak rune scimitar and banner are not accepted yet, and echo items have no refusal of their own. The refusal lines other than the wiki's are our wording. |
 | 8 | Flask of Fervour | 🟡 partial | Explosions do not hurt players (30% of Prayer level in PvP on the wiki). It cannot be drunk after reaching 0 hitpoints. Explosions land 1, 2 and 4 ticks after drinking; the wiki only says three over four ticks. The drinking animation and explosion graphic are guesses. Only Yama and the Moons of Peril are excluded: the Fragment of Seren, tier 3+ vampyres and the Nightmare's adds are not. Damage that does not arrive as a queued hit is not blocked. The cooldown is stored on the server's map clock, so it is shortened or cleared by a restart. Entering the Gauntlet does not reset it. |
 
 ### Sub-features and mechanics
@@ -327,7 +327,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/zilyana` | 2 | 164 | 0 | 0 | 2026-12-18 |
 | `drops` | 309 | 15,920 | 4 | 0 | 2026-12-19 |
 | `events/demonic-pacts-league` | 6 | 830 | 1 | 0 | 2026-12-21 |
-| `events/leagues-tasks` | 85 | 7,833 | 16 | 12 | 2026-12-21 |
+| `events/leagues-tasks` | 87 | 8,451 | 17 | 11 | 2026-12-21 |
 | `events/leagues-tasks/pack` | 4 | 492 | 0 | 0 | 2026-12-21 |
 | `events/raging-echoes-league` | 2 | 49 | 0 | 0 | 2026-12-18 |
 | `events/random-events` | 1 | 367 | 1 | 0 | 2026-12-18 |

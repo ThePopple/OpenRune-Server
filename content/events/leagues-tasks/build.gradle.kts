@@ -5,6 +5,7 @@ plugins {
 
 dependencies {
     implementation(projects.content.events.leaguesTasks.leaguesTasksPack)
+    implementation(projects.api.combat.combatFormulas)
     implementation(projects.api.spellsAutocast)
     implementation(projects.api.mechanics.burn)
     implementation(projects.api.dropTablePlugin)

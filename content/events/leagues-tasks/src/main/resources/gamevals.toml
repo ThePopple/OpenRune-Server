@@ -14,6 +14,7 @@ league_area_unlock_thresholds = 5677
 league_area_unlock_spotanims = 63897
 league_soul_shard_ashes = 63894
 league_relic_teleport_coords = 63893
+league_minion_offerings = 63892
 
 [gamevals.param]
 league_message_colour = 2050
@@ -42,6 +43,7 @@ league_pact_magic_boost = 63447
 league_pact_defence_boost = 63448
 league_pact_prayer_restore = 63449
 league_butler = 63450
+league_minion = 63451
 
 [gamevals.queue]
 league_home_teleport = 64480
@@ -130,6 +132,13 @@ league_counters_17 = 62026
 league_counters_18 = 62027
 league_counters_19 = 62028
 league_pact_state = 62029
+league_minion_npc = 62030
+league_minion_target = 62031
+league_minion_until = 62032
+league_minion_next_attack = 62033
+league_minion_items_1 = 62034
+league_minion_items_2 = 62035
+league_minion_items_3 = 62036
 league_task_windows = 62015
 league_worn_collections = 62016
 league_knapsack_1 = 62017
@@ -241,6 +250,11 @@ league_pact_magic_levels = 62123
 league_pact_defence_levels = 62124
 league_pact_next_spell_damage = 62125
 league_pact_burned_health_damage = 62126
+league_minion_item_1 = 62127
+league_minion_item_2 = 62128
+league_minion_item_3 = 62129
+league_minion_item_4 = 62130
+league_minion_item_5 = 62131
 league_knapsack_obj_1 = 62077
 league_knapsack_count_1 = 62078
 league_knapsack_obj_2 = 62079

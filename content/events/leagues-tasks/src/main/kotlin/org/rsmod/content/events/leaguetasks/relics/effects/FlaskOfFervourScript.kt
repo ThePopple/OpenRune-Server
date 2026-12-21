@@ -70,7 +70,7 @@ constructor(
             }
         }
         onPlayerAttackImpact {
-            if (hit.type != HitType.Typeless || !player.isFlaskActive) {
+            if (hit.origin != MinionHit && (hit.type != HitType.Typeless || !player.isFlaskActive)) {
                 player.reduceCooldown(hit.damage / DAMAGE_PER_CYCLE)
             }
         }

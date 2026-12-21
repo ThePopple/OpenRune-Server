@@ -23,9 +23,8 @@ Details: [docs/league-relics.md](docs/league-relics.md)
 | 5 | Nature's Accord (with fairy mushroom teleports), Larcenist, Soul Harvest |
 | 6 | Grimoire, Eternal Sustenance, Culling Spree |
 | 7 | Flow State, Reloaded |
-| 8 | Executioner, Flask of Fervour |
+| 8 | Executioner, Flask of Fervour, Minion |
 
-- Minion (tier 8) only gives its item so far.
 - Fixed tier 8 relics not being pickable, and relics picked through Reloaded not showing as
   unlocked.
 
