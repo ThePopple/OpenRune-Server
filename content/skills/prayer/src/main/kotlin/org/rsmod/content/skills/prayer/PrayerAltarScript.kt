@@ -1,5 +1,7 @@
 package org.rsmod.content.skills.prayer
 
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.basePrayerLvl
 import org.rsmod.api.player.stat.prayerLvl
@@ -22,7 +24,9 @@ class PrayerAltarScript : PluginScript() {
         }
         anim("seq.human_pray")
         soundSynth("synth.prayer_recharge")
+        val restored = player.basePrayerLvl - player.prayerLvl
         statRestore("stat.prayer")
+        publish(PlayerActivityEvent(player, PlayerActivity.AltarRecharge, restored))
         spam("You recharge your Prayer Points.")
     }
 

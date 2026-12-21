@@ -51,6 +51,7 @@ public class LeagueTaskIndex internal constructor(
                         row.stats == first.stats &&
                         row.areas == first.areas &&
                         row.tools == first.tools &&
+                        row.activity == first.activity &&
                         row.value == first.value
                 check(alike) {
                     "${first.source} and ${row.source} share counter $counter but count " +

@@ -12,6 +12,8 @@ import org.rsmod.api.invtx.add
 import org.rsmod.api.invtx.delete
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.random.GameRandom
 import org.rsmod.api.script.onOpHeld1
@@ -58,6 +60,7 @@ class BirdNestSearchScript @Inject constructor(private val random: GameRandom) :
             return
         }
         spam("You take ${noun(reward)} out of the bird's nest.")
+        publish(PlayerActivityEvent(player, PlayerActivity.SearchBirdNest, obj = reward))
         if (inv.indices.any { inv[it]?.id in searchableIds }) {
             weakQueue("queue.bird_nest_search", SEARCH_INTERVAL)
         }

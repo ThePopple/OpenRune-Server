@@ -63,3 +63,103 @@ area = "area.league_harmony_island"
 [[league_task_visit_mos_leharmless]]
 trigger = "enter"
 area = "area.league_mos_leharmless"
+
+[[league_task_loot_a_barrows_chest]]
+trigger = "var"
+varp = "varp.total_barrows_chests"
+value = 1
+
+[[league_task_pickpocket_a_vyre_50_times]]
+trigger = "pickpocket"
+npc = [
+    "npc.valentin_rasputin",
+    "npc.von_van_von",
+    "npc.vlad_bechstein",
+    "npc.draconis_sanguine",
+    "npc.mort_nightshade",
+    "npc.vampyrus_diaemus",
+    "npc.carnivus_belamorta",
+    "npc.vormar_vakan",
+    "npc.misdrievus_shadum",
+    "npc.vlad_diaemus",
+    "npc.noctillion_lugosi",
+    "npc.alek_constantine",
+    "npc.grigor_rasputin",
+    "npc.haemas_lamescus",
+    "npc.remus_kaninus",
+    "npc.vallessia_dracyula",
+    "npc.violetta_sanguine",
+    "npc.diphylla_bechstein",
+    "npc.episcula_helsing",
+    "npc.vampyressa_van_von",
+    "npc.vallessia_von_pitt",
+    "npc.vonnetta_varnis",
+    "npc.natalidae_shadum",
+    "npc.mortina_daubenton",
+    "npc.lasenna_rasputin",
+    "npc.caninelle_draynar",
+    "npc.valentina_diaemus",
+    "npc.nakasa_jovkai",
+    "npc.crimsonette_van_marr",
+    "npc.pipistrelle_draynar",
+]
+times = 50
+counter = "varbit.league_counter_pickpocket_vyres"
+
+[[league_task_worship_the_ectofuntus]]
+trigger = "offer"
+obj = [
+    "obj.pot_bonemeal",
+    "obj.pot_bonemeal_bat",
+    "obj.pot_bonemeal_big",
+    "obj.pot_bonemeal_burnt",
+    "obj.pot_bonemeal_burnt_jogre",
+    "obj.pot_bonemeal_babydragon",
+    "obj.pot_bonemeal_dragon",
+    "obj.pot_bonemeal_wolf",
+    "obj.pot_bonemeal_small_ninja_monkey",
+    "obj.pot_bonemeal_medium_ninja_monkey",
+    "obj.pot_bonemeal_normal_gorilla_monkey",
+    "obj.pot_bonemeal_bearded_gorilla_monkey",
+    "obj.pot_bonemeal_normal_monkey",
+    "obj.pot_bonemeal_small_zombie_monkey",
+    "obj.pot_bonemeal_large_zombie_monkey",
+    "obj.pot_bonemeal_skeleton",
+    "obj.pot_bonemeal_jogre",
+    "obj.pot_bonemeal_zogre",
+    "obj.pot_bonemeal_ancestral_fayg",
+    "obj.pot_bonemeal_ancestral_raurg",
+    "obj.pot_bonemeal_ancestral_ourg",
+    "obj.pot_bonemeal_beast",
+    "obj.pot_bonemeal_dagannoth",
+    "obj.pot_bonemeal_wyvern",
+    "obj.pot_bonemeal_lavadragon",
+    "obj.pot_bonemeal_dragon_superior",
+    "obj.pot_bonemeal_wyrm",
+    "obj.pot_bonemeal_drake",
+    "obj.pot_bonemeal_hydra",
+    "obj.pot_bonemeal_babywyrm",
+    "obj.pot_bonemeal_alan",
+    "obj.pot_bonemeal_strykewyrm",
+    "obj.pot_bonemeal_frost_dragon",
+]
+
+[[league_task_complete_the_easy_morytania_diary]]
+trigger = "var"
+varbit = "varbit.morytania_diary_easy_complete"
+value = 1
+
+[[league_task_complete_the_medium_morytania_diary]]
+trigger = "var"
+varbit = "varbit.morytania_diary_medium_complete"
+value = 1
+
+[[league_task_complete_the_hard_morytania_diary]]
+trigger = "var"
+varbit = "varbit.morytania_diary_hard_complete"
+value = 1
+
+[[league_task_complete_the_elite_morytania_diary]]
+trigger = "var"
+varbit = "varbit.morytania_diary_elite_complete"
+value = 1

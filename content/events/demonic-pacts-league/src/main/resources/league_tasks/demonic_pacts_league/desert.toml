@@ -128,3 +128,44 @@ area = "area.league_region_desert"
 trigger = "interface"
 area = "area.league_nardah_bank"
 interface = "interface.bankmain"
+
+[[league_task_cast_ice_rush]]
+trigger = "spell"
+obj = "obj.58_ice_rush"
+
+[[league_task_cast_ice_burst]]
+trigger = "spell"
+obj = "obj.70_ice_burst"
+
+[[league_task_cast_ice_blitz]]
+trigger = "spell"
+obj = "obj.82_ice_blitz"
+
+[[league_task_cast_ice_barrage]]
+trigger = "spell"
+obj = "obj.94_ice_barrage"
+
+[[league_task_complete_the_easy_desert_diary]]
+trigger = "var"
+varbit = "varbit.desert_diary_easy_complete"
+value = 1
+
+[[league_task_complete_the_medium_desert_diary]]
+trigger = "var"
+varbit = "varbit.desert_diary_medium_complete"
+value = 1
+
+[[league_task_complete_the_hard_desert_diary]]
+trigger = "var"
+varbit = "varbit.desert_diary_hard_complete"
+value = 1
+
+[[league_task_complete_the_elite_desert_diary]]
+trigger = "var"
+varbit = "varbit.desert_diary_elite_complete"
+value = 1
+
+[[league_task_pick_up_a_cabbage_in_the_citharede_abbey]]
+trigger = "pick"
+obj = "obj.cabbage"
+area = "area.league_citharede_cabbage_patch"

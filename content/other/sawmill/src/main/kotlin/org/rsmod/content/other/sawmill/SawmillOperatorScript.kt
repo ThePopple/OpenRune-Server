@@ -6,6 +6,8 @@ import jakarta.inject.Inject
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.api.player.dialogue.Dialogue
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.script.onApNpc1
 import org.rsmod.api.script.onApNpc3
@@ -151,7 +153,7 @@ constructor(private val shops: Shops, private val hooks: SawmillHooks) : PluginS
             )
             return
         }
-        player.invTransaction(access.inv) {
+        val result = player.invTransaction(access.inv) {
             val from = select(access.inv)
             delete {
                 this.from = from
@@ -168,6 +170,9 @@ constructor(private val shops: Shops, private val hooks: SawmillHooks) : PluginS
                 this.obj = plank.plank.id
                 this.strictCount = amount
             }
+        }
+        if (result.success) {
+            access.publish(PlayerActivityEvent(player, PlayerActivity.SawmillPlanks, amount))
         }
     }
 

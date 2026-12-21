@@ -8,6 +8,8 @@ import org.rsmod.api.invtx.invAdd
 import org.rsmod.api.invtx.invDel
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.cookingLvl
@@ -17,6 +19,7 @@ import org.rsmod.api.script.onPlayerQueueWithArgs
 import org.rsmod.api.script.onPlayerSoftTimer
 import org.rsmod.content.skills.openSkillMulti
 import org.rsmod.content.skills.skillMulti
+import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.Inventory
 import org.rsmod.plugin.scripts.PluginScript
@@ -79,7 +82,7 @@ private data class WineMakeTask(
     val finished: Int,
 )
 
-class WineEvents @Inject constructor() : PluginScript() {
+class WineEvents @Inject constructor(private val eventBus: EventBus) : PluginScript() {
 
     override fun ScriptContext.startup() {
         onOpHeldU("obj.grapes", "obj.jug_water") { promptWineMaking() }
@@ -250,6 +253,7 @@ class WineEvents @Inject constructor() : PluginScript() {
 
         if (successes > 0) {
             statAdvance("stat.cooking", 200.0 * successes)
+            eventBus.publish(PlayerActivityEvent(this, PlayerActivity.FermentWine, successes))
         }
         if (failures > 0) {
             mes("The wine has turned bad.")

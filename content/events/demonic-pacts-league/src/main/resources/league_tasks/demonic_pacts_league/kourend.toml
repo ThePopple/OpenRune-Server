@@ -84,3 +84,65 @@ area = "area.league_woodcutting_guild"
 [[league_task_enter_the_farming_guild]]
 trigger = "enter"
 area = "area.league_farming_guild"
+
+[[league_task_cast_kourend_castle_teleport]]
+trigger = "spell"
+obj = "obj.cert_deadman_level99_lamp"
+
+[[league_task_enter_the_farming_guilds_high_tier]]
+trigger = "enter"
+area = "area.farming_guild_advanced"
+
+[[league_task_unlock_vile_transferance]]
+trigger = "var"
+varbit = "varbit.death_charge_scroll_used"
+value = 1
+
+[[league_task_bank_at_mount_quidamortem]]
+trigger = "interface"
+area = "area.southquidamortem"
+interface = "interface.bankmain"
+
+[[league_task_use_the_mine_cart_transportation_system]]
+trigger = "interact"
+loc = "loc.lovakengj_minecart"
+option = 1
+
+[[league_task_kourend_and_kebos_easy_diary_tasks]]
+trigger = "var"
+varbit = "varbit.kourend_diary_easy_complete"
+value = 1
+
+[[league_task_kourend_and_kebos_medium_diary_tasks]]
+trigger = "var"
+varbit = "varbit.kourend_diary_medium_complete"
+value = 1
+
+[[league_task_kourend_and_kebos_hard_diary_tasks]]
+trigger = "var"
+varbit = "varbit.kourend_diary_hard_complete"
+value = 1
+
+[[league_task_kourend_and_kebos_elite_diary_tasks]]
+trigger = "var"
+varbit = "varbit.kourend_diary_elite_complete"
+value = 1
+
+[[league_task_smith_1000_adamant_dart_tips]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.adamant_dart_tip"
+times = 1000
+counter = "varbit.league_counter_smith_adamant_dart_tips"
+
+[[league_task_smith_1000_rune_dart_tips]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.rune_dart_tip"
+times = 1000
+counter = "varbit.league_counter_smith_rune_dart_tips"
+
+[[league_task_bank_at_lands_end]]
+trigger = "interface"
+interface = "interface.bankmain"
+area = "area.league_lands_end_bank"

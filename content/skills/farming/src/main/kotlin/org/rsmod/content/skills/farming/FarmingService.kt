@@ -9,6 +9,8 @@ import jakarta.inject.Singleton
 import org.rsmod.api.invtx.add
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.farmingLvl
 import org.rsmod.api.player.stat.skillCycles
@@ -153,6 +155,9 @@ constructor(
         val next = state.copy(weeds = state.weeds + 1)
         store(player, patch, next)
         award(patch, RAKE_XP)
+        if (patch.kind == PatchKind.FLOWER) {
+            publish(PlayerActivityEvent(player, PlayerActivity.RakeFlowerPatch))
+        }
         if (next.cleared) return resetAnim()
         actionDelay = mapClock + RAKE_TICKS
         anim(ANIM_RAKE)

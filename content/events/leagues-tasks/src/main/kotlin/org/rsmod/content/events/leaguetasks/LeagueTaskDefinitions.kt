@@ -9,6 +9,7 @@ import dev.openrune.types.varp.bits
 import io.github.classgraph.ClassGraph
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
+import org.rsmod.api.player.events.PlayerActivity
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.world.WorldType
 
@@ -159,10 +160,19 @@ constructor(private val tasks: LeagueTasks, config: ServerConfig) {
                 option = toml.option,
                 emote = toml.emote,
                 collections = ids(toml.collection, RSCMType.DBROW),
+                activity =
+                    toml.activity?.let { name ->
+                        PlayerActivity.entries.firstOrNull {
+                            it.name.equals(name.replace("_", ""), ignoreCase = true)
+                        } ?: error("$where: unknown activity '$name'.")
+                    },
             )
         check(toml.times >= 1) { "$where: times must be at least 1." }
         check(trigger != LeagueTaskTrigger.Emote || toml.emote != null) {
             "$where: an emote requirement needs an emote."
+        }
+        check(trigger != LeagueTaskTrigger.Activity || toml.activity != null) {
+            "$where: an activity requirement needs an activity."
         }
         check(trigger != LeagueTaskTrigger.Interface || toml.interf != null) {
             "$where: an interface requirement needs an interface."

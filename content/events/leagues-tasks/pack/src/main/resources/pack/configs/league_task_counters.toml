@@ -613,3 +613,73 @@ id = "varbit.league_counter_fletch_dragon_darts"
 varp = "varp.league_counters_17"
 startBit = 7
 endBit = 14
+
+[[varbit]]
+id = "varbit.league_counter_pickpocket_vyres"
+varp = "varp.league_counters_17"
+startBit = 15
+endBit = 20
+
+[[varbit]]
+id = "varbit.league_counter_pickpocket_elves"
+varp = "varp.league_counters_17"
+startBit = 21
+endBit = 26
+
+[[varbit]]
+id = "varbit.league_counter_steal_house_keys"
+varp = "varp.league_counters_17"
+startBit = 27
+endBit = 30
+
+[[varp]]
+id = "varp.league_counters_18"
+scope = "Perm"
+transmit = "Never"
+
+[[varbit]]
+id = "varbit.league_counter_smith_adamant_dart_tips"
+varp = "varp.league_counters_18"
+startBit = 0
+endBit = 9
+
+[[varbit]]
+id = "varbit.league_counter_smith_rune_dart_tips"
+varp = "varp.league_counters_18"
+startBit = 10
+endBit = 19
+
+[[varbit]]
+id = "varbit.league_counter_cook_streak"
+varp = "varp.league_counters_18"
+startBit = 20
+endBit = 22
+
+[[varp]]
+id = "varp.league_counters_19"
+scope = "Perm"
+transmit = "Never"
+
+[[varbit]]
+id = "varbit.league_counter_craft_essence"
+varp = "varp.league_counters_19"
+startBit = 0
+endBit = 11
+
+[[varbit]]
+id = "varbit.league_counter_silver_items"
+varp = "varp.league_counters_19"
+startBit = 12
+endBit = 16
+
+[[varbit]]
+id = "varbit.league_counter_cook_pies"
+varp = "varp.league_counters_19"
+startBit = 17
+endBit = 23
+
+[[varbit]]
+id = "varbit.league_counter_ferment_wine"
+varp = "varp.league_counters_19"
+startBit = 24
+endBit = 30

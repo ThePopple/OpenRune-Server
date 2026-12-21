@@ -11,6 +11,8 @@ import org.rsmod.api.droptable.DropTableRegistry
 import org.rsmod.api.droptable.rollCount
 import org.rsmod.api.npc.interact.AiPlayerInteractions
 import org.rsmod.api.npc.opPlayer2
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.events.interact.NpcEvents
 import org.rsmod.api.player.events.skilling.SkillingByproduct
 import org.rsmod.api.player.events.skilling.SkillingInput
@@ -477,6 +479,7 @@ constructor(
         owner: String,
     ) {
         mes("You fail to pick $owner's pocket.", ChatType.Spam)
+        publish(PlayerActivityEvent(player, PlayerActivity.FailPickpocket))
         if (player.vars[SHADOW_VEIL_ACTIVE] == 1 && random.of(100) < SHADOW_VEIL_CHANCE) {
             mes("Your attempt to steal goes unnoticed.", ChatType.Spam)
             return

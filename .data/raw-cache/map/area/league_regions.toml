@@ -327,3 +327,59 @@ levels = [0]
 
 [[area.polygons]]
 vertices = [[2331, 3801], [2345, 3801], [2345, 3813], [2331, 3813]]
+
+[[area]]
+name = "Troll Stronghold herb patch"
+area_id = "area.league_troll_stronghold_herb_patch"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2820, 3688], [2832, 3688], [2832, 3700], [2820, 3700]]
+
+[[area]]
+name = "Weiss herb patch"
+area_id = "area.league_weiss_herb_patch"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2842, 3928], [2854, 3928], [2854, 3940], [2842, 3940]]
+
+[[area]]
+name = "Catherby wheat field"
+area_id = "area.league_catherby_wheat_field"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2816, 3465], [2823, 3465], [2823, 3474], [2816, 3474]]
+
+[[area]]
+name = "Lunar Isle bank"
+area_id = "area.league_lunar_isle_bank"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2094, 3914], [2105, 3914], [2105, 3923], [2094, 3923]]
+
+[[area]]
+name = "Land's End bank"
+area_id = "area.league_lands_end_bank"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[1504, 3415], [1517, 3415], [1517, 3426], [1504, 3426]]
+
+[[area]]
+name = "Myths' Guild"
+area_id = "area.league_myths_guild"
+levels = [0, 1, 2]
+
+[[area.polygons]]
+vertices = [[2449, 2834], [2468, 2834], [2468, 2856], [2449, 2856]]
+
+[[area]]
+name = "Citharede Abbey cabbage patch"
+area_id = "area.league_citharede_cabbage_patch"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[3409, 3176], [3416, 3176], [3416, 3184], [3409, 3184]]

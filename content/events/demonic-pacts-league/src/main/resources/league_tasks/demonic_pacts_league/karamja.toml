@@ -121,3 +121,27 @@ counter = "varbit.league_counter_catch_karambwan_on_karamja"
 trigger = "pick"
 obj = "obj.pineapple"
 area = "area.league_region_karamja"
+
+[[league_task_enter_the_tai_bwo_wannai_hardwood_grove]]
+trigger = "interact"
+loc = ["loc.tbwcu_bamboo_door_l", "loc.tbwcu_bamboo_door_r"]
+
+[[league_task_complete_the_easy_karamja_diary]]
+trigger = "var"
+varbit = "varbit.atjun_easy_done"
+value = 1
+
+[[league_task_complete_the_medium_karamja_diary]]
+trigger = "var"
+varbit = "varbit.atjun_med_done"
+value = 1
+
+[[league_task_complete_the_hard_karamja_diary]]
+trigger = "var"
+varbit = "varbit.atjun_hard_done"
+value = 1
+
+[[league_task_complete_the_elite_karamja_diary]]
+trigger = "var"
+varbit = "varbit.karamja_diary_elite_complete"
+value = 1

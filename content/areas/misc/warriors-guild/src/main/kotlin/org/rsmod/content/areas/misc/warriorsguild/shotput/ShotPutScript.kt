@@ -4,6 +4,8 @@ import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
 import org.rsmod.api.enums.WarguildEnums
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.hands
 import org.rsmod.api.player.lefthand
 import org.rsmod.api.player.output.UpdateRun
@@ -130,6 +132,7 @@ constructor(
         delay(FLIGHT_TICKS)
         statAdvance("stat.strength", ShotPutFormula.xp(power))
         TokenLedger.credit(player, ShotPutFormula.tokens(distance, lane.baseTokens))
+        publish(PlayerActivityEvent(player, PlayerActivity.ShotPut, distance))
         val yards = if (distance == 1) "1 yard" else "$distance yards"
         startDialogue {
             chatNpcSpecific("Ref", lane.ref, happy, "Well done. You threw the shot $yards!")

@@ -195,3 +195,90 @@ counter = "varbit.league_task_pick_up_whiteberries_in_tirannwn"
 trigger = "interface"
 area = "area.league_lletya_bank"
 interface = "interface.bankmain"
+
+[[league_task_pickpocket_an_elf_50_times]]
+trigger = "pickpocket"
+npc = [
+    "npc.prif_citizen_miriel",
+    "npc.prif_citizen_curufin",
+    "npc.prif_citizen_enerdhil",
+    "npc.prif_citizen_tatie",
+    "npc.prif_citizen_finduilas",
+    "npc.prif_citizen_gelmir",
+    "npc.prif_citizen_mithrellas",
+    "npc.prif_citizen_erestor",
+    "npc.prif_citizen_lindir",
+    "npc.prif_citizen_idril",
+    "npc.prif_citizen_ingwion",
+    "npc.prif_citizen_thingol",
+    "npc.prif_citizen_elenwe",
+    "npc.prif_citizen_orophin",
+    "npc.prif_citizen_vaire",
+    "npc.prif_citizen_elladan",
+    "npc.prif_citizen_guilin",
+    "npc.prif_citizen_ingwe",
+    "npc.prif_citizen_cirdan",
+    "npc.prif_citizen_glorfindel",
+    "npc.prif_citizen_aredhel",
+    "npc.prif_citizen_celegorm",
+    "npc.prif_citizen_anaire",
+    "npc.prif_citizen_maeglin",
+    "npc.prif_citizen_edrahil",
+    "npc.prif_citizen_fingon",
+    "npc.prif_citizen_salgant",
+    "npc.prif_citizen_celebrian",
+    "npc.prif_citizen_imin",
+    "npc.prif_citizen_oropher",
+    "npc.prif_citizen_fingolfin",
+    "npc.prif_citizen_mahtan",
+    "npc.prif_citizen_indis",
+    "npc.prif_citizen_iminye",
+    "npc.prif_citizen_feanor",
+    "npc.prif_citizen_saeros",
+    "npc.prif_citizen_nellas",
+    "npc.prif_citizen_enelye",
+    "npc.prif_citizen_nerdanel",
+    "npc.prif_citizen_nimloth",
+    "npc.prif_citizen_findis",
+    "npc.prif_citizen_earwen",
+    "npc.prif_citizen_caranthir",
+    "npc.prif_citizen_enel",
+    "npc.prif_citizen_hendor",
+    "npc.prif_citizen_galathil",
+    "npc.prif_citizen_turgon",
+    "npc.prif_citizen_lenwe",
+    "npc.prif_citizen_aranwe",
+    "npc.mourning_town_elf_1",
+    "npc.mourning_town_elf_3",
+    "npc.mourning_town_elf_4",
+    "npc.mourning_town_elf_5_vis",
+]
+times = 50
+counter = "varbit.league_counter_pickpocket_elves"
+
+[[league_task_harvest_some_snape_grass_in_prifddinas]]
+trigger = "farming_harvest"
+obj = "obj.snape_grass"
+area = "area.league_prifddinas"
+
+[[league_task_make_100_mahogany_planks_in_prifddinas]]
+trigger = "obtain"
+obj = "obj.plank_mahogany"
+area = "area.league_prifddinas"
+times = 100
+counter = "varbit.league_task_make_100_mahogany_planks_in_prifddinas"
+
+[[league_task_craft_an_eternal_teleport_crystal]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.prif_teleport_crystal"
+
+[[league_task_craft_a_toxic_blowpipe]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.toxic_blowpipe"
+
+[[league_task_craft_a_toxic_trident]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.toxic_tots_uncharged"

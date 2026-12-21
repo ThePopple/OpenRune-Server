@@ -161,7 +161,11 @@ constructor(
             LeagueTaskTrigger.Pick,
             LeagueTaskTrigger.SlayerTaskComplete,
             LeagueTaskTrigger.SlayerKill,
-            LeagueTaskTrigger.SuperiorKill ->
+            LeagueTaskTrigger.SuperiorKill,
+            LeagueTaskTrigger.FarmingPlant,
+            LeagueTaskTrigger.FarmingCheck,
+            LeagueTaskTrigger.FarmingHarvest,
+            LeagueTaskTrigger.Activity ->
                 row.counter?.let { player.vars[it] >= row.count } ?: false
         }
     }

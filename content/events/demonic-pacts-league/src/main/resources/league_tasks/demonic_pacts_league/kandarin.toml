@@ -121,3 +121,74 @@ area = "area.league_gnome_stronghold"
 [[league_task_visit_the_tree_gnome_village]]
 trigger = "enter"
 area = "area.league_gnome_village"
+
+[[league_task_use_the_chivalry_prayer]]
+trigger = "var"
+varbit = "varbit.prayer_chivalry"
+value = 1
+
+[[league_task_use_the_piety_prayer]]
+trigger = "var"
+varbit = "varbit.prayer_piety"
+value = 1
+
+[[league_task_pickpocket_a_king_worm]]
+trigger = "product"
+stat = "stat.thieving"
+obj = "obj.king_worm"
+
+[[league_task_pick_wheat_in_catherby]]
+trigger = "pick"
+obj = "obj.grain"
+area = "area.league_catherby_wheat_field"
+
+[[league_task_make_200_brutal_rune_arrow]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.zogre_brutal_rune"
+times = 200
+counter = "varbit.league_task_make_200_brutal_rune_arrow"
+
+[[league_task_complete_the_easy_ardougne_diary]]
+trigger = "var"
+varbit = "varbit.ardougne_diary_easy_complete"
+value = 1
+
+[[league_task_complete_the_easy_kandarin_diary]]
+trigger = "var"
+varbit = "varbit.kandarin_diary_easy_complete"
+value = 1
+
+[[league_task_complete_the_medium_ardougne_diary]]
+trigger = "var"
+varbit = "varbit.ardougne_diary_medium_complete"
+value = 1
+
+[[league_task_complete_the_medium_kandarin_diary]]
+trigger = "var"
+varbit = "varbit.kandarin_diary_medium_complete"
+value = 1
+
+[[league_task_complete_the_hard_ardougne_diary]]
+trigger = "var"
+varbit = "varbit.ardougne_diary_hard_complete"
+value = 1
+
+[[league_task_complete_the_hard_kandarin_diary]]
+trigger = "var"
+varbit = "varbit.kandarin_diary_hard_complete"
+value = 1
+
+[[league_task_complete_the_elite_ardougne_diary]]
+trigger = "var"
+varbit = "varbit.ardougne_diary_elite_complete"
+value = 1
+
+[[league_task_complete_the_elite_kandarin_diary]]
+trigger = "var"
+varbit = "varbit.kandarin_diary_elite_complete"
+value = 1
+
+[[league_task_enter_the_myths_guild]]
+trigger = "enter"
+area = "area.league_myths_guild"

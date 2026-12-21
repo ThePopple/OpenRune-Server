@@ -243,3 +243,103 @@ npc = [
 ]
 area = "area.league_region_asgarnia"
 option = 1
+
+[[league_task_activate_deadeye]]
+trigger = "var"
+varbit = "varbit.prayer_deadeye"
+value = 1
+
+[[league_task_activate_mystic_vigour]]
+trigger = "var"
+varbit = "varbit.prayer_mysticvigour"
+value = 1
+
+[[league_task_harvest_any_herb_at_the_troll_stronghold]]
+trigger = "farming_harvest"
+obj = [
+    "obj.unidentified_guam",
+    "obj.unidentified_marentill",
+    "obj.unidentified_tarromin",
+    "obj.unidentified_harralander",
+    "obj.unidentified_ranarr",
+    "obj.unidentified_toadflax",
+    "obj.unidentified_irit",
+    "obj.unidentified_avantoe",
+    "obj.unidentified_kwuarm",
+    "obj.unidentified_snapdragon",
+    "obj.unidentified_cadantine",
+    "obj.unidentified_lantadyme",
+    "obj.unidentified_dwarf_weed",
+    "obj.unidentified_torstol",
+    "obj.unidentified_huasca",
+]
+area = "area.league_troll_stronghold_herb_patch"
+
+[[league_task_set_up_a_dwarf_cannon]]
+trigger = "var"
+varp = "varp.dropcannon"
+value = 4
+
+[[league_task_balance_5_barrels_on_your_head]]
+trigger = "var"
+varbit = "varbit.war_strength_keg1"
+value = 1
+
+[[league_task_balance_5_barrels_on_your_head]]
+trigger = "var"
+varbit = "varbit.war_strength_keg2"
+value = 1
+
+[[league_task_balance_5_barrels_on_your_head]]
+trigger = "var"
+varbit = "varbit.war_strength_keg3"
+value = 1
+
+[[league_task_balance_5_barrels_on_your_head]]
+trigger = "var"
+varbit = "varbit.war_strength_keg4"
+value = 1
+
+[[league_task_balance_5_barrels_on_your_head]]
+trigger = "var"
+varbit = "varbit.war_strength_keg5"
+value = 1
+
+[[league_task_kill_a_port_sarim_prisoner]]
+trigger = "kill"
+npc = [
+    "npc.jail_black_knight",
+    "npc.jail_mugger",
+    "npc.jail_pirate",
+    "npc.jail_thief",
+    "npc.wormbrain",
+]
+
+[[league_task_complete_the_easy_falador_diary]]
+trigger = "var"
+varbit = "varbit.falador_diary_easy_complete"
+value = 1
+
+[[league_task_complete_the_medium_falador_diary]]
+trigger = "var"
+varbit = "varbit.falador_diary_medium_complete"
+value = 1
+
+[[league_task_complete_the_hard_falador_diary]]
+trigger = "var"
+varbit = "varbit.falador_diary_hard_complete"
+value = 1
+
+[[league_task_complete_the_elite_falador_diary]]
+trigger = "var"
+varbit = "varbit.falador_diary_elite_complete"
+value = 1
+
+[[league_task_throw_a_shot_put_12_yards]]
+trigger = "activity"
+activity = "shot_put"
+value = 12
+
+[[league_task_give_thurgo_a_redberry_pie]]
+trigger = "activity"
+activity = "give_thurgo_pie"

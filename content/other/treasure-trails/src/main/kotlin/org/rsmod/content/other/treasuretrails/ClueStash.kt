@@ -10,6 +10,8 @@ import org.rsmod.api.enums.DaddysHomeEnums.daddys_home_saws
 import org.rsmod.api.enums.TrailEnums.trail_stash_units
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.player.worn.WornUnequipResult
@@ -148,6 +150,10 @@ object ClueStash {
             }
         if (result.failure) return
         mes("You store the items in the STASH unit.")
+        when (tier(loc).difficulty) {
+            TrailTiers.MEDIUM -> publish(PlayerActivityEvent(player, PlayerActivity.FillMediumStash))
+            TrailTiers.HARD -> publish(PlayerActivityEvent(player, PlayerActivity.FillHardStash))
+        }
     }
 
     private fun ProtectedAccess.takeEquipped(outfit: CluehelperOutfitRow): List<Int>? {

@@ -2,6 +2,7 @@ package org.rsmod.content.events.leaguetasks
 
 import dev.openrune.definition.type.VarBitType
 import dev.openrune.types.varp.VarpServerType
+import org.rsmod.api.player.events.PlayerActivity
 import org.rsmod.api.table.ActionRow
 
 /** One thing a task needs; a task completes once all of its requirements are met. */
@@ -32,6 +33,7 @@ public class LeagueTaskRequirement(
     public val emote: String? = null,
     /** `dbtable.collection_log_categories` rows; empty means the whole log. */
     public val collections: List<Int> = emptyList(),
+    public val activity: PlayerActivity? = null,
 ) {
     public val baseVarp: Int?
         get() = varbit?.varp ?: varp?.id

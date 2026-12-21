@@ -107,7 +107,22 @@ public enum class LeagueTaskTrigger(public val isState: Boolean) {
     SlayerKill(isState = false),
 
     /** A superior slayer creature is killed. */
-    SuperiorKill(isState = false);
+    SuperiorKill(isState = false),
+
+    /** A crop grown from one of the `obj` seeds is planted. */
+    FarmingPlant(isState = false),
+
+    /** A grown crop from one of the `obj` seeds has its health checked. */
+    FarmingCheck(isState = false),
+
+    /** One of the `obj` items is harvested from a patch; counts the amount harvested. */
+    FarmingHarvest(isState = false),
+
+    /**
+     * The `activity` (a `PlayerActivity`, in snake case) is done with an amount of at least `value`,
+     * and one of the `obj` items when the requirement lists any. Progress advances by the amount.
+     */
+    Activity(isState = false);
 
     public companion object {
         private val BY_NAME = entries.associateBy { it.name.lowercase() }

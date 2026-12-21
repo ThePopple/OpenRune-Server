@@ -142,3 +142,38 @@ interface = "interface.bankmain"
 trigger = "interface"
 area = "area.league_neitiznot_bank"
 interface = "interface.bankmain"
+
+[[league_task_harvest_a_snapdragon_in_weiss]]
+trigger = "farming_harvest"
+obj = "obj.unidentified_snapdragon"
+area = "area.league_weiss_herb_patch"
+
+[[league_task_defeat_awakened_duke_sucellus]]
+trigger = "var"
+varp = "varp.total_duke_sucellus_awakened_kills"
+value = 1
+
+[[league_task_complete_the_easy_fremennik_diary]]
+trigger = "var"
+varbit = "varbit.fremennik_diary_easy_complete"
+value = 1
+
+[[league_task_complete_the_medium_fremennik_diary]]
+trigger = "var"
+varbit = "varbit.fremennik_diary_medium_complete"
+value = 1
+
+[[league_task_complete_the_hard_fremennik_diary]]
+trigger = "var"
+varbit = "varbit.fremennik_diary_hard_complete"
+value = 1
+
+[[league_task_complete_the_elite_fremennik_diary]]
+trigger = "var"
+varbit = "varbit.fremennik_diary_elite_complete"
+value = 1
+
+[[league_task_use_the_bank_on_lunar_isle]]
+trigger = "interface"
+interface = "interface.bankmain"
+area = "area.league_lunar_isle_bank"

@@ -3,9 +3,12 @@ package org.rsmod.content.other.pets
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import org.rsmod.api.invtx.invAdd
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.stat.statBase
 import org.rsmod.api.random.GameRandom
+import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Player
 
 @Singleton
@@ -15,6 +18,7 @@ constructor(
     private val followers: PetFollowers,
     private val insurance: PetInsurance,
     private val random: GameRandom,
+    private val eventBus: EventBus,
 ) {
     fun give(player: Player, obj: String): Boolean {
         val (pet, form) = Pets.forObj(obj) ?: return false
@@ -24,6 +28,12 @@ constructor(
         }
         val insured = insurance.insure(player, pet)
         deliver(player, form)
+        when (pet.category.id) {
+            BOSS_CATEGORY ->
+                eventBus.publish(PlayerActivityEvent(player, PlayerActivity.BossPet))
+            SKILLING_CATEGORY ->
+                eventBus.publish(PlayerActivityEvent(player, PlayerActivity.SkillingPet))
+        }
         if (insured) {
             player.mes(
                 "<col=ff00ff>Your new pet has been automatically insured. If lost, it can be reclaimed " +
@@ -72,5 +82,10 @@ constructor(
                 )
             }
         }
+    }
+
+    private companion object {
+        const val BOSS_CATEGORY = 0
+        const val SKILLING_CATEGORY = 1
     }
 }

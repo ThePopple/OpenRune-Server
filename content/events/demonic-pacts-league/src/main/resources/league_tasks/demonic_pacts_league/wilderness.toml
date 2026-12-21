@@ -37,3 +37,18 @@ interface = "interface.bankmain"
 [[league_task_enter_the_wilderness_resource_area]]
 trigger = "enter"
 area = "area.league_wilderness_resource_area"
+
+[[league_task_complete_the_easy_wilderness_diary]]
+trigger = "var"
+varbit = "varbit.wilderness_diary_easy_complete"
+value = 1
+
+[[league_task_complete_the_medium_wilderness_diary]]
+trigger = "var"
+varbit = "varbit.wilderness_diary_medium_complete"
+value = 1
+
+[[league_task_complete_the_hard_wilderness_diary]]
+trigger = "var"
+varbit = "varbit.wilderness_diary_hard_complete"
+value = 1
