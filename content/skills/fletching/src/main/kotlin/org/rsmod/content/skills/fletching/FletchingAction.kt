@@ -272,7 +272,7 @@ private fun ProtectedAccess.fletchOnce(recipe: FletchingRecipe, xpMods: XpModifi
                 item = recipe.output.gameval,
                 count = made,
                 experienceGranted = xp,
-                source = SkillingProductSource.Fletching,
+                source = SkillingProductSource.Fletching(recipe.inputs.map { it.obj }),
             ),
         )
     )

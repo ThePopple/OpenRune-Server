@@ -22,13 +22,16 @@ constructor(private val tasks: LeagueTasks, private val areas: AreaChecker) : Pl
 
     private val runTask = task("league_task_turn_off_your_run")
     private val steelTask = task("league_task_smith_steel_in_kourend_castle")
+    private val redwoodShaftsTask = task("league_task_fletch_250_redwood_logs_into_arrow_shafts")
 
     private val steelBar = "obj.steel_bar".asRSCM(RSCMType.OBJ)
     private val kourendCastle = "area.league_kourend_castle".asRSCM(RSCMType.AREA)
+    private val redwoodLogs = "obj.redwood_logs".asRSCM(RSCMType.OBJ)
+    private val arrowShaft = "obj.arrow_shaft".asRSCM(RSCMType.OBJ)
     private val runVarp = "varp.option_run".asRSCM(RSCMType.VARP)
 
     override fun ScriptContext.startup() {
-        tasks.claim(runTask, steelTask)
+        tasks.claim(runTask, steelTask, redwoodShaftsTask)
 
         PlayerVarWatch.watch(runVarp)
         onEvent<PlayerVarChangedEvent> {
@@ -39,14 +42,27 @@ constructor(private val tasks: LeagueTasks, private val areas: AreaChecker) : Pl
 
         onEvent<SkillingActionCompleteEvent> {
             val product = context as? SkillingActionContext.Product ?: return@onEvent
-            val anvil = product.source as? SkillingProductSource.Anvil ?: return@onEvent
-            if (anvil.bar.output.id == steelBar && areas.inArea(kourendCastle, player.coords)) {
-                tasks.complete(player, steelTask)
+            when (val source = product.source) {
+                is SkillingProductSource.Anvil ->
+                    if (source.bar.output.id == steelBar && areas.inArea(kourendCastle, player.coords)) {
+                        tasks.complete(player, steelTask)
+                    }
+                is SkillingProductSource.Fletching ->
+                    if (
+                        product.item.asRSCM(RSCMType.OBJ) == arrowShaft &&
+                            source.inputs.any { it.id == redwoodLogs } &&
+                            player.advance(REDWOOD_COUNTER, REDWOOD_LOGS) >= REDWOOD_LOGS
+                    ) {
+                        tasks.complete(player, redwoodShaftsTask)
+                    }
+                else -> Unit
             }
         }
     }
 
     private companion object {
         const val RUN = 1
+        const val REDWOOD_LOGS = 250
+        const val REDWOOD_COUNTER = "varbit.league_redwood_logs_made_into_arrow_shafts"
     }
 }
