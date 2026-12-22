@@ -15,7 +15,7 @@ Status: **done** = every effect the repo can support, **partial** = some effects
 
 - Relic items (knapsack, searing boots, forager's pouch, teleport items, ...) are given on unlock
   by `grantRelicItem`, once: not if the player already has one in their inventory, worn or bank.
-  Nothing re-issues a lost item yet; the Leagues Tutor retrieval is not implemented.
+  The Leagues Tutor replaces a lost one for free.
 - Processing relics set `batch` on `PlayerSkillAttemptEvent`. Fletching and herblore (unfinished
   and finished potions) read it through `skillBatches` and finish the whole action at once.
 
@@ -49,7 +49,7 @@ Status: **done** = every effect the repo can support, **partial** = some effects
 |---|---|---|
 | Transmute | done | The client swaps in the Alchemic Divergence/Convergence spells; both run through `AlchemyScript` with no level requirement. Ladders come from `dbtable.transmutation`. A noted cast repeats until the stack is gone or the player does something else. Items on no ladder are refused instead of being alchemised; turn the alchemy toggle off to alchemise them. |
 | Conniving Clues | partial | Impling jars do not roll clues at 1/15 (no impling jars exist). A contract goes to the first held clue when several tiers are held, lands within two tiles of the step, and cannot help with steps that have no fixed location. Contracts obey area unlocks and teleport restrictions. Emote outfits and Falo's items are waived, but items for other step types are still needed. |
-| Butler's Bell | partial | Ring summons him for a minute; he works by the real-time clock, so logging out or a restart does not stop him. Rates come from `dbtable.butlers_bell_actions`, drop weights from `dbtable.league_butler_resource` (wiki). His bell dialogue is ours, as no transcript of it exists. Collect sends everything to the bank, and changing his duties banks what he has first; where the live game puts it is unknown. XP from offline work is given on login. The butlers that wander Yama's Lair are not placed. |
+| Butler's Bell | partial | Ring summons him for a minute; he works by the real-time clock, so logging out or a restart does not stop him. Rates come from `dbtable.butlers_bell_actions`, drop weights from `dbtable.league_butler_resource` (wiki). His bell dialogue is ours, as no transcript of it exists. Collect sends everything to the bank, and changing his duties banks what he has first; where the live game puts it is unknown. XP from offline work is given on login. |
 
 ## Tier 5
 

@@ -143,7 +143,7 @@ Demonic Pacts relics, from [docs/league-relics.md](docs/league-relics.md).
 | 3 | Map of Alacrity | 🟡 partial | As Bank Heist, for agility shortcuts. Landings are the shortcut's start tile. |
 | 4 | Transmute | 🟢 done | The client swaps in the Alchemic Divergence/Convergence spells; both run through `AlchemyScript` with no level requirement. Ladders come from `dbtable.transmutation`. A noted cast repeats until the stack is gone or the player does something else. Items on no ladder are refused instead of being alchemised; turn the alchemy toggle off to alchemise them. |
 | 4 | Conniving Clues | 🟡 partial | Impling jars do not roll clues at 1/15 (no impling jars exist). A contract goes to the first held clue when several tiers are held, lands within two tiles of the step, and cannot help with steps that have no fixed location. Contracts obey area unlocks and teleport restrictions. Emote outfits and Falo's items are waived, but items for other step types are still needed. |
-| 4 | Butler's Bell | 🟡 partial | Ring summons him for a minute; he works by the real-time clock, so logging out or a restart does not stop him. Rates come from `dbtable.butlers_bell_actions`, drop weights from `dbtable.league_butler_resource` (wiki). His bell dialogue is ours, as no transcript of it exists. Collect sends everything to the bank, and changing his duties banks what he has first; where the live game puts it is unknown. XP from offline work is given on login. The butlers that wander Yama's Lair are not placed. |
+| 4 | Butler's Bell | 🟡 partial | Ring summons him for a minute; he works by the real-time clock, so logging out or a restart does not stop him. Rates come from `dbtable.butlers_bell_actions`, drop weights from `dbtable.league_butler_resource` (wiki). His bell dialogue is ours, as no transcript of it exists. Collect sends everything to the bank, and changing his duties banks what he has first; where the live game puts it is unknown. XP from offline work is given on login. |
 | 5 | Nature's Accord | 🟡 partial | The fairy mushroom teleports to any fairy ring, spirit tree (planted ones included, house excluded; these obey the Wilderness level 20 limit) or tool leprechaun. Fairy ring quest requirements are not checked. Leprechauns at Champions' Guild, Draynor Manor, Fossil Island, Lumbridge, north of Seth Groats' farm, Varrock and underwater have no coordinates and are not listed. Tree Gnome Village is not auto-completed on pick. The ×10 noted yield covers patch harvests only: roots, coppiced trees, Tithe Farm and other farming minigames are unchanged. Level requirements are waived for planting and potting saplings. |
 | 5 | Larcenist | 🟡 partial | Covers pickpocketing and stalls. Clue boxes from thieving are multiplied. House valuables, wall safes and other thieving outside `content/skills/thieving` only get the 100% success rate, and only where they roll Thieving. The Ape Atoll scimitar stall is untouched; its magic stall is repeated and noted but not multiplied. |
 | 5 | Soul Harvest | 🟡 partial | Shards come from patch harvests and health checks, not from other harvesting (Tithe Farm, hespori-style bosses, Hunter). Shards cannot be split across a craft: up to 100 are added to whatever essence is held. Offering at the libation bowl needs 30 Prayer, like blessed bone shards. |
@@ -255,10 +255,10 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/city/edgeville/pack` | 1 | 6 | 0 | 0 | 2026-10-17 |
 | `areas/city/falador` | 9 | 1,620 | 0 | 1 | 2026-12-21 |
 | `areas/city/falador/pack` | 1 | 6 | 0 | 0 | 2026-10-22 |
-| `areas/city/karamja` | 3 | 128 | 1 | 0 | 2026-12-18 |
-| `areas/city/karamja/pack` | 1 | 6 | 0 | 0 | 2026-10-22 |
-| `areas/city/lumbridge` | 18 | 3,357 | 4 | 3 | 2026-12-18 |
-| `areas/city/lumbridge/pack` | 1 | 6 | 0 | 0 | 2026-10-17 |
+| `areas/city/karamja` | 3 | 128 | 1 | 0 | 2026-12-22 |
+| `areas/city/karamja/pack` | 1 | 6 | 0 | 0 | 2026-12-22 |
+| `areas/city/lumbridge` | 18 | 3,357 | 4 | 3 | 2026-12-22 |
+| `areas/city/lumbridge/pack` | 1 | 6 | 0 | 0 | 2026-12-22 |
 | `areas/city/port-sarim` | 13 | 2,168 | 1 | 0 | 2026-12-21 |
 | `areas/city/port-sarim/pack` | 1 | 6 | 0 | 0 | 2026-11-09 |
 | `areas/city/prifddinas` | 1 | 67 | 0 | 0 | 2026-12-18 |
@@ -269,12 +269,12 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/city/taverley` | 4 | 209 | 0 | 0 | 2026-12-21 |
 | `areas/city/varrock` | 18 | 1,733 | 2 | 4 | 2026-12-18 |
 | `areas/city/varrock/pack` | 2 | 929 | 0 | 0 | 2026-12-01 |
-| `areas/godwars` | 2 | 212 | 0 | 0 | 2026-12-18 |
+| `areas/godwars` | 2 | 212 | 0 | 0 | 2026-12-21 |
 | `areas/misc/black-knights-fortress` | 1 | 280 | 0 | 1 | 2026-12-18 |
 | `areas/misc/deaths-office` | 5 | 1,361 | 4 | 2 | 2026-12-21 |
 | `areas/misc/deaths-office/pack` | 2 | 79 | 0 | 0 | 2026-10-25 |
 | `areas/misc/dog_shelter` | 2 | 151 | 0 | 0 | 2026-12-18 |
-| `areas/misc/dwarven-mine` | 5 | 1,040 | 3 | 0 | 2026-12-21 |
+| `areas/misc/dwarven-mine` | 5 | 1,040 | 3 | 0 | 2026-12-22 |
 | `areas/misc/dwarven-mine/pack` | 1 | 6 | 0 | 0 | 2026-10-15 |
 | `areas/misc/goblin-village` | 2 | 101 | 0 | 0 | 2026-12-18 |
 | `areas/misc/goblin-village/pack` | 1 | 6 | 0 | 0 | 2026-10-15 |
@@ -286,7 +286,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/misc/stronghold_of_security` | 7 | 1,436 | 2 | 0 | 2026-12-20 |
 | `areas/misc/stronghold_of_security/pack` | 2 | 134 | 0 | 0 | 2026-10-06 |
 | `areas/misc/ver_sinhaza` | 1 | 156 | 1 | 0 | 2026-12-18 |
-| `areas/misc/warriors-guild` | 23 | 3,316 | 5 | 0 | 2026-12-21 |
+| `areas/misc/warriors-guild` | 23 | 3,316 | 5 | 0 | 2026-12-22 |
 | `areas/misc/warriors-guild/pack` | 2 | 109 | 0 | 0 | 2026-11-11 |
 | `areas/misc/wizards_tower` | 4 | 1,149 | 2 | 0 | 2026-12-18 |
 | `areas/misc/wizards_tower/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
@@ -294,8 +294,8 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/varlamore` | 1 | 12 | 0 | 0 | 2026-12-18 |
 | `areas/varlamore/cam-torum` | 1 | 90 | 0 | 0 | 2026-12-18 |
 | `areas/varlamore/cam-torum/pack` | 1 | 6 | 0 | 0 | 2026-11-15 |
-| `areas/wilderness` | 23 | 1,597 | 5 | 0 | 2026-12-21 |
-| `areas/wilderness/pack` | 1 | 6 | 0 | 0 | 2026-10-17 |
+| `areas/wilderness` | 23 | 1,597 | 5 | 0 | 2026-12-22 |
+| `areas/wilderness/pack` | 1 | 6 | 0 | 0 | 2026-12-22 |
 | `areas/zeah` | 4 | 205 | 0 | 0 | 2026-12-21 |
 | `bosses/amoxliatl` | 2 | 387 | 0 | 0 | 2026-12-18 |
 | `bosses/araxxor` | 10 | 1,811 | 0 | 0 | 2026-12-18 |
@@ -311,7 +311,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/duke-sucellus` | 3 | 1,298 | 1 | 0 | 2026-12-20 |
 | `bosses/gemstone-crab` | 6 | 667 | 0 | 0 | 2026-12-21 |
 | `bosses/graardor` | 2 | 166 | 0 | 0 | 2026-12-18 |
-| `bosses/kbd` | 2 | 233 | 0 | 0 | 2026-12-18 |
+| `bosses/kbd` | 2 | 233 | 0 | 0 | 2026-12-22 |
 | `bosses/kraken` | 4 | 710 | 0 | 0 | 2026-12-18 |
 | `bosses/kreearra` | 2 | 229 | 0 | 0 | 2026-12-18 |
 | `bosses/kril` | 2 | 191 | 0 | 0 | 2026-12-18 |
@@ -321,30 +321,30 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/moons-of-peril` | 38 | 5,222 | 7 | 1 | 2026-12-18 |
 | `bosses/moons-of-peril/pack` | 2 | 123 | 0 | 0 | 2026-11-15 |
 | `bosses/muspah` | 4 | 1,295 | 0 | 0 | 2026-12-21 |
-| `bosses/nex` | 14 | 3,250 | 4 | 0 | — |
-| `bosses/nex/pack` | 2 | 81 | 0 | 0 | — |
-| `bosses/scorpia` | 3 | 251 | 0 | 0 | — |
+| `bosses/nex` | 14 | 3,250 | 4 | 0 | 2026-12-21 |
+| `bosses/nex/pack` | 2 | 81 | 0 | 0 | 2026-12-21 |
+| `bosses/scorpia` | 3 | 251 | 0 | 0 | 2026-12-22 |
 | `bosses/scurrius` | 3 | 650 | 0 | 0 | 2026-12-18 |
 | `bosses/spindel` | 2 | 522 | 0 | 0 | 2026-12-18 |
 | `bosses/tormented-demon` | 2 | 532 | 0 | 0 | 2026-12-18 |
 | `bosses/vardorvis` | 7 | 1,288 | 1 | 0 | 2026-12-18 |
 | `bosses/whisperer` | 5 | 1,853 | 0 | 0 | 2026-12-18 |
 | `bosses/zilyana` | 2 | 164 | 0 | 0 | 2026-12-18 |
-| `drops` | 309 | 15,920 | 4 | 0 | 2026-12-19 |
+| `drops` | 309 | 15,920 | 4 | 0 | 2026-12-21 |
 | `events/demonic-pacts-league` | 6 | 830 | 1 | 0 | 2026-12-21 |
-| `events/leagues-tasks` | 93 | 9,461 | 19 | 11 | 2026-12-21 |
+| `events/leagues-tasks` | 93 | 9,461 | 19 | 11 | 2026-12-22 |
 | `events/leagues-tasks/pack` | 4 | 492 | 0 | 0 | 2026-12-21 |
 | `events/raging-echoes-league` | 2 | 49 | 0 | 0 | 2026-12-18 |
-| `events/random-events` | 1 | 368 | 1 | 0 | 2026-12-18 |
+| `events/random-events` | 1 | 368 | 1 | 0 | 2026-12-22 |
 | `events/random-events/pack` | 1 | 6 | 0 | 0 | 2026-11-02 |
-| `events/shooting-stars` | 9 | 1,280 | 3 | 0 | 2026-12-21 |
-| `events/shooting-stars/pack` | 2 | 440 | 0 | 0 | 2026-08-21 |
-| `generic/generic-items` | 2 | 153 | 2 | 0 | 2026-12-21 |
-| `generic/generic-items/pack` | 2 | 140 | 0 | 0 | 2026-10-31 |
+| `events/shooting-stars` | 9 | 1,280 | 3 | 0 | 2026-12-22 |
+| `events/shooting-stars/pack` | 2 | 440 | 0 | 0 | 2026-12-21 |
+| `generic/generic-items` | 2 | 153 | 2 | 0 | 2026-12-22 |
+| `generic/generic-items/pack` | 2 | 140 | 0 | 0 | 2026-12-22 |
 | `generic/generic-locs` | 46 | 2,495 | 10 | 1 | 2026-12-21 |
 | `generic/generic-locs/pack` | 2 | 73 | 0 | 0 | 2026-12-20 |
-| `generic/generic-npcs` | 12 | 1,728 | 3 | 3 | 2026-12-20 |
-| `generic/generic-npcs/pack` | 1 | 6 | 0 | 0 | 2026-12-15 |
+| `generic/generic-npcs` | 12 | 1,728 | 3 | 3 | 2026-12-22 |
+| `generic/generic-npcs/pack` | 1 | 6 | 0 | 0 | 2026-12-22 |
 | `generic/killcount` | 1 | 36 | 0 | 0 | 2026-12-18 |
 | `interfaces/bank` | 17 | 2,386 | 4 | 1 | 2026-12-20 |
 | `interfaces/collection-log` | 4 | 568 | 0 | 0 | 2026-12-20 |
@@ -354,7 +354,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `interfaces/emotes` | 1 | 647 | 2 | 0 | 2026-12-18 |
 | `interfaces/equipment` | 3 | 698 | 1 | 0 | 2026-12-18 |
 | `interfaces/fade-overlay` | 1 | 20 | 0 | 0 | 2026-12-18 |
-| `interfaces/gameframe` | 9 | 705 | 0 | 0 | 2026-12-18 |
+| `interfaces/gameframe` | 9 | 705 | 0 | 0 | 2026-12-21 |
 | `interfaces/gameframe/pack` | 1 | 6 | 0 | 0 | 2026-10-14 |
 | `interfaces/journal-tab` | 5 | 309 | 0 | 0 | 2026-12-20 |
 | `interfaces/logout-tab` | 1 | 30 | 0 | 0 | 2026-12-18 |
@@ -366,10 +366,10 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `interfaces/settings/pack` | 2 | 222 | 0 | 0 | 2026-10-21 |
 | `interfaces/skill-guides` | 1 | 130 | 0 | 0 | 2026-12-19 |
 | `interfaces/spellbook` | 1 | 63 | 0 | 0 | 2026-12-18 |
-| `interfaces/worldmap` | 1 | 146 | 0 | 0 | 2026-12-18 |
+| `interfaces/worldmap` | 1 | 146 | 0 | 0 | 2026-12-21 |
 | `interfaces/worldmap/pack` | 1 | 6 | 0 | 0 | 2026-12-13 |
 | `interfaces/xp-drops` | 1 | 44 | 0 | 0 | 2026-12-18 |
-| `minigames/gauntlet` | 35 | 3,552 | 4 | 0 | 2026-12-18 |
+| `minigames/gauntlet` | 35 | 3,552 | 4 | 0 | 2026-12-22 |
 | `minigames/giants-foundry` | 17 | 4,119 | 5 | 2 | 2026-12-20 |
 | `minigames/giants-foundry/pack` | 2 | 345 | 0 | 0 | 2026-11-09 |
 | `other/bots` | 9 | 1,236 | 1 | 0 | 2026-12-18 |
@@ -390,39 +390,39 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/pets/pack` | 7 | 1,270 | 0 | 0 | 2026-12-15 |
 | `other/plank-sack` | 4 | 164 | 0 | 0 | 2026-12-18 |
 | `other/sandstorm` | 2 | 371 | 0 | 0 | 2026-12-21 |
-| `other/sawmill` | 4 | 284 | 1 | 0 | 2026-12-21 |
+| `other/sawmill` | 4 | 284 | 1 | 0 | 2026-12-22 |
 | `other/sawmill/pack` | 3 | 111 | 0 | 0 | 2026-10-13 |
 | `other/spawn` | 1 | 333 | 0 | 0 | 2026-12-18 |
 | `other/spawn/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
-| `other/special-attacks` | 7 | 925 | 1 | 0 | 2026-12-18 |
+| `other/special-attacks` | 7 | 925 | 1 | 0 | 2026-12-21 |
 | `other/special-weapons` | 22 | 2,914 | 2 | 1 | 2026-12-18 |
 | `other/travel-coverage` | 9 | 922 | 2 | 0 | 2026-12-18 |
-| `other/treasure-trails` | 39 | 5,547 | 4 | 1 | 2026-12-21 |
+| `other/treasure-trails` | 39 | 5,547 | 4 | 1 | 2026-12-22 |
 | `other/treasure-trails/pack` | 5 | 516 | 0 | 0 | 2026-12-01 |
 | `other/windmill` | 2 | 136 | 0 | 0 | 2026-12-21 |
 | `other/windmill/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
-| `quest` | 161 | 42,193 | 30 | 9 | 2026-12-21 |
+| `quest` | 161 | 42,193 | 30 | 9 | 2026-12-22 |
 | `quest/mudfoots-big-adventure` | 12 | 2,466 | 1 | 2 | 2026-12-18 |
 | `quest/pack` | 9 | 678 | 0 | 0 | 2026-12-18 |
-| `raids/toa` | 160 | 22,949 | 4 | 1 | 2026-12-18 |
+| `raids/toa` | 160 | 22,949 | 4 | 1 | 2026-12-22 |
 | `raids/toa/pack` | 8 | 1,629 | 0 | 0 | 2026-11-08 |
 | `skills/cooking` | 14 | 1,643 | 6 | 0 | 2026-12-21 |
 | `skills/cooking/pack` | 1 | 6 | 0 | 0 | 2026-12-14 |
-| `skills/crafting` | 29 | 3,508 | 3 | 0 | 2026-12-18 |
-| `skills/crafting/pack` | 2 | 2,711 | 0 | 0 | 2026-11-28 |
+| `skills/crafting` | 29 | 3,508 | 3 | 0 | 2026-12-22 |
+| `skills/crafting/pack` | 2 | 2,711 | 0 | 0 | 2026-12-22 |
 | `skills/farming` | 22 | 2,492 | 13 | 2 | 2026-12-21 |
 | `skills/farming/pack` | 8 | 973 | 0 | 0 | 2026-12-09 |
 | `skills/firemaking` | 6 | 712 | 1 | 0 | 2026-12-18 |
 | `skills/firemaking/pack` | 1 | 6 | 0 | 0 | 2026-12-18 |
 | `skills/fishing` | 15 | 1,582 | 5 | 0 | 2026-12-21 |
 | `skills/fishing/pack` | 3 | 206 | 0 | 0 | 2026-12-18 |
-| `skills/fletching` | 13 | 1,333 | 1 | 0 | 2026-12-21 |
+| `skills/fletching` | 13 | 1,333 | 1 | 0 | 2026-12-22 |
 | `skills/fletching/pack` | 2 | 2,786 | 0 | 0 | 2026-12-18 |
 | `skills/herblore` | 12 | 1,318 | 2 | 2 | 2026-12-21 |
 | `skills/magic/alchemy` | 1 | 326 | 0 | 0 | 2026-12-20 |
 | `skills/magic/arceuus-spells` | 14 | 1,371 | 1 | 1 | 2026-12-18 |
 | `skills/magic/rune-pouch` | 2 | 298 | 1 | 0 | 2026-12-18 |
-| `skills/magic/spell-attacks` | 8 | 1,505 | 4 | 0 | 2026-12-18 |
+| `skills/magic/spell-attacks` | 8 | 1,505 | 4 | 0 | 2026-12-21 |
 | `skills/magic/spell-teleports` | 3 | 655 | 2 | 1 | 2026-12-20 |
 | `skills/magic/spellbook-altars` | 1 | 37 | 0 | 0 | 2026-12-18 |
 | `skills/magic/telekinetic-grab` | 2 | 152 | 1 | 0 | 2026-12-18 |
@@ -433,7 +433,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/runecrafting/pack` | 1 | 6 | 0 | 0 | 2026-10-25 |
 | `skills/slayer` | 56 | 6,422 | 14 | 1 | 2026-12-21 |
 | `skills/slayer/pack` | 1 | 6 | 0 | 0 | 2026-12-21 |
-| `skills/smithing` | 14 | 2,169 | 3 | 1 | 2026-12-18 |
+| `skills/smithing` | 14 | 2,169 | 3 | 1 | 2026-12-21 |
 | `skills/thieving` | 9 | 1,309 | 5 | 0 | 2026-12-21 |
 | `skills/thieving/pack` | 3 | 1,503 | 0 | 0 | 2026-12-19 |
 | `skills/utils` | 2 | 373 | 0 | 0 | 2026-12-18 |
@@ -441,16 +441,16 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `travel/canoe` | 6 | 1,122 | 1 | 2 | 2026-12-18 |
 | `travel/fairy-rings` | 1 | 326 | 0 | 0 | 2026-12-18 |
 | `travel/fairy-rings/pack` | 2 | 128 | 0 | 0 | 2026-11-11 |
-| `travel/map-transports` | 4 | 389 | 2 | 0 | 2026-12-21 |
-| `travel/map-transports/pack` | 2 | 96 | 0 | 0 | — |
+| `travel/map-transports` | 4 | 389 | 2 | 0 | 2026-12-22 |
+| `travel/map-transports/pack` | 2 | 96 | 0 | 0 | 2026-12-22 |
 | `travel/skillcape-teleports` | 1 | 116 | 0 | 0 | 2026-12-18 |
 | `travel/skillcape-teleports/pack` | 2 | 357 | 0 | 0 | 2026-12-07 |
 | `travel/spirit-trees` | 1 | 190 | 0 | 0 | 2026-12-18 |
 | `travel/spirit-trees/pack` | 2 | 105 | 0 | 0 | 2026-11-11 |
 | `travel/teleport-jewellery` | 4 | 601 | 3 | 0 | 2026-12-21 |
 | `travel/teleport-jewellery/pack` | 2 | 752 | 0 | 0 | 2026-12-09 |
-| `travel/teleports` | 15 | 2,210 | 4 | 0 | 2026-12-21 |
-| `travel/teleports/pack` | 4 | 1,472 | 0 | 0 | 2026-12-14 |
+| `travel/teleports` | 15 | 2,210 | 4 | 0 | 2026-12-22 |
+| `travel/teleports/pack` | 4 | 1,472 | 0 | 0 | 2026-12-22 |
 
 ---
 

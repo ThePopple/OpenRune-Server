@@ -10,7 +10,7 @@ The loader reads every file under a league's folder, so the layout does not chan
 module (`demonicpacts/tasks/`).
 
 The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 401 have no
-definition yet.
+definition yet. They are listed in [league-gaps.md](league-gaps.md).
 
 ## Caveats
 

@@ -1,7 +1,8 @@
 # Changes on this branch
 
 What `feat/leagues` adds on top of `main`, for Leagues 6 (Demonic Pacts). Per-feature caveats and
-remaining gaps are in the docs linked from each section.
+remaining gaps are in the docs linked from each section. Everything still missing from the league is
+listed in [docs/league-gaps.md](docs/league-gaps.md).
 
 ## Starting point
 
