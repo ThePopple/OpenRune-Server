@@ -31,7 +31,7 @@ import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-// TODO: Hunter foraging, see docs/league-relics.md
+// TODO: Hunter foraging, see docs/leagues/demonic-pacts/league-relics.md
 class FriendlyForagerScript
 @Inject
 constructor(

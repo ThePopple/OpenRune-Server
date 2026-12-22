@@ -34,7 +34,7 @@ import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
 /** `league_relic_flask_of_fervour_cooldown` is the `map_clock` the client counts down to. */
-// TODO: damage to players, see docs/league-relics.md
+// TODO: damage to players, see docs/leagues/demonic-pacts/league-relics.md
 class FlaskOfFervourScript
 @Inject
 constructor(

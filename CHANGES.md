@@ -2,7 +2,7 @@
 
 What `feat/leagues` adds on top of `main`, for Leagues 6 (Demonic Pacts). Per-feature caveats and
 remaining gaps are in the docs linked from each section. Everything still missing from the league is
-listed in [LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md).
+listed in [docs/leagues/demonic-pacts/LEAGUES_PROGRESS.md](docs/leagues/demonic-pacts/LEAGUES_PROGRESS.md).
 
 ## Starting point
 
@@ -13,7 +13,7 @@ added after it. `main` has been merged in twice since.
 
 ## Relics
 
-Details: [docs/league-relics.md](docs/league-relics.md)
+Details: [docs/leagues/demonic-pacts/league-relics.md](docs/leagues/demonic-pacts/league-relics.md)
 
 | Tier | Added |
 |---|---|
@@ -34,7 +34,7 @@ Details: [docs/league-relics.md](docs/league-relics.md)
 
 ## Tasks
 
-Details: [docs/league-tasks.md](docs/league-tasks.md)
+Details: [docs/leagues/demonic-pacts/league-tasks.md](docs/leagues/demonic-pacts/league-tasks.md)
 
 - Added tasks for kills, equipment, fletching, farming, potions, food and one-off activities. Of
   1,594 Demonic Pacts tasks, 401 still have no definition.
@@ -46,7 +46,7 @@ Details: [docs/league-tasks.md](docs/league-tasks.md)
 
 ## Demonic Pacts
 
-Details: [docs/league-pacts.md](docs/league-pacts.md)
+Details: [docs/leagues/demonic-pacts/league-pacts.md](docs/leagues/demonic-pacts/league-pacts.md)
 
 Unlocking a pact now changes combat:
 
@@ -99,7 +99,7 @@ These run on every world type, so they matter most in review.
 
 ## Region locks
 
-Details: [docs/league-regions.md](docs/league-regions.md)
+Details: [docs/leagues/demonic-pacts/league-regions.md](docs/leagues/demonic-pacts/league-regions.md)
 
 - Region bounds redrawn from the wiki: every dungeon with npcs or transports is covered, and
   wrongly placed surface areas (Entrana, Trollheim, Piscatoris, Musa Point and others) are fixed.

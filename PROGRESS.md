@@ -11,7 +11,7 @@ wiki, only that it exists.
 
 Skills **20/23** · Bosses **48/179** · Raids **1/4** · Minigames **2/46**
 
-**Leagues 6:** Relics **6/23** complete, **17** partial · Tasks **1,064/1,594** ready, **129** doubtful · Echo bosses **0/9** — [LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md)
+**Demonic Pacts:** Relics **6/23** complete, **17** partial · Tasks **1,064/1,594** ready, **129** doubtful · Echo bosses **0/9** — [LEAGUES_PROGRESS.md](docs/leagues/demonic-pacts/LEAGUES_PROGRESS.md)
 
 These counts only cover skills, bosses, raids and minigames. Interfaces, areas,
 quests, drops and travel are real work that no category above points at, so check

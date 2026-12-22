@@ -18,7 +18,7 @@ import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-// TODO: harvests outside farming patches, see docs/league-relics.md
+// TODO: harvests outside farming patches, see docs/leagues/demonic-pacts/league-relics.md
 class SoulHarvestScript
 @Inject
 constructor(private val relics: LeagueRelics, private val objRepo: ObjRepository) :

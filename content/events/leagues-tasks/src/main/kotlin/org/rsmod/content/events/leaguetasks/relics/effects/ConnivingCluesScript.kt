@@ -26,7 +26,7 @@ import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-// TODO: impling jar clue rate, see docs/league-relics.md
+// TODO: impling jar clue rate, see docs/leagues/demonic-pacts/league-relics.md
 class ConnivingCluesScript
 @Inject
 constructor(

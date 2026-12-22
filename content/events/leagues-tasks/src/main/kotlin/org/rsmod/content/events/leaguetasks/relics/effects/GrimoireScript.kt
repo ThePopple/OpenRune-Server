@@ -25,7 +25,7 @@ import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-// TODO: Book of the Dead behaviour, see docs/league-relics.md
+// TODO: Book of the Dead behaviour, see docs/leagues/demonic-pacts/league-relics.md
 class GrimoireScript
 @Inject
 constructor(private val relics: LeagueRelics, private val spellbooks: MagicSpellbookManager) :

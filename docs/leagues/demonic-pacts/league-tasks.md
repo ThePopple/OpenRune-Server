@@ -11,7 +11,7 @@ module (`demonicpacts/tasks/`).
 
 The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 401 have no
 definition yet. They are listed in
-[LEAGUES_PROGRESS.md](../LEAGUES_PROGRESS.md).
+[LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md).
 
 ## Caveats
 

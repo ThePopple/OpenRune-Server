@@ -20,7 +20,7 @@ import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-// TODO: Agility XP while running and Agility course effects, see docs/league-relics.md
+// TODO: Agility XP while running and Agility course effects, see docs/leagues/demonic-pacts/league-relics.md
 class HotfootScript @Inject constructor(private val relics: LeagueRelics) : PluginScript() {
     override val worldTypes = WorldType.entries.filter { it.isLeague }
 

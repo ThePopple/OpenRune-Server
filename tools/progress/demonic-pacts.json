@@ -16,7 +16,7 @@
     "Random events": "Only the Genie exists.",
     "Minigames": "Only Giants' Foundry and the Gauntlet exist.",
     "Sailing": "Sailing was disabled in this league, so this needs nothing.",
-    "Other": "Mostly small one-off actions, each needing its own hook, plus some that need a boss, spell or quest. The ones already looked at are under \"Next candidates\" in [league-tasks.md](docs/league-tasks.md)."
+    "Other": "Mostly small one-off actions, each needing its own hook, plus some that need a boss, spell or quest. The ones already looked at are under \"Next candidates\" in [league-tasks.md](league-tasks.md)."
   },
   "tasks": [
     {"task": "league_task_achieve_your_first_level_10", "name": "Achieve Your First Level 10", "area": "General"},

@@ -1,6 +1,6 @@
 # League region bounds, from the wiki's league region of each place. Regions never overlap; tiles in
 # none of them (Zanaris, the Abyss, instances, sea) are open to everyone. Some land borders are
-# approximate, see docs/league-regions.md.
+# approximate, see docs/leagues/demonic-pacts/league-regions.md.
 
 [[area]]
 name = "League region: Asgarnia"

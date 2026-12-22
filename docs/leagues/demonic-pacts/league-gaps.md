@@ -1,10 +1,10 @@
-# Leagues 6 gaps
+# Demonic Pacts gaps
 
 League rules, drops and echo bosses that Demonic Pacts still lacks here, from comparing the wiki's
 [league pages](https://oldschool.runescape.wiki/w/Demonic_Pacts_League) with the code on 2026-12-22.
 When a gap is closed, delete its line; for an echo boss, change `No` in the Built column to `Yes`.
 
-[LEAGUES_PROGRESS.md](../LEAGUES_PROGRESS.md) shows this next to relics, pacts, regions and every
+[LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md) shows this next to relics, pacts, regions and every
 unfinished task. It is generated from this page, the other league pages and the task files.
 
 ## League rules
