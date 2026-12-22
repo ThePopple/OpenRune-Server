@@ -10,6 +10,8 @@ import org.rsmod.api.script.onPlayerSlayerTaskComplete
 import org.rsmod.api.script.onPlayerSoftTimer
 import org.rsmod.api.script.onPlayerXpModify
 import org.rsmod.api.script.onVarChanged
+import org.rsmod.content.skills.farming.FarmingClock
+import org.rsmod.content.skills.farming.farmingGrowthRate
 import org.rsmod.game.entity.Player
 import org.rsmod.game.world.WorldType
 import org.rsmod.plugin.scripts.PluginScript
@@ -53,6 +55,10 @@ class LeagueRelicPassivesScript @Inject constructor(private val passives: League
         )
         if (active.freeBiggerAndBadder) {
             VarPlayerIntMapSetter.set(this, "varbit.slayer_unlock_superiormobs", 1)
+        }
+        val farmingRate = max(active.farmingRate, FarmingClock.defaultRate)
+        if (active.farmingRate > 0 && farmingGrowthRate != farmingRate) {
+            farmingGrowthRate = farmingRate
         }
         if (active.infiniteRun) {
             softTimer("timer.league_infinite_run", cycles = 1)

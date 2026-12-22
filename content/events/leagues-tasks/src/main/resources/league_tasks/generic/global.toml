@@ -864,12 +864,10 @@ stat = [
     "stat.crafting",
     "stat.smithing",
     "stat.mining",
-    "stat.herblore",
     "stat.agility",
     "stat.thieving",
     "stat.slayer",
     "stat.farming",
-    "stat.runecrafting",
     "stat.hunter",
     "stat.construction",
 ]

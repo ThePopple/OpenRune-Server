@@ -23,7 +23,8 @@ public class LeagueTaskRequirement(
     public val areas: List<Int> = emptyList(),
     /** Tools the action must be done with; empty means any. */
     public val tools: List<Int> = emptyList(),
-    public val varp: VarpServerType? = null,
+    /** Varps whose values are added together. */
+    public val varps: List<VarpServerType> = emptyList(),
     public val varbit: VarBitType? = null,
     public val interf: Int? = null,
     public val locs: List<Int> = emptyList(),
@@ -37,8 +38,8 @@ public class LeagueTaskRequirement(
     public val origins: List<Int> = emptyList(),
     public val destinations: List<Int> = emptyList(),
 ) {
-    public val baseVarp: Int?
-        get() = varbit?.varp ?: varp?.id
+    public val baseVarps: List<Int>
+        get() = listOfNotNull(varbit?.varp) + varps.map { it.id }
 
     internal companion object {
         /** A requirement read from what Jagex filled in on the task's `action` row, if anything. */

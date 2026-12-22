@@ -92,7 +92,11 @@ constructor(
         val earned = earned(player)
         for (obj in earned.objs.filterNotNull()) {
             val type = ServerCacheManager.getItem(obj.id) ?: continue
-            CollectionLog.grant(player, uncert(type).id, obj.count)
+            val item = uncert(type)
+            CollectionLog.grant(player, item.id, obj.count)
+            if (item.gameval == FINISHED_CLOTH) {
+                CollectionLog.grant(player, CLOTH, obj.count)
+            }
         }
         player.invMoveAll(earned, claimed(player))
     }
@@ -213,7 +217,15 @@ constructor(
         private const val BOSS_TABLE = "npc.dom_boss"
         private const val DEMON_TEAR = "obj.demon_tear"
         private val UNIQUES =
-            setOf("obj.avernic_treads", "obj.eye_of_ayak_uncharged", "obj.mokhaiotl_cloth", "obj.dompet")
+            setOf(
+                "obj.avernic_treads",
+                "obj.eye_of_ayak_uncharged",
+                "obj.mokhaiotl_cloth",
+                "obj.confliction_gauntlets",
+                "obj.dompet",
+            )
+        private const val CLOTH = "obj.mokhaiotl_cloth"
+        private const val FINISHED_CLOTH = "obj.confliction_gauntlets"
         private const val TEARS_FROM_LEVEL = 3
         private const val TEARS_BASE = 50
         private const val TEARS_STEP = 10

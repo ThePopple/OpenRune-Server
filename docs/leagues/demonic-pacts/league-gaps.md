@@ -13,12 +13,9 @@ No code was found for any of these.
 
 | Rule on the live league | Notes |
 |---|---|
-| Farming ticks every minute instead of every five | `varp.farming_growth_rate` already sets a player's growth rate; nothing sets it for leagues |
 | Minigame points x4, then x8 from tier 4 | No column in `dbtable.league_relic_passive` |
-| Start with 3 Herblore and 5 Runecraft | |
 | Unlocking an area completes its quests and diary tasks | TODO in `LeagueAreasScript`. Quest checks already pass under the default `assume-completed` mode; diaries need the diary PRs (#628 to #631) |
-| Bosses drop the finished item instead of a component | List below |
-| Every Desert Treasure II boss drops all Soulreaper axe pieces | |
+| Bosses drop the finished item instead of a component | Done through `enum.league_finished_drops`, except the list below |
 | Twisted bow, scythe and shadow drop from all three raids; one unique gives everyone a unique in Tombs of Amascut and Theatre of Blood | Only Tombs of Amascut exists |
 | Tombs of Amascut at 500+ is harder, with better drops | |
 | Scythe of Vitur charges with blood runes only | |
@@ -34,23 +31,14 @@ No code was found for any of these.
 | Houses start in Aldarin | No houses |
 | Yama's Lair stepping stones train Agility from level 1 | |
 
-Components that should drop as the finished item:
+Components that still drop as they are, because nothing here drops them yet:
 
 | Source | Finished item | Instead of |
 |---|---|---|
-| Grotesque Guardians | Guardian boots | Black tourmaline core |
-| Araxxor | Amulet of rancour | Araxyte fang |
-| Alchemical Hydra | Dragon hunter lance, ferocious gloves, bonecrusher necklace | Claw, leather, tail |
-| Cerberus | Eternal boots | Eternal crystal |
-| Phantom Muspah | Ancient sceptre | Ancient icon |
-| Zulrah | Uncharged toxic trident | Magic fang |
-| Leviathan, Whisperer, Vardorvis, Duke Sucellus | Venator, bellator, ultor, magus ring | Vestige |
 | Fortis Colosseum | Echo boots | Echo crystal |
 | Theatre of Blood | Avernic defender | Avernic hilt |
 | Chambers of Xeric | Kodai wand | Kodai insignia |
-| Doom of Mokhaiotl | Confliction gauntlets | Mokhaiotl cloth |
 | Brimstone chest | Dragon hasta | Its parts |
-| Vorkath | Ava's assembler | Vorkath's head |
 
 ## Echo bosses
 
@@ -72,8 +60,7 @@ guaranteed past 2x its rate. A region's echo boss also gives a pact tree reset.
 
 ## Suggested order
 
-1. Quick wins: faster farming, starting levels, component drops, the Tombs of Amascut tasks and the
-   simpler one-off tasks.
+1. Quick wins: the simpler one-off tasks.
 2. Echo bosses, starting with Amoxliatl, King Black Dragon and Corrupted Hunllef, whose normal
    fights exist.
 3. Hunter and Agility, which unblock the most tasks after Combat Achievements and most of the relic

@@ -128,13 +128,8 @@ constructor(
             }
             LeagueTaskTrigger.Var -> {
                 val varbit = row.varbit
-                val varp = row.varp
                 val current =
-                    when {
-                        varbit != null -> player.vars[varbit]
-                        varp != null -> player.vars[varp]
-                        else -> 0
-                    }
+                    if (varbit != null) player.vars[varbit] else row.varps.sumOf { player.vars[it] }
                 current >= row.value
             }
             LeagueTaskTrigger.CollectionSlots ->

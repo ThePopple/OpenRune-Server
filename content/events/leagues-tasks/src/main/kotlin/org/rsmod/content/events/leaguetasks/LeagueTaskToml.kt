@@ -22,7 +22,7 @@ internal data class RequirementToml(
     val value: Int = 0,
     val times: Int = 1,
     val counter: String? = null,
-    val varp: String? = null,
+    val varp: List<String> = emptyList(),
     val varbit: String? = null,
     @JsonProperty("interface") val interf: String? = null,
     val option: Int = 0,

@@ -39,6 +39,7 @@ public data class RelicPassives(
     val superiorRatePercent: Int,
     val infiniteRun: Boolean,
     val freeBiggerAndBadder: Boolean,
+    val farmingRate: Int,
 ) {
     internal fun raisedBy(row: LeagueRelicPassiveRow): RelicPassives =
         RelicPassives(
@@ -49,11 +50,12 @@ public data class RelicPassives(
             superiorRatePercent = row.superiorRatePercent.orElse(superiorRatePercent),
             infiniteRun = infiniteRun || row.infiniteRun,
             freeBiggerAndBadder = freeBiggerAndBadder || row.freeBiggerAndBadder,
+            farmingRate = row.farmingRate.orElse(farmingRate),
         )
 
     private fun Int.orElse(current: Int): Int = if (this != 0) this else current
 
     public companion object {
-        public val NONE: RelicPassives = RelicPassives(0, 0, 0, 0, 0, false, false)
+        public val NONE: RelicPassives = RelicPassives(0, 0, 0, 0, 0, false, false, 0)
     }
 }

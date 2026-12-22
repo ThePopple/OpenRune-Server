@@ -16,7 +16,7 @@ class VarTriggers @Inject constructor(private val progress: LeagueTaskProgress) 
 
     private val rowsByVarp =
         progress.perLeague { index ->
-            index.rowsBy(LeagueTaskTrigger.Var) { listOfNotNull(it.baseVarp) }
+            index.rowsBy(LeagueTaskTrigger.Var) { it.baseVarps }
                 .also { rows -> rows.keys.forEach { PlayerVarWatch.watch(it) } }
         }
 

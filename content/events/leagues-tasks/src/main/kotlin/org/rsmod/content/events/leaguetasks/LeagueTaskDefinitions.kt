@@ -148,8 +148,8 @@ constructor(private val tasks: LeagueTasks, config: ServerConfig) {
                 counter = counter,
                 areas = ids(toml.area, RSCMType.AREA),
                 tools = ids(toml.tool, RSCMType.OBJ),
-                varp =
-                    toml.varp?.let {
+                varps =
+                    toml.varp.map {
                         checkNotNull(ServerCacheManager.getVarp(id(it, RSCMType.VARP))) {
                             "$where: $it is not in the cache."
                         }
@@ -187,7 +187,7 @@ constructor(private val tasks: LeagueTasks, config: ServerConfig) {
             check(requirement.areas.isEmpty()) {
                 "$where: a ${toml.trigger} requirement cannot be limited to an area."
             }
-            check(trigger != LeagueTaskTrigger.Var || requirement.baseVarp != null) {
+            check(trigger != LeagueTaskTrigger.Var || requirement.baseVarps.isNotEmpty()) {
                 "$where: a var requirement needs a varp or varbit."
             }
             return requirement

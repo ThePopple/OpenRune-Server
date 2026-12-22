@@ -310,3 +310,18 @@ times = 4
 trigger = "interact"
 loc = "loc.elid_statuette_placed"
 option = 1
+
+[[league_task_complete_tombs_of_amascut]]
+trigger = "var"
+varp = ["varp.total_completed_tombsofamascut", "varp.total_completed_tombsofamascut_expert"]
+value = 1
+
+[[league_task_complete_tombs_of_amascut_25_times]]
+trigger = "var"
+varp = ["varp.total_completed_tombsofamascut", "varp.total_completed_tombsofamascut_expert"]
+value = 25
+
+[[league_task_complete_tombs_of_amascut_50_times]]
+trigger = "var"
+varp = ["varp.total_completed_tombsofamascut", "varp.total_completed_tombsofamascut_expert"]
+value = 50

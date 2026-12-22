@@ -1,6 +1,7 @@
 plugins {
     id("base-conventions")
     id("integration-test-suite")
+    id("game-cache-test-conventions")
 }
 
 dependencies {
@@ -11,6 +12,7 @@ dependencies {
     implementation(projects.api.dropTablePlugin)
     implementation(projects.api.specials)
     implementation(projects.api.weapons)
+    implementation(projects.content.drops)
     implementation(projects.content.interfaces.bank)
     implementation(projects.content.interfaces.collectionLog)
     implementation(projects.content.interfaces.journalTab)

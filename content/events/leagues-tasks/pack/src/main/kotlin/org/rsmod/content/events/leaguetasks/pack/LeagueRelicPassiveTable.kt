@@ -6,8 +6,7 @@ import dev.openrune.definition.util.VarType
 
 /**
  * A row only sets what changes at its tier; 0 and false mean "keep the lower tier's value".
- * Passives with no game system behind them yet (farming ticks, minigame points, clue scroll boxes)
- * have no column.
+ * Passives with no game system behind them yet (minigame points, clue scroll boxes) have no column.
  */
 object LeagueRelicPassiveTable {
     const val LEAGUE = 0
@@ -19,6 +18,7 @@ object LeagueRelicPassiveTable {
     const val SUPERIOR_RATE_PERCENT = 6
     const val INFINITE_RUN = 7
     const val FREE_BIGGER_AND_BADDER = 8
+    const val FARMING_RATE = 9
 
     private const val DEMONIC_PACTS = 6
 
@@ -33,9 +33,17 @@ object LeagueRelicPassiveTable {
             column("superior_rate_percent", SUPERIOR_RATE_PERCENT, VarType.INT)
             column("infinite_run", INFINITE_RUN, VarType.BOOLEAN)
             column("free_bigger_and_badder", FREE_BIGGER_AND_BADDER, VarType.BOOLEAN)
+            column("farming_rate", FARMING_RATE, VarType.INT)
 
             val rows = PassiveRows(this)
-            rows.tier(DEMONIC_PACTS, 0, xpRate = 5, dropRatePercent = 200, infiniteRun = true)
+            rows.tier(
+                DEMONIC_PACTS,
+                0,
+                xpRate = 5,
+                dropRatePercent = 200,
+                infiniteRun = true,
+                farmingRate = 5,
+            )
             rows.tier(DEMONIC_PACTS, 1, xpRate = 8)
             rows.tier(
                 DEMONIC_PACTS,
@@ -65,6 +73,7 @@ object LeagueRelicPassiveTable {
             superiorRatePercent: Int = 0,
             infiniteRun: Boolean = false,
             freeBiggerAndBadder: Boolean = false,
+            farmingRate: Int = 0,
         ) {
             check(next <= LAST_ROW) { "dbtable.league_relic_passive ran out of row ids at $LAST_ROW." }
             table.row(next++) {
@@ -77,6 +86,7 @@ object LeagueRelicPassiveTable {
                 column(SUPERIOR_RATE_PERCENT, superiorRatePercent)
                 column(INFINITE_RUN, infiniteRun)
                 column(FREE_BIGGER_AND_BADDER, freeBiggerAndBadder)
+                column(FARMING_RATE, farmingRate)
             }
         }
 

@@ -1,0 +1,22 @@
+# Boss components that drop as the item they make, since the rest can need a locked region.
+[[enum]]
+isServerOnly = true
+id = "enum.league_finished_drops"
+keyType = "OBJ"
+valueType = "OBJ"
+
+[enum.values]
+"obj.tourmaline_core" = "obj.guardian_boots"
+"obj.araxyte_fang" = "obj.amulet_of_rancour"
+"obj.hydra_claw" = "obj.dragonhunter_lance"
+"obj.hydra_leather" = "obj.ferocious_gloves"
+"obj.hydra_tail" = "obj.bonecrusher_necklace"
+"obj.eternal_crystal" = "obj.eternal_boots"
+"obj.ancient_icon" = "obj.ancient_sceptre"
+"obj.magic_fang" = "obj.toxic_tots_uncharged"
+"obj.venator_vestige" = "obj.venator_ring"
+"obj.bellator_vestige" = "obj.bellator_ring"
+"obj.ultor_vestige" = "obj.ultor_ring"
+"obj.magus_vestige" = "obj.magus_ring"
+"obj.mokhaiotl_cloth" = "obj.confliction_gauntlets"
+"obj.vorkath_head" = "obj.avas_assembler"

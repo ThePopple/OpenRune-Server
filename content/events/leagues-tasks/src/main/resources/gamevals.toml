@@ -1,4 +1,5 @@
 [gamevals.enum]
+league_finished_drops = 65468
 league_types = 2670
 league_task_tier_points = 2671
 league_task_tier_names = 2673

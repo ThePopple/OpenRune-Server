@@ -9,7 +9,7 @@ combat, skilling, quests, achievements, minigames, then other.
 The loader reads every file under a league's folder, so the layout does not change what loads. Tasks that need more than one trigger and its filters are Kotlin handlers in the league's
 module (`demonicpacts/tasks/`).
 
-The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 401 have no
+The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 398 have no
 definition yet. They are listed in
 [LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md).
 

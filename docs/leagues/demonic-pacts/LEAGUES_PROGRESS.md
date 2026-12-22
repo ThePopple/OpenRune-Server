@@ -8,16 +8,15 @@ How far Demonic Pacts (Leagues 6) is compared with the live league. The rest of 
 | Area | Progress | Kept in |
 |---|---|---|
 | [Relics](#relics) | 6/23 complete, 17 partial | [league-relics.md](league-relics.md) |
-| [Tasks](#tasks) | 1,064/1,594 ready, 129 defined but may not be completable, 401 not defined | [league-tasks.md](league-tasks.md) |
+| [Tasks](#tasks) | 1,067/1,594 ready, 129 defined but may not be completable, 398 not defined | [league-tasks.md](league-tasks.md) |
 | [Pacts](#pacts) | Working, 2 things not implemented | [league-pacts.md](league-pacts.md) |
 | [Region locks](#region-locks) | Working, 6 known gaps | [league-regions.md](league-regions.md) |
 | [Echo bosses](#echo-bosses) | 0/9 built | [league-gaps.md](league-gaps.md) |
-| [League rules](#league-rules) | 20 missing | [league-gaps.md](league-gaps.md) |
+| [League rules](#league-rules) | 17 missing | [league-gaps.md](league-gaps.md) |
 
 ## Suggested order
 
-1. Quick wins: faster farming, starting levels, component drops, the Tombs of Amascut tasks and the
-   simpler one-off tasks.
+1. Quick wins: the simpler one-off tasks.
 2. Echo bosses, starting with Amoxliatl, King Black Dragon and Corrupted Hunllef, whose normal
    fights exist.
 3. Hunter and Agility, which unblock the most tasks after Combat Achievements and most of the relic
@@ -121,12 +120,9 @@ No code was found for any of these.
 
 | Rule on the live league | Notes |
 |---|---|
-| Farming ticks every minute instead of every five | `varp.farming_growth_rate` already sets a player's growth rate; nothing sets it for leagues |
 | Minigame points x4, then x8 from tier 4 | No column in `dbtable.league_relic_passive` |
-| Start with 3 Herblore and 5 Runecraft | |
 | Unlocking an area completes its quests and diary tasks | TODO in `LeagueAreasScript`. Quest checks already pass under the default `assume-completed` mode; diaries need the diary PRs (#628 to #631) |
-| Bosses drop the finished item instead of a component | List below |
-| Every Desert Treasure II boss drops all Soulreaper axe pieces | |
+| Bosses drop the finished item instead of a component | Done through `enum.league_finished_drops`, except the list below |
 | Twisted bow, scythe and shadow drop from all three raids; one unique gives everyone a unique in Tombs of Amascut and Theatre of Blood | Only Tombs of Amascut exists |
 | Tombs of Amascut at 500+ is harder, with better drops | |
 | Scythe of Vitur charges with blood runes only | |
@@ -142,23 +138,14 @@ No code was found for any of these.
 | Houses start in Aldarin | No houses |
 | Yama's Lair stepping stones train Agility from level 1 | |
 
-Components that should drop as the finished item:
+Components that still drop as they are, because nothing here drops them yet:
 
 | Source | Finished item | Instead of |
 |---|---|---|
-| Grotesque Guardians | Guardian boots | Black tourmaline core |
-| Araxxor | Amulet of rancour | Araxyte fang |
-| Alchemical Hydra | Dragon hunter lance, ferocious gloves, bonecrusher necklace | Claw, leather, tail |
-| Cerberus | Eternal boots | Eternal crystal |
-| Phantom Muspah | Ancient sceptre | Ancient icon |
-| Zulrah | Uncharged toxic trident | Magic fang |
-| Leviathan, Whisperer, Vardorvis, Duke Sucellus | Venator, bellator, ultor, magus ring | Vestige |
 | Fortis Colosseum | Echo boots | Echo crystal |
 | Theatre of Blood | Avernic defender | Avernic hilt |
 | Chambers of Xeric | Kodai wand | Kodai insignia |
-| Doom of Mokhaiotl | Confliction gauntlets | Mokhaiotl cloth |
 | Brimstone chest | Dragon hasta | Its parts |
-| Vorkath | Ava's assembler | Vorkath's head |
 
 ## Tasks
 
@@ -167,7 +154,7 @@ A task is defined when a task file, a Kotlin handler or its cache row says what 
 | Region | Defined | Not defined |
 |---|---:|---:|
 | Asgarnia | 87/106 | 19 |
-| Desert | 85/118 | 33 |
+| Desert | 88/118 | 30 |
 | Fremennik | 82/116 | 34 |
 | General | 415/499 | 84 |
 | Kandarin | 79/114 | 35 |
@@ -178,7 +165,7 @@ A task is defined when a task file, a Kotlin handler or its cache row says what 
 | Varlamore | 109/166 | 57 |
 | Wilderness | 80/101 | 21 |
 
-### Not defined (401)
+### Not defined (398)
 
 Each task is listed once, under the main thing it waits for. The grouping was done by task name,
 so check a task before relying on it. **(pact)** marks the 17 that award a pact point on the wiki.
@@ -338,15 +325,6 @@ No Forestry events.
 Not in the server.
 
 - **Varlamore:** Complete Wave 1 of Fortis Colosseum; Complete Wave 12 of Fortis Colosseum **(pact)**; Obtain 40,000 Glory; Obtain 58,000 Glory.
-
-</details>
-
-<details>
-<summary><b>Tombs of Amascut</b> — 3</summary>
-
-The raid is built (`content/raids/toa`). The tasks need a requirement that adds the normal and expert varps, plus entry mode if it should count.
-
-- **Desert:** Complete Tombs of Amascut; Complete Tombs of Amascut 25 times; Complete Tombs of Amascut 50 times.
 
 </details>
 
