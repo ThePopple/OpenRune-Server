@@ -323,7 +323,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/callisto` | 2 | 568 | 0 | 0 | 2026-12-18 |
 | `bosses/chaos-elemental` | 1 | 248 | 1 | 0 | 2026-12-18 |
 | `bosses/demonic-gorilla` | 1 | 318 | 0 | 0 | 2026-12-18 |
-| `bosses/doom-of-mokhaiotl` | 20 | 3,261 | 3 | 0 | 2026-12-18 |
+| `bosses/doom-of-mokhaiotl` | 20 | 3,261 | 3 | 0 | 2026-12-22 |
 | `bosses/duke-sucellus` | 3 | 1,298 | 1 | 0 | 2026-12-20 |
 | `bosses/gemstone-crab` | 6 | 667 | 0 | 0 | 2026-12-21 |
 | `bosses/graardor` | 2 | 166 | 0 | 0 | 2026-12-18 |
@@ -349,7 +349,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `drops` | 309 | 15,920 | 4 | 0 | 2026-12-21 |
 | `events/demonic-pacts-league` | 6 | 830 | 1 | 0 | 2026-12-21 |
 | `events/leagues-tasks` | 94 | 9,544 | 21 | 11 | 2026-12-22 |
-| `events/leagues-tasks/pack` | 4 | 502 | 0 | 0 | 2026-12-21 |
+| `events/leagues-tasks/pack` | 4 | 502 | 0 | 0 | 2026-12-22 |
 | `events/raging-echoes-league` | 2 | 49 | 0 | 0 | 2026-12-18 |
 | `events/random-events` | 1 | 368 | 1 | 0 | 2026-12-22 |
 | `events/random-events/pack` | 1 | 6 | 0 | 0 | 2026-11-02 |

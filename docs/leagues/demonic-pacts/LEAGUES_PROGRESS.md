@@ -145,7 +145,6 @@ Components that still drop as they are, because nothing here drops them yet:
 | Fortis Colosseum | Echo boots | Echo crystal |
 | Theatre of Blood | Avernic defender | Avernic hilt |
 | Chambers of Xeric | Kodai wand | Kodai insignia |
-| Brimstone chest | Dragon hasta | Its parts |
 
 ## Tasks
 

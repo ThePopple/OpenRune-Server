@@ -19,10 +19,10 @@ class LeagueDropsScriptTest {
         runInjectedGameTest(RelicTestSupport::class, null, LeagueDropsScript::class) { support ->
             support.join(player)
 
-            val loot = prepare("obj.ultor_vestige", "obj.coins", "obj.mokhaiotl_cloth")
+            val loot = prepare("obj.ultor_vestige", "obj.coins", "obj.broken_dragon_hasta")
 
             assertEquals(
-                listOf("obj.ultor_ring" to 1, "obj.coins" to 1, "obj.confliction_gauntlets" to 1),
+                listOf("obj.ultor_ring" to 1, "obj.coins" to 1, "obj.brut_dragon_spear" to 1),
                 loot,
             )
         }
