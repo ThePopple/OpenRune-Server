@@ -5,6 +5,15 @@
     "King Black Dragon": "kbd",
     "Tombs of Amascut": "toa"
   },
+  "_bitsComment": "Features with some code but not the feature itself. Ignored once the feature has its own module, so delete the entry then.",
+  "bits": {
+    "Construction": "sawmill, plank sack and garden supplier; no player-owned house",
+    "Corporeal Beast": "damage reduction for the wrong weapons; no fight",
+    "Kalphite Queen": "destroys cannons; no fight",
+    "Revenant maledictus": "Forinthry surge on kill; no fight",
+    "Vanguard": "Olmlet pet form; no fight",
+    "Yama": "league lobby and relic immunity; no fight"
+  },
   "categories": [
     {
       "name": "Skills",

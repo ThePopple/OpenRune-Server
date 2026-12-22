@@ -35,7 +35,7 @@ OpenRune Server adheres to OSRS protocols, giving you the freedom to connect any
 
 ## 📊 Content progress
 
-Skills **21/23** · Bosses **49/179** · Raids **1/4** · Minigames **2/46**
+Skills **20/23** · Bosses **48/179** · Raids **1/4** · Minigames **2/46**
 
 Leagues 6: Relics **23/23** · Tasks **1,193/1,594** · Echo bosses **0/9** — [LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md)
 

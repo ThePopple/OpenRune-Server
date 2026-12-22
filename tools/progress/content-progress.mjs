@@ -4,7 +4,8 @@
 // What OSRS has  : wiki categories for the feature lists, osrs-dumps/dump.npc for npcs
 // What we've got : content/ module folders, plus gameval symbols referenced in content/
 //
-// Status is added / not added on purpose. Anything finer would be claiming a
+// Status is added / bits only / not added on purpose. Bits only is set by hand in
+// features.json, never guessed. Anything finer would be claiming a
 // level of parity with the wiki that nothing here can actually check.
 //
 // Runs fully offline from committed data. `--fetch-wiki` refreshes wiki-cache.json.
@@ -28,7 +29,7 @@ const END = '<!-- content-progress:end -->'
 const NS = ['npc', 'loc', 'obj', 'content', 'varbit', 'varp', 'inv', 'seq', 'spotanim', 'param', 'enum', 'dbtable', 'dbrow', 'component', 'interface', 'timer', 'queue', 'headbar', 'stat', 'category']
 const RSCM_RE = new RegExp('\\b(' + NS.join('|') + ')\\.([a-z0-9_]+)', 'g')
 
-const RED = '🔴', GREEN = '🟢'
+const RED = '🔴', AMBER = '🟡', GREEN = '🟢'
 
 // Wiki section headings that are article furniture, not game features.
 const SECTION_NOISE = new Set([
@@ -303,7 +304,8 @@ function scoreFeature(feature, ctx) {
   const hasDropTable = ctx.dropTables.has(norm(feature.name))
   const hasModule = !!mod && loc > 0
   const hasSymbols = covered > 0 || tagCovered > 0
-  const added = feature.engine ? true : hasModule || hasSymbols
+  const bits = hasModule ? null : ctx.bits[feature.name] ?? null
+  const added = !bits && (feature.engine ? true : hasModule || hasSymbols)
 
   // Detail goes in the note. The status stays binary because anything finer
   // would be claiming a level of parity we cannot actually check.
@@ -312,7 +314,8 @@ function scoreFeature(feature, ctx) {
   const parts = []
   if (feature.engine) parts.push('in `' + feature.engine + '`')
   if (hasModule) parts.push(loc.toLocaleString() + ' loc')
-  if (!hasModule && hasSymbols) parts.push('no module, code in ' + [...foundIn].slice(0, 2).join(', '))
+  if (bits) parts.push('bits only: ' + bits)
+  if (!bits && !hasModule && hasSymbols) parts.push('no module, code in ' + [...foundIn].slice(0, 2).join(', '))
   if (!added && mod && loc === 0) parts.push('empty module, last touched ' + (lastCommit ?? 'never'))
   if (!added && hasDropTable) parts.push('drop table done')
   if (!parts.length) parts.push(added ? 'added' : 'nothing yet')
@@ -320,7 +323,8 @@ function scoreFeature(feature, ctx) {
   return {
     ...feature,
     added,
-    status: added ? GREEN : RED,
+    bits,
+    status: added ? GREEN : bits ? AMBER : RED,
     note: parts.join(' · '),
     loc, denom, covered, tagDenom, tagCovered,
     sections: (wiki[feature.wiki]?.sections ?? []).filter((s) => !isNoise(s)),
@@ -352,8 +356,8 @@ function renderTables(categories) {
     L.push('')
     // Long category-driven groups list the unstarted entries separately, so the
     // table stays readable instead of being 150 rows of "no module".
-    const started = cat.features.filter((f) => f.added)
-    const notStarted = cat.features.filter((f) => !f.added)
+    const started = cat.features.filter((f) => f.added || f.bits)
+    const notStarted = cat.features.filter((f) => !f.added && !f.bits)
     const tabled = cat.features.length > 30 ? started : cat.features
 
     if (tabled.length) {
@@ -656,7 +660,7 @@ if (args.has('--fetch-wiki')) {
 
 const pages = wiki.pages ?? {}
 const aliases = spec.aliases ?? {}
-const ctx = { modules, implRefs, npcSymbols, npcsByName, dropTables, wiki: pages }
+const ctx = { bits: spec.bits ?? {}, modules, implRefs, npcSymbols, npcsByName, dropTables, wiki: pages }
 const categories = spec.categories.map((c) => {
   if (c.features) return { name: c.name, features: c.features.map((f) => scoreFeature(f, ctx)) }
   // Category-driven group: every wiki entry becomes a feature, matched to a module by name.
@@ -671,7 +675,7 @@ const categories = spec.categories.map((c) => {
 })
 const summary = summarise(categories)
 
-const legend = GREEN + ' added · ' + RED + ' not added'
+const legend = GREEN + ' added · ' + AMBER + ' bits only, not counted as added · ' + RED + ' not added'
 // A single percentage would weight one quest boss the same as all of Agility,
 // so show it per category instead.
 const headline = categories
