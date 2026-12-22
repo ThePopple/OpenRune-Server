@@ -110,8 +110,6 @@ Details: [docs/league-regions.md](docs/league-regions.md)
 - For other content: `PlayerStepValidateEvent` can refuse a step, and a `PlayerRespawnHook` can be
   marked as a fallback.
 
-[DIARIES.md](DIARIES.md) looks at what achievement diaries would take. Nothing from it is built.
-
 ## Known problems
 
 - Other doors and shortcuts that need an item in the live game still open for free.
