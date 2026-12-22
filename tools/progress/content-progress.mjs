@@ -503,7 +503,7 @@ function renderLeague() {
   const doubtful = tasks.filter((t) => isDefined(t) && t.needs)
 
   const relics = leagueRelics()
-  const built = relics.filter((r) => r.status !== 'stub').length
+  const partial = relics.filter((r) => r.status === 'partial').length
   const complete = relics.filter((r) => r.status === 'done').length
   const pactGaps = docSection('league-pacts.md', 'Not implemented')
   const regionGaps = docSection('league-regions.md', 'Known gaps')
@@ -515,8 +515,8 @@ function renderLeague() {
 
   const done = tasks.length - open.length
   const n = (x) => x.toLocaleString('en-GB')
-  const headline = 'Relics **' + built + '/' + relics.length + '** · Tasks **' + n(done) + '/' + n(tasks.length)
-    + '** · Echo bosses **' + echoBuilt + '/' + echoRows.length + '**'
+  const headline = 'Relics **' + complete + '/' + relics.length + '** complete, **' + partial + '** partial · Tasks **'
+    + n(done - doubtful.length) + '/' + n(tasks.length) + '** ready, **' + doubtful.length + '** doubtful · Echo bosses **' + echoBuilt + '/' + echoRows.length + '**'
 
   const STATUS = { done: GREEN + ' done', partial: '🟡 partial', stub: RED + ' item only' }
   const areas = [...new Set(tasks.map((t) => t.area))].sort()
@@ -531,8 +531,8 @@ function renderLeague() {
     '',
     '| Area | Progress | Kept in |',
     '|---|---|---|',
-    '| [Relics](#relics) | ' + built + '/' + relics.length + ' built, ' + complete + ' with no gaps | [league-relics.md](docs/league-relics.md) |',
-    '| [Tasks](#tasks) | ' + n(done) + '/' + n(tasks.length) + ' defined, ' + doubtful.length + ' of those may not be completable | [league-tasks.md](docs/league-tasks.md) |',
+    '| [Relics](#relics) | ' + complete + '/' + relics.length + ' complete, ' + partial + ' partial | [league-relics.md](docs/league-relics.md) |',
+    '| [Tasks](#tasks) | ' + n(done - doubtful.length) + '/' + n(tasks.length) + ' ready, ' + doubtful.length + ' defined but may not be completable, ' + open.length + ' not defined | [league-tasks.md](docs/league-tasks.md) |',
     '| [Pacts](#pacts) | Working, ' + bullets(pactGaps) + ' things not implemented | [league-pacts.md](docs/league-pacts.md) |',
     '| [Region locks](#region-locks) | Working, ' + bullets(regionGaps) + ' known gaps | [league-regions.md](docs/league-regions.md) |',
     '| [Echo bosses](#echo-bosses) | ' + echoBuilt + '/' + echoRows.length + ' built | [league-gaps.md](docs/league-gaps.md) |',

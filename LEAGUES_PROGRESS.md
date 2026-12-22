@@ -7,8 +7,8 @@ How far Demonic Pacts is compared with the live league. The rest of the server i
 
 | Area | Progress | Kept in |
 |---|---|---|
-| [Relics](#relics) | 23/23 built, 6 with no gaps | [league-relics.md](docs/league-relics.md) |
-| [Tasks](#tasks) | 1,193/1,594 defined, 129 of those may not be completable | [league-tasks.md](docs/league-tasks.md) |
+| [Relics](#relics) | 6/23 complete, 17 partial | [league-relics.md](docs/league-relics.md) |
+| [Tasks](#tasks) | 1,064/1,594 ready, 129 defined but may not be completable, 401 not defined | [league-tasks.md](docs/league-tasks.md) |
 | [Pacts](#pacts) | Working, 2 things not implemented | [league-pacts.md](docs/league-pacts.md) |
 | [Region locks](#region-locks) | Working, 6 known gaps | [league-regions.md](docs/league-regions.md) |
 | [Echo bosses](#echo-bosses) | 0/9 built | [league-gaps.md](docs/league-gaps.md) |
