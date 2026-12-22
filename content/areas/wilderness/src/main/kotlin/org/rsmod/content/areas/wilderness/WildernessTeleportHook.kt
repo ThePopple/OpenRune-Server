@@ -43,10 +43,10 @@ public class WildernessTeleportHook @Inject constructor() : PlayerTeleportValida
             when (type) {
                 TeleportType.MemberLevel30 -> MEMBER_MAX_WILDERNESS_LEVEL
                 TeleportType.Standard -> STANDARD_MAX_WILDERNESS_LEVEL
-                TeleportType.AnyWildernessLevel,
                 TeleportType.Chronicle,
                 TeleportType.Minigame,
                 TeleportType.Shortcut,
+                TeleportType.WildernessLevelExempt,
                 TeleportType.Exempt,
                 -> return null
             }

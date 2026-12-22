@@ -1,12 +1,14 @@
 package org.rsmod.api.game.process.player
 
 import jakarta.inject.Inject
+import org.rsmod.api.attr.AttributeKey
 import org.rsmod.api.player.events.PlayerMovementEvent
 import org.rsmod.api.player.events.stepRefusal
 import org.rsmod.api.player.output.ChatType
 import org.rsmod.api.player.output.MapFlag.setMapFlag
 import org.rsmod.api.player.output.clearMapFlag
 import org.rsmod.api.player.output.mes
+import org.rsmod.api.player.stat.hitpoints
 import org.rsmod.api.player.vars.varMoveSpeed
 import org.rsmod.api.player.vars.walkOnly
 import org.rsmod.api.route.RouteFactory
@@ -19,6 +21,7 @@ import org.rsmod.game.movement.RouteRequest
 import org.rsmod.map.CoordGrid
 import org.rsmod.routefinder.Route
 import org.rsmod.routefinder.collision.CollisionFlagMap
+import org.rsmod.routefinder.collision.CollisionStrategy
 import org.rsmod.routefinder.flag.CollisionFlag
 
 public class PlayerMovementProcessor
@@ -36,6 +39,53 @@ constructor(
         val refused = player.processMoveSpeed()
         player.resetTempSpeed()
         return refused
+    }
+
+    /**
+     * Crosses a straight door edge in the movement phase, after due player timers. [prepare]
+     * verifies admission and the closed door and returns the action to commit after landing.
+     */
+    public fun queueDoorCrossing(
+        player: Player,
+        dest: CoordGrid,
+        prepare: () -> (() -> Unit)?,
+    ) {
+        val source = player.coords
+        require(
+            dest != CoordGrid.NULL && source.level == dest.level && player.size == 1 &&
+                source.chebyshevDistance(dest) == 1 && (source.x == dest.x || source.z == dest.z)
+        ) { "A door crossing must be one cardinal step on the same plane." }
+        player.attr[DOOR_CROSSING] = DoorCrossing(source, dest, prepare)
+    }
+
+    internal fun processDoorCrossing(player: Player) {
+        val crossing = player.attr[DOOR_CROSSING] ?: return
+        player.attr.remove(DOOR_CROSSING)
+        val (source, dest, prepare) = crossing
+        if (
+            player.coords != source || player.hasMovedThisCycle || player.pendingTeleport ||
+                player.pendingTelejump || player.isAccessProtected || player.bound ||
+                player.isFrozen || !player.canProcessMovement || player.hitpoints <= 0 ||
+                "queue.death" in player.queueList || player.pendingLogout || player.isPendingLogout()
+        ) {
+            return
+        }
+
+        val step = stepFactory.validated(
+            source = source,
+            dest = dest,
+            extraFlag = CollisionFlag.BLOCK_PLAYERS,
+            collision = DoorEdgeCollision,
+        )
+        if (step != dest) return
+
+        val commit = prepare() ?: return
+        player.abortRoute()
+        player.walk(dest)
+        val refused = player.move(1, ignoreCollision = true)
+        if (refused) return
+        commit()
+        player.processWalkTrigger()
     }
 
     public fun consumeRequest(player: Player, request: RouteRequest) {
@@ -92,7 +142,7 @@ constructor(
         faceSquare(end)
     }
 
-    private fun Player.move(steps: Int): Boolean {
+    private fun Player.move(steps: Int, ignoreCollision: Boolean = forcedRoute): Boolean {
         val destination = routeDestination
         val waypoint = destination.peekFirst() ?: return false
         val start = coords
@@ -109,7 +159,11 @@ constructor(
                 }
             }
 
-            val step = validatedStep(current, target)
+            val step = if (ignoreCollision) {
+                stepFactory.unvalidated(current, target)
+            } else {
+                validatedStep(current, target)
+            }
             if (step == CoordGrid.NULL) {
                 break
             }
@@ -140,16 +194,12 @@ constructor(
     }
 
     private fun Player.validatedStep(current: CoordGrid, target: CoordGrid): CoordGrid =
-        if (forcedRoute) {
-            stepFactory.unvalidated(current, target)
-        } else {
-            stepFactory.validated(
-                source = current,
-                dest = target,
-                size = size,
-                extraFlag = CollisionFlag.BLOCK_PLAYERS,
-            )
-        }
+        stepFactory.validated(
+            source = current,
+            dest = target,
+            size = size,
+            extraFlag = CollisionFlag.BLOCK_PLAYERS,
+        )
 
     private fun Player.addBlockWalkCollision(coords: CoordGrid) {
         if (!hidden) {
@@ -185,7 +235,23 @@ constructor(
         eventBus.publish(event)
     }
 
+    private object DoorEdgeCollision : CollisionStrategy {
+        private const val WALLS = CollisionFlag.WALL_WEST or CollisionFlag.WALL_NORTH or
+            CollisionFlag.WALL_EAST or CollisionFlag.WALL_SOUTH
+
+        override fun canMove(tileFlag: Int, blockFlag: Int): Boolean =
+            CollisionStrategy.Normal.canMove(tileFlag, blockFlag and WALLS.inv())
+    }
+
+    private data class DoorCrossing(
+        val source: CoordGrid,
+        val dest: CoordGrid,
+        val prepare: () -> (() -> Unit)?,
+    )
+
     private companion object {
+        private val DOOR_CROSSING = AttributeKey<DoorCrossing>(temp = true)
+
         private fun RouteDestination.addAll(route: Route) {
             for (coord in route) {
                 add(CoordGrid(coord.x, coord.z, coord.level))

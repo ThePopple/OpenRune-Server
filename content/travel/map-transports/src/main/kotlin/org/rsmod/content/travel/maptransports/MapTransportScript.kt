@@ -19,7 +19,9 @@ import org.rsmod.plugin.scripts.ScriptContext
  *
  * The bundled rows are refreshed by the revision sync workflow or `downloadTransports`.
  */
-class MapTransportScript @Inject constructor(private val table: MapTransportTable) :
+class MapTransportScript
+@Inject
+constructor(private val table: MapTransportTable, private val levers: LeverTeleport) :
     PluginScript() {
     private val logger = InlineLogger()
 
@@ -27,32 +29,39 @@ class MapTransportScript @Inject constructor(private val table: MapTransportTabl
         for ((key, transports) in table.byLocAndOp) {
             val (locId, op) = key
             when (op) {
-                1 -> onProtectedEvent<LocUnimplementedEvents.Op1>(locId) { use(transports) }
-                2 -> onProtectedEvent<LocUnimplementedEvents.Op2>(locId) { use(transports) }
-                3 -> onProtectedEvent<LocUnimplementedEvents.Op3>(locId) { use(transports) }
-                4 -> onProtectedEvent<LocUnimplementedEvents.Op4>(locId) { use(transports) }
-                else -> onProtectedEvent<LocUnimplementedEvents.Op5>(locId) { use(transports) }
+                1 -> onProtectedEvent<LocUnimplementedEvents.Op1>(locId) { use(it.loc, transports) }
+                2 -> onProtectedEvent<LocUnimplementedEvents.Op2>(locId) { use(it.loc, transports) }
+                3 -> onProtectedEvent<LocUnimplementedEvents.Op3>(locId) { use(it.loc, transports) }
+                4 -> onProtectedEvent<LocUnimplementedEvents.Op4>(locId) { use(it.loc, transports) }
+                else -> onProtectedEvent<LocUnimplementedEvents.Op5>(locId) { use(it.loc, transports) }
             }
         }
         val gaps = table.rows.filter { it.loc in GAP_LOCS }
         for (loc in GAP_LOCS) {
             onApLoc1(loc) {
                 if (isWithinApRange(it.loc, GAP_RANGE)) {
-                    use(gaps.filter { gap -> isNear(gap, it.loc) })
+                    use(it.loc, gaps.filter { gap -> isNear(gap, it.loc) })
                 }
             }
         }
         val tripwires = table.rows.filter { it.loc == TRIPWIRE }
         onOpLoc1(checkNotNull(ServerCacheManager.getObject(TRIPWIRE_SIDE))) {
-            use(tripwires.filter { wire -> isNear(wire, it.loc) })
+            use(it.loc, tripwires.filter { wire -> isNear(wire, it.loc) })
         }
         logger.debug {
             "Map transports: ${table.rows.size} rows, ${table.byLocAndOp.size} loc ops served."
         }
     }
 
-    private suspend fun ProtectedAccess.use(transports: List<MapTransport>) =
-        with(table) { travel(transports) }
+    private suspend fun ProtectedAccess.use(loc: BoundLocInfo, transports: List<MapTransport>) {
+        val transport = MapTransports.pick(transports, player.coords) ?: return
+        val lever = table.lever(transport)
+        if (lever != null) {
+            with(levers) { pull(loc, lever, transport.destination) }
+        } else {
+            with(table) { travel(transports) }
+        }
+    }
 
     private fun isNear(gap: MapTransport, loc: BoundLocInfo): Boolean =
         gap.origin.level == loc.coords.level &&

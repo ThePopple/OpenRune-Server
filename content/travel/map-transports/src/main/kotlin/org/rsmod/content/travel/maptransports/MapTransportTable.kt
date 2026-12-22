@@ -8,6 +8,7 @@ import jakarta.inject.Singleton
 import org.rsmod.api.player.events.PlayerTravelEvent
 import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.table.TeleportLeverRow
 
 /**
  * The Shortest Path transport rows keyed by loc id and op slot. Scripts that own a loc's op
@@ -15,19 +16,41 @@ import org.rsmod.api.player.protect.ProtectedAccess
  */
 @Singleton
 class MapTransportTable @Inject constructor() {
-    val rows: List<MapTransport> = FILES.flatMap { file -> MapTransports.parse(read(file)) }
+    val rows: List<MapTransport> =
+        WALKED_FILES.flatMap { MapTransports.parse(read(it), TeleportType.Shortcut) } +
+            MapTransports.parse(read(LEVER_FILE), TeleportType.WildernessLevelExempt) +
+            MapTransports.parse(read(PORTAL_FILE), TeleportType.Standard)
+
+    private val levers: Map<String, TeleportLeverRow> =
+        TeleportLeverRow.all().associateBy { it.leverGameval }
 
     val byLocAndOp: Map<Pair<Int, Int>, List<MapTransport>> = buildMap<Pair<Int, Int>, MutableList<MapTransport>> {
         for (row in rows) {
-            val locId = row.loc.asRSCM(RSCMType.LOC)
-            val type = ServerCacheManager.getObject(locId) ?: continue
-            val op =
-                (1..5).firstOrNull {
-                    type.actions.getOpOrNull(it - 1).equals(row.option, ignoreCase = true)
-                } ?: continue
-            getOrPut(locId to op) { mutableListOf() } += row
+            for (locId in servedLocs(row)) {
+                val type = ServerCacheManager.getObject(locId) ?: continue
+                val op =
+                    (1..5).firstOrNull {
+                        type.actions.getOpOrNull(it - 1).equals(row.option, ignoreCase = true)
+                    } ?: continue
+                getOrPut(locId to op) { mutableListOf() } += row
+            }
         }
     }
+
+    /**
+     * The Deserted Keep lever is a multiloc whose ops sit on its variants. Other rows keep to their
+     * base loc, as their variants are often locked behind quest progress that isn't checked here.
+     */
+    private fun servedLocs(row: MapTransport): List<Int> {
+        val base = row.loc.asRSCM(RSCMType.LOC)
+        if (lever(row) == null) {
+            return listOf(base)
+        }
+        val variants = ServerCacheManager.getObject(base)?.multiLoc?.map { it and 0xFFFF }.orEmpty()
+        return (listOf(base) + variants).distinct()
+    }
+
+    fun lever(transport: MapTransport): TeleportLeverRow? = levers[transport.loc]
 
     suspend fun ProtectedAccess.travel(locId: Int, op: Int): Boolean {
         val transports = byLocAndOp[locId to op] ?: return false
@@ -52,7 +75,7 @@ class MapTransportTable @Inject constructor() {
             return
         }
         arriveDelay()
-        telejump(transport.destination, TeleportType.Shortcut)
+        telejump(transport.destination, transport.teleportType)
         if (coords != transport.destination) {
             return
         }
@@ -79,12 +102,8 @@ class MapTransportTable @Inject constructor() {
                 TRADING_STICKS to "You need to pay 100 trading sticks to enter the grove.",
             )
 
-        val FILES =
-            listOf(
-                "transports.tsv",
-                "agility_shortcuts.tsv",
-                "teleportation_levers.tsv",
-                "teleportation_portals.tsv",
-            )
+        val WALKED_FILES = listOf("transports.tsv", "agility_shortcuts.tsv")
+        const val LEVER_FILE = "teleportation_levers.tsv"
+        const val PORTAL_FILE = "teleportation_portals.tsv"
     }
 }

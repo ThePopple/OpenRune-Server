@@ -15,7 +15,7 @@ internal data class RelicDestination(
     val id: Int,
     val name: String,
     val coords: CoordGrid,
-    val type: TeleportType = TeleportType.AnyWildernessLevel,
+    val type: TeleportType = TeleportType.WildernessLevelExempt,
 )
 
 internal class RelicDestinationList(val title: String, val destinations: List<RelicDestination>)

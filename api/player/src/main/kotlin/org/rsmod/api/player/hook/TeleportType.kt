@@ -7,9 +7,6 @@ public enum class TeleportType {
     /** Member jewellery and items that work up to level 30 Wilderness. */
     MemberLevel30,
 
-    /** Items that work at any Wilderness level, but are still stopped by a teleport block. */
-    AnyWildernessLevel,
-
     /** Chronicle - cannot be used anywhere in the Wilderness. */
     Chronicle,
 
@@ -18,6 +15,9 @@ public enum class TeleportType {
 
     /** Ladders, stepping stones and the like, which no Wilderness restriction stops. */
     Shortcut,
+
+    /** Works at any Wilderness level, but not while teleblocked (e.g. teleport levers). */
+    WildernessLevelExempt,
 
     /** Bypasses wilderness teleport restrictions (e.g. admin commands). */
     Exempt,

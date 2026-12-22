@@ -1,5 +1,6 @@
 package org.rsmod.content.travel.maptransports
 
+import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.map.CoordGrid
 
 data class MapTransport(
@@ -10,6 +11,7 @@ data class MapTransport(
     val skills: List<Pair<String, Int>>,
     val duration: Int,
     val item: Pair<String, Int>? = null,
+    val teleportType: TeleportType = TeleportType.Shortcut,
 )
 
 /**
@@ -19,7 +21,10 @@ data class MapTransport(
  * gamevals. Quest, var and combined item conditions remain metadata for the transport fallback.
  */
 object MapTransports {
-    fun parse(text: String): List<MapTransport> {
+    fun parse(
+        text: String,
+        teleportType: TeleportType = TeleportType.Shortcut,
+    ): List<MapTransport> {
         val lines = text.lines()
         val header = lines.firstOrNull { it.startsWith("# Origin") } ?: return emptyList()
         val columns = header.removePrefix("#").split('\t').map { it.trim().lowercase() }
@@ -46,6 +51,7 @@ object MapTransports {
                 skills = skillsOf(cells.getOrNull(skills)),
                 duration = cells.getOrNull(duration)?.trim()?.toIntOrNull() ?: 1,
                 item = itemOf(cells.getOrNull(items)),
+                teleportType = teleportType,
             )
         }
     }

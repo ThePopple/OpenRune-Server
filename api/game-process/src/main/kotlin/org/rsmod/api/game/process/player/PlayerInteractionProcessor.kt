@@ -76,6 +76,12 @@ constructor(
     private val movement: PlayerMovementProcessor,
 ) {
     public fun process(player: Player) {
+        movement.processDoorCrossing(player)
+        if (player.pendingLogout) {
+            player.clearInteraction()
+            return
+        }
+
         // Store the current interaction at this stage to ensure that if an interaction triggers a
         // new one (e.g., combat calling `opnpc2`), the original interaction completes before the
         // new one is processed.
@@ -105,20 +111,18 @@ constructor(
                 }
             }
 
-            val routeRequest = player.routeRequest
             val pendingLogout = player.isPendingLogout()
-            if (routeRequest != null && !pendingLogout) {
-                movement.consumeRequest(player, routeRequest)
-            }
-
             if (pendingLogout) {
                 player.abortRoute()
             }
 
-            val refused = movement.process(player)
-            if (refused) {
-                player.clearInteraction()
-                return
+            if (player.pendingStepCount == 0) {
+                player.routeRequest?.let { movement.consumeRequest(player, it) }
+                val refused = movement.process(player)
+                if (refused) {
+                    player.clearInteraction()
+                    return
+                }
             }
 
             val didNotMove = !player.hasMovedThisCycle && interaction != null
