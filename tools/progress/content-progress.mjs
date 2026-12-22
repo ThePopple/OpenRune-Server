@@ -9,7 +9,7 @@
 //
 // Runs fully offline from committed data. `--fetch-wiki` refreshes wiki-cache.json.
 //
-//   node tools/progress/content-progress.mjs            # write PROGRESS.md + README block
+//   node tools/progress/content-progress.mjs            # write PROGRESS.md, LEAGUES_PROGRESS.md + README block
 //   node tools/progress/content-progress.mjs --check    # exit 1 if outputs are stale (CI)
 
 import { execFileSync } from 'node:child_process'
@@ -136,8 +136,9 @@ function loadDropTables() {
  * Files that mention a symbol without implementing it. Every boss has a drop
  * table and a collection log entry long before anyone scripts the fight, so
  * counting these marks Cerberus and Corporeal Beast as done when they are not.
+ * The cannon's damage rules, pets and the leagues lobby name bosses the same way.
  */
-const NOT_IMPLEMENTATION = /^content\/drops\/|collection-log\/.*gamevals\.toml$/
+const NOT_IMPLEMENTATION = /^content\/(drops|other\/dwarf-multicannon|other\/pets|events\/leagues-tasks)\/|collection-log\/.*gamevals\.toml$/
 
 /**
  * A file that does something with an npc rather than just naming it. Without
@@ -146,6 +147,9 @@ const NOT_IMPLEMENTATION = /^content\/drops\/|collection-log\/.*gamevals\.toml$/
  */
 const BEHAVIOUR = /\bon[A-Z][A-Za-z0-9]*\(|PluginScript\b|\bencounter\(/
 
+/** Boss and raid modules keep their npc symbols in constants files with no handlers of their own. */
+const FIGHT_CODE = /^content\/(bosses|raids)\/.*\/src\/main\/.*\.kt$/
+
 /** RSCM symbols referenced by content/ files that actually do something with them. */
 function scanReferences() {
   const files = walk(P('content'), (n) => n.endsWith('.kt') || n.endsWith('.toml'))
@@ -153,7 +157,7 @@ function scanReferences() {
   for (const f of files) {
     const text = fs.readFileSync(f, 'utf8')
     const name = rel(f)
-    if (NOT_IMPLEMENTATION.test(name) || !BEHAVIOUR.test(text)) continue
+    if (NOT_IMPLEMENTATION.test(name) || !(BEHAVIOUR.test(text) || FIGHT_CODE.test(name))) continue
     for (const m of text.matchAll(RSCM_RE)) {
       const key = m[1] + '.' + m[2]
       if (!implRefs.has(key)) implRefs.set(key, new Set())
@@ -424,30 +428,174 @@ function renderMechanics(categories) {
   return L.join('\n')
 }
 
-// Relic status and gaps are kept by hand in docs/league-relics.md, so this only repeats them.
-function renderLeagueRelics() {
-  const file = P('docs', 'league-relics.md')
-  if (!fs.existsSync(file)) return ''
-  const STATUS = { done: GREEN + ' done', partial: '🟡 partial', stub: RED + ' item only' }
+// ---------------------------------------------------------------- leagues 6
+
+const LEAGUE_CODE = ['leagues-tasks', 'demonic-pacts-league'].map((m) => P('content', 'events', m, 'src', 'main'))
+
+const readDoc = (name) => {
+  const file = P('docs', name)
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') : ''
+}
+
+/** One `## heading` section of a docs/ page, with its links made relative to the repo root. */
+function docSection(name, heading) {
+  const body = readDoc(name).split(/^## /m).find((s) => s.startsWith(heading + '\n')) ?? ''
+  return body.slice(heading.length).trim()
+    .replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, target) => '](' + path.posix.normalize('docs/' + target) + ')')
+}
+
+const bullets = (text) => (text.match(/^- /gm) ?? []).length
+
+function leagueRelics() {
   const rows = []
   let tier = null
-  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+  for (const line of readDoc('league-relics.md').split('\n')) {
     tier = line.match(/^## Tier (\d+)/)?.[1] ?? (line.startsWith('## ') ? null : tier)
     const row = tier && line.match(/^\| (.+?) \| (done|partial|stub) \| (.+) \|$/)
     if (row) rows.push({ tier, name: row[1], status: row[2], gaps: row[3] })
   }
-  if (!rows.length) return ''
-  const done = rows.filter((r) => r.status === 'done').length
-  const L = ['### League relics <sup>' + done + '/' + rows.length + '</sup>', '']
-  L.push('Demonic Pacts relics, from [docs/league-relics.md](docs/league-relics.md).')
-  L.push('')
-  L.push('| Tier | Relic | Status | Not implemented / differs |')
-  L.push('|---:|---|---|---|')
-  for (const r of rows) {
-    L.push('| ' + r.tier + ' | ' + r.name + ' | ' + STATUS[r.status] + ' | ' + r.gaps + ' |')
+  return rows
+}
+
+/** Tasks named in a task file or a Kotlin handler; the same rule the server logs coverage by. */
+function definedLeagueTasks() {
+  const files = LEAGUE_CODE.flatMap((dir) => walk(dir, (n) => n.endsWith('.kt') || n.endsWith('.toml')))
+  const found = new Set()
+  for (const f of files) {
+    const text = fs.readFileSync(f, 'utf8')
+    const re = f.endsWith('.toml') ? /^\[\["?([a-z0-9_+]+)"?\]\]/gm : /"(?:dbrow\.)?(league_task_[a-z0-9_]+)"/g
+    for (const m of text.matchAll(re)) found.add(m[1])
   }
-  L.push('')
-  return L.join('\n')
+  return found
+}
+
+function tasksByArea(tasks) {
+  const areas = [...new Set(tasks.map((t) => t.area))].sort()
+  return areas.map((area) => '- **' + area + ':** ' + tasks
+    .filter((t) => t.area === area)
+    .map((t) => t.name + (t.pact ? ' **(pact)**' : ''))
+    .join('; ') + '.')
+}
+
+function groupedTasks(tasks, key, notes = {}) {
+  const groups = Map.groupBy(tasks, (t) => t[key] ?? 'Other')
+  const order = [...groups].sort((a, b) => (a[0] === 'Other') - (b[0] === 'Other') || b[1].length - a[1].length)
+  const L = []
+  for (const [name, list] of order) {
+    L.push('<details>', '<summary><b>' + name + '</b> — ' + list.length + '</summary>', '')
+    if (notes[name]) L.push(notes[name], '')
+    L.push(...tasksByArea(list), '', '</details>', '')
+  }
+  return L
+}
+
+function renderLeague() {
+  const spec = P('tools', 'progress', 'leagues-6.json')
+  if (!fs.existsSync(spec)) return null
+  const { tasks, waitsFor } = JSON.parse(fs.readFileSync(spec, 'utf8'))
+  const defined = definedLeagueTasks()
+  const isDefined = (t) => t.fromCache || defined.has(t.task)
+  const open = tasks.filter((t) => !isDefined(t))
+  const doubtful = tasks.filter((t) => isDefined(t) && t.needs)
+
+  const relics = leagueRelics()
+  const built = relics.filter((r) => r.status !== 'stub').length
+  const complete = relics.filter((r) => r.status === 'done').length
+  const pactGaps = docSection('league-pacts.md', 'Not implemented')
+  const regionGaps = docSection('league-regions.md', 'Known gaps')
+  const rules = docSection('league-gaps.md', 'League rules')
+  const missingRules = (rules.split('\n\n').find((t) => t.startsWith('| Rule')) ?? '').split('\n').length - 2
+  const echo = docSection('league-gaps.md', 'Echo bosses')
+  const echoRows = [...echo.matchAll(/^\| [^|]+ \| [^|]+ \| (Yes|No) \|/gm)]
+  const echoBuilt = echoRows.filter((m) => m[1] === 'Yes').length
+
+  const done = tasks.length - open.length
+  const n = (x) => x.toLocaleString('en-GB')
+  const headline = 'Relics **' + built + '/' + relics.length + '** · Tasks **' + n(done) + '/' + n(tasks.length)
+    + '** · Echo bosses **' + echoBuilt + '/' + echoRows.length + '**'
+
+  const STATUS = { done: GREEN + ' done', partial: '🟡 partial', stub: RED + ' item only' }
+  const areas = [...new Set(tasks.map((t) => t.area))].sort()
+
+  const page = [
+    '# Leagues 6 progress',
+    '',
+    '_Generated by `tools/progress/content-progress.mjs` — do not edit by hand._',
+    '',
+    'How far Demonic Pacts is compared with the live league. The rest of the server is in',
+    '[PROGRESS.md](PROGRESS.md).',
+    '',
+    '| Area | Progress | Kept in |',
+    '|---|---|---|',
+    '| [Relics](#relics) | ' + built + '/' + relics.length + ' built, ' + complete + ' with no gaps | [league-relics.md](docs/league-relics.md) |',
+    '| [Tasks](#tasks) | ' + n(done) + '/' + n(tasks.length) + ' defined, ' + doubtful.length + ' of those may not be completable | [league-tasks.md](docs/league-tasks.md) |',
+    '| [Pacts](#pacts) | Working, ' + bullets(pactGaps) + ' things not implemented | [league-pacts.md](docs/league-pacts.md) |',
+    '| [Region locks](#region-locks) | Working, ' + bullets(regionGaps) + ' known gaps | [league-regions.md](docs/league-regions.md) |',
+    '| [Echo bosses](#echo-bosses) | ' + echoBuilt + '/' + echoRows.length + ' built | [league-gaps.md](docs/league-gaps.md) |',
+    '| [League rules](#league-rules) | ' + missingRules + ' missing | [league-gaps.md](docs/league-gaps.md) |',
+    '',
+    '## Suggested order',
+    '',
+    docSection('league-gaps.md', 'Suggested order'),
+    '',
+    '## Relics',
+    '',
+    '| Tier | Relic | Status | Not implemented / differs |',
+    '|---:|---|---|---|',
+    ...relics.map((r) => '| ' + r.tier + ' | ' + r.name + ' | ' + STATUS[r.status] + ' | ' + r.gaps + ' |'),
+    '',
+    '## Pacts',
+    '',
+    'Not implemented:',
+    '',
+    pactGaps,
+    '',
+    '<details>',
+    '<summary><b>Differs from the live league</b></summary>',
+    '',
+    docSection('league-pacts.md', 'Differs'),
+    '',
+    '</details>',
+    '',
+    '## Region locks',
+    '',
+    regionGaps,
+    '',
+    '## Echo bosses',
+    '',
+    echo,
+    '',
+    '## League rules',
+    '',
+    rules,
+    '',
+    '## Tasks',
+    '',
+    'A task is defined when a task file, a Kotlin handler or its cache row says what completes it.',
+    '',
+    '| Region | Defined | Not defined |',
+    '|---|---:|---:|',
+    ...areas.map((area) => {
+      const missing = open.filter((t) => t.area === area).length
+      const total = tasks.filter((t) => t.area === area).length
+      return '| ' + area + ' | ' + (total - missing) + '/' + total + ' | ' + missing + ' |'
+    }),
+    '',
+    '### Not defined (' + open.length + ')',
+    '',
+    'Each task is listed once, under the main thing it waits for. The grouping was done by task name,',
+    'so check a task before relying on it. **(pact)** marks the ' + open.filter((t) => t.pact).length + ' that award a pact point on the wiki.',
+    '',
+    ...groupedTasks(open, 'waitsFor', waitsFor),
+    '### Defined but may not be completable (' + doubtful.length + ')',
+    '',
+    'These depend on content that is missing or thin. Matched by task name and not tested one by one.',
+    'Many of these bosses do spawn, so some kill tasks may work against a boss that only uses basic',
+    'attacks.',
+    '',
+    ...groupedTasks(doubtful, 'needs'),
+  ].join('\n').trimEnd() + '\n'
+  return { page, headline }
 }
 
 function injectReadme(block) {
@@ -531,6 +679,9 @@ const headline = categories
     + '/' + c.features.length + '**')
   .join(' · ')
 
+const league = renderLeague()
+if (league) fs.writeFileSync(P('LEAGUES_PROGRESS.md'), league.page)
+
 fs.writeFileSync(P('PROGRESS.md'), [
   '# Content progress',
   '',
@@ -545,12 +696,12 @@ fs.writeFileSync(P('PROGRESS.md'), [
   '',
   headline,
   '',
+  ...(league ? ['**Leagues 6:** ' + league.headline + ' — [LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md)', ''] : []),
   'These counts only cover skills, bosses, raids and minigames. Interfaces, areas,',
   'quests, drops and travel are real work that no category above points at, so check',
   'the module table at the bottom before reading a 0 as "nothing exists".',
   '',
   renderTables(categories),
-  renderLeagueRelics(),
   renderMechanics(categories),
   renderModules(modules),
   '---',
@@ -567,6 +718,7 @@ const readmeBlock = [
   '',
   headline,
   '',
+  ...(league ? ['Leagues 6: ' + league.headline + ' — [LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md)', ''] : []),
   'Full breakdown in **[PROGRESS.md](PROGRESS.md)**, including every content module and',
   'the bosses that already have drop tables and only need the encounter writing.',
   '',
