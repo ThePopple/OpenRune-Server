@@ -46,6 +46,8 @@ Details: [docs/leagues/demonic-pacts/league-tasks.md](docs/leagues/demonic-pacts
 
 ## League rules
 
+Details: [docs/leagues/demonic-pacts/league-rules.md](docs/leagues/demonic-pacts/league-rules.md)
+
 - Crops grow five times faster, and players start with 3 Herblore and 5 Runecraft.
 - Boss components drop as the item they make, such as an ultor ring instead of its vestige. The
   component still fills its collection log slot.

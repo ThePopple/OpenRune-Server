@@ -47,6 +47,10 @@ definition yet. They are listed in
 - Of the Shortest Path item requirements, only the Taverley Dungeon dusty key and the hardwood
   grove's 100 trading sticks are enforced (`MapTransportTable`). Other doors that need an item in
   the live game still open for free.
+- The `var` trigger takes one varp or a list. A list is added together, which is how the Tombs of
+  Amascut tasks (1, 25 and 50 completions) count normal and expert raids. Entry mode does not count.
+- Achieve Your First Level Up ignores Herblore and Runecraft, because players start above level 1 in
+  both and would complete it straight away.
 - The `travel` trigger covers arriving through a shortcut, vehicle or teleport item. Content publishes
   a `PlayerTravelEvent`; so far that is every map transport row, charter ships, carpets, minecarts,
   `teleport_route` boats and Xeric's talisman.
@@ -57,7 +61,6 @@ definition yet. They are listed in
 - Needs a small hook: herring on the mighty tree, prayer near an altar, elite clue from a hero,
   the third level of the Chasm of Fire (its lift loc serves two levels), Deep Wilderness Dungeon
   (its staircase loc is shared).
-- Tombs of Amascut counts need a requirement that adds two varps (normal and expert).
 - Ornament kit item needs a list of every ornamented item.
 - Awakened Whisperer and Leviathan have no awakened mode; the god spells cannot be cast.
 - Kill tasks still open: snail (no attackable npc of that name found), the echo

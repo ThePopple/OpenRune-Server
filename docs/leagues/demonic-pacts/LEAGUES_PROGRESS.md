@@ -12,7 +12,7 @@ How far Demonic Pacts (Leagues 6) is compared with the live league. The rest of 
 | [Pacts](#pacts) | Working, 2 things not implemented | [league-pacts.md](league-pacts.md) |
 | [Region locks](#region-locks) | Working, 6 known gaps | [league-regions.md](league-regions.md) |
 | [Echo bosses](#echo-bosses) | 0/9 built | [league-gaps.md](league-gaps.md) |
-| [League rules](#league-rules) | 17 missing | [league-gaps.md](league-gaps.md) |
+| [League rules](#league-rules) | 16 missing | [league-gaps.md](league-gaps.md) |
 
 ## Suggested order
 
@@ -122,7 +122,6 @@ No code was found for any of these.
 |---|---|
 | Minigame points x4, then x8 from tier 4 | No column in `dbtable.league_relic_passive` |
 | Unlocking an area completes its quests and diary tasks | TODO in `LeagueAreasScript`. Quest checks already pass under the default `assume-completed` mode; diaries need the diary PRs (#628 to #631) |
-| Bosses drop the finished item instead of a component | Done through `enum.league_finished_drops`, except the list below |
 | Twisted bow, scythe and shadow drop from all three raids; one unique gives everyone a unique in Tombs of Amascut and Theatre of Blood | Only Tombs of Amascut exists |
 | Tombs of Amascut at 500+ is harder, with better drops | |
 | Scythe of Vitur charges with blood runes only | |
@@ -138,7 +137,8 @@ No code was found for any of these.
 | Houses start in Aldarin | No houses |
 | Yama's Lair stepping stones train Agility from level 1 | |
 
-Components that still drop as they are, because nothing here drops them yet:
+Bosses drop finished items instead of components (see [league-rules.md](league-rules.md)). These
+swaps are still missing, because nothing here drops the component yet:
 
 | Source | Finished item | Instead of |
 |---|---|---|
