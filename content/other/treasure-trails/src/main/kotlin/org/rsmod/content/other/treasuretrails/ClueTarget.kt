@@ -36,6 +36,17 @@ sealed interface ClueTarget {
             is OpenWithKey -> if (row.key.symbol() in player.inv) row.locCoord else row.keyCoord
         }
 
+    /** Every place the step sends a player to: both the key's holder and the lock for a key step. */
+    fun places(): List<CoordGrid> =
+        when (this) {
+            is TalkTo -> listOfNotNull(row.coord)
+            is Search -> listOfNotNull(row.coord)
+            is Dig -> listOfNotNull(row.coord)
+            is StandIn -> listOfNotNull(centre(row.coordSw, row.coordNe))
+            is KillForKey -> listOfNotNull(row.coord)
+            is OpenWithKey -> listOfNotNull(row.keyCoord, row.locCoord)
+        }
+
     private fun centre(southWest: CoordGrid?, northEast: CoordGrid?): CoordGrid? {
         val sw = southWest ?: return northEast
         val ne = northEast ?: return sw

@@ -9,6 +9,8 @@ are in [league-gaps.md](league-gaps.md).
 | Start with 3 Herblore and 5 Runecraft | Checked at every login. Raises lower levels, never lowers higher ones | `LeagueWorldScript` |
 | Bosses drop finished items | A component is swapped for the item it makes as the loot is handed out. Drop rates do not change | `enum.league_finished_drops`, `LeagueDropsScript` |
 | Any Desert Treasure II boss drops any Soulreaper axe piece | Picks a piece missing from the inventory and bank. With all four held, any piece can drop | `LeagueDropsScript` |
+| Shop stock does not run out | Covers what a shop normally stocks. Items players sold to it still run out, so nothing can be copied | `LeagueShopsScript` |
+| Clue steps stay in unlocked regions | A step in a locked region is swapped for a reachable one of the same tier. For key steps, both the key and the lock must be reachable | `LeagueClueStepsScript` |
 
 ## Finished drops
 
@@ -32,4 +34,8 @@ are in [league-gaps.md](league-gaps.md).
   nothing until the fight exists.
 - The component still fills its collection log slot. For Doom of Mokhaiotl that happens when the loot
   is claimed.
+- The live league only says "most" shops have endless stock. Here it is every shop using the standard
+  shop code. Buying several at once still raises the price as it would in the main game.
+- A clue step with no set location is always allowed. If a tier has no reachable step, the locked one
+  is kept.
 - A Soulreaper piece on the ground does not count as held, so it can drop again.

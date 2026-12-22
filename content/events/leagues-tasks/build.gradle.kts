@@ -29,9 +29,11 @@ dependencies {
     integrationImplementation(projects.api.areaChecker)
     integrationImplementation(projects.api.combat.combatWeapon)
     integrationImplementation(projects.api.death)
+    integrationImplementation(projects.api.dropTablePlugin)
     integrationImplementation(projects.api.generated)
     integrationImplementation(projects.api.hitPlugin)
     integrationImplementation(projects.api.serverConfig)
+    integrationImplementation(projects.content.other.treasureTrails)
     integrationImplementation(projects.content.skills.farming)
     integrationImplementation(projects.content.skills.slayer)
 }

@@ -412,3 +412,7 @@ area = "area.taverley_dungeon"
 trigger = "var"
 value = 1
 varp = "varp.kc_crystal_chest"
+
+[[league_task_unlock_a_gate_in_taverley_dungeon]]
+trigger = "travel"
+loc = "loc.deepdungeondoor"

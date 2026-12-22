@@ -68,3 +68,8 @@ obj = "obj.onyx"
 [[league_task_enter_the_brimhaven_dungeon]]
 trigger = "enter"
 area = "area.brimhaven_dungeon"
+
+[[league_task_fill_a_crate_with_bananas]]
+trigger = "var"
+varbit = "varbit.pirates_treasure_crate_bananas"
+value = 10

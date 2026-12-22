@@ -11,7 +11,7 @@ wiki, only that it exists.
 
 Skills **20/23** · Bosses **48/179** · Raids **1/4** · Minigames **2/46**
 
-**Demonic Pacts:** Relics **6/23** complete, **17** partial · Tasks **1,067/1,594** ready, **129** doubtful · Echo bosses **0/9** — [LEAGUES_PROGRESS.md](docs/leagues/demonic-pacts/LEAGUES_PROGRESS.md)
+**Demonic Pacts:** Relics **6/23** complete, **17** partial · Tasks **1,071/1,594** ready, **129** doubtful · Echo bosses **0/9** — [LEAGUES_PROGRESS.md](docs/leagues/demonic-pacts/LEAGUES_PROGRESS.md)
 
 These counts only cover skills, bosses, raids and minigames. Interfaces, areas,
 quests, drops and travel are real work that no category above points at, so check
@@ -348,7 +348,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/zilyana` | 2 | 164 | 0 | 0 | 2026-12-18 |
 | `drops` | 309 | 15,920 | 4 | 0 | 2026-12-21 |
 | `events/demonic-pacts-league` | 6 | 830 | 1 | 0 | 2026-12-21 |
-| `events/leagues-tasks` | 94 | 9,544 | 21 | 11 | 2026-12-22 |
+| `events/leagues-tasks` | 96 | 9,596 | 23 | 11 | 2026-12-22 |
 | `events/leagues-tasks/pack` | 4 | 502 | 0 | 0 | 2026-12-22 |
 | `events/raging-echoes-league` | 2 | 49 | 0 | 0 | 2026-12-18 |
 | `events/random-events` | 1 | 368 | 1 | 0 | 2026-12-22 |
@@ -413,7 +413,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/special-attacks` | 7 | 925 | 1 | 0 | 2026-12-21 |
 | `other/special-weapons` | 22 | 2,914 | 2 | 1 | 2026-12-18 |
 | `other/travel-coverage` | 9 | 922 | 2 | 0 | 2026-12-18 |
-| `other/treasure-trails` | 39 | 5,547 | 4 | 1 | 2026-12-22 |
+| `other/treasure-trails` | 39 | 5,558 | 4 | 1 | 2026-12-22 |
 | `other/treasure-trails/pack` | 5 | 516 | 0 | 0 | 2026-12-01 |
 | `other/windmill` | 2 | 136 | 0 | 0 | 2026-12-21 |
 | `other/windmill/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |

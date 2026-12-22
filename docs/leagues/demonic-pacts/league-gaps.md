@@ -18,10 +18,8 @@ No code was found for any of these.
 | Twisted bow, scythe and shadow drop from all three raids; one unique gives everyone a unique in Tombs of Amascut and Theatre of Blood | Only Tombs of Amascut exists |
 | Tombs of Amascut at 500+ is harder, with better drops | |
 | Scythe of Vitur charges with blood runes only | |
-| Most shop stock does not run out | |
 | Extra shop stock: anti-dragon and elemental shields at every Slayer master, and additions to the Fortis, Tal Teklan, Sunset Coast and East Ardougne shops | |
 | Slayer tasks limited to unlocked regions | |
-| Clue steps limited to unlocked regions | The live league does not manage this for every step |
 | Clues always drop as scroll boxes, with progress saved between clues | Not checked in full: scroll boxes exist, but nothing ties them to the league |
 | Forestry events 3x as often, more and rarer implings | Neither system exists |
 | Some monsters, such as cows and hill giants, respawn faster | |

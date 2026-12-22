@@ -37,7 +37,7 @@ Details: [docs/leagues/demonic-pacts/league-relics.md](docs/leagues/demonic-pact
 Details: [docs/leagues/demonic-pacts/league-tasks.md](docs/leagues/demonic-pacts/league-tasks.md)
 
 - Added tasks for kills, equipment, fletching, farming, potions, food and one-off activities. Of
-  1,594 Demonic Pacts tasks, 398 still have no definition.
+  1,594 Demonic Pacts tasks, 394 still have no definition.
 - Added counters for "do this N times" tasks. Jagex's own varbit is used where one fits, otherwise
   ours.
 - Added an `activity` trigger for one-off actions such as a haircut or the shot put, and farming
@@ -51,6 +51,7 @@ Details: [docs/leagues/demonic-pacts/league-rules.md](docs/leagues/demonic-pacts
 - Crops grow five times faster, and players start with 3 Herblore and 5 Runecraft.
 - Boss components drop as the item they make, such as an ultor ring instead of its vestige. The
   component still fills its collection log slot.
+- Shops never run out of their own stock, and clue steps stay in unlocked regions.
 - Any Desert Treasure II boss can drop any Soulreaper axe piece, without repeats until all four are
   held.
 

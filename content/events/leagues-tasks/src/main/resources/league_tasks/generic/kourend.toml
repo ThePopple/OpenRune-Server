@@ -356,3 +356,11 @@ obj = [
     "obj.shayzien_body_5",
 ]
 times = 5
+
+[[league_task_inferior_demonbane_demon_kill]]
+trigger = "kill"
+tool = "obj.br_mithril_scimitar"
+
+[[league_task_create_silklined_herb_sack]]
+trigger = "obtain"
+obj = ["obj.slayer_herb_sack_silk", "obj.slayer_herb_sack_silk_open"]

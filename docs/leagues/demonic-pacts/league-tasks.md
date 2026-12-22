@@ -9,7 +9,7 @@ combat, skilling, quests, achievements, minigames, then other.
 The loader reads every file under a league's folder, so the layout does not change what loads. Tasks that need more than one trigger and its filters are Kotlin handlers in the league's
 module (`demonicpacts/tasks/`).
 
-The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 398 have no
+The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 394 have no
 definition yet. They are listed in
 [LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md).
 
@@ -47,6 +47,11 @@ definition yet. They are listed in
 - Of the Shortest Path item requirements, only the Taverley Dungeon dusty key and the hardwood
   grove's 100 trading sticks are enforced (`MapTransportTable`). Other doors that need an item in
   the live game still open for free.
+- Unlock a Gate in Taverley Dungeon counts going through the dusty key gate either way, and leaving
+  needs no key.
+- The Amoxliatl and Thermonuclear smoke devil kill tasks watch the game's own kill counts
+  (`total_amoxliatl_kills`, `total_thermy_kills`), as the collection log does. Those bosses count
+  into `kc_amoxliatl` and `kc_thermonuclear_smoke_devil` instead, so the tasks wait on the bosses.
 - The `var` trigger takes one varp or a list. A list is added together, which is how the Tombs of
   Amascut tasks (1, 25 and 50 completions) count normal and expert raids. Entry mode does not count.
 - Achieve Your First Level Up ignores Herblore and Runecraft, because players start above level 1 in
