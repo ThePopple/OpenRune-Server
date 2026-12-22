@@ -1372,3 +1372,19 @@ levels = [0]
 
 [[area.polygons]]
 vertices = [[3409, 3176], [3416, 3176], [3416, 3184], [3409, 3184]]
+
+[[area]]
+name = "Hosidius"
+area_id = "area.league_hosidius"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1700, 3480], [1800, 3480], [1800, 3640], [1700, 3640]]
+
+[[area]]
+name = "Yama's Lair (Leagues)"
+area_id = "area.league_yamas_lair"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1472, 5568], [1535, 5568], [1535, 5631], [1472, 5631]]

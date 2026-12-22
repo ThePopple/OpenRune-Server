@@ -11,7 +11,7 @@ wiki, only that it exists.
 
 Skills **20/23** · Bosses **48/179** · Raids **1/4** · Minigames **2/46**
 
-**Demonic Pacts:** Relics **6/23** complete, **17** partial · Tasks **1,071/1,594** ready, **129** doubtful · Echo bosses **0/9** — [LEAGUES_PROGRESS.md](docs/leagues/demonic-pacts/LEAGUES_PROGRESS.md)
+**Demonic Pacts:** Relics **6/23** complete, **17** partial · Tasks **1,081/1,594** ready, **129** doubtful · Echo bosses **0/9** — [LEAGUES_PROGRESS.md](docs/leagues/demonic-pacts/LEAGUES_PROGRESS.md)
 
 These counts only cover skills, bosses, raids and minigames. Interfaces, areas,
 quests, drops and travel are real work that no category above points at, so check
@@ -26,8 +26,8 @@ the module table at the bottom before reading a 0 as "nothing exists".
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Defence_icon.png?ca0cd" height="20" alt=""> Defence | in `api/combat` | [wiki](https://oldschool.runescape.wiki/w/Defence) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Ranged_icon.png?01b0e" height="20" alt=""> Ranged | in `api/combat` | [wiki](https://oldschool.runescape.wiki/w/Ranged) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Hitpoints_icon.png?a4819" height="20" alt=""> Hitpoints | in `api/combat` | [wiki](https://oldschool.runescape.wiki/w/Hitpoints) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Magic_icon.png?334cf" height="20" alt=""> [Magic](content/skills/magic) | 4,350 loc | [wiki](https://oldschool.runescape.wiki/w/Magic) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Prayer_icon.png?7e70b" height="20" alt=""> [Prayer](content/skills/prayer) | 2,632 loc | [wiki](https://oldschool.runescape.wiki/w/Prayer) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Magic_icon.png?334cf" height="20" alt=""> [Magic](content/skills/magic) | 4,385 loc | [wiki](https://oldschool.runescape.wiki/w/Magic) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Prayer_icon.png?7e70b" height="20" alt=""> [Prayer](content/skills/prayer) | 2,633 loc | [wiki](https://oldschool.runescape.wiki/w/Prayer) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Runecraft_icon.png?c278c" height="20" alt=""> [Runecraft](content/skills/runecrafting) | 2,811 loc | [wiki](https://oldschool.runescape.wiki/w/Runecraft) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Slayer_icon.png?cd34f" height="20" alt=""> [Slayer](content/skills/slayer) | 6,428 loc | [wiki](https://oldschool.runescape.wiki/w/Slayer) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Mining_icon.png?00870" height="20" alt=""> [Mining](content/skills/mining) | 1,229 loc | [wiki](https://oldschool.runescape.wiki/w/Mining) |
@@ -36,9 +36,9 @@ the module table at the bottom before reading a 0 as "nothing exists".
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Firemaking_icon.png?45ea0" height="20" alt=""> [Firemaking](content/skills/firemaking) | 718 loc | [wiki](https://oldschool.runescape.wiki/w/Firemaking) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Cooking_icon.png?a0156" height="20" alt=""> [Cooking](content/skills/cooking) | 1,649 loc | [wiki](https://oldschool.runescape.wiki/w/Cooking) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Herblore_icon.png?ffa9e" height="20" alt=""> [Herblore](content/skills/herblore) | 1,318 loc | [wiki](https://oldschool.runescape.wiki/w/Herblore) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Fishing_icon.png?15a98" height="20" alt=""> [Fishing](content/skills/fishing) | 1,788 loc | [wiki](https://oldschool.runescape.wiki/w/Fishing) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Fishing_icon.png?15a98" height="20" alt=""> [Fishing](content/skills/fishing) | 1,793 loc | [wiki](https://oldschool.runescape.wiki/w/Fishing) |
 | 🔴 | <img src="https://oldschool.runescape.wiki/images/Agility_icon.png?389e0" height="20" alt=""> Agility | nothing yet | [wiki](https://oldschool.runescape.wiki/w/Agility) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Thieving_icon.png?973fe" height="20" alt=""> [Thieving](content/skills/thieving) | 2,812 loc | [wiki](https://oldschool.runescape.wiki/w/Thieving) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Thieving_icon.png?973fe" height="20" alt=""> [Thieving](content/skills/thieving) | 2,818 loc | [wiki](https://oldschool.runescape.wiki/w/Thieving) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Crafting_icon.png?a1f71" height="20" alt=""> [Crafting](content/skills/crafting) | 6,219 loc | [wiki](https://oldschool.runescape.wiki/w/Crafting) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Fletching_icon.png?15cda" height="20" alt=""> [Fletching](content/skills/fletching) | 4,119 loc | [wiki](https://oldschool.runescape.wiki/w/Fletching) |
 | 🟡 | <img src="https://oldschool.runescape.wiki/images/Construction_icon.png?f9bf7" height="20" alt=""> Construction | bits only: sawmill, plank sack and garden supplier; no player-owned house | [wiki](https://oldschool.runescape.wiki/w/Construction) |
@@ -347,8 +347,8 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/whisperer` | 5 | 1,853 | 0 | 0 | 2026-12-18 |
 | `bosses/zilyana` | 2 | 164 | 0 | 0 | 2026-12-18 |
 | `drops` | 309 | 15,920 | 4 | 0 | 2026-12-21 |
-| `events/demonic-pacts-league` | 6 | 830 | 1 | 0 | 2026-12-21 |
-| `events/leagues-tasks` | 96 | 9,596 | 23 | 11 | 2026-12-22 |
+| `events/demonic-pacts-league` | 7 | 952 | 2 | 0 | 2026-12-21 |
+| `events/leagues-tasks` | 97 | 9,609 | 23 | 11 | 2026-12-22 |
 | `events/leagues-tasks/pack` | 4 | 502 | 0 | 0 | 2026-12-22 |
 | `events/raging-echoes-league` | 2 | 49 | 0 | 0 | 2026-12-18 |
 | `events/random-events` | 1 | 368 | 1 | 0 | 2026-12-22 |
@@ -357,11 +357,11 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `events/shooting-stars/pack` | 2 | 440 | 0 | 0 | 2026-12-21 |
 | `generic/generic-items` | 2 | 153 | 2 | 0 | 2026-12-22 |
 | `generic/generic-items/pack` | 2 | 140 | 0 | 0 | 2026-12-22 |
-| `generic/generic-locs` | 46 | 2,495 | 10 | 1 | 2026-12-21 |
+| `generic/generic-locs` | 47 | 2,548 | 10 | 1 | 2026-12-21 |
 | `generic/generic-locs/pack` | 2 | 73 | 0 | 0 | 2026-12-20 |
 | `generic/generic-npcs` | 12 | 1,728 | 3 | 3 | 2026-12-22 |
 | `generic/generic-npcs/pack` | 1 | 6 | 0 | 0 | 2026-12-22 |
-| `generic/killcount` | 1 | 36 | 0 | 0 | 2026-12-18 |
+| `generic/killcount` | 2 | 62 | 0 | 0 | 2026-12-18 |
 | `interfaces/bank` | 17 | 2,386 | 4 | 1 | 2026-12-20 |
 | `interfaces/collection-log` | 4 | 568 | 0 | 0 | 2026-12-20 |
 | `interfaces/combat-tab` | 1 | 621 | 1 | 0 | 2026-12-18 |
@@ -430,7 +430,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/farming/pack` | 8 | 973 | 0 | 0 | 2026-12-09 |
 | `skills/firemaking` | 6 | 712 | 1 | 0 | 2026-12-18 |
 | `skills/firemaking/pack` | 1 | 6 | 0 | 0 | 2026-12-18 |
-| `skills/fishing` | 15 | 1,582 | 5 | 0 | 2026-12-21 |
+| `skills/fishing` | 15 | 1,587 | 5 | 0 | 2026-12-21 |
 | `skills/fishing/pack` | 3 | 206 | 0 | 0 | 2026-12-18 |
 | `skills/fletching` | 13 | 1,333 | 1 | 0 | 2026-12-22 |
 | `skills/fletching/pack` | 2 | 2,786 | 0 | 0 | 2026-12-18 |
@@ -440,17 +440,17 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/magic/rune-pouch` | 2 | 298 | 1 | 0 | 2026-12-18 |
 | `skills/magic/spell-attacks` | 8 | 1,505 | 4 | 0 | 2026-12-21 |
 | `skills/magic/spell-teleports` | 3 | 655 | 2 | 1 | 2026-12-20 |
-| `skills/magic/spellbook-altars` | 1 | 37 | 0 | 0 | 2026-12-18 |
+| `skills/magic/spellbook-altars` | 2 | 72 | 0 | 0 | 2026-12-18 |
 | `skills/magic/telekinetic-grab` | 2 | 152 | 1 | 0 | 2026-12-18 |
 | `skills/magic/telekinetic-grab/pack` | 1 | 6 | 0 | 0 | 2026-12-11 |
 | `skills/mining` | 13 | 1,229 | 1 | 0 | 2026-12-20 |
-| `skills/prayer` | 29 | 2,632 | 3 | 1 | 2026-12-21 |
+| `skills/prayer` | 29 | 2,633 | 3 | 1 | 2026-12-21 |
 | `skills/runecrafting` | 25 | 2,805 | 1 | 0 | 2026-12-21 |
 | `skills/runecrafting/pack` | 1 | 6 | 0 | 0 | 2026-10-25 |
 | `skills/slayer` | 56 | 6,422 | 14 | 1 | 2026-12-21 |
 | `skills/slayer/pack` | 1 | 6 | 0 | 0 | 2026-12-21 |
 | `skills/smithing` | 14 | 2,169 | 3 | 1 | 2026-12-21 |
-| `skills/thieving` | 9 | 1,309 | 5 | 0 | 2026-12-21 |
+| `skills/thieving` | 9 | 1,315 | 5 | 0 | 2026-12-21 |
 | `skills/thieving/pack` | 3 | 1,503 | 0 | 0 | 2026-12-19 |
 | `skills/utils` | 2 | 373 | 0 | 0 | 2026-12-18 |
 | `skills/woodcutting` | 7 | 617 | 4 | 3 | 2026-12-20 |

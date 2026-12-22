@@ -11,6 +11,7 @@ dependencies {
     implementation(projects.api.death)
     implementation(projects.api.player)
     implementation(projects.api.playerOutput)
+    implementation(projects.api.script)
     implementation(projects.engine.game)
     implementation(projects.engine.plugin)
 }

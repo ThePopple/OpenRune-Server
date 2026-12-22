@@ -467,3 +467,7 @@ obj = [
     "obj.water_skin3",
 ]
 loc = "loc.fortis_water_pump"
+
+[[league_task_drink_from_a_bird_bath]]
+trigger = "activity"
+activity = "drink_bird_bath"

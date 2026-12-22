@@ -4,6 +4,7 @@ import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
 import org.rsmod.api.area.checker.AreaChecker
+import org.rsmod.api.instances.InstanceManager
 import org.rsmod.api.player.events.NpcKilledEvent
 import org.rsmod.api.player.events.PlayerAttackEvents
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
@@ -11,6 +12,7 @@ import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onNpcKilled
 import org.rsmod.api.script.onPlayerSoftTimer
 import org.rsmod.content.events.leaguetasks.LeagueTasks
+import org.rsmod.game.damage.DamageContributor
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.hit.HitType
 import org.rsmod.game.world.WorldType
@@ -20,7 +22,11 @@ import org.rsmod.plugin.scripts.ScriptContext
 
 class CombatLeagueTasks
 @Inject
-constructor(private val tasks: LeagueTasks, private val areas: AreaChecker) : PluginScript() {
+constructor(
+    private val tasks: LeagueTasks,
+    private val areas: AreaChecker,
+    private val instances: InstanceManager,
+) : PluginScript() {
     override val worldTypes = listOf(WorldType.DEMONIC_PACTS_LEAGUE)
 
     private val oryxTask = task("league_task_kill_a_oryx_with_melee")
@@ -35,6 +41,10 @@ constructor(private val tasks: LeagueTasks, private val areas: AreaChecker) : Pl
     private val surgeTask = task("league_task_cast_surge_at_black_dragon_in_kandarin")
     private val barracksGuardTask = task("league_task_kill_a_guard_in_varlamore_underground")
 
+    private val nexSoloTask = task("action_defeat_nex_solo")
+
+    private val nex =
+        npcs("npc.nex", "npc.nex_spawning", "npc.nex_soulsplit", "npc.nex_deflect", "npc.nex_dying")
     private val oryx = npcs("npc.varlamore_oryx")
     private val varlamoreGuards =
         npcs(
@@ -148,6 +158,7 @@ constructor(private val tasks: LeagueTasks, private val areas: AreaChecker) : Pl
             mummyTask,
             surgeTask,
             barracksGuardTask,
+            nexSoloTask,
         )
         onNpcKilled {
             if (isHero) {
@@ -193,9 +204,19 @@ constructor(private val tasks: LeagueTasks, private val areas: AreaChecker) : Pl
                 tasks.complete(player, rockCrabTask)
             npc.isAny(varlamoreGuards) && npc.coords.inKualtiBarracks() ->
                 tasks.complete(player, barracksGuardTask)
+            npc.isAny(nex) && isSolo() -> tasks.complete(player, nexSoloTask)
             npc.isAny(chickens) -> timedKill(CHICKEN_KILLS, CHICKEN_WINDOW, 10, 3, chickensTask)
             npc.isAny(penguins) -> timedKill(PENGUIN_KILLS, PENGUIN_WINDOW, 8, 8, penguinsTask)
         }
+    }
+
+    private fun NpcKilledEvent.isSolo(): Boolean {
+        val session = instances.sessionForPlayer(player) ?: return false
+        val helped =
+            npc.damageContributions.entries().any {
+                it is DamageContributor.ByPlayer && it.uuid != player.uuid
+            }
+        return !session.isServerOwned && session.occupants.size == 1 && !helped
     }
 
     private fun NpcKilledEvent.timedKill(

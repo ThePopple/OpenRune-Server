@@ -37,7 +37,7 @@ Details: [docs/leagues/demonic-pacts/league-relics.md](docs/leagues/demonic-pact
 Details: [docs/leagues/demonic-pacts/league-tasks.md](docs/leagues/demonic-pacts/league-tasks.md)
 
 - Added tasks for kills, equipment, fletching, farming, potions, food and one-off activities. Of
-  1,594 Demonic Pacts tasks, 394 still have no definition.
+  1,594 Demonic Pacts tasks, 384 still have no definition.
 - Added counters for "do this N times" tasks. Jagex's own varbit is used where one fits, otherwise
   ours.
 - Added an `activity` trigger for one-off actions such as a haircut or the shot put, and farming
@@ -73,6 +73,9 @@ The tree can be reset, with two free resets per player.
 
 ## Fixes outside leagues
 
+- Amoxliatl and the Thermonuclear smoke devil add to the kill counts the collection log reads.
+  Earlier kills are carried over at login.
+- Added the Astral altar's spellbook swap, the Fortis bird baths and the two Hosidius altars.
 - An npc finished off by burn damage raised an error and never published its kill event.
 - Corporeal Beast kills were not counted.
 - Cellar stairs outside Falador, including the Deep Wilderness Dungeon, did nothing.

@@ -469,7 +469,7 @@ function definedLeagueTasks() {
   const found = new Set()
   for (const f of files) {
     const text = fs.readFileSync(f, 'utf8')
-    const re = f.endsWith('.toml') ? /^\[\["?([a-z0-9_+]+)"?\]\]/gm : /"(?:dbrow\.)?(league_task_[a-z0-9_]+)"/g
+    const re = f.endsWith('.toml') ? /^\[\["?([a-z0-9_+]+)"?\]\]/gm : /"(?:dbrow\.)?((?:league_task|action)_[a-z0-9_]+)"/g
     for (const m of text.matchAll(re)) found.add(m[1])
   }
   return found

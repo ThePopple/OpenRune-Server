@@ -4,6 +4,8 @@ import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
 import org.rsmod.api.area.checker.AreaChecker
+import org.rsmod.api.combat.commons.magic.Spellbook
+import org.rsmod.api.droptable.ClueTier
 import org.rsmod.api.player.bonus.WornBonuses
 import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
 import org.rsmod.api.player.events.skilling.SkillingActionContext
@@ -13,6 +15,7 @@ import org.rsmod.api.player.vars.PlayerVarChangedEvent
 import org.rsmod.api.player.vars.PlayerVarWatch
 import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onPlayerEquip
+import org.rsmod.api.script.onVarChanged
 import org.rsmod.api.table.herblore.HerbloreCleaningRow
 import org.rsmod.content.events.leaguetasks.LeagueTasks
 import org.rsmod.game.entity.Player
@@ -38,8 +41,12 @@ constructor(
             30 to task("league_task_reach_a_prayer_bonus_of_30"),
         )
     private val tzhaarDiamondTask = task("league_task_pickpocket_a_diamond_from_a_tzhaar")
+    private val heroClueTask = task("league_task_pickpocket_clue_from_hero")
+    private val gauntletTimeTask = task("league_task_corrupted_gauntlet_430")
+    private val lunarTask = task("league_task_switch_to_the_lunar_spellbook")
     private val redwoodShaftsTask = task("league_task_fletch_250_redwood_logs_into_arrow_shafts")
 
+    private val heroes = npcs("npc.hero", "npc.hero_f", "npc.hero_variant01")
     private val steelBar = "obj.steel_bar".asRSCM(RSCMType.OBJ)
     private val kourendCastle = "area.league_kourend_castle".asRSCM(RSCMType.AREA)
     private val redwoodLogs = "obj.redwood_logs".asRSCM(RSCMType.OBJ)
@@ -53,6 +60,9 @@ constructor(
             redwoodShaftsTask,
             degrimeTask,
             tzhaarDiamondTask,
+            heroClueTask,
+            gauntletTimeTask,
+            lunarTask,
             *prayerBonusTasks.map { it.second }.toIntArray(),
         )
 
@@ -62,6 +72,17 @@ constructor(
                 if (bonus >= needed) {
                     tasks.complete(player, task)
                 }
+            }
+        }
+
+        onVarChanged("varp.gauntlet_best_time_hm") {
+            if (value in 1 until GAUNTLET_TICKS) {
+                tasks.complete(player, gauntletTimeTask)
+            }
+        }
+        onVarChanged("varbit.spellbook") {
+            if (value == Spellbook.Lunars.varValue) {
+                tasks.complete(player, lunarTask)
             }
         }
 
@@ -94,10 +115,15 @@ constructor(
                     ) {
                         tasks.complete(player, redwoodShaftsTask)
                     }
-                is SkillingProductSource.Pickpocketing ->
+                is SkillingProductSource.Pickpocketing -> {
                     if (product.item == UNCUT_DIAMOND) {
                         tasks.complete(player, tzhaarDiamondTask)
                     }
+                    val items = product.byproducts + product.item
+                    if (source.npc.type.id in heroes && ClueTier.Elite.boxObj in items) {
+                        tasks.complete(player, heroClueTask)
+                    }
+                }
                 else -> Unit
             }
         }
@@ -111,6 +137,9 @@ constructor(
 
     private companion object {
         const val RUN = 1
+
+        /** 4:30, which the time has to beat. */
+        const val GAUNTLET_TICKS = 450
         const val UNCUT_DIAMOND = "obj.uncut_diamond"
         const val DEGRIME_FULL_CLEAN = 26
         const val DEGRIME_SPELL = "obj.placeholder_skillpethunter_black"

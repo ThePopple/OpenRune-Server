@@ -269,3 +269,8 @@ npc = "npc.barbassault_pen_queen_new"
 [[league_task_bury_ourg_bone]]
 trigger = "bury"
 obj = "obj.zogre_ancestral_bones_ourg"
+
+[[league_task_barehand_catch_a_shark]]
+trigger = "activity"
+activity = "barehand_catch"
+obj = "obj.raw_shark"

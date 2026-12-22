@@ -37,6 +37,7 @@ class PrayerAltarScript : PluginScript() {
                 "loc.altarv2",
                 "loc.fai_varrock_church_altar",
                 "loc.chaosaltar",
+                "loc.hosidius_altar",
             )
     }
 }

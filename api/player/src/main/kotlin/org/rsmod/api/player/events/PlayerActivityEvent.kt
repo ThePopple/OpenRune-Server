@@ -50,6 +50,13 @@ public enum class PlayerActivity {
     WitnessGemstoneCrabBurrow,
     OpenMoonChest,
     FailPickpocket,
+
+    /** Obj: the fish. */
+    BarehandCatch,
+
+    /** Obj: one of the chest's items, published for each. */
+    LootThievingChest,
+    DrinkBirdBath,
 }
 
 /** The player finished [activity]; published once its effect is applied. */

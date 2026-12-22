@@ -327,3 +327,9 @@ area = "area.chaos_temple"
 [[league_task_visit_ferox_enclave]]
 trigger = "enter"
 area = "area.ferox_enclave"
+
+[[league_task_loot_a_dragonstone_from_the_rogues_castle]]
+trigger = "activity"
+activity = "loot_thieving_chest"
+obj = "obj.cert_dragonstone"
+area = "area.league_region_wilderness"

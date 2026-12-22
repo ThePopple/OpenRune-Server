@@ -131,5 +131,6 @@ private fun SkillingProduct.toCompleteEvent(): SkillingActionCompleteEvent =
                 source = source,
                 isBonus = isBonus,
                 inputCount = inputs.sumOf { it.count },
+                byproducts = byproducts.map { it.item },
             ),
     )

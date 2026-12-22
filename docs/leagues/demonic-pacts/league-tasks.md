@@ -9,7 +9,7 @@ combat, skilling, quests, achievements, minigames, then other.
 The loader reads every file under a league's folder, so the layout does not change what loads. Tasks that need more than one trigger and its filters are Kotlin handlers in the league's
 module (`demonicpacts/tasks/`).
 
-The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 394 have no
+The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 384 have no
 definition yet. They are listed in
 [LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md).
 
@@ -49,9 +49,16 @@ definition yet. They are listed in
   the live game still open for free.
 - Unlock a Gate in Taverley Dungeon counts going through the dusty key gate either way, and leaving
   needs no key.
-- The Amoxliatl and Thermonuclear smoke devil kill tasks watch the game's own kill counts
-  (`total_amoxliatl_kills`, `total_thermy_kills`), as the collection log does. Those bosses count
-  into `kc_amoxliatl` and `kc_thermonuclear_smoke_devil` instead, so the tasks wait on the bosses.
+- Several boss kill tasks, such as Giant Mole, Kalphite Queen and Sarachnis, watch the right kill
+  count, but those bosses do not raise it yet. The tasks wait on the bosses.
+- Barehand catch a Shark needs the bare-handed method itself. Fishing without a harpoon through
+  Barbarian Gathering may use the harpoon method, which does not count.
+- Defeat Nex Solo needs a private instance with one player in it at the kill, and damage from nobody
+  else.
+- Activate a prayer near an altar accepts anything with a Pray option within five tiles.
+- Yama's Lair for the ashes task is the league lobby's map square, and Hosidius is a box around its
+  two altars. Neither has been checked in a client.
+- The odds of each bird bath outcome are a guess: the wiki lists the four but gives no rates.
 - The `var` trigger takes one varp or a list. A list is added together, which is how the Tombs of
   Amascut tasks (1, 25 and 50 completions) count normal and expert raids. Entry mode does not count.
 - Achieve Your First Level Up ignores Herblore and Runecraft, because players start above level 1 in
@@ -63,7 +70,7 @@ definition yet. They are listed in
 
 ## Next candidates
 
-- Needs a small hook: herring on the mighty tree, prayer near an altar, elite clue from a hero,
+- Needs a small hook: herring on the mighty tree,
   the third level of the Chasm of Fire (its lift loc serves two levels), Deep Wilderness Dungeon
   (its staircase loc is shared).
 - Ornament kit item needs a list of every ornamented item.
