@@ -5,6 +5,7 @@ fishing_spot_def =65475
 
 [gamevals.queue]
 fishing_catch=65527
+sacred_eel_dissect = 65512
 
 [gamevals.enum]
 tackle_box_storable=65472
@@ -65,6 +66,8 @@ fishing_spot_infernal_eel =63169
 fishing_spot_karambwanji =63168
 fishing_spot_barbarian =63167
 fishing_spot_minnow =63166
+fishing_spot_sacred_eel = 63518
+fishing_sacred_eel = 63517
 
 [gamevals.content]
 net_bait_fishing_spot =65533
@@ -84,3 +87,4 @@ karambwan_fishing_spot =65520
 minnow_fishing_spot =65519
 minnow_rowboat_to_island =65518
 minnow_rowboat_to_guild =65517
+sacred_eel_fishing_spot = 65516

@@ -89,5 +89,6 @@ object FishingConfig {
         spot("dbrow.fishing_spot_karambwanji", 11, "content.karambwanji_fishing_spot", 0)
         spot("dbrow.fishing_spot_barbarian", 12, "content.barbarian_fishing_spot", 9)
         spot("dbrow.fishing_spot_minnow", 13, "content.minnow_fishing_spot", 0)
+        spot("dbrow.fishing_spot_sacred_eel", 14, "content.sacred_eel_fishing_spot", 1)
     }
 }

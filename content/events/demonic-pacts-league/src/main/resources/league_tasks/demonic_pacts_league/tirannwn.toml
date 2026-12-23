@@ -295,3 +295,15 @@ loc = "loc.regicide_trap_tripwire"
 [[league_task_cross_a_trap_in_isafdar]]
 trigger = "travel"
 loc = ["loc.regicide_trap_tripwire", "loc.regicide_trap_woodspring", "loc.regicide_pitfall_side"]
+
+[[league_task_dissect_50_sacred_eels]]
+trigger = "activity"
+activity = "dissect_sacred_eel"
+times = 50
+counter = "varbit.league_task_dissect_sacred_eels"
+
+[[league_task_dissect_250_sacred_eels]]
+trigger = "activity"
+activity = "dissect_sacred_eel"
+times = 250
+counter = "varbit.league_task_dissect_sacred_eels"

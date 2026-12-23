@@ -5,6 +5,8 @@ smithing_dragon_forge=65530
 smithing_bar_smelt=65531
 smithing_anvil=65532
 smithing_anvil_open=65528
+smithing_calcified_deposit = 65511
+smithing_metal_press = 65510
 
 [gamevals.dbtable]
 smithing_crystal_singing=65528

@@ -5090,6 +5090,12 @@ contentGroup = "content.infernal_eel_fishing_spot"
 moveRestrict = "NoMove"
 wanderRange = 0
 [[npc]]
+id = "npc.snakeboss_fishingspot"
+inherit = "npc.snakeboss_fishingspot"
+contentGroup = "content.sacred_eel_fishing_spot"
+moveRestrict = "NoMove"
+wanderRange = 0
+[[npc]]
 id = "npc.0_43_47_karambwanji"
 inherit = "npc.0_43_47_karambwanji"
 contentGroup = "content.karambwanji_fishing_spot"

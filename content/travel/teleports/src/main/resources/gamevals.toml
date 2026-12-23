@@ -235,6 +235,8 @@ teleport_route_87 = 56487
 teleport_route_88 = 56488
 teleport_route_89 = 56489
 teleport_route_90 = 56490
+teleport_dest_cam_torum_0 = 63516
+teleport_item_calcified_moth = 63509
 
 [gamevals.enum]
 charter_port_shops = 65466
