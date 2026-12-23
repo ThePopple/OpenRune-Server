@@ -65,3 +65,7 @@ loc = "loc.wilderness_chaos_temple_shortcut"
 [[league_task_cross_pillar_shortcut_revenant_caves]]
 trigger = "travel"
 loc = ["loc.wild_cave_agility_jump", "loc.wild_cave_agility_falloff_edge_left"]
+
+[[league_task_fully_charge_bracelet_of_ethereum]]
+trigger = "activity"
+activity = "fully_charge_ether_bracelet"
