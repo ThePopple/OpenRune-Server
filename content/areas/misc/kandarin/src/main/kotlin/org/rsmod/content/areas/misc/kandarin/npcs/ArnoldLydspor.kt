@@ -72,7 +72,7 @@ constructor(private val shops: Shops, private val objRepo: ObjRepository) : Plug
         shops.open(
             player = this,
             title = "Arnold's Eclectic Supplies.",
-            shopInv = "inv.arnolds_eclectic_supplies",
+            shopInv = "inv.skill_guide_crafting_leather",
             buyPercentage = 55.0,
             sellPercentage = 105.0,
             changePercentage = 2.0,
