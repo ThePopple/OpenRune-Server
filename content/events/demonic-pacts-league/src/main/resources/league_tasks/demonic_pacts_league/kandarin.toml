@@ -208,3 +208,16 @@ counter = "varbit.league_iron_sheets_sold"
 [[league_task_obtain_jacks_legendary_rod]]
 trigger = "activity"
 activity = "buy_jacks_fishing_rod"
+
+
+[[league_task_brimstail_rune_essence_mine_teleport]]
+trigger = "activity"
+activity = "brimstail_essence_teleport"
+
+[[league_task_receive_a_gift_from_arnold]]
+trigger = "activity"
+activity = "receive_arnold_gift"
+
+[[league_task_feed_longramble]]
+trigger = "activity"
+activity = "feed_longramble"

@@ -52,3 +52,26 @@ inherit = "npc.fortis_shop_silk"
 "param.shop_change_percentage" = 0
 "param.shop_inventory" = "inv.fortis_shop_silk"
 "param.shop_name" = "Fortis Silk Stall"
+
+
+[[npc]]
+id = "npc.fortis_bartender_1"
+inherit = "npc.fortis_bartender_1"
+
+[npc.params]
+"param.shop_sell_percentage" = 1000
+"param.shop_buy_percentage" = 1000
+"param.shop_change_percentage" = 0
+"param.shop_inventory" = "inv.pub_fortis_1"
+"param.shop_name" = "The Flaming Arrow"
+
+[[npc]]
+id = "npc.fortis_bartender_2"
+inherit = "npc.fortis_bartender_2"
+
+[npc.params]
+"param.shop_sell_percentage" = 1000
+"param.shop_buy_percentage" = 1000
+"param.shop_change_percentage" = 0
+"param.shop_inventory" = "inv.pub_fortis_2"
+"param.shop_name" = "Atlazora's Rest"

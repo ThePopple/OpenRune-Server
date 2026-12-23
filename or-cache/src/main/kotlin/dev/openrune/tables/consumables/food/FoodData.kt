@@ -980,6 +980,21 @@ internal enum class FoodData(
         heal = 5,
         effect = "vodka",
     ),
+    MOONLITE(
+        row = "dbrow.moonlite",
+        items = listOf("obj.moonlite"),
+        heal = 5,
+        effect = "moonlite",
+    ),
+    LIZARDKICKER(
+        row = "dbrow.lizardkicker",
+        items = listOf(
+            "obj.shayzien_lizardkicker",
+            "obj.beer_glass",
+        ),
+        heal = 1,
+        effect = "lizardkicker",
+    ),
     WHISKY(
         row = "dbrow.whisky",
         items = listOf("obj.whisky"),

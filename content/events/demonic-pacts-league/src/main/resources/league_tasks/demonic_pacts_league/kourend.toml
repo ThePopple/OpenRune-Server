@@ -170,3 +170,8 @@ destination = "dbrow.teleport_route_64"
 [[league_task_enter_level_3_of_the_chasm_of_fire]]
 trigger = "enter"
 area = "area.league_chasm_of_fire_level_3"
+
+
+[[league_task_drink_a_lizardkicker]]
+trigger = "consume"
+obj = "obj.shayzien_lizardkicker"

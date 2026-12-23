@@ -1,0 +1,13 @@
+[[npc]]
+id = "npc.varlamore_alpaca_1"
+inherit = "npc.varlamore_alpaca_1"
+
+[npc.params]
+"param.next_npc_stage" = "npc.varlamore_alpaca_sheared_1"
+
+[[npc]]
+id = "npc.varlamore_alpaca_2"
+inherit = "npc.varlamore_alpaca_2"
+
+[npc.params]
+"param.next_npc_stage" = "npc.varlamore_alpaca_sheared_2"

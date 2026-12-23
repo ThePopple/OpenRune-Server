@@ -191,3 +191,8 @@ obj = "obj.frozen_cache"
 trigger = "product"
 stat = "stat.crafting"
 obj = "obj.saturated_heart"
+
+
+[[league_task_deposit_an_item_using_peer_the_seer]]
+trigger = "activity"
+activity = "deposit_with_peer"

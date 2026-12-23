@@ -83,3 +83,16 @@ value = 250
 [[league_task_enter_the_deep_wilderness_dungeon]]
 trigger = "enter"
 area = "area.league_deep_wilderness_dungeon"
+
+
+[[league_task_cast_claws_of_guthix]]
+trigger = "spell"
+obj = "obj.60_claws_of_guthix"
+
+[[league_task_cast_flames_of_zamorak]]
+trigger = "spell"
+obj = "obj.60_flames_of_zamorak"
+
+[[league_task_cast_saradomin_strike]]
+trigger = "spell"
+obj = "obj.60_saradomin_strike"

@@ -1,0 +1,4 @@
+[[varp]]
+id = "varp.peer_deposit_box"
+scope = "Temp"
+transmit = "Never"

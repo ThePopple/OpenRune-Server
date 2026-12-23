@@ -9,6 +9,7 @@ import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.api.player.dialogue.Dialogue
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.random.GameRandom
 import org.rsmod.api.script.onOpNpc1
 import org.rsmod.api.script.onOpNpc3
 import org.rsmod.api.script.onOpNpcU
@@ -26,7 +27,9 @@ private const val SIGLI = "npc.viking_sigli"
 private const val DAGANNOTH_HIDE = "obj.dagganoth_hide"
 private const val COINS = "obj.coins"
 
-class FremennikArmourMakers @Inject constructor(private val shops: Shops) : PluginScript() {
+class FremennikArmourMakers
+@Inject
+constructor(private val shops: Shops, private val random: GameRandom) : PluginScript() {
     private val recipesByMaker = FremennikArmourRow.all().groupBy { it.makerGameval }
 
     override fun ScriptContext.startup() {
@@ -96,12 +99,52 @@ class FremennikArmourMakers @Inject constructor(private val shops: Shops) : Plug
                     happy,
                     "Greetings to you ${player.displayName}! What brings you to see me again?",
                 )
-                chatPlayer(neutral, "Nothing really, I just stopped by to say hello.")
-                chatNpc(happy, "Well, hello to you too!")
+                when (
+                    choice3(
+                        "Can you tell my future?",
+                        1,
+                        "Can you bank my stuff?",
+                        2,
+                        "Nothing really.",
+                        3,
+                    )
+                ) {
+                    1 -> peerPrediction()
+                    2 -> {
+                        chatPlayer(quiz, "Can you bank my stuff?")
+                        openPeerDepositBox()
+                    }
+                    else -> {
+                        chatPlayer(neutral, "Nothing really, I just stopped by to say hello.")
+                        chatNpc(happy, "Well, hello to you too!")
+                    }
+                }
             }
             else ->
                 chatNpc(neutral, "I have no interest in talking to you just now outerlander.")
         }
+    }
+
+    private suspend fun Dialogue.peerPrediction() {
+        chatPlayer(quiz, "I was wondering if you could give me a reading on my future...?")
+        chatNpc(
+            neutral,
+            "Ah, you would like a prediction? I do not see that that would be so difficult... " +
+                "wait a moment...",
+        )
+        delay(3)
+        val prediction =
+            when (random.of(6)) {
+                0 -> "The enemy called ${random.pick(LUCKY_ENEMIES)} is your lucky totem this day."
+                1 ->
+                    "The stars tell me that you should use a ${random.pick(LUCKY_WEAPONS)} in " +
+                        "combat today."
+                2 -> "The place called ${random.pick(LUCKY_PLACES)} will be worth your time to visit."
+                3 -> "You would be wise to train the skill ${random.pick(LUCKY_SKILLS)} today."
+                4 -> "The colour ${random.pick(LUCKY_COLOURS)} will bring you luck this day."
+                else -> "You will find luck today with the number ${random.pick(LUCKY_NUMBERS)}."
+            }
+        chatNpc(happy, "Here is your prediction: $prediction")
     }
 
     private suspend fun Dialogue.peerRefusesOuterlander() {
@@ -227,6 +270,73 @@ class FremennikArmourMakers @Inject constructor(private val shops: Shops) : Plug
     }
 
     private companion object {
+        val LUCKY_ENEMIES =
+            listOf(
+                "fire giant",
+                "ghost",
+                "goblin",
+                "green dragon",
+                "hobgoblin",
+                "lesser demon",
+                "moss giant",
+                "ogre",
+                "skeleton",
+                "zombie",
+            )
+        val LUCKY_WEAPONS =
+            listOf(
+                "battleaxe",
+                "crossbow",
+                "dagger",
+                "javelin",
+                "long sword",
+                "mace",
+                "scimitar",
+                "short sword",
+                "spear",
+                "warhammer",
+            )
+        val LUCKY_PLACES =
+            listOf(
+                "Al Kharid",
+                "Ardougne",
+                "Burthorpe",
+                "Canifis",
+                "Falador",
+                "Karamja",
+                "Varrock",
+                "The Wilderness",
+                "Yanille",
+            )
+        val LUCKY_SKILLS =
+            listOf(
+                "Agility",
+                "Cooking",
+                "Crafting",
+                "Fishing",
+                "Fletching",
+                "Herblore",
+                "Mining",
+                "Runecrafting",
+                "Smithing",
+                "Thieving",
+            )
+        val LUCKY_COLOURS =
+            listOf(
+                "black",
+                "blue",
+                "brown",
+                "cyan",
+                "green",
+                "pink",
+                "purple",
+                "red",
+                "white",
+                "yellow",
+            )
+        val LUCKY_NUMBERS =
+            listOf("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+
         const val PEER_REQUEST =
             "Hello there. I have some wallasalki bone fragments, and I understand you may be able " +
                 "to use them to make some armour for me...?"

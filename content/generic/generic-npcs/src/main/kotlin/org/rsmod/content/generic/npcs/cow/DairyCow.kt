@@ -5,15 +5,19 @@ import org.rsmod.api.bottomless.milk.MilkSources
 import org.rsmod.api.obj.charges.ObjChargeManager
 import org.rsmod.api.obj.charges.ObjChargeManager.Companion.isFailure
 import org.rsmod.api.player.dialogue.Dialogue
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.script.onOpContentLoc1
 import org.rsmod.api.script.onOpContentLoc2
 import org.rsmod.api.script.onOpContentLocU
 import org.rsmod.api.script.onOpContentMixedLocU
+import org.rsmod.api.script.onOpLoc1
 import org.rsmod.api.script.onOpLoc2
 import org.rsmod.api.script.onOpLoc4
 import org.rsmod.api.script.onOpLocU
-import org.rsmod.api.script.onPlayerQueue
+import org.rsmod.api.script.onOpNpcU
+import org.rsmod.api.script.onPlayerQueueWithArgs
 import org.rsmod.game.inv.isType
 import org.rsmod.game.loc.BoundLocInfo
 import org.rsmod.map.CoordGrid
@@ -33,10 +37,28 @@ class DairyCow @Inject constructor(private val charges: ObjChargeManager) : Plug
         onOpLocU(ZANARIS_COW) { mes("The cow doesn't want that.") }
         onOpLocU(ZANARIS_COW, "obj.bucket_empty") { attemptMilkingCow(it.loc) }
 
-        onPlayerQueue("queue.milk_cow") { milkCow() }
+        for (buffalo in DAIRY_BUFFALO) {
+            onOpLoc1(buffalo) { attemptMilkingCow(it.loc, DairyAnimal.Buffalo) }
+            onOpLocU(buffalo) { mes("The buffalo doesn't want that.") }
+            onOpLocU(buffalo, "obj.bucket_empty") {
+                attemptMilkingCow(it.loc, DairyAnimal.Buffalo)
+            }
+        }
+        onOpNpcU("npc.varlamore_buffalo") {
+            if (it.objType.isType("obj.bucket_empty")) {
+                mes("Only dairy buffalo are suitable for milking.")
+            } else {
+                mes("Nothing interesting happens.")
+            }
+        }
+
+        onPlayerQueueWithArgs<DairyAnimal>("queue.milk_cow") { milk(it.args) }
     }
 
-    private suspend fun ProtectedAccess.attemptMilkingCow(loc: BoundLocInfo) {
+    private suspend fun ProtectedAccess.attemptMilkingCow(
+        loc: BoundLocInfo,
+        animal: DairyAnimal = DairyAnimal.Cow,
+    ) {
         arriveDelay()
         faceSquare(loc.coords)
         val bottomless = bottomlessSlots()
@@ -52,10 +74,10 @@ class DairyCow @Inject constructor(private val charges: ObjChargeManager) : Plug
             }
             return
         }
-        weakQueue("queue.milk_cow", 2)
+        weakQueue("queue.milk_cow", 2, animal)
     }
 
-    private fun ProtectedAccess.milkCow() {
+    private fun ProtectedAccess.milk(animal: DairyAnimal) {
         val bottomless = if ("obj.bucket_empty" in inv) null else roomySlots().firstOrNull()
         if (bottomless != null) {
             if (charges.addCharges(inv, bottomless, 1, BOTTOMLESS_USES, BOTTOMLESS_MAX).isFailure()) {
@@ -64,14 +86,18 @@ class DairyCow @Inject constructor(private val charges: ObjChargeManager) : Plug
         } else if (invReplace(inv, "obj.bucket_empty", 1, "obj.bucket_milk").failure) {
             return
         }
-        spam("You milk the cow.")
-        anim("seq.milkit")
+        spam("You milk the ${animal.label}.")
+        anim(animal.anim)
         soundSynth("synth.milk_cow")
+        if (animal == DairyAnimal.Buffalo) {
+            publish(PlayerActivityEvent(player, PlayerActivity.MilkBuffalo))
+        }
         if (bottomless != null && bottomless !in roomySlots()) {
             mes(BOTTOMLESS_FULL)
             return
         }
-        weakQueue("queue.milk_cow", if (wearsCowbellAmulet()) COWBELL_MILK_DELAY else MILK_DELAY)
+        val delay = if (wearsCowbellAmulet()) COWBELL_MILK_DELAY else MILK_DELAY
+        weakQueue("queue.milk_cow", delay, animal)
     }
 
     private fun ProtectedAccess.bottomlessSlots(): List<Int> =
@@ -123,8 +149,14 @@ class DairyCow @Inject constructor(private val charges: ObjChargeManager) : Plug
         return this == CoordGrid(0, 50, 51, 54, 8) || this == CoordGrid(0, 50, 51, 52, 11)
     }
 
+    private enum class DairyAnimal(val label: String, val anim: String) {
+        Cow("cow", "seq.milkit"),
+        Buffalo("buffalo", "seq.milk_buffalo"),
+    }
+
     private companion object {
         const val ZANARIS_COW = "loc.fairy_fat_cow"
+        val DAIRY_BUFFALO = listOf("loc.varlamore_buffalo_dairy", "loc.varlamore_buffalo_dairy_flipped")
         val REGULAR_MILK by lazy { checkNotNull(MilkSources.typeOf(MilkSources.MILK)) }
 
         // The queue runs a tick early.

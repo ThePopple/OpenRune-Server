@@ -2215,3 +2215,35 @@ coords = "0_23_46_42_28"
 [[spawn]]
 npc = "npc.sailing_transport_trader_stan_crew_woman2"
 coords = "0_23_46_43_31"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_1"
+coords = "0_24_48_20_46"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_2"
+coords = "0_24_48_21_42"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_1"
+coords = "0_24_48_22_49"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_2"
+coords = "0_24_48_25_41"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_1"
+coords = "0_24_48_26_49"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_2"
+coords = "0_24_48_27_38"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_1"
+coords = "0_24_48_27_45"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_1"
+coords = "0_23_50_21_25"
