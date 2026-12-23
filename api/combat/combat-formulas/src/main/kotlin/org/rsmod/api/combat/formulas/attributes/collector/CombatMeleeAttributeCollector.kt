@@ -6,6 +6,7 @@ import org.rsmod.api.combat.commons.types.MeleeAttackType
 import org.rsmod.api.combat.formulas.attributes.CombatMeleeAttributes
 import org.rsmod.api.config.constants
 import org.rsmod.api.config.refs.BaseParams
+import org.rsmod.api.obj.charges.RevenantEther
 import org.rsmod.api.player.front
 import org.rsmod.api.player.hat
 import org.rsmod.api.player.legs
@@ -105,7 +106,8 @@ public class CombatMeleeAttributeCollector {
                     CombatMeleeAttributes.BarroniteMaceWeapon
                 }
 
-                weapon.isAnyType("obj.wild_cave_chainmace_charged", "obj.wild_cave_ursine_charged") -> {
+                weapon.isAnyType("obj.wild_cave_chainmace_charged", "obj.wild_cave_ursine_charged") &&
+                    RevenantEther.usable(weapon) > 0 -> {
                     CombatMeleeAttributes.RevenantWeapon
                 }
 

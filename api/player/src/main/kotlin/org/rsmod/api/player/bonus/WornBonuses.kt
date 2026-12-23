@@ -122,7 +122,8 @@ public class WornBonuses {
 
         val usingChargebow = weapon != null && weapon.isCategoryType("category.chargebow")
         val usingThrown = weapon != null && weapon.isCategoryType("category.throwing_weapon")
-        val ignoreQuiverBonuses = usingChargebow || usingThrown
+        val usingEtherBow = EquipmentChecks.isRevenantBow(player.righthand)
+        val ignoreQuiverBonuses = usingChargebow || usingThrown || usingEtherBow
 
         for (wearpos in Wearpos.entries) {
             val obj = player.worn[wearpos.slot] ?: continue

@@ -1,35 +1,33 @@
 package org.rsmod.content.other.special.weapons.magic
 
-import dev.openrune.util.Wearpos
 import jakarta.inject.Inject
 import org.rsmod.api.combat.commons.CombatAttack
-import org.rsmod.api.obj.charges.ObjChargeManager
+import org.rsmod.api.combat.manager.CombatChargeManager
+import org.rsmod.api.obj.charges.RevenantEther
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.player.righthand
 import org.rsmod.api.player.stat.magicLvl
 import org.rsmod.api.weapons.MagicWeapon
 import org.rsmod.api.weapons.WeaponAttackManager
 import org.rsmod.api.weapons.WeaponMap
 import org.rsmod.api.weapons.WeaponRepository
+import org.rsmod.content.other.special.weapons.scripts.charge.RevenantWeapon
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.PathingEntity
 import org.rsmod.game.entity.Player
 
 class RevenantSceptre(
     val name: String,
-    val uncharged: String,
-    val charged: String,
+    uncharged: String,
+    charged: String,
     val unchargedAutocast: String,
     val chargedAutocast: String,
+    upgrade: Upgrade? = null,
     val maxHit: (Int) -> Int,
-) {
-    val all: List<String>
-        get() = listOf(uncharged, charged, unchargedAutocast, chargedAutocast)
+) : RevenantWeapon("sceptre", uncharged, charged, upgrade) {
+    override val chargedForms: List<String> = listOf(charged, chargedAutocast)
 
-    val chargedForms: List<String>
-        get() = listOf(charged, chargedAutocast)
-
-    val unchargedForms: List<String>
-        get() = listOf(uncharged, unchargedAutocast)
+    override val unchargedForms: List<String> = listOf(uncharged, unchargedAutocast)
 
     fun swapTarget(obj: String): String =
         when (obj) {
@@ -40,16 +38,11 @@ class RevenantSceptre(
             else -> error("$obj does not belong to $name")
         }
 
-    fun chargedFor(obj: String): String = if (obj == unchargedAutocast) chargedAutocast else charged
+    override fun chargedFor(obj: String): String = if (obj == unchargedAutocast) chargedAutocast else charged
 
-    fun unchargedFor(obj: String): String = if (obj == chargedAutocast) unchargedAutocast else uncharged
+    override fun unchargedFor(obj: String): String = if (obj == chargedAutocast) unchargedAutocast else uncharged
 
     companion object {
-        const val ETHER_VAROBJ = PoweredStaffTypes.CHARGES_15_BIT
-        const val ETHER = "obj.wild_cave_shard"
-        const val ACTIVATION_ETHER = 1_000
-        const val MAX_ETHER = 17_000
-
         val THAMMARON =
             RevenantSceptre(
                 name = "Thammaron's sceptre",
@@ -67,6 +60,8 @@ class RevenantSceptre(
                 charged = "obj.wild_cave_accursed_charged",
                 unchargedAutocast = "obj.wild_cave_accursed_uncharged_recol",
                 chargedAutocast = "obj.wild_cave_accursed_charged_recol",
+                upgrade =
+                    Upgrade(THAMMARON.uncharged, "obj.wbr_vetion_skull", "skull of Vet'ion"),
                 maxHit = { it / 3 - 6 },
             )
 
@@ -76,17 +71,17 @@ class RevenantSceptre(
 
 class RevenantSceptreWeapons
 @Inject
-constructor(private val objCharges: ObjChargeManager) : WeaponMap {
+constructor(private val charges: CombatChargeManager) : WeaponMap {
     override fun WeaponRepository.register(manager: WeaponAttackManager) {
         for (sceptre in RevenantSceptre.ALL) {
-            register(sceptre.charged, Sceptre(manager, objCharges, sceptre))
+            register(sceptre.charged, Sceptre(manager, charges, sceptre))
             register(sceptre.uncharged, UnchargedSceptre(manager))
         }
     }
 
     private class Sceptre(
         private val manager: WeaponAttackManager,
-        private val objCharges: ObjChargeManager,
+        private val charges: CombatChargeManager,
         private val sceptre: RevenantSceptre,
     ) : MagicWeapon {
         override suspend fun ProtectedAccess.attack(
@@ -106,13 +101,11 @@ constructor(private val objCharges: ObjChargeManager) : WeaponMap {
         }
 
         private fun ProtectedAccess.cast(target: PathingEntity, attack: CombatAttack.Staff) {
-            val ether = objCharges.getCharges(player.worn[Wearpos.RightHand.slot], ETHER_VAROBJ)
-            if (ether <= ACTIVATION_ETHER) {
+            if (RevenantEther.usable(player.righthand) == 0) {
                 mes("There is not enough revenant ether left powering your sceptre.")
                 manager.stopCombat(this)
                 return
             }
-            objCharges.setValue(player.worn, Wearpos.RightHand.slot, ETHER_VAROBJ, ether - 1)
 
             anim("seq.human_castwave_staff_walkmerge")
             val proj =
@@ -143,6 +136,7 @@ constructor(private val objCharges: ObjChargeManager) : WeaponMap {
                 manager.giveCombatXp(this, target, attack, damage)
                 manager.queueMagicHit(this, target, damage, clientDelay, serverDelay)
             }
+            charges.useRevenantEther(player)
             manager.continueCombat(this, target)
         }
     }
@@ -171,8 +165,6 @@ constructor(private val objCharges: ObjChargeManager) : WeaponMap {
     }
 
     private companion object {
-        const val ETHER_VAROBJ = RevenantSceptre.ETHER_VAROBJ
-        const val ACTIVATION_ETHER = RevenantSceptre.ACTIVATION_ETHER
         const val CAST_SOUND = "synth.shadow_cast"
         const val SOUND_RADIUS = 10
     }
