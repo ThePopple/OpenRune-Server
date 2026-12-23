@@ -4,6 +4,7 @@ import dev.openrune.types.ItemServerType
 import dev.openrune.types.enums.enum
 import jakarta.inject.Inject
 import org.rsmod.api.player.events.LootItem
+import org.rsmod.api.player.events.LootSource
 import org.rsmod.api.random.GameRandom
 import org.rsmod.api.script.onPlayerLootPrepare
 import org.rsmod.content.drops.hasObjInInventoryOrBank
@@ -25,7 +26,11 @@ class LeagueDropsScript @Inject constructor(private val random: GameRandom) : Pl
 
     override fun ScriptContext.startup() {
         onPlayerLootPrepare {
+            val fromNex = (source as? LootSource.Npc)?.npc?.type?.gameval in NEX
             for (loot in items) {
+                if (fromNex && loot.item == "obj.nihil_shard") {
+                    loot.count *= NEX_SHARD_MULTIPLIER
+                }
                 if (loot.item in SOULREAPER_PIECES) {
                     loot.item = player.nextSoulreaperPiece()
                 } else {
@@ -51,6 +56,8 @@ class LeagueDropsScript @Inject constructor(private val random: GameRandom) : Pl
     }
 
     private companion object {
+        const val NEX_SHARD_MULTIPLIER = 2
+        val NEX = setOf("npc.nex", "npc.nex_soulsplit", "npc.nex_deflect", "npc.nex_dying")
         val SOULREAPER_PIECES =
             listOf(
                 "obj.soulreaper_axe_eye",

@@ -6,6 +6,7 @@ import org.rsmod.api.config.constants
 import org.rsmod.api.player.output.UpdateRun
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.script.onPlayerLogin
+import org.rsmod.api.script.onPlayerMinigamePoints
 import org.rsmod.api.script.onPlayerSlayerTaskComplete
 import org.rsmod.api.script.onPlayerSoftTimer
 import org.rsmod.api.script.onPlayerXpModify
@@ -36,6 +37,13 @@ class LeagueRelicPassivesScript @Inject constructor(private val passives: League
             val multiplier = passives.of(player).slayerPointMultiplier
             if (multiplier > 0) {
                 points = max(points, basePoints) * multiplier
+            }
+        }
+
+        onPlayerMinigamePoints {
+            val multiplier = passives.of(player).minigamePointMultiplier
+            if (multiplier > 0) {
+                points *= multiplier
             }
         }
 

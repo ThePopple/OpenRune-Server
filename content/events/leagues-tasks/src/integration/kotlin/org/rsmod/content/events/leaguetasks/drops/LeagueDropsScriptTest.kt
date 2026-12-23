@@ -1,5 +1,7 @@
 package org.rsmod.content.events.leaguetasks.drops
 
+import dev.openrune.ServerCacheManager
+import dev.openrune.rscm.RSCM.asRSCM
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
@@ -10,6 +12,7 @@ import org.rsmod.api.player.events.PlayerLootEvents
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.api.testing.scope.GameTestScope
 import org.rsmod.content.events.leaguetasks.relics.effects.RelicTestSupport
+import org.rsmod.game.entity.Npc
 import org.rsmod.game.inv.InvObj
 
 @Execution(ExecutionMode.SAME_THREAD)
@@ -42,6 +45,23 @@ class LeagueDropsScriptTest {
                     listOf("obj.soulreaper_axe_staff" to 1),
                     prepare("obj.soulreaper_axe_eye"),
                 )
+            }
+        }
+
+    @Test
+    fun GameTestState.`only nex gives extra nihil shards`() =
+        runInjectedGameTest(RelicTestSupport::class, null, LeagueDropsScript::class) { support ->
+            support.join(player)
+
+            for ((killed, expected) in listOf("npc.nex_dying" to 160, "npc.cow" to 80)) {
+                val loot =
+                    mutableListOf(
+                        LootItem("obj.nihil_shard", 80, null),
+                        LootItem("obj.coins", 80, null),
+                    )
+                val npc = Npc(ServerCacheManager.getNpc(killed.asRSCM())!!)
+                eventBus.publish(PlayerLootEvents.Prepare(player, LootSource.Npc(npc), loot))
+                assertEquals(listOf(expected, 80), loot.map { it.count })
             }
         }
 

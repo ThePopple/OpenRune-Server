@@ -1,4 +1,5 @@
 [gamevals.enum]
+league_fast_respawns = 65465
 league_finished_drops = 65468
 league_shop_stock = 65467
 league_types = 2670

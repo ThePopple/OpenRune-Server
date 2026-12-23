@@ -14,6 +14,7 @@ import org.rsmod.api.player.events.PlayerHitEvents
 import org.rsmod.api.player.events.PlayerHitpointsChangedEvent
 import org.rsmod.api.player.events.PlayerLevelEvents
 import org.rsmod.api.player.events.PlayerLootEvents
+import org.rsmod.api.player.events.PlayerMinigameEvents
 import org.rsmod.api.player.events.PlayerMovementEvent
 import org.rsmod.api.player.events.PlayerQueueEvents
 import org.rsmod.api.player.events.PlayerShopEvents
@@ -224,6 +225,10 @@ public fun ScriptContext.onPlayerSlayerKillPrepare(
 
 public fun ScriptContext.onPlayerSlayerTaskComplete(
     action: PlayerSlayerEvents.TaskComplete.() -> Unit
+): Unit = onEvent(action)
+
+public fun ScriptContext.onPlayerMinigamePoints(
+    action: PlayerMinigameEvents.PointsEarned.() -> Unit
 ): Unit = onEvent(action)
 
 public fun ScriptContext.onPlayerShopBought(action: PlayerShopEvents.Bought.() -> Unit): Unit =

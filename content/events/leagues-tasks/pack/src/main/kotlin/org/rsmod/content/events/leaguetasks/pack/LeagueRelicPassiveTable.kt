@@ -6,7 +6,7 @@ import dev.openrune.definition.util.VarType
 
 /**
  * A row only sets what changes at its tier; 0 and false mean "keep the lower tier's value".
- * Passives with no game system behind them yet (minigame points, clue scroll boxes) have no column.
+ * Passives with no game system behind them yet (clue scroll boxes) have no column.
  */
 object LeagueRelicPassiveTable {
     const val LEAGUE = 0
@@ -19,6 +19,7 @@ object LeagueRelicPassiveTable {
     const val INFINITE_RUN = 7
     const val FREE_BIGGER_AND_BADDER = 8
     const val FARMING_RATE = 9
+    const val MINIGAME_POINT_MULTIPLIER = 10
 
     private const val DEMONIC_PACTS = 6
 
@@ -34,6 +35,7 @@ object LeagueRelicPassiveTable {
             column("infinite_run", INFINITE_RUN, VarType.BOOLEAN)
             column("free_bigger_and_badder", FREE_BIGGER_AND_BADDER, VarType.BOOLEAN)
             column("farming_rate", FARMING_RATE, VarType.INT)
+            column("minigame_point_multiplier", MINIGAME_POINT_MULTIPLIER, VarType.INT)
 
             val rows = PassiveRows(this)
             rows.tier(
@@ -43,6 +45,7 @@ object LeagueRelicPassiveTable {
                 dropRatePercent = 200,
                 infiniteRun = true,
                 farmingRate = 5,
+                minigamePointMultiplier = 4,
             )
             rows.tier(DEMONIC_PACTS, 1, xpRate = 8)
             rows.tier(
@@ -53,7 +56,13 @@ object LeagueRelicPassiveTable {
                 superiorRatePercent = SUPERIOR_1_IN_50,
                 freeBiggerAndBadder = true,
             )
-            rows.tier(DEMONIC_PACTS, 3, xpRate = 12, dropRatePercent = 500)
+            rows.tier(
+                DEMONIC_PACTS,
+                3,
+                xpRate = 12,
+                dropRatePercent = 500,
+                minigamePointMultiplier = 8,
+            )
             rows.tier(DEMONIC_PACTS, 5, xpRate = 16)
         }
 
@@ -74,6 +83,7 @@ object LeagueRelicPassiveTable {
             infiniteRun: Boolean = false,
             freeBiggerAndBadder: Boolean = false,
             farmingRate: Int = 0,
+            minigamePointMultiplier: Int = 0,
         ) {
             check(next <= LAST_ROW) { "dbtable.league_relic_passive ran out of row ids at $LAST_ROW." }
             table.row(next++) {
@@ -87,6 +97,7 @@ object LeagueRelicPassiveTable {
                 column(INFINITE_RUN, infiniteRun)
                 column(FREE_BIGGER_AND_BADDER, freeBiggerAndBadder)
                 column(FARMING_RATE, farmingRate)
+                column(MINIGAME_POINT_MULTIPLIER, minigamePointMultiplier)
             }
         }
 

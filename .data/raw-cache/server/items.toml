@@ -18704,6 +18704,7 @@ inherit = "obj.scythe_of_vitur"
 weaponCategory="Scythe"
 tradeable = false
 [item.params]
+"param.uncharged_variant"="obj.scythe_of_vitur_uncharged"
 "param.equipment_sound"=2247
 "param.attack_anim_stance1"="seq.scythe_of_vitur_attack"
 "param.attack_sound_stance1"=2524
@@ -18899,6 +18900,7 @@ id = "obj.scythe_of_vitur_uncharged"
 inherit = "obj.scythe_of_vitur_uncharged"
 weaponCategory="Scythe"
 [item.params]
+"param.charged_variant"="obj.scythe_of_vitur"
 "param.equipment_sound"=2247
 "param.attack_anim_stance1"="seq.scythe_of_vitur_attack"
 "param.attack_sound_stance1"=2524
@@ -21914,6 +21916,7 @@ inherit = "obj.scythe_of_vitur_or"
 weaponCategory="Scythe"
 tradeable = false
 [item.params]
+"param.uncharged_variant"="obj.scythe_of_vitur_uncharged_or"
 "param.equipment_sound"=2247
 "param.attack_anim_stance1"="seq.scythe_of_vitur_attack"
 "param.attack_sound_stance1"=2524
@@ -21934,6 +21937,7 @@ inherit = "obj.scythe_of_vitur_uncharged_or"
 weaponCategory="Scythe"
 tradeable = false
 [item.params]
+"param.charged_variant"="obj.scythe_of_vitur_or"
 "param.equipment_sound"=2247
 "param.attack_anim_stance1"="seq.scythe_of_vitur_attack"
 "param.attack_sound_stance1"=2524
@@ -21954,6 +21958,7 @@ inherit = "obj.scythe_of_vitur_bl"
 weaponCategory="Scythe"
 tradeable = false
 [item.params]
+"param.uncharged_variant"="obj.scythe_of_vitur_uncharged_bl"
 "param.equipment_sound"=2247
 "param.attack_anim_stance1"="seq.scythe_of_vitur_attack"
 "param.attack_sound_stance1"=2524
@@ -21974,6 +21979,7 @@ inherit = "obj.scythe_of_vitur_uncharged_bl"
 weaponCategory="Scythe"
 tradeable = false
 [item.params]
+"param.charged_variant"="obj.scythe_of_vitur_bl"
 "param.equipment_sound"=2247
 "param.attack_anim_stance1"="seq.scythe_of_vitur_attack"
 "param.attack_sound_stance1"=2524

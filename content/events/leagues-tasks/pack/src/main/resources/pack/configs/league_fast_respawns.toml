@@ -1,0 +1,21 @@
+# Respawn delay as a percent of the normal one. The wiki gives no number, so 50 is a guess.
+[[enum]]
+isServerOnly = true
+id = "enum.league_fast_respawns"
+keyType = "NPC"
+valueType = "INT"
+
+[enum.values]
+"npc.cow" = 50
+"npc.cow2" = 50
+"npc.cow3" = 50
+"npc.cow_beef" = 50
+"npc.giant" = 50
+"npc.giant2" = 50
+"npc.giant3" = 50
+"npc.giant4" = 50
+"npc.giant5" = 50
+"npc.giant6" = 50
+"npc.gh_giant1" = 50
+"npc.gh_giant3" = 50
+"npc.kourend_hillgiant" = 50
