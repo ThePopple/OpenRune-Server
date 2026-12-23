@@ -7,6 +7,7 @@ import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.InvScope
 import jakarta.inject.Inject
+import org.rsmod.api.player.events.PlayerShopEvents
 import org.rsmod.api.player.output.ClientScripts.interfaceInvInit
 import org.rsmod.api.player.output.ClientScripts.shopMainInit
 import org.rsmod.api.player.output.runClientScript
@@ -81,7 +82,9 @@ public class Shops @Inject constructor(private val eventBus: EventBus) {
         currency: String = "currency.standard_gp",
         itemEvents: Array<out IfEvent> = STANDARD_ITEM_EVENTS,
     ) {
-        val inv = shopInv.toInventory(player)
+        val opening = PlayerShopEvents.Open(player, shopInv)
+        eventBus.publish(opening)
+        val inv = opening.shopInv.toInventory(player)
         open(
             player = player,
             title = title,

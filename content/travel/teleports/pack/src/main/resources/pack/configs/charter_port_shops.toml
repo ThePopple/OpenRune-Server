@@ -1,0 +1,9 @@
+[[enum]]
+isServerOnly = true
+id = "enum.charter_port_shops"
+keyType = "DBROW"
+valueType = "INV"
+
+[enum.values]
+"dbrow.chartering_destination_sunsetcoast" = "inv.trader_shop_sunsetcoast"
+"dbrow.chartering_destination_fortis" = "inv.trader_shop_fortis"

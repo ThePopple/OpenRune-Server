@@ -199,6 +199,9 @@ public fun ScriptContext.onPlayerAreaExited(
     onEvent<PlayerAreaEvents.Exited> { if (this.area == id) action() }
 }
 
+public fun ScriptContext.onPlayerShopOpen(action: PlayerShopEvents.Open.() -> Unit): Unit =
+    onEvent(action)
+
 public fun ScriptContext.onPlayerShopBuyPrepare(
     action: PlayerShopEvents.BuyPrepare.() -> Unit
 ): Unit = onEvent(action)
