@@ -198,3 +198,13 @@ trigger = "activity"
 activity = "trade_minnows"
 times = 1000
 counter = "varbit.league_counter_trade_minnows"
+
+[[league_task_sell_20_iron_sheets]]
+trigger = "activity"
+activity = "sell_iron_sheets"
+times = 20
+counter = "varbit.league_iron_sheets_sold"
+
+[[league_task_obtain_jacks_legendary_rod]]
+trigger = "activity"
+activity = "buy_jacks_fishing_rod"
