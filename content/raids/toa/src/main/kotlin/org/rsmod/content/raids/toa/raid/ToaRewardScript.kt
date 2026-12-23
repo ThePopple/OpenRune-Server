@@ -42,7 +42,7 @@ class ToaRewardScript : PluginScript() {
         delay(STEP_TO_ANIM_TICKS)
         faceDirection(Direction.South)
         anim(PICKUP_SEQ)
-        room.revealSarcophagus()
+        room.revealSarcophagus(player)
     }
 
     private fun ProtectedAccess.openChest() {

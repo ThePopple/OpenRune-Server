@@ -42,13 +42,19 @@ internal object ToaChestTables {
         1 weight fixed("obj.toa_rune_cache")
     }
 
-    private val uniqueBands: List<Pair<Int, RSWeightedTable<Player, DropRollItem>>> =
+    private val uniqueBands = uniqueBands(raidMegarares = false)
+
+    private val leagueUniqueBands = uniqueBands(raidMegarares = true)
+
+    private fun uniqueBands(
+        raidMegarares: Boolean
+    ): List<Pair<Int, RSWeightedTable<Player, DropRollItem>>> =
         listOf(
-            300 to uniques(7, 7, 3, 2, 2, 2, 1),
-            350 to uniques(6, 6, 3, 2, 2, 2, 1),
-            400 to uniques(4, 5, 3, 2, 2, 2, 1),
-            450 to uniques(4, 4, 3, 2, 2, 2, 1),
-            500 to uniques(6, 7, 6, 4, 4, 4, 2),
+            300 to uniques(7, 7, 3, 2, 2, 2, 1, raidMegarares),
+            350 to uniques(6, 6, 3, 2, 2, 2, 1, raidMegarares),
+            400 to uniques(4, 5, 3, 2, 2, 2, 1, raidMegarares),
+            450 to uniques(4, 4, 3, 2, 2, 2, 1, raidMegarares),
+            500 to uniques(6, 7, 6, 4, 4, 4, 2, raidMegarares),
         )
 
     fun rollCommon(player: Player): CommonDrop {
@@ -56,8 +62,12 @@ internal object ToaChestTables {
         return CommonDrop(drop.obj, drop.count.first)
     }
 
-    fun rollUnique(player: Player, raidLevel: Int): String =
-        player.roll(uniqueBands.minBy { (anchor, _) -> kotlin.math.abs(anchor - raidLevel) }.second).obj
+    fun rollUnique(player: Player, raidLevel: Int, league: Boolean): String {
+        val bands = if (league) leagueUniqueBands else uniqueBands
+        return player
+            .roll(bands.minBy { (anchor, _) -> kotlin.math.abs(anchor - raidLevel) }.second)
+            .obj
+    }
 
     private fun uniques(
         fang: Int,
@@ -67,6 +77,7 @@ internal object ToaChestTables {
         body: Int,
         chaps: Int,
         shadow: Int,
+        raidMegarares: Boolean,
     ): RSWeightedTable<Player, DropRollItem> = rsWeightedTable {
         name("Tombs of Amascut chest uniques")
         fang weight DropRollItem("obj.osmumtens_fang", 1)
@@ -76,6 +87,10 @@ internal object ToaChestTables {
         body weight DropRollItem("obj.masori_body", 1)
         chaps weight DropRollItem("obj.masori_chaps", 1)
         shadow weight DropRollItem("obj.tumekens_shadow_uncharged", 1)
+        if (raidMegarares) {
+            shadow weight DropRollItem("obj.twisted_bow", 1)
+            shadow weight DropRollItem("obj.scythe_of_vitur_uncharged", 1)
+        }
     }
 
     private fun perPoints(obj: String, divisor: Int) = DropRollItem(obj, divisor)

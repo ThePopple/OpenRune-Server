@@ -8,6 +8,7 @@ import org.rsmod.api.player.stat.statSub
 import org.rsmod.api.player.vars.intVarp
 import org.rsmod.content.raids.toa.raid.ToaRaid
 import org.rsmod.content.raids.toa.raid.ToaRoom
+import org.rsmod.content.raids.toa.raid.encounter.ToaCombatant
 import org.rsmod.content.raids.toa.raid.encounter.ToaEncounter
 import org.rsmod.content.raids.toa.raid.encounter.ToaHpBar
 import org.rsmod.content.raids.toa.raid.encounter.ToaStage
@@ -32,6 +33,9 @@ class CrondisPuzzleEncounter(
     private val acid = CrondisAcid(this)
     private val spears = CrondisSpears(this)
     internal val crocodiles = CrondisCrocodiles(this)
+
+    override val combatantSpecs: List<ToaCombatant.Spec>
+        get() = listOf(ToaCombatant.Spec(CrondisNpcs.CROCODILE, scaleHitpoints = false))
 
     internal var palm: Npc? = null
         private set

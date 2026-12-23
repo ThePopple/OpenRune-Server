@@ -39,6 +39,7 @@ import org.rsmod.api.bosses.spec.Effect
 import org.rsmod.api.bosses.spec.TargetExpr
 import org.rsmod.api.combat.commons.player.queueCombatRetaliate
 import org.rsmod.api.player.output.CamShakeAxis
+import org.rsmod.content.raids.toa.raid.encounter.bleedDamage
 import org.rsmod.content.raids.toa.raid.encounter.challengePlayers
 import org.rsmod.content.raids.toa.raid.encounter.eachTarget
 import org.rsmod.content.raids.toa.raid.encounter.onRoomExternal
@@ -46,7 +47,6 @@ import org.rsmod.content.raids.toa.raid.encounter.raidAccuracy
 import org.rsmod.content.raids.toa.raid.encounter.roomCombatTick
 import org.rsmod.content.raids.toa.raid.encounter.roomCondition
 import org.rsmod.content.raids.toa.raid.encounter.roomSummon
-import org.rsmod.content.raids.toa.raid.encounter.scaled
 import org.rsmod.content.raids.toa.raid.encounter.targetCondition
 import org.rsmod.content.raids.toa.raid.encounter.timeline
 import org.rsmod.map.CoordGrid
@@ -119,8 +119,8 @@ class ZebakBoss @Inject constructor(deps: BossDeps) : BossPluginScript(deps) {
                     then =
                         bleed(
                             duration = BLEED_TICKS,
-                            movingDamage = scaled(BLEED_MOVING_MIN, BLEED_MOVING_MAX),
-                            applyDamage = scaled(BLEED_APPLY_MIN, BLEED_APPLY_MAX),
+                            movingDamage = bleedDamage(BLEED_MOVING_MIN, BLEED_MOVING_MAX),
+                            applyDamage = bleedDamage(BLEED_APPLY_MIN, BLEED_APPLY_MAX),
                             onApply = message(BLEED_MESSAGE),
                             onMovingHit = external(BLEED_SPLAT),
                         ),
