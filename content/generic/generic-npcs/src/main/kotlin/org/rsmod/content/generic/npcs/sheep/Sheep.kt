@@ -3,12 +3,13 @@ package org.rsmod.content.generic.npcs.sheep
 import jakarta.inject.Inject
 import org.rsmod.api.config.refs.params
 import org.rsmod.api.npc.access.StandardNpcAccess
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.random.GameRandom
 import org.rsmod.api.repo.obj.ObjRepository
 import org.rsmod.api.repo.world.WorldRepository
 import org.rsmod.api.script.onAiContentTimer
-import org.rsmod.api.script.onAiTimer
 import org.rsmod.api.script.onNpcQueue
 import org.rsmod.api.script.onOpContentNpc1
 import org.rsmod.api.script.onOpContentNpcU
@@ -30,6 +31,17 @@ constructor(
         onOpContentNpc1("content.sheep") { shearSheep(it.npc) }
         onOpContentNpcU("content.sheep", "obj.shears") { shearSheep(it.npc) }
 
+        for (alpaca in ALPACAS) {
+            onOpNpc1(alpaca) { shearAlpaca(it.npc) }
+            onOpNpcU(alpaca) {
+                if (it.objType.isType("obj.shears")) {
+                    shearAlpaca(it.npc)
+                } else {
+                    mes("Nothing interesting happens.")
+                }
+            }
+        }
+
         onAiContentTimer("content.sheared_sheep") { npc.sheepTimer() }
         onNpcQueue("content.sheared_sheep", "queue.generic_queue1") { queueTransmogReset() }
     }
@@ -49,9 +61,21 @@ constructor(
     }
 
     private suspend fun ProtectedAccess.shearSheep(npc: Npc) {
+        if (shear(npc)) {
+            npc.queue("queue.generic_queue1", cycles = 1)
+        }
+    }
+
+    private suspend fun ProtectedAccess.shearAlpaca(npc: Npc) {
+        if (shear(npc)) {
+            publish(PlayerActivityEvent(player, PlayerActivity.ShearAlpaca))
+        }
+    }
+
+    private suspend fun ProtectedAccess.shear(npc: Npc): Boolean {
         if ("obj.shears" !in inv) {
             mes("You need a set of shears to do this.")
-            return
+            return false
         }
         val sheared = npcParam(npc, params.next_npc_stage)
         anim("seq.human_shearing")
@@ -63,11 +87,15 @@ constructor(
         npcChangeType(npc, sheared, duration = 50)
         mes("You get some wool.")
         invAddOrDrop(objRepo, "obj.wool")
-        npc.queue("queue.generic_queue1", cycles = 1)
+        return true
     }
 
     private fun StandardNpcAccess.queueTransmogReset() {
         resetMode()
         npc.sayFlavourText()
+    }
+
+    private companion object {
+        val ALPACAS = listOf("npc.varlamore_alpaca_1", "npc.varlamore_alpaca_2")
     }
 }

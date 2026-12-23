@@ -58,6 +58,12 @@ public enum class PlayerActivity {
     LootThievingChest,
     DrinkBirdBath,
     FullyChargeEtherBracelet,
+    MilkBuffalo,
+    ShearAlpaca,
+    DepositWithPeer,
+    BrimstailEssenceTeleport,
+    ReceiveArnoldGift,
+    FeedLongramble,
 }
 
 /** The player finished [activity]; published once its effect is applied. */

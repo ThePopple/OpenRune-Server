@@ -162,3 +162,15 @@ value = 10000
 trigger = "travel"
 origin = "dbrow.chartering_destination_sunsetcoast"
 destination = "dbrow.chartering_destination_fortis"
+
+[[league_task_milk_a_buffalo]]
+trigger = "activity"
+activity = "milk_buffalo"
+
+[[league_task_shear_an_alpaca]]
+trigger = "activity"
+activity = "shear_alpaca"
+
+[[league_task_drink_some_moonlite]]
+trigger = "consume"
+obj = "obj.moonlite"
