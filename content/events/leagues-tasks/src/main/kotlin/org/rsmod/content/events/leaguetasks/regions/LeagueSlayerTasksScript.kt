@@ -1,5 +1,6 @@
 package org.rsmod.content.events.leaguetasks.regions
 
+import dev.openrune.types.NpcServerType
 import dev.openrune.types.SlayerTaskKey
 import dev.openrune.types.enums.enum
 import jakarta.inject.Inject
@@ -12,6 +13,7 @@ import org.rsmod.api.script.onPlayerSlayerAssignPrepare
 import org.rsmod.content.slayer.core.SlayerTaskManager
 import org.rsmod.game.entity.NpcList
 import org.rsmod.game.entity.Player
+import org.rsmod.game.interact.InteractionOp
 import org.rsmod.game.world.WorldType
 import org.rsmod.map.CoordGrid
 import org.rsmod.plugin.scripts.PluginScript
@@ -44,6 +46,9 @@ constructor(
     private fun readSpawns(): Map<Int, List<Spawn>> {
         val spawns = mutableMapOf<Int, MutableList<Spawn>>()
         for (npc in npcs) {
+            if (!npc.type.isFightable()) {
+                continue
+            }
             val tasks = SlayerTaskCredit.keys(npc.type)
             if (tasks.isEmpty()) {
                 continue
@@ -55,6 +60,9 @@ constructor(
         }
         return spawns
     }
+
+    private fun NpcServerType.isFightable(): Boolean =
+        hasOp(InteractionOp.Op2.slot) || gameval in HIDING_MONSTERS
 
     private fun PlayerSlayerEvents.AssignPrepare.isReachable(): Boolean {
         bossRegions[taskKey]?.let {
@@ -73,4 +81,20 @@ constructor(
         shared || regionIds.any { regions.isUnlocked(player, it) }
 
     private class Spawn(val coords: CoordGrid, val regionIds: Set<Int>, val shared: Boolean)
+
+    private companion object {
+        /** Cannot be attacked until a player disturbs them. */
+        val HIDING_MONSTERS =
+            setOf(
+                "npc.giant_rockcrab_hidden",
+                "npc.giant_rockcrab_hidden_deeper",
+                "npc.horror_rockcrab_inactive",
+                "npc.horror_rockcrab_small_inactive",
+                "npc.kourend_rockcrab_inactive",
+                "npc.swampcrab_inactive",
+                "npc.zeah_sandcrab_inactive",
+                "npc.zeah_sandcrab_small_inactive",
+                "npc.swamp_wallbeast",
+            )
+    }
 }

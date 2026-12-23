@@ -6,6 +6,10 @@ import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
+import org.rsmod.api.script.onApNpc1
+import org.rsmod.api.script.onApNpc3
+import org.rsmod.api.script.onApNpc4
+import org.rsmod.api.script.onApNpc5
 import org.rsmod.api.script.onOpNpc1
 import org.rsmod.api.script.onOpNpc3
 import org.rsmod.api.script.onOpNpc4
@@ -28,6 +32,8 @@ import org.rsmod.content.slayer.dialogue.masters.TuradelDialogue.start as turael
 import org.rsmod.game.entity.Npc
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
+
+private const val CELL_BARS_RANGE = 2
 
 private val SLAYER_SHOP_ITEM_EVENTS =
     arrayOf(
@@ -55,6 +61,26 @@ class SlayerEvents @Inject constructor(
             onOpNpc4(npcName) { openSlayerShop() }
             onOpNpc5(npcName) { handleOp5(npcName) }
         }
+        reachKrystiliaThroughBars()
+    }
+
+    private fun ScriptContext.reachKrystiliaThroughBars() {
+        val name = "npc.slayer_master_7"
+        val id = SlayerMasters.Npc.krystilia
+        onApNpc1(name) { reachThroughBars(it.npc) { handleOp1(it.npc, id, name) } }
+        onApNpc3(name) { reachThroughBars(it.npc) { handleOp3(it.npc, id, name) } }
+        onApNpc4(name) { reachThroughBars(it.npc) { openSlayerShop() } }
+        onApNpc5(SlayerTaskManager.slayerMasterNpcs.first { it.id == id }) {
+            reachThroughBars(it.npc) { handleOp5(name) }
+        }
+    }
+
+    private suspend fun ProtectedAccess.reachThroughBars(npc: Npc, action: suspend () -> Unit) {
+        if (isWithinDistance(npc, CELL_BARS_RANGE)) {
+            action()
+            return
+        }
+        apRange(CELL_BARS_RANGE)
     }
 
     private suspend fun ProtectedAccess.handleOp1(npc: Npc, npcId: Int, internalName: String) {

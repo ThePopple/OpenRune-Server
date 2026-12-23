@@ -11,13 +11,13 @@ import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.statBase
 import org.rsmod.game.entity.Player
 
-internal const val MAX_CAPE_PRICE = 2_277_000
+public const val MAX_CAPE_PRICE = 2_277_000
 private const val COINS = "obj.coins"
 private const val MAX_CAPE = "obj.skillcape_max"
 private const val MAX_HOOD = "obj.skillcape_max_hood"
 private const val MAX_LEVEL = 99
 
-internal enum class MaxCapeSale {
+public enum class MaxCapeSale {
     NotMaxed,
     TooFewCoins,
     TooLittleSpace,
@@ -25,12 +25,12 @@ internal enum class MaxCapeSale {
 }
 
 /** Sailing is not trainable here, so the cache marks it unreleased and it is not needed. */
-internal fun Player.isMaxed(): Boolean =
+public fun Player.isMaxed(): Boolean =
     ServerCacheManager.getStats().values.none {
         !it.unreleased && statBase(it.gameval) < MAX_LEVEL
     }
 
-internal fun ProtectedAccess.buyMaxCape(): MaxCapeSale {
+public fun ProtectedAccess.buyMaxCape(): MaxCapeSale {
     if (!player.isMaxed()) {
         return MaxCapeSale.NotMaxed
     }

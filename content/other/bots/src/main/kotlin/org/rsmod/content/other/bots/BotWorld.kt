@@ -25,6 +25,7 @@ import org.rsmod.game.entity.util.EntityFaceAngle
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.inv.Inventory
 import org.rsmod.game.seq.EntitySeq
+import org.rsmod.game.world.WorldType
 import org.rsmod.map.CoordGrid
 import org.rsmod.map.zone.ZoneKey
 import org.rsmod.routefinder.collision.CollisionFlagMap
@@ -248,6 +249,7 @@ constructor(
         player.username = name.lowercase()
         player.displayName = name
         player.setGamemode(gamemode)
+        player.worldType = WorldType.MAIN
         player.hidden = true
         player.coords = home
         player.currentMapClock = mapClock.cycle

@@ -57,6 +57,25 @@ class LeagueSlayerTasksScriptTest {
             assertTrue(assignable(ZULRAH))
         }
 
+    @Test
+    fun GameTestState.`only monsters that can be fought count`() =
+        runInjectedGameTest(Deps::class, null, LeagueSlayerTasksScript::class) { deps ->
+            deps.place("npc.mourner_hideout_guard", KANDARIN_TILE, "area.league_region_kandarin")
+            deps.place("npc.zeah_sandcrab_inactive", KANDARIN_TILE.translateX(1), "area.league_region_kandarin")
+            deps.events.publish(GameLifecycle.Startup)
+            unlock(0, KANDARIN)
+
+            fun assignable(task: Int): Boolean {
+                val row = checkNotNull(SlayerTaskManager.findMasterByNpc(DURADEL))
+                val event = PlayerSlayerEvents.AssignPrepare(player, row, task, null)
+                deps.events.publish(event)
+                return event.assignable
+            }
+
+            assertFalse(assignable(ELVES))
+            assertTrue(assignable(CRABS))
+        }
+
     private fun GameTestScope.unlock(slot: Int, region: Int) {
         VarPlayerIntMapSetter.set(player, SELECTIONS[slot], region)
     }
@@ -79,6 +98,8 @@ class LeagueSlayerTasksScriptTest {
         const val KRYSTILIA = "npc.slayer_master_7"
 
         const val ABYSSAL_DEMONS = 42
+        const val ELVES = 56
+        const val CRABS = 125
         const val OTHERWORLDLY_BEINGS = 55
         const val CAVE_KRAKEN = 92
         const val CUSTODIANS = 126

@@ -12,6 +12,7 @@ dependencies {
     testImplementation(projects.api.invStorage)
     integrationImplementation(projects.api.net)
     integrationImplementation(projects.api.generated)
+    integrationImplementation(projects.api.shops)
     integrationImplementation(projects.content.quest)
     testImplementation(projects.api.registry)
 }

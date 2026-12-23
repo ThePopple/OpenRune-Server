@@ -34,6 +34,7 @@ dependencies {
     integrationImplementation(projects.api.generated)
     integrationImplementation(projects.api.hitPlugin)
     integrationImplementation(projects.api.serverConfig)
+    integrationImplementation(projects.api.shops)
     integrationImplementation(projects.content.other.treasureTrails)
     integrationImplementation(projects.content.skills.farming)
     integrationImplementation(projects.content.skills.slayer)

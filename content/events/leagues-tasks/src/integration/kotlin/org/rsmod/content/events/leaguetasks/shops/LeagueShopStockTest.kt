@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
+import org.rsmod.api.player.stopInvTransmit
 import org.rsmod.api.shops.Shops
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.api.testing.scope.GameTestScope
@@ -40,7 +41,9 @@ class LeagueShopStockTest {
 
     private fun GameTestScope.open(shops: Shops, inv: String): String {
         shops.open(player, "Shop", inv, 40.0, 130.0, 3.0)
-        return checkNotNull(player.openedShop).inv.type.gameval
+        val opened = checkNotNull(player.openedShop).inv
+        player.stopInvTransmit(opened)
+        return opened.type.gameval
     }
 
     private fun assertStocks(inv: String, item: String) {
