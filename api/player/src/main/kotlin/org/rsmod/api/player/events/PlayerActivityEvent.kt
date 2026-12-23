@@ -57,6 +57,7 @@ public enum class PlayerActivity {
     /** Obj: one of the chest's items, published for each. */
     LootThievingChest,
     DrinkBirdBath,
+    FullyChargeEtherBracelet,
 }
 
 /** The player finished [activity]; published once its effect is applied. */

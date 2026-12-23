@@ -1,6 +1,7 @@
 package org.rsmod.content.areas.wilderness
 
 import org.rsmod.api.death.NpcDeathKillHook
+import org.rsmod.api.death.NpcDropReceiveHook
 import org.rsmod.api.death.PlayerDeathCleanupHook
 import org.rsmod.api.death.PlayerDeathHook
 import org.rsmod.api.death.PvPAttackValidateHook
@@ -22,6 +23,7 @@ public class WildernessModule : PluginModule() {
         addSetBinding<PvPPlayerHitHook>(WildernessPvPHook::class.java)
         addSetBinding<PvPSpecialAttackHook>(WildernessSpecialAttackHook::class.java)
         addSetBinding<NpcDeathKillHook>(ForinthrySurgeKillHook::class.java)
+        addSetBinding<NpcDropReceiveHook>(EtherAbsorptionHook::class.java)
         addSetBinding<PlayerInvUpdateHook>(WildernessLootKeySkullHook::class.java)
         addSetBinding<PlayerTeleportValidateHook>(WildernessTeleportHook::class.java)
         addSetBinding<PlayerGroundItemDropHook>(WildernessGroundItemHook::class.java)
