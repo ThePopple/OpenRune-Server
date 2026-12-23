@@ -184,3 +184,8 @@ activity = "create_colossal_pouch"
 trigger = "travel"
 origin = "dbrow.teleport_dest_carpet_pollnivneach_0"
 destination = "dbrow.teleport_dest_carpet_pollnivneach_2"
+
+[[league_task_drink_some_of_alis_tea]]
+trigger = "consume"
+obj = "obj.cup_of_tea"
+area = "area.league_ali_tea_house"

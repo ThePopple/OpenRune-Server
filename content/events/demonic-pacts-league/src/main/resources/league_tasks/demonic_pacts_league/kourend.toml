@@ -166,3 +166,7 @@ destination = "dbrow.teleport_jewellery_xeric_honour"
 [[league_task_travel_to_molch_island]]
 trigger = "travel"
 destination = "dbrow.teleport_route_64"
+
+[[league_task_enter_level_3_of_the_chasm_of_fire]]
+trigger = "enter"
+area = "area.league_chasm_of_fire_level_3"

@@ -823,3 +823,7 @@ obj = [
 ]
 times = 100
 counter = "varbit.league_counter_cook_pies"
+
+[[league_task_light_a_torch]]
+trigger = "obtain"
+obj = "obj.torch_lit"

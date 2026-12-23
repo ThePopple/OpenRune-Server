@@ -69,3 +69,17 @@ loc = ["loc.wild_cave_agility_jump", "loc.wild_cave_agility_falloff_edge_left"]
 [[league_task_fully_charge_bracelet_of_ethereum]]
 trigger = "activity"
 activity = "fully_charge_ether_bracelet"
+
+[[action_defeat_the_corporeal_beast_150_times]]
+trigger = "var"
+varp = "varp.total_corp_kills"
+value = 150
+
+[[action_defeat_the_corporeal_beast_250_times]]
+trigger = "var"
+varp = "varp.total_corp_kills"
+value = 250
+
+[[league_task_enter_the_deep_wilderness_dungeon]]
+trigger = "enter"
+area = "area.league_deep_wilderness_dungeon"

@@ -162,3 +162,17 @@ value = 10000
 trigger = "travel"
 origin = "dbrow.chartering_destination_sunsetcoast"
 destination = "dbrow.chartering_destination_fortis"
+
+[[league_task_drink_a_cup_of_tea_in_auburn_valley]]
+trigger = "consume"
+obj = "obj.cup_of_tea"
+area = "area.league_auburn_valley"
+
+[[league_task_bury_some_wyrm_bones_near_a_wyrm_skeleton]]
+trigger = "bury"
+obj = ["obj.wyrm_bones", "obj.babywyrm_bones"]
+area = "area.league_colossal_wyrm_remains"
+
+[[league_task_enter_a_dark_cave_in_varlamore]]
+trigger = "travel"
+loc = "loc.hg_cave_entrance"

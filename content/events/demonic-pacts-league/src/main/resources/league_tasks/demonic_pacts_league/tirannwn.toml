@@ -295,3 +295,9 @@ loc = "loc.regicide_trap_tripwire"
 [[league_task_cross_a_trap_in_isafdar]]
 trigger = "travel"
 loc = ["loc.regicide_trap_tripwire", "loc.regicide_trap_woodspring", "loc.regicide_pitfall_side"]
+
+[[league_task_use_a_prayer_altar_to_restore_90_prayer_in_prifddinas]]
+trigger = "activity"
+activity = "altar_recharge"
+value = 90
+area = "area.league_prifddinas"
