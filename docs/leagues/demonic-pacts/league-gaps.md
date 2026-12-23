@@ -9,21 +9,18 @@ unfinished task. It is generated from this page, the other league pages and the 
 
 ## League rules
 
-No code was found for any of these.
+These are missing, or only partly done where the notes say so.
 
 | Rule on the live league | Notes |
 |---|---|
-| Minigame points x4, then x8 from tier 4 | No column in `dbtable.league_relic_passive` |
+| Minigame points x4, then x8 from tier 4 | Done for Giants' Foundry, the only minigame here with points |
 | Unlocking an area completes its quests and diary tasks | TODO in `LeagueAreasScript`. Quest checks already pass under the default `assume-completed` mode; diaries need the diary PRs (#628 to #631) |
 | Chambers of Xeric and Theatre of Blood drop the twisted bow, scythe and shadow, and Theatre of Blood uniques are shared | Neither raid exists. Done for Tombs of Amascut |
 | Tombs of Amascut at 500+ has better drop rates | No number is published. The added difficulty is done |
 | Two extra Tombs of Amascut invocations, for raid levels up to 1000 | |
-| Scythe of Vitur charges with blood runes only | |
-| Extra shop stock: anti-dragon and elemental shields at every Slayer master, and additions to the Fortis, Tal Teklan, Sunset Coast and East Ardougne shops | |
 | Clues always drop as scroll boxes, with progress saved between clues | Not checked in full: scroll boxes exist, but nothing ties them to the league |
 | Forestry events 3x as often, more and rarer implings | Neither system exists |
-| Some monsters, such as cows and hill giants, respawn faster | |
-| The Leagues Tutor sells max capes and pays Combat Achievement rewards | |
+| The Leagues Tutor pays Combat Achievement rewards | No Combat Achievements. He does sell max capes |
 | Reward shop, trophies and pets carried over from earlier leagues | The shop can be browsed but not bought from, as on a live league world |
 | Houses start in Aldarin | No houses |
 | Yama's Lair stepping stones train Agility from level 1 | |

@@ -13,6 +13,12 @@ are in [league-gaps.md](league-gaps.md).
 | Clue steps stay in unlocked regions | A step in a locked region is swapped for a reachable one of the same tier. For key steps, both the key and the lock must be reachable | `LeagueClueStepsScript` |
 | Slayer tasks stay in unlocked regions | A task or boss is only assigned if its monsters are spawned in an unlocked region, Zanaris or the Abyssal Area. Konar only picks areas that pass, and Krystilia needs the Wilderness | `LeagueSlayerTasksScript`, `enum.league_slayer_boss_regions` |
 | Tombs of Amascut uniques are shared | When the raid rolls a unique, every player gets one, each with their own roll of which. The twisted bow and scythe of vitur can drop too | `ToaLootRoller`, `ToaChestTables` |
+| Extra shop stock | Anti-dragon, mirror and elemental shields at every Slayer master, and additions to the Fortis, Tal Teklan, Sunset Coast and East Ardougne shops | Shop pack configs, league-only |
+| The Leagues Tutor sells max capes | The Combat Achievement rewards he also pays on the live league are not built | `MaxCapeSale` |
+| Scythe of Vitur charges with 2 blood runes per charge | Works anywhere. The main game needs 200 runes and a vial of blood per 100 charges at the Vyre well | `ScytheOfViturCharging` |
+| Cows and hill giants respawn faster | Half the usual time | `league_fast_respawns.toml`, `LeagueFastRespawnHook` |
+| Nex drops more nihil shards | Twice as many | `LeagueDropsScript` |
+| Minigame points x4, then x8 from tier 4 | Only Giants' Foundry has points here | `minigame_point_multiplier` in `dbtable.league_relic_passive` |
 | Tombs of Amascut at 500+ is harder | 25% more damage taken, and enemies have 25% more Defence and 50% more Hitpoints | `ToaRaid`, `ToaCombatant` |
 
 ## Finished drops
@@ -32,7 +38,10 @@ are in [league-gaps.md](league-gaps.md).
 
 ## Caveats
 
-- None of this has been checked in a client yet.
+- Checked in a client: Slayer shields and tasks, the max cape, shop stock, scythe charging, respawns
+  and Foundry points. The Tombs of Amascut rules, finished drops and Nex shards are not.
+- The respawn time, which monsters it covers, and the nihil shard multiplier are guesses. The wiki
+  gives no numbers.
 - Swaps for bosses without a fight here, such as Vorkath, Cerberus and the Alchemical Hydra, do
   nothing until the fight exists.
 - The component still fills its collection log slot. For Doom of Mokhaiotl that happens when the loot

@@ -9,7 +9,7 @@ combat, skilling, quests, achievements, minigames, then other.
 The loader reads every file under a league's folder, so the layout does not change what loads. Tasks that need more than one trigger and its filters are Kotlin handlers in the league's
 module (`demonicpacts/tasks/`).
 
-The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 384 have no
+The server logs coverage at boot: for Demonic Pacts, 1,594 tasks of which 349 have no
 definition yet. They are listed in
 [LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md).
 
@@ -66,18 +66,23 @@ definition yet. They are listed in
 - The `travel` trigger covers arriving through a shortcut, vehicle or teleport item. Content publishes
   a `PlayerTravelEvent`; so far that is every map transport row, charter ships, carpets, minecarts,
   `teleport_route` boats and Xeric's talisman.
+- Selling silk counts at the Fortis stall and with the Ardougne and Kourend merchants. The wiki links
+  only the Fortis one.
+- Wyson trades only as many mole parts as there is room for nests, because there are no nest boxes.
+  100 noted claws take several trips.
+- Deposit an item using Peer the Seer needs the easy Fremennik diary, so it waits on the diaries.
+- The god spells hit up to 20. Charge is not built, so 30 cannot be reached.
+- The amulet of blood fury can be made, but it does not heal, use charges or revert yet.
 - Have Drew create 500 buckets counts sandstone as it is ground, in buckets, not buckets collected.
 
 ## Next candidates
 
-- Needs a small hook: herring on the mighty tree,
-  the third level of the Chasm of Fire (its lift loc serves two levels), Deep Wilderness Dungeon
-  (its staircase loc is shared).
+- Needs a small hook: herring on the mighty tree.
 - Ornament kit item needs a list of every ornamented item.
-- Awakened Whisperer and Leviathan have no awakened mode; the god spells cannot be cast.
+- Awakened Whisperer and Leviathan have no awakened mode.
 - Kill tasks still open: snail (no attackable npc of that name found), the echo
   boss tasks, Galvek, and the conditional boss kills.
-- Drink tasks (moonlite, lizardkicker, poison chalice): those drinks have no consume handler yet.
+- Drink a poison chalice: the drink has no consume handler yet.
 - Enter tasks need a cache area per place.
 - About 100 "complete ..." tasks (agility courses, random events, minigames) and the Hunter
   "catch ..." tasks need systems the server does not have yet.

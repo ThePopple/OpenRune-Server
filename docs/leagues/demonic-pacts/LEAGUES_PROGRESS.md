@@ -8,11 +8,11 @@ How far Demonic Pacts (Leagues 6) is compared with the live league. The rest of 
 | Area | Progress | Kept in |
 |---|---|---|
 | [Relics](#relics) | 6/23 complete, 17 partial | [league-relics.md](league-relics.md) |
-| [Tasks](#tasks) | 1,081/1,594 ready, 129 defined but may not be completable, 384 not defined | [league-tasks.md](league-tasks.md) |
+| [Tasks](#tasks) | 1,116/1,594 ready, 129 defined but may not be completable, 349 not defined | [league-tasks.md](league-tasks.md) |
 | [Pacts](#pacts) | Working, 2 things not implemented | [league-pacts.md](league-pacts.md) |
 | [Region locks](#region-locks) | Working, 6 known gaps | [league-regions.md](league-regions.md) |
 | [Echo bosses](#echo-bosses) | 0/9 built | [league-gaps.md](league-gaps.md) |
-| [League rules](#league-rules) | 14 missing | [league-gaps.md](league-gaps.md) |
+| [League rules](#league-rules) | 11 missing | [league-gaps.md](league-gaps.md) |
 
 ## Suggested order
 
@@ -116,21 +116,18 @@ guaranteed past 2x its rate. A region's echo boss also gives a pact tree reset.
 
 ## League rules
 
-No code was found for any of these.
+These are missing, or only partly done where the notes say so.
 
 | Rule on the live league | Notes |
 |---|---|
-| Minigame points x4, then x8 from tier 4 | No column in `dbtable.league_relic_passive` |
+| Minigame points x4, then x8 from tier 4 | Done for Giants' Foundry, the only minigame here with points |
 | Unlocking an area completes its quests and diary tasks | TODO in `LeagueAreasScript`. Quest checks already pass under the default `assume-completed` mode; diaries need the diary PRs (#628 to #631) |
-| Twisted bow, scythe and shadow drop from all three raids; one unique gives everyone a unique in Tombs of Amascut and Theatre of Blood | Only Tombs of Amascut exists |
-| Tombs of Amascut at 500+ is harder, with better drops | |
-| Scythe of Vitur charges with blood runes only | |
-| Extra shop stock: anti-dragon and elemental shields at every Slayer master, and additions to the Fortis, Tal Teklan, Sunset Coast and East Ardougne shops | |
-| Slayer tasks limited to unlocked regions | |
+| Chambers of Xeric and Theatre of Blood drop the twisted bow, scythe and shadow, and Theatre of Blood uniques are shared | Neither raid exists. Done for Tombs of Amascut |
+| Tombs of Amascut at 500+ has better drop rates | No number is published. The added difficulty is done |
+| Two extra Tombs of Amascut invocations, for raid levels up to 1000 | |
 | Clues always drop as scroll boxes, with progress saved between clues | Not checked in full: scroll boxes exist, but nothing ties them to the league |
 | Forestry events 3x as often, more and rarer implings | Neither system exists |
-| Some monsters, such as cows and hill giants, respawn faster | |
-| The Leagues Tutor sells max capes and pays Combat Achievement rewards | |
+| The Leagues Tutor pays Combat Achievement rewards | No Combat Achievements. He does sell max capes |
 | Reward shop, trophies and pets carried over from earlier leagues | The shop can be browsed but not bought from, as on a live league world |
 | Houses start in Aldarin | No houses |
 | Yama's Lair stepping stones train Agility from level 1 | |
@@ -150,22 +147,22 @@ A task is defined when a task file, a Kotlin handler or its cache row says what 
 
 | Region | Defined | Not defined |
 |---|---:|---:|
-| Asgarnia | 89/106 | 17 |
-| Desert | 88/118 | 30 |
-| Fremennik | 83/116 | 33 |
-| General | 416/499 | 83 |
-| Kandarin | 81/114 | 33 |
+| Asgarnia | 90/106 | 16 |
+| Desert | 90/118 | 28 |
+| Fremennik | 85/116 | 31 |
+| General | 419/499 | 80 |
+| Kandarin | 86/114 | 28 |
 | Karamja | 35/59 | 24 |
-| Kourend | 89/122 | 33 |
-| Morytania | 71/104 | 33 |
-| Tirannwn | 66/89 | 23 |
-| Varlamore | 111/166 | 55 |
-| Wilderness | 81/101 | 20 |
+| Kourend | 91/122 | 31 |
+| Morytania | 72/104 | 32 |
+| Tirannwn | 69/89 | 20 |
+| Varlamore | 119/166 | 47 |
+| Wilderness | 89/101 | 12 |
 
-### Not defined (384)
+### Not defined (349)
 
 Each task is listed once, under the main thing it waits for. The grouping was done by task name,
-so check a task before relying on it. **(pact)** marks the 16 that award a pact point on the wiki.
+so check a task before relying on it. **(pact)** marks the 14 that award a pact point on the wiki.
 
 <details>
 <summary><b>Combat Achievements</b> — 51</summary>
@@ -335,21 +332,21 @@ Sailing was disabled in this league, so this needs nothing.
 </details>
 
 <details>
-<summary><b>Other</b> — 120</summary>
+<summary><b>Other</b> — 85</summary>
 
 Mostly small one-off actions, each needing its own hook, plus some that need a boss, spell or quest. The ones already looked at are under "Next candidates" in [league-tasks.md](league-tasks.md).
 
-- **Asgarnia:** Become a mushroom; Use the Falador Party room; Charge an Amulet of Glory in the Heroes' Guild; Consume a Saradomin's Light; Hang a Painting of a Watermill; Teleport with a Giantsoul amulet; Turn in 100 Mole Claws to Wyson the Gardener; Defeat the Royal Titans solo **(pact)**; Defeat Awakened Whisperer.
-- **Desert:** Cut a Cactus in the Kharidian Desert; Drink some of Ali's tea; Commune a Pharoah's Sceptre to the Necropolis; Create the Divine Rune pouch; Offend some bandits; Defeat Awakened Leviathan **(pact)**.
-- **Fremennik:** Deposit an Item Using Peer the Seer; Loot a Lyre; Steal a Cow bell in Rellekka; Use Some Icy Basalt to Teleport to Weiss; Cast Fertile Soil; Cast Moonclan Teleport; Cast Spellbook Swap; Create a Catherby Teleport Tablet; Defeat the Dagannoth Kings Without Leaving; Trade with Bardur; Defeat Vorkath 5 Times Without Special Damage **(pact)**; Create the Saturated Heart; Defeat Vorkath 15 Times Without Leaving.
-- **General:** Dye a cape Purple; Light a Torch; Obtain a Casket from Fishing; Sell some silk to a silk trader; Churn some butter; Get a Gem from a Gorak; Land a hoop on a stick; Scrape some Blue Dragonhide; Beat Jacky Jester; Equip an Ornament Kit Item; Offer an Unsired to the Font of Consumption.
-- **Kandarin:** Brimstail Rune Essence Mine teleport; Buy Jack's legendary rod; Drink a Poison Chalice; Get Stung By Bees; Receive a gift from Arnold; Light a Pyre Ship; Sell 20 Iron Sheets; Use a Herring on a mighty tree; Feed Longramble; Defeat Galvek again; Enhance a Trident of the Seas.
+- **Asgarnia:** Become a mushroom; Use the Falador Party room; Charge an Amulet of Glory in the Heroes' Guild; Consume a Saradomin's Light; Hang a Painting of a Watermill; Teleport with a Giantsoul amulet; Defeat the Royal Titans solo **(pact)**; Defeat Awakened Whisperer.
+- **Desert:** Cut a Cactus in the Kharidian Desert; Commune a Pharoah's Sceptre to the Necropolis; Offend some bandits; Defeat Awakened Leviathan **(pact)**.
+- **Fremennik:** Loot a Lyre; Steal a Cow bell in Rellekka; Use Some Icy Basalt to Teleport to Weiss; Cast Fertile Soil; Cast Moonclan Teleport; Cast Spellbook Swap; Create a Catherby Teleport Tablet; Defeat the Dagannoth Kings Without Leaving; Trade with Bardur; Defeat Vorkath 5 Times Without Special Damage **(pact)**; Defeat Vorkath 15 Times Without Leaving.
+- **General:** Obtain a Casket from Fishing; Churn some butter; Get a Gem from a Gorak; Land a hoop on a stick; Scrape some Blue Dragonhide; Beat Jacky Jester; Equip an Ornament Kit Item; Offer an Unsired to the Font of Consumption.
+- **Kandarin:** Drink a Poison Chalice; Get Stung By Bees; Light a Pyre Ship; Use a Herring on a mighty tree; Defeat Galvek again; Enhance a Trident of the Seas.
 - **Karamja:** Fully clear a dense jungle; Sleep in Paramaya Inn; Pay Saniboch for Permanent Access.
-- **Kourend:** Drink a LizardKicker; Enter Level 3 of the Chasm of Fire; Repair a Fishing Crane; Create 100 Juniper Charcoal; Dig 25 Saltpetre; Offer an egg to a shrine; Smelt a mithril bar in a volcanic fissure; Blow the Soulflame Horn.
-- **Morytania:** Burn 20 Pyre Logs; Feed a ghast some sweets; Have the Taxidermist stuff something for you; Smuggle some Rum; Telegrab a Bloody bracer; Create an Amulet of Blood Fury **(pact)**; Learn how to make Bloodbark; Learn how to make Swampbark; Unlock permanent boat travel with Andras.
-- **Tirannwn:** Ring all of the Prifddinas bells; Use an Elven Teleport Crystal; Dissect 50 Sacred Eels; Find Every Memoriam Crystal; Load a blowpipe with Rune Darts; Receive a Crystal Acorn from Pennant; Dismantle a Zulrah scale unique; Dissect 250 Sacred Eels; Load a blowpipe with Dragon Darts; Use a prayer altar to restore 90 prayer in Prifddinas **(pact)**.
-- **Varlamore:** Admire some beautiful scenery; Drink a cup of tea in Auburn Valley; Drink some moon-lite; Exit Civitas via the secret passage; Give Oli some Stew; Inspect a green flame; Milk a Buffalo; Shear an Alpaca; Travel in Achilka's boat; Trim your beard in Cam Torum; Activate all Statues of Ates; Activate the Statue of Ates; Break down 10 calcified deposits; Build a Quetzal Landing Site; Bury some Wyrm Bones near a Wyrm skeleton; Enter a dark cave in Varlamore; Fill a Grape Barrel for the Foreman; Fish a House Key; Pay an Urchin for Information; Steal 100 Valuables; Steal 25 Valuables; Teleport to Cam Torum using a Calcified Moth; Build all Quetzal landing sites; Steal a Blessed Bone Statuette.
-- **Wilderness:** Enter the Wilderness God Wars Dungeon; Open a Looting Bag; Order a Drink at The Old Nite; Cast Claws of Guthix; Cast Flames of Zamorak; Cast Saradomin Strike; Destroy the one ring to rule them all; Enter the Deep Wilderness Dungeon; Use the Abyss; Fully charge a Bracelet of Ethereum; Use a teleport anchoring scroll; Complete the Elite Wilderness Diary; Defeat the Corporeal Beast 150 Times; Defeat the Corporeal Beast 250 Times; Imbue a God Cape **(pact)**; Obtain Every Revenant Weapon.
+- **Kourend:** Repair a Fishing Crane; Create 100 Juniper Charcoal; Dig 25 Saltpetre; Offer an egg to a shrine; Smelt a mithril bar in a volcanic fissure; Blow the Soulflame Horn.
+- **Morytania:** Burn 20 Pyre Logs; Feed a ghast some sweets; Have the Taxidermist stuff something for you; Smuggle some Rum; Telegrab a Bloody bracer; Learn how to make Bloodbark; Learn how to make Swampbark; Unlock permanent boat travel with Andras.
+- **Tirannwn:** Ring all of the Prifddinas bells; Use an Elven Teleport Crystal; Find Every Memoriam Crystal; Load a blowpipe with Rune Darts; Receive a Crystal Acorn from Pennant; Dismantle a Zulrah scale unique; Load a blowpipe with Dragon Darts.
+- **Varlamore:** Admire some beautiful scenery; Exit Civitas via the secret passage; Give Oli some Stew; Inspect a green flame; Travel in Achilka's boat; Trim your beard in Cam Torum; Activate all Statues of Ates; Activate the Statue of Ates; Build a Quetzal Landing Site; Fill a Grape Barrel for the Foreman; Fish a House Key; Pay an Urchin for Information; Steal 100 Valuables; Steal 25 Valuables; Build all Quetzal landing sites; Steal a Blessed Bone Statuette.
+- **Wilderness:** Enter the Wilderness God Wars Dungeon; Open a Looting Bag; Order a Drink at The Old Nite; Destroy the one ring to rule them all; Use the Abyss; Use a teleport anchoring scroll; Complete the Elite Wilderness Diary; Imbue a God Cape **(pact)**.
 
 </details>
 

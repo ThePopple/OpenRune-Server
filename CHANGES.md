@@ -37,7 +37,7 @@ Details: [docs/leagues/demonic-pacts/league-relics.md](docs/leagues/demonic-pact
 Details: [docs/leagues/demonic-pacts/league-tasks.md](docs/leagues/demonic-pacts/league-tasks.md)
 
 - Added tasks for kills, equipment, fletching, farming, potions, food and one-off activities. Of
-  1,594 Demonic Pacts tasks, 384 still have no definition.
+  1,594 Demonic Pacts tasks, 349 still have no definition.
 - Added counters for "do this N times" tasks. Jagex's own varbit is used where one fits, otherwise
   ours.
 - Added an `activity` trigger for one-off actions such as a haircut or the shot put, and farming
@@ -51,7 +51,12 @@ Details: [docs/leagues/demonic-pacts/league-rules.md](docs/leagues/demonic-pacts
 - Crops grow five times faster, and players start with 3 Herblore and 5 Runecraft.
 - Boss components drop as the item they make, such as an ultor ring instead of its vestige. The
   component still fills its collection log slot.
-- Shops never run out of their own stock, and clue steps stay in unlocked regions.
+- Shops never run out of their own stock, and clue steps and Slayer tasks stay in unlocked regions.
+- Slayer masters sell the protective shields, several shops have extra stock, and the Leagues Tutor
+  sells max capes.
+- Tombs of Amascut uniques are shared with the party, and raids at 500+ are harder.
+- The scythe of vitur charges with blood runes alone, cows and hill giants respawn faster, Nex drops
+  more nihil shards, and Giants' Foundry points are multiplied.
 - Any Desert Treasure II boss can drop any Soulreaper axe piece, without repeats until all four are
   held.
 
@@ -70,6 +75,25 @@ Unlocking a pact now changes combat:
 - **Defence:** Thorns, reflect, healing off a block, permanent Defence levels.
 
 The tree can be reset, with two free resets per player.
+
+## New content outside leagues
+
+Built because league tasks need it, but it works on every world type.
+
+- **Revenants:** drop tables for all 11, Larran's keys and Slayer's enchantments from Krystilia tasks,
+  the ether weapons with charging and their webweaver and ursine upgrades, and the bracelet of
+  ethereum. The Revenant Caves now count as Wilderness for deaths and looting bags.
+- **Scythe of vitur:** charging, checking and uncharging, including at the Vyre well.
+- **Recipes:** malediction and odium wards, Voidwaker, brimstone ring, blessed spirit shield,
+  dragonfire shield and ward, Neitiznot faceguard, cursed phalanx, Fremennik armour, amulet of blood
+  fury, divine rune pouch, saturated heart, and dyeing capes in every colour.
+- **Magic:** Claws of Guthix, Flames of Zamorak and Saradomin Strike.
+- **Skilling:** sacred eels at Zul-Andra, breaking down calcified deposits, calcified moth teleports,
+  the Piscatoris metal press, milking buffalo and shearing alpacas.
+- **People:** Arnold Lydspor, Brimstail, Longramble, Franklin Caranos, Grandpa Jack and the silk
+  merchants. Wyson trades nests for mole parts, and Peer the Seer tells fortunes and takes deposits.
+- **Shops:** Skulgrimen's shop, the Fortis Silk Stall, the two Fortis pubs and The Cloak and Stagger,
+  which also sell Moon-lite and Lizardkicker.
 
 ## Fixes outside leagues
 
