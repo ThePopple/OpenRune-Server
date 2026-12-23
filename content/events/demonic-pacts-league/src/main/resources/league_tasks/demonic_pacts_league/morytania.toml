@@ -176,3 +176,8 @@ loc = [
     "loc.hauntedmine_back_entrance1",
     "loc.hauntedmine_back_entrance2",
 ]
+
+[[league_task_create_an_amulet_of_blood_fury]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.blood_amulet"

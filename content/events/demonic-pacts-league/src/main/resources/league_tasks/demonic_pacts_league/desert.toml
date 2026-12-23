@@ -184,3 +184,8 @@ activity = "create_colossal_pouch"
 trigger = "travel"
 origin = "dbrow.teleport_dest_carpet_pollnivneach_0"
 destination = "dbrow.teleport_dest_carpet_pollnivneach_2"
+
+[[league_task_create_the_divine_rune_pouch]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.divine_rune_pouch"

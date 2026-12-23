@@ -186,3 +186,8 @@ activity = "open_frozen_cache"
 trigger = "activity"
 activity = "open_frozen_cache"
 obj = "obj.frozen_cache"
+
+[[league_task_create_the_saturated_heart]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.saturated_heart"
