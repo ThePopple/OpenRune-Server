@@ -21,8 +21,8 @@ import org.rsmod.content.interfaces.depositbox.depositInventoryItem
 import org.rsmod.content.interfaces.depositbox.depositOption1Qty
 import org.rsmod.content.interfaces.depositbox.depositQuantityInput
 import org.rsmod.content.interfaces.depositbox.depositQuantityMode
+import org.rsmod.content.interfaces.depositbox.finishDeposit
 import org.rsmod.content.interfaces.depositbox.hideDepositWornButton
-import org.rsmod.content.interfaces.depositbox.playDepositAnim
 import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Player
 import org.rsmod.plugin.scripts.PluginScript
@@ -58,12 +58,12 @@ constructor(private val eventBus: EventBus, private val bankInv: BankInvScript) 
 
         onIfModalButton(DepositBoxConstants.COMP_DEPOSIT_INV) {
             if (bankDepositInv(bankInv)) {
-                playDepositAnim()
+                finishDeposit()
             }
         }
         onIfModalButton(DepositBoxConstants.COMP_DEPOSIT_WORN) {
             if (bankDepositWorn(bankInv)) {
-                playDepositAnim()
+                finishDeposit()
             }
         }
 

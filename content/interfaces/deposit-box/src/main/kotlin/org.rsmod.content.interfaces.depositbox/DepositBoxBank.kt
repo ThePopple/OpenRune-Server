@@ -56,6 +56,6 @@ internal fun ProtectedAccess.depositInventoryItem(
         return
     }
     if (bankDeposit(bankInv, resolveDepositSlot(clickedSlot), count, inv)) {
-        playDepositAnim()
+        finishDeposit()
     }
 }

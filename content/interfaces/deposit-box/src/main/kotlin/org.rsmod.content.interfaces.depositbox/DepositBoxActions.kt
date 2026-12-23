@@ -1,6 +1,7 @@
 package org.rsmod.content.interfaces.depositbox
 
 import dev.openrune.ServerCacheManager
+import org.rsmod.api.player.ironman.IronmanRestrictions
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.player.vars.intVarBit
@@ -100,8 +101,17 @@ internal suspend fun ProtectedAccess.requestDepositQuantity(count: Int): Int {
     return amount ?: countDialog("How many would you like to deposit? 1 - ${count.formatAmount}")
 }
 
-internal fun ProtectedAccess.playDepositAnim() {
+fun ProtectedAccess.openDepositBox(): Boolean {
+    if (IronmanRestrictions.blockUimBank(player)) {
+        return false
+    }
+    ifOpenMainModal(DepositBoxConstants.INTERFACE_MAIN)
+    return true
+}
+
+internal fun ProtectedAccess.finishDeposit() {
     anim(DepositBoxConstants.OPEN_SEQ)
+    publish(DepositBoxEvent(player))
 }
 
 /** Determines the next slot that should be deposited. Basically used to resolve the action based on the config option DepositBoxConfig.deposit_top_to_bottom */

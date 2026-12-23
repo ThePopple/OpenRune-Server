@@ -11,3 +11,6 @@ fremennik_armour_skeletal_bottoms = 63611
 fremennik_armour_spined_helm = 63610
 fremennik_armour_spined_body = 63609
 fremennik_armour_spined_chaps = 63608
+
+[gamevals.varp]
+peer_deposit_box = 65467

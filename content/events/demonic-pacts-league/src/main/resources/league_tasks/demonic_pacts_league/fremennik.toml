@@ -186,3 +186,7 @@ activity = "open_frozen_cache"
 trigger = "activity"
 activity = "open_frozen_cache"
 obj = "obj.frozen_cache"
+
+[[league_task_deposit_an_item_using_peer_the_seer]]
+trigger = "activity"
+activity = "deposit_with_peer"
