@@ -1,5 +1,6 @@
 package org.rsmod.content.skills.farming
 
+import jakarta.inject.Inject
 import org.rsmod.api.player.stat.farmingLvl
 import org.rsmod.api.script.onOpHeldU
 import org.rsmod.api.script.onPlayerLogin
@@ -8,15 +9,17 @@ import org.rsmod.content.generic.locs.water.WateringCans
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-class FarmingSaplingsScript : PluginScript() {
+class FarmingSaplingsScript @Inject constructor(private val farming: FarmingService) :
+    PluginScript() {
     override fun ScriptContext.startup() {
         for (chain in FarmingSaplings.chains) {
             onOpHeldU(chain.seed.internalName, "obj.plantpot_compost") {
+                val requiresLevel = farming.perks(player).requiresLevel
                 when {
-                    player.farmingLvl < chain.level ->
+                    requiresLevel && player.farmingLvl < chain.level ->
                         objbox(chain.seed.internalName, "You need to be a level ${chain.level} Farmer to do that.")
                     !inv.contains("obj.gardening_trowel") -> mes("You need a gardening trowel to do that.")
-                    else -> FarmingSaplings.sow(player, chain, it.firstSlot, it.secondSlot)
+                    else -> FarmingSaplings.sow(player, chain, it.firstSlot, it.secondSlot, requiresLevel)
                 }
             }
             for (can in WateringCans.CANS) {

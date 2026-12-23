@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
 import org.junit.jupiter.api.parallel.ResourceLock
+import org.rsmod.api.player.stat.PermanentStatBoost
 import org.rsmod.api.player.stat.StatBoostDecayPrevention
 import org.rsmod.api.player.stat.stat
 import org.rsmod.game.entity.Player
@@ -46,6 +47,23 @@ class BoostDecayTest {
         StatBoostDecayPrevention.add(player, ATTACK, "test")
         player.decayBoostedStats()
         assertEquals(118, player.stat(ATTACK))
+    }
+
+    @Test
+    fun `a permanent boost is where decay stops and regeneration climbs to`() {
+        val boost = setOf(PermanentStatBoost { _, stat -> if (stat == ATTACK) 10 else 0 })
+        val player = player(ATTACK to 110, STRENGTH to 100)
+        player.decayBoostedStats(boost)
+        assertEquals(109, player.stat(ATTACK))
+        assertEquals(99, player.stat(STRENGTH))
+
+        player.decayBoostedStats(boost)
+        player.decayBoostedStats(boost)
+        assertEquals(109, player.stat(ATTACK))
+
+        player.statMap.setCurrentLevel(ATTACK, 99.toByte())
+        player.regenStats(boost)
+        assertEquals(100, player.stat(ATTACK))
     }
 
     @Test

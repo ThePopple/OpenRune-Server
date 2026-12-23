@@ -1,0 +1,28 @@
+[[varp]]
+id = "varp.league_pact_state"
+scope = "Temp"
+transmit = "Never"
+
+[[varbit]]
+id = "varbit.league_pact_magic_levels"
+varp = "varp.league_pact_state"
+startBit = 0
+endBit = 3
+
+[[varbit]]
+id = "varbit.league_pact_defence_levels"
+varp = "varp.league_pact_state"
+startBit = 4
+endBit = 8
+
+[[varbit]]
+id = "varbit.league_pact_next_spell_damage"
+varp = "varp.league_pact_state"
+startBit = 9
+endBit = 15
+
+[[varbit]]
+id = "varbit.league_pact_burned_health_damage"
+varp = "varp.league_pact_state"
+startBit = 16
+endBit = 21

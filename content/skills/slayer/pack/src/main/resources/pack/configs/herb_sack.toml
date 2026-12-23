@@ -1,0 +1,109 @@
+[[varp]]
+id = "varp.herb_sack_1"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.herb_sack_2"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.herb_sack_3"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.herb_sack_4"
+scope = "Perm"
+transmit = "Never"
+
+[[varbit]]
+id = "varbit.herb_sack_guam"
+varp = "varp.herb_sack_1"
+startBit = 0
+endBit = 6
+
+[[varbit]]
+id = "varbit.herb_sack_marentill"
+varp = "varp.herb_sack_1"
+startBit = 8
+endBit = 14
+
+[[varbit]]
+id = "varbit.herb_sack_tarromin"
+varp = "varp.herb_sack_1"
+startBit = 16
+endBit = 22
+
+[[varbit]]
+id = "varbit.herb_sack_harralander"
+varp = "varp.herb_sack_1"
+startBit = 24
+endBit = 30
+
+[[varbit]]
+id = "varbit.herb_sack_ranarr"
+varp = "varp.herb_sack_2"
+startBit = 0
+endBit = 6
+
+[[varbit]]
+id = "varbit.herb_sack_toadflax"
+varp = "varp.herb_sack_2"
+startBit = 8
+endBit = 14
+
+[[varbit]]
+id = "varbit.herb_sack_irit"
+varp = "varp.herb_sack_2"
+startBit = 16
+endBit = 22
+
+[[varbit]]
+id = "varbit.herb_sack_avantoe"
+varp = "varp.herb_sack_2"
+startBit = 24
+endBit = 30
+
+[[varbit]]
+id = "varbit.herb_sack_kwuarm"
+varp = "varp.herb_sack_3"
+startBit = 0
+endBit = 6
+
+[[varbit]]
+id = "varbit.herb_sack_huasca"
+varp = "varp.herb_sack_3"
+startBit = 8
+endBit = 14
+
+[[varbit]]
+id = "varbit.herb_sack_snapdragon"
+varp = "varp.herb_sack_3"
+startBit = 16
+endBit = 22
+
+[[varbit]]
+id = "varbit.herb_sack_cadantine"
+varp = "varp.herb_sack_3"
+startBit = 24
+endBit = 30
+
+[[varbit]]
+id = "varbit.herb_sack_lantadyme"
+varp = "varp.herb_sack_4"
+startBit = 0
+endBit = 6
+
+[[varbit]]
+id = "varbit.herb_sack_dwarf_weed"
+varp = "varp.herb_sack_4"
+startBit = 8
+endBit = 14
+
+[[varbit]]
+id = "varbit.herb_sack_torstol"
+varp = "varp.herb_sack_4"
+startBit = 16
+endBit = 22

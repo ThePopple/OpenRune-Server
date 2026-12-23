@@ -1,0 +1,202 @@
+[[league_task_kill_an_icefiend_in_varlamore]]
+trigger = "kill"
+npc = ["npc.godwars_icefiend_1", "npc.slayer_icefiend_1", "npc.raids_icefiend"]
+area = "area.league_region_varlamore"
+
+[[action_fletch_some_atlatl_darts]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.atlatl_dart"
+
+[[league_task_use_the_pottery_oven_in_civitas]]
+trigger = "interact"
+loc = [
+    "loc.viking_potteryoven",
+    "loc.fai_barbarian_pottery_oven",
+    "loc.potteryoven",
+    "loc.darkm_poor_pottery_oven",
+    "loc.amenity_potteryoven_built",
+]
+area = "area.league_region_varlamore"
+option = 1
+
+[[action_mine_some_coal_from_stone_cutter_outpost]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.coal"
+area = "area.league_stonecutter_outpost"
+
+[[league_task_mine_20_mithril_ore_in_the_stonecutter_outpost]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.mithril_ore"
+area = "area.league_stonecutter_outpost"
+times = 20
+counter = "varbit.league_task_mine_mithril_ore_in_the_stonecutter_outpost"
+
+[[league_task_chop_a_tree_in_the_tlati_rainforest]]
+trigger = "product"
+stat = "stat.woodcutting"
+area = "area.league_tlati_rainforest"
+
+[[league_task_chop_20_magic_logs_in_varlamore]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.magic_logs"
+area = "area.league_region_varlamore"
+times = 20
+counter = "varbit.league_task_chop_magic_logs_in_varlamore"
+
+[[league_task_fill_a_bucket_with_sand_at_the_sunset_coast]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.bucket_sand"
+area = "area.league_region_varlamore"
+
+[[league_task_pet_xolo_in_civitas]]
+trigger = "interact"
+npc = ["npc.varlamore_dog_xolo", "npc.varlamore_dog_xolo_indoors"]
+area = "area.league_region_varlamore"
+option = 1
+
+[[league_task_subdue_the_moons_of_peril]]
+trigger = "var"
+varp = "varp.total_pmoon_chests"
+value = 1
+
+[[action_kill_the_doom_of_mokhiatl]]
+trigger = "var"
+varp = "varp.total_dom_levels"
+value = 1
+
+[[action_complete_1_deep_delve]]
+trigger = "var"
+varp = "varp.dom_level_8_plus_completions"
+value = 1
+
+[[action_complete_25_deep_delves]]
+trigger = "var"
+varp = "varp.dom_level_8_plus_completions"
+value = 25
+
+[[action_complete_75_deep_delves]]
+trigger = "var"
+varp = "varp.dom_level_8_plus_completions"
+value = 75
+
+[[league_task_steal_a_house_key]]
+trigger = "product"
+stat = "stat.thieving"
+obj = "obj.varlamore_thieving_house_key"
+
+[[league_task_store_some_bowstrings_inside_a_bowstring_spool]]
+trigger = "var"
+varbit = "varbit.bowstring_spool_charges"
+value = 1
+
+[[league_task_travel_to_aldarin_via_fairy_ring]]
+trigger = "var"
+varbit = "varbit.fairyrings_log_ckq"
+value = 1
+
+[[league_task_travel_using_the_quetzal_transport_system]]
+trigger = "var"
+varbit = "varbit.quetzal_last_destination"
+value = 1
+
+[[action_make_a_greenman_statue]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.greenman_statue"
+
+[[action_make_a_greenman_carving]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.greenman_wall_decoration"
+
+[[league_task_open_a_chest_with_the_moon_key]]
+trigger = "var"
+varp = "varp.kc_moon_chest"
+value = 1
+
+[[league_task_use_the_bank_chest_inside_fortis_colosseum]]
+trigger = "interact"
+loc = "loc.colosseum_bank"
+
+[[league_task_use_the_fortis_salute_emote]]
+trigger = "emote"
+emote = "Fortis Salute"
+
+[[league_task_defeat_awakened_vardorvis]]
+trigger = "var"
+varp = "varp.total_vardorvis_awakened_kills"
+value = 1
+
+[[league_task_steal_15_house_keys]]
+trigger = "product"
+stat = "stat.thieving"
+obj = "obj.varlamore_thieving_house_key"
+times = 15
+counter = "varbit.league_counter_steal_house_keys"
+
+[[league_task_create_100_jugs_of_blessed_sunfire_wine]]
+trigger = "activity"
+activity = "bless_sunfire_wine"
+times = 100
+counter = "varbit.league_counter_bless_sunfire_wine"
+
+[[action_witness_gemstone_crab_burrow]]
+trigger = "activity"
+activity = "witness_gemstone_crab_burrow"
+
+[[league_task_open_the_varlamore_moon_chest]]
+trigger = "activity"
+activity = "open_moon_chest"
+
+[[league_task_store_10k_bowstrings_inside_a_bowstring_spool]]
+trigger = "var"
+varbit = "varbit.bowstring_spool_charges"
+value = 10000
+
+[[league_task_charter_a_ship_from_sunset_coast_to_civitas]]
+trigger = "travel"
+origin = "dbrow.chartering_destination_sunsetcoast"
+destination = "dbrow.chartering_destination_fortis"
+
+[[league_task_drink_a_cup_of_tea_in_auburn_valley]]
+trigger = "consume"
+obj = "obj.cup_of_tea"
+area = "area.league_auburn_valley"
+
+[[league_task_bury_some_wyrm_bones_near_a_wyrm_skeleton]]
+trigger = "bury"
+obj = ["obj.wyrm_bones", "obj.babywyrm_bones"]
+area = "area.league_colossal_wyrm_remains"
+
+[[league_task_enter_a_dark_cave_in_varlamore]]
+trigger = "travel"
+loc = "loc.hg_cave_entrance"
+
+
+[[league_task_break_down_10_calcified_deposits]]
+trigger = "activity"
+activity = "crush_calcified_deposit"
+times = 10
+counter = "varbit.league_task_calcified_deposit"
+
+[[league_task_teleport_to_cam_torum_using_a_calcified_moth]]
+trigger = "travel"
+destination = "dbrow.teleport_dest_cam_torum_0"
+
+
+[[league_task_milk_a_buffalo]]
+trigger = "activity"
+activity = "milk_buffalo"
+
+[[league_task_shear_an_alpaca]]
+trigger = "activity"
+activity = "shear_alpaca"
+
+[[league_task_drink_some_moonlite]]
+trigger = "consume"
+obj = "obj.moonlite"

@@ -107,3 +107,99 @@ inherit = "npc.wilderness_capeseller_10"
 "param.shop_change_percentage" = 10
 "param.shop_inventory" = "inv.wildernesscapeshop10"
 "param.shop_name" = "Sam's Wilderness Cape Shop"
+
+[[npc]]
+id = "npc.wild_cave_imp"
+inherit = "npc.wild_cave_imp"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_goblin"
+inherit = "npc.wild_cave_goblin"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_pyrefiend"
+inherit = "npc.wild_cave_pyrefiend"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_hobgoblin"
+inherit = "npc.wild_cave_hobgoblin"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_cyclops"
+inherit = "npc.wild_cave_cyclops"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_hellhound"
+inherit = "npc.wild_cave_hellhound"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_demon"
+inherit = "npc.wild_cave_demon"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_ork"
+inherit = "npc.wild_cave_ork"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_darkbeast"
+inherit = "npc.wild_cave_darkbeast"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_knight"
+inherit = "npc.wild_cave_knight"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_dragon"
+inherit = "npc.wild_cave_dragon"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1
+
+[[npc]]
+id = "npc.wild_cave_superior"
+inherit = "npc.wild_cave_superior"
+
+[npc.params]
+"param.revenant" = 1
+"param.undead" = 1

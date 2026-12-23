@@ -21,7 +21,7 @@ class ProbitaScript
 constructor(private val rewards: PetRewards, private val insurance: PetInsurance) : PluginScript() {
     override fun ScriptContext.startup() {
         onPetOp(PROBITA, TALK_OP) { talk(it) }
-        onPetOp(PROBITA, CHECK_OP) { openInsurance() }
+        onPetOp(PROBITA, CHECK_OP) { openPetInsurance(insurance) }
         onOpNpcU(PROBITA) { useItem(it.npc, it.objType) }
         onIfModalButton(PETS_COMPONENT) { button ->
             when (button.op) {
@@ -86,7 +86,7 @@ constructor(private val rewards: PetRewards, private val insurance: PetInsurance
         chatPlayer(sad, "I've lost a pet. Have you got it?")
         chatNpc(happy, "If you've lost your pet, it will be reclaimable here!")
         chatNpc(neutral, "Let's have a look...")
-        access.openInsurance()
+        access.openPetInsurance(insurance)
     }
 
     private suspend fun Dialogue.insurePet() {
@@ -122,7 +122,7 @@ constructor(private val rewards: PetRewards, private val insurance: PetInsurance
                 chatPlayer(quiz, "What pets have I insured?")
                 chatNpc(happy, "Every pet you've ever found is automatically insured here!")
                 chatNpc(happy, "Here, take a look...")
-                access.openInsurance()
+                access.openPetInsurance(insurance)
             }
             2 -> {
                 chatPlayer(sad, "My pet is still lost. Could you look again?")
@@ -132,7 +132,7 @@ constructor(private val rewards: PetRewards, private val insurance: PetInsurance
                         "record, please visit Probita with your pets and she will automatically insure " +
                         "them for you.</col>"
                 )
-                access.openInsurance()
+                access.openPetInsurance(insurance)
             }
             3 -> chatPlayer(neutral, "Maybe another time.")
             4 -> mainMenu()
@@ -153,17 +153,6 @@ constructor(private val rewards: PetRewards, private val insurance: PetInsurance
             }
         }
 
-    private fun ProtectedAccess.openInsurance() {
-        insurance.insureOwned(player)
-        ifOpenMainModal(INTERFACE)
-        refreshInsurance()
-        ifSetEvents(PETS_COMPONENT, 0..lastRowComsub(), IfEvent.Op1, IfEvent.Op10)
-    }
-
-    private fun ProtectedAccess.refreshInsurance() {
-        runClientScript(INIT_SCRIPT.asRSCM(RSCMType.CLIENTSCRIPT), *insurance.interfaceArgs(player).toTypedArray())
-    }
-
     private fun ProtectedAccess.reclaim(comsub: Int) {
         val pet = rowPet(comsub, reclaimableSection = true) ?: return
         if (!insurance.isInsured(player, pet) || player.ownsPet(pet)) {
@@ -173,7 +162,7 @@ constructor(private val rewards: PetRewards, private val insurance: PetInsurance
             spam("You don't have enough inventory space to withdraw that many.")
             return
         }
-        refreshInsurance()
+        refreshPetInsurance(insurance)
     }
 
     private fun ProtectedAccess.examine(comsub: Int) {
@@ -181,8 +170,6 @@ constructor(private val rewards: PetRewards, private val insurance: PetInsurance
         val examine = ServerCacheManager.getItem(pet.base.objId)?.examine ?: return
         mes(examine)
     }
-
-    private fun lastRowComsub(): Int = FIRST_ROW_COMSUB + insurance.slots * ROW_COMPONENTS * 2 - 1
 
     private fun ProtectedAccess.rowPet(comsub: Int, reclaimableSection: Boolean): Pet? {
         val offset = comsub - FIRST_ROW_COMSUB
@@ -206,10 +193,24 @@ constructor(private val rewards: PetRewards, private val insurance: PetInsurance
         const val TALK_OP = "Talk-to"
         const val CHECK_OP = "Check"
         const val COINS = "obj.coins"
-        const val INTERFACE = "interface.pet_insurance"
-        const val PETS_COMPONENT = "component.pet_insurance:pets"
-        const val INIT_SCRIPT = "clientscript.[clientscript,pet_insurance_init]"
-        const val FIRST_ROW_COMSUB = 6
-        const val ROW_COMPONENTS = 5
     }
+}
+
+private const val INTERFACE = "interface.pet_insurance"
+private const val PETS_COMPONENT = "component.pet_insurance:pets"
+private const val INIT_SCRIPT = "clientscript.[clientscript,pet_insurance_init]"
+private const val FIRST_ROW_COMSUB = 6
+private const val ROW_COMPONENTS = 5
+
+fun ProtectedAccess.openPetInsurance(insurance: PetInsurance) {
+    val lastRow = FIRST_ROW_COMSUB + insurance.slots * ROW_COMPONENTS * 2 - 1
+    insurance.insureOwned(player)
+    ifOpenMainModal(INTERFACE)
+    refreshPetInsurance(insurance)
+    ifSetEvents(PETS_COMPONENT, 0..lastRow, IfEvent.Op1, IfEvent.Op10)
+}
+
+private fun ProtectedAccess.refreshPetInsurance(insurance: PetInsurance) {
+    val args = insurance.interfaceArgs(player).toTypedArray()
+    runClientScript(INIT_SCRIPT.asRSCM(RSCMType.CLIENTSCRIPT), *args)
 }

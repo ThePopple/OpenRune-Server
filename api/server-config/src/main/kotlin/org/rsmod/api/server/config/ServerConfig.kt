@@ -72,6 +72,13 @@ public data class GameplayConfig(
     val autoPickpocket: Boolean = false,
     @JsonProperty("auto-stall-theft")
     val autoStallTheft: Boolean = false,
+    val leagues: LeaguesYaml = LeaguesYaml(),
+)
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public data class LeaguesYaml(
+    @JsonProperty("all-regions-unlocked")
+    val allRegionsUnlocked: Boolean = false,
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)

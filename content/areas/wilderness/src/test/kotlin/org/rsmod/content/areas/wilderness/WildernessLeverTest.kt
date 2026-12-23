@@ -160,8 +160,8 @@ class WildernessLeverTest {
 
     private fun pull(loc: String, coords: CoordGrid) {
         val events = EventBus()
-        val areas = mockk<AreaChecker> { every { inArea(any(), any()) } returns true }
-        val validator = PlayerTeleportValidator(setOf(WildernessTeleportHook()))
+        val areas = mockk<AreaChecker> { every { inArea(any<String>(), any()) } returns true }
+        val validator = PlayerTeleportValidator(setOf(WildernessTeleportHook()), events)
         val levers = LeverTeleport(ItemTeleportCaster(validator, areas), locRepo, worldRepo)
         val script = MapTransportScript(MapTransportTable(), levers)
         with(script) { ScriptContext(events, CheatCommandMap(), EngineQueueCache()).startup() }

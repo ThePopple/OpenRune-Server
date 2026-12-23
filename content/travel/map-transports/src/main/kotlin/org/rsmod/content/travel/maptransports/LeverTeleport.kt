@@ -1,6 +1,7 @@
 package org.rsmod.content.travel.maptransports
 
 import jakarta.inject.Inject
+import org.rsmod.api.player.events.PlayerTravelEvent
 import org.rsmod.api.player.hook.ItemTeleportCaster
 import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.protect.ProtectedAccess
@@ -25,9 +26,12 @@ constructor(
         lever: TeleportLeverRow,
         destination: CoordGrid,
     ) {
-        if (pullAndCast(loc, lever)) {
+        if (pullAndCast(loc, lever, destination)) {
             spam(lever.arrivalMessage)
             telejump(destination, TELEPORT_TYPE)
+            if (coords == destination) {
+                publish(PlayerTravelEvent(player, loc = loc.id))
+            }
         }
     }
 
@@ -35,6 +39,7 @@ constructor(
     suspend fun ProtectedAccess.pullAndCast(
         loc: BoundLocInfo,
         lever: TeleportLeverRow,
+        destination: CoordGrid,
         pullMessage: String? = PULL_MESSAGE,
     ): Boolean {
         // `faceLoc` has no effect on a wall lever, as the player stands on the lever's own tile.
@@ -42,7 +47,7 @@ constructor(
             faceDirection(loc.wallDirection())
         }
         arriveDelay()
-        if (!canTeleport()) {
+        if (!canTeleport(destination)) {
             return false
         }
         if (pullMessage != null) {
@@ -65,15 +70,15 @@ constructor(
         soundSynth("synth.teleport_all")
         delay(CAST_TICKS)
         resetAnim()
-        if (!canTeleport()) {
+        if (!canTeleport(destination)) {
             resetSpotanim()
             return false
         }
         return true
     }
 
-    private fun ProtectedAccess.canTeleport(): Boolean =
-        with(caster) { canTeleport(TELEPORT_TYPE) }
+    private fun ProtectedAccess.canTeleport(destination: CoordGrid): Boolean =
+        with(caster) { canTeleport(TELEPORT_TYPE, destination) }
 
     private fun BoundLocInfo.wallDirection(): Direction =
         when (angle) {

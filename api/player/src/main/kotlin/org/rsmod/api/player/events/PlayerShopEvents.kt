@@ -11,8 +11,13 @@ import org.rsmod.game.shop.Shop
  * so handlers must only set fields. [Bought] and [Sold] follow once per completed transaction, after
  * items and currency have moved; a click that fails publishes neither. `shop.inv.type` identifies
  * the shop and amounts are in `shop.currency`.
+ *
+ * [Open] runs before a shop's stock is looked up; change `shopInv` to show another stock.
  */
 public class PlayerShopEvents {
+    public class Open(override val player: Player, public var shopInv: String) :
+        UnboundEvent, PlayerEvent
+
     /**
      * [item] is what the player receives; swap it for the noted form to deliver notes. [baseCost]
      * goes through the normal stock pricing, which never charges below 1, so [free] is separate.

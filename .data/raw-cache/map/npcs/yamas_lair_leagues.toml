@@ -1,0 +1,71 @@
+[[spawn]]
+npc = "npc.league_6_tutor"
+coords = "0_23_87_33_38"
+
+[[spawn]]
+npc = "npc.league6_yama_throne"
+coords = "0_23_87_28_43"
+
+[[spawn]]
+npc = "npc.league_sage"
+coords = "0_23_87_26_39"
+
+[[spawn]]
+npc = "npc.league6_greater_demon_guard_01"
+coords = "0_23_87_23_37"
+
+[[spawn]]
+npc = "npc.league6_greater_demon_guard_02"
+coords = "0_23_87_27_35"
+
+[[spawn]]
+npc = "npc.league6_judge_of_yama"
+coords = "0_23_87_36_33"
+
+[[spawn]]
+npc = "npc.league6_greater_demon_study_01"
+coords = "0_23_87_23_27"
+
+[[spawn]]
+npc = "npc.league6_greater_demon_study_02"
+coords = "0_23_87_38_28"
+
+[[spawn]]
+npc = "npc.league_butler_scenery"
+coords = "0_23_87_31_22"
+
+[[spawn]]
+npc = "npc.league6_imp_relic_carry_1"
+coords = "0_23_87_28_15"
+
+[[spawn]]
+npc = "npc.league6_imp_relic_carry_2"
+coords = "0_23_87_33_17"
+
+[[spawn]]
+npc = "npc.league6_imp_relic_tinker_1"
+coords = "0_23_87_22_25"
+
+[[spawn]]
+npc = "npc.league6_imp_reading_1"
+coords = "0_23_87_40_26"
+
+[[spawn]]
+npc = "npc.league6_imp_jumping_1"
+coords = "0_23_87_35_24"
+
+[[spawn]]
+npc = "npc.league6_imp_gridmaster_winner_01"
+coords = "0_23_87_26_11"
+
+[[spawn]]
+npc = "npc.league6_imp_gridmaster_winner_02"
+coords = "0_23_87_30_10"
+
+[[spawn]]
+npc = "npc.league6_imp_gridmaster_winner_03"
+coords = "0_23_87_34_11"
+
+[[spawn]]
+npc = "npc.league6_implimgs"
+coords = "0_23_87_12_14"

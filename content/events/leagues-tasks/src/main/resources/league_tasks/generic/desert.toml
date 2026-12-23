@@ -1,0 +1,327 @@
+[[league_task_defeat_leviathan_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_leviathan_kills"
+
+[[league_task_defeat_leviathan_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_leviathan_kills"
+
+[[league_task_defeat_leviathan_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_leviathan_kills"
+
+[[league_task_defeat_the_kalphite_queen_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_kalphite_kills"
+
+[[league_task_defeat_the_kalphite_queen_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_kalphite_kills"
+
+[[league_task_defeat_leviathan]]
+trigger = "var"
+value = 1
+varp = "varp.total_leviathan_kills"
+
+[[league_task_defeat_the_kalphite_queen]]
+trigger = "var"
+value = 1
+varp = "varp.total_kalphite_kills"
+
+[[league_task_kill_a_billy_goat]]
+trigger = "kill"
+npc = ["npc.desert_goat_black3", "npc.desert_goat_white3"]
+
+[[league_task_defeat_an_al_kharid_warrior]]
+trigger = "kill"
+npc = "npc.al_kharid_warrior"
+
+[[league_task_defeat_a_kalphite_guardian]]
+trigger = "kill"
+npc = ["npc.kalphite_lord", "npc.kalphite_lord_strongholdcave", "npc.kalphite_lord_chamber"]
+
+[[league_task_defeat_a_scarab_mage]]
+trigger = "kill"
+npc = [
+    "npc.contact_insectoid_mage",
+    "npc.contact_insectoid_mage_b",
+    "npc.bcs_scarab_mage",
+    "npc.bcs_scarab_mage_friendly_n",
+    "npc.bcs_scarab_mage_friendly_s",
+]
+
+[[league_task_equip_the_lightbearer]]
+trigger = "equip"
+obj = "obj.lightbearer"
+
+[[league_task_equip_a_mages_book]]
+trigger = "equip"
+obj = "obj.magictraining_bookofmagic"
+
+[[league_task_equip_a_master_wand]]
+trigger = "equip"
+obj = "obj.magictraining_wand_master"
+
+[[league_task_equip_osmumtens_fang]]
+trigger = "equip"
+obj = "obj.osmumtens_fang"
+
+[[league_task_equip_the_venator_ring]]
+trigger = "equip"
+obj = "obj.venator_ring"
+
+[[league_task_equip_osmumtens_fang_or]]
+trigger = "equip"
+obj = "obj.osmumtens_fang_ornament"
+
+[[league_task_equip_a_full_set_of_masori]]
+trigger = "equip"
+obj = [
+    "obj.masori_mask",
+    "obj.masori_mask_fortified",
+    "obj.masori_body",
+    "obj.masori_body_fortified",
+    "obj.masori_chaps",
+    "obj.masori_chaps_fortified",
+]
+times = 3
+
+[[league_task_equip_a_piece_of_masori_armour]]
+trigger = "equip"
+obj = [
+    "obj.masori_mask",
+    "obj.masori_body",
+    "obj.masori_chaps",
+    "obj.masori_mask_fortified",
+    "obj.masori_body_fortified",
+    "obj.masori_chaps_fortified",
+]
+
+[[league_task_equip_a_full_infinity_robe_set]]
+trigger = "equip"
+obj = [
+    "obj.magictraining_infinityhat",
+    "obj.magictraining_infinitytop",
+    "obj.magictraining_infinitybottom",
+    "obj.magictraining_infinitygloves",
+    "obj.magictraining_infinityboots",
+]
+times = 5
+
+[[league_task_equip_a_piece_of_the_infinity_robe_set]]
+trigger = "equip"
+obj = [
+    "obj.magictraining_infinitytop",
+    "obj.magictraining_infinityhat",
+    "obj.magictraining_infinityboots",
+    "obj.magictraining_infinitygloves",
+    "obj.magictraining_infinitybottom",
+]
+
+[[league_task_equip_the_elidinis_ward]]
+trigger = "equip"
+obj = ["obj.elidinis_ward", "obj.elidinis_ward_fortified"]
+
+[[league_task_1_tempoross_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_tempoross_kills"
+
+[[league_task_10_tempoross_kills]]
+trigger = "var"
+value = 10
+varp = "varp.total_tempoross_kills"
+
+[[league_task_25_tempoross_kills]]
+trigger = "var"
+value = 25
+varp = "varp.total_tempoross_kills"
+
+[[league_task_craft_a_fire_rune]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.firerune"
+
+[[league_task_craft_a_lava_rune_at_the_fire_altar]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.lavarune"
+
+[[league_task_craft_a_ghorrock_teleport_tablet]]
+trigger = "product"
+stat = "stat.magic"
+obj = "obj.tablet_ghorrock"
+
+[[league_task_equip_the_abyssal_lantern]]
+trigger = "equip"
+obj = "obj.abyssal_lantern"
+
+[[league_task_make_a_combat_potion]]
+trigger = "product"
+stat = "stat.herblore"
+obj = ["obj.1dosecombat", "obj.2dosecombat", "obj.3dosecombat", "obj.4dosecombat"]
+
+[[league_task_make_20_magic_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = ["obj.1dose1magic", "obj.2dose1magic", "obj.3dose1magic", "obj.4dose1magic"]
+times = 20
+counter = "varbit.league_counter_make_magic_potions"
+
+[[league_task_make_50_menaphite_remedies]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1dosestatrenewal",
+    "obj.2dosestatrenewal",
+    "obj.3dosestatrenewal",
+    "obj.4dosestatrenewal",
+]
+times = 50
+counter = "varbit.league_counter_make_menaphite_remedies"
+
+[[league_task_cast_paddewwa_teleport]]
+trigger = "spell"
+obj = "obj.54_paddewwa_teleport"
+
+[[league_task_guardians_of_the_rift_1_rift_closed]]
+trigger = "var"
+value = 1
+varp = "varp.total_gotr_kills"
+
+[[league_task_guardians_of_the_rift_10_rifts_closed]]
+trigger = "var"
+value = 10
+varp = "varp.total_gotr_kills"
+
+[[league_task_guardians_of_the_rift_25_rifts_closed]]
+trigger = "var"
+value = 25
+varp = "varp.total_gotr_kills"
+
+[[league_task_drink_kovacs_grog]]
+trigger = "consume"
+obj = "obj.kovacs_grog"
+
+[[league_task_equip_a_full_set_of_raiment_of_the_eye]]
+trigger = "equip"
+obj = [
+    "obj.hat_of_the_eye",
+    "obj.robe_top_of_the_eye",
+    "obj.robe_bottom_of_the_eye",
+    "obj.boots_of_the_eye",
+]
+times = 4
+
+[[league_task_pickpocket_a_menaphite_thug_50_times]]
+trigger = "pickpocket"
+npc = "npc.feud_egyptian_doorman_2"
+times = 50
+counter = "varbit.league_counter_pickpocket_menaphite_thugs"
+
+[[league_task_complete_shadow_of_the_storm]]
+trigger = "var"
+value = 125
+varbit = "varbit.agrith_quest"
+
+[[league_task_complete_sleeping_giants]]
+trigger = "var"
+value = 30
+varbit = "varbit.sleeping_giants"
+
+[[league_task_complete_spirits_of_the_elid]]
+trigger = "var"
+value = 60
+varbit = "varbit.elidquest"
+
+[[league_task_complete_the_golem]]
+trigger = "var"
+value = 10
+varbit = "varbit.golem_a"
+
+[[action_complete_beneath_cursed_sands]]
+trigger = "var"
+value = 108
+varbit = "varbit.bcs"
+
+[[league_task_equip_the_colossal_blade]]
+trigger = "equip"
+obj = "obj.giants_foundry_colossal_blade"
+
+[[league_task_equip_the_tome_of_water]]
+trigger = "equip"
+obj = "obj.tome_of_water"
+
+[[league_task_obtain_the_big_harpoonfish]]
+trigger = "obtain"
+obj = "obj.poh_trophydrop_harpoonfish"
+
+[[league_task_obtain_the_fish_barrel]]
+trigger = "obtain"
+obj = "obj.fish_barrel_closed"
+
+[[league_task_giants_foundry_10_handins]]
+trigger = "var"
+value = 10
+varp = "varp.giants_foundry_swords_made"
+
+[[league_task_giants_foundry_25_handins]]
+trigger = "var"
+value = 25
+varp = "varp.giants_foundry_swords_made"
+
+[[league_task_giants_foundry_50_handins]]
+trigger = "var"
+value = 50
+varp = "varp.giants_foundry_swords_made"
+
+[[league_task_giants_foundry_50_quality_sword]]
+trigger = "var"
+value = 50
+varp = "varp.giants_foundry_best_quality"
+
+[[league_task_giants_foundry_125_quality_sword]]
+trigger = "var"
+value = 125
+varp = "varp.giants_foundry_best_quality"
+
+[[league_task_giants_foundry_150_quality_sword]]
+trigger = "var"
+value = 150
+varp = "varp.giants_foundry_best_quality"
+
+[[league_task_equip_a_full_set_of_the_smiths_outfit]]
+trigger = "equip"
+obj = [
+    "obj.smithing_uniform_torso",
+    "obj.smithing_uniform_legs",
+    "obj.smithing_uniform_boots",
+    "obj.smithing_uniform_gloves",
+    "obj.smithing_uniform_gloves_ice",
+]
+times = 4
+
+[[league_task_pray_at_the_elidinis_statuette]]
+trigger = "interact"
+loc = "loc.elid_statuette_placed"
+option = 1
+
+[[league_task_complete_tombs_of_amascut]]
+trigger = "var"
+varp = ["varp.total_completed_tombsofamascut", "varp.total_completed_tombsofamascut_expert"]
+value = 1
+
+[[league_task_complete_tombs_of_amascut_25_times]]
+trigger = "var"
+varp = ["varp.total_completed_tombsofamascut", "varp.total_completed_tombsofamascut_expert"]
+value = 25
+
+[[league_task_complete_tombs_of_amascut_50_times]]
+trigger = "var"
+varp = ["varp.total_completed_tombsofamascut", "varp.total_completed_tombsofamascut_expert"]
+value = 50

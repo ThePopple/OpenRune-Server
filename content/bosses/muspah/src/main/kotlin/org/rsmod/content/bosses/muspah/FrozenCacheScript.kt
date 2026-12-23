@@ -1,5 +1,7 @@
 package org.rsmod.content.bosses.muspah
 
+import dev.openrune.ServerCacheManager
+import dev.openrune.rscm.RSCM.asRSCM
 import dtx.core.ArgMap
 import dtx.core.RollResult
 import dtx.core.flatten
@@ -9,6 +11,8 @@ import org.rsmod.api.droptable.nothing
 import org.rsmod.api.droptable.rsPlayerWeightedTable
 import org.rsmod.api.droptable.toDropList
 import org.rsmod.api.player.events.LootSource
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.script.onOpHeld1
 import org.rsmod.content.drops.LootDelivery
@@ -33,6 +37,8 @@ class FrozenCacheScript @Inject constructor(private val loot: LootDelivery) : Pl
             mes("You open the frozen cache and find... another frozen cache inside! How peculiar.")
         }
         loot.give(player, LootSource.Obj(FROZEN_CACHE), drops)
+        val reward = drops.firstOrNull()?.let { ServerCacheManager.getItem(it.obj.asRSCM()) }
+        publish(PlayerActivityEvent(player, PlayerActivity.OpenFrozenCache, obj = reward))
     }
 
     private companion object {

@@ -269,7 +269,7 @@ class PerilousMoonsRuinsTest {
         )
         private val npcRepo = NpcRepository(clock, npcRegistry, npcs)
         private val areas = mockk<AreaChecker> {
-            every { inArea(any(), passage.destination) } returns false
+            every { inArea(any<String>(), passage.destination) } returns false
             every { inArea(area, passage.destination) } returns true
             every { inArea("area.pmoon_ruins_antechamber", passage.origin) } returns true
         }
@@ -287,7 +287,7 @@ class PerilousMoonsRuinsTest {
         private val context = ProtectedAccessContextFactory.empty().copy(
             getCollision = { collision },
             getAreaChecker = { areas },
-            getTeleportValidator = { PlayerTeleportValidator(emptySet()) },
+            getTeleportValidator = { PlayerTeleportValidator(emptySet(), events) },
             getEventBus = { events },
             getAlignment = { TextAlignment() },
         )

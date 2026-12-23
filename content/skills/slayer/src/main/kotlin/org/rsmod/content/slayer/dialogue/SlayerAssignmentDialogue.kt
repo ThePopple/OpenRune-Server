@@ -2,6 +2,7 @@ package org.rsmod.content.slayer.dialogue
 
 import org.rsmod.api.player.dialogue.Dialogue
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.table.slayer.SlayerMastersRow
 import org.rsmod.content.slayer.core.AssignmentRoll
 import org.rsmod.content.slayer.core.SlayerCapePerk
 import org.rsmod.content.slayer.core.SlayerTaskManager
@@ -109,6 +110,10 @@ object SlayerAssignmentDialogue {
                 chatNpc(neutral, "I can't assign you a task right now.")
                 return
             }
+        if (SlayerTaskManager.hasTaskChoice(access.player)) {
+            chooseTask(masterNpcId, master, onAssigned)
+            return
+        }
         val bypassCombat = SlayerCapePerk.hasSlayerCape(access)
 
         when (val roll = SlayerTaskManager.rollAssignment(access, master, bypassCombatCheck = bypassCombat)) {
@@ -155,6 +160,67 @@ object SlayerAssignmentDialogue {
             }
         }
     }
+
+    private suspend fun Dialogue.chooseTask(
+        masterNpcId: String,
+        master: SlayerMastersRow,
+        onAssigned: suspend Dialogue.(taskName: String, count: Int) -> Unit,
+    ) {
+        val choices = SlayerTaskManager.rollTaskChoices(access, master)
+        if (choices.isEmpty()) {
+            chatNpc(neutral, SlayerTaskManager.assignmentUnavailableMessage(access, master))
+            return
+        }
+        val choice = pickTask(choices)
+        val range = SlayerTaskManager.CHOICE_KILL_COUNTS
+        val amount =
+            access.countDialog("How many? (${range.first}-${range.last})").coerceIn(range)
+        val assigned =
+            when (choice) {
+                is AssignmentRoll.Regular -> {
+                    SlayerTaskManager.applyRegularAssignment(
+                        access,
+                        master,
+                        choice.masterTask,
+                        amount,
+                    )
+                    true
+                }
+                is AssignmentRoll.Boss ->
+                    SlayerTaskManager.assignBossTask(
+                        access,
+                        masterNpcId,
+                        choice.boss.taskSubtableId,
+                        amount,
+                    )
+            }
+        if (!assigned) {
+            chatNpc(neutral, "I can't assign that task right now.")
+            return
+        }
+        onAssigned(choice.taskName(), amount)
+    }
+
+    private suspend fun Dialogue.pickTask(choices: List<AssignmentRoll>): AssignmentRoll =
+        when (choices.size) {
+            1 -> choices.single()
+            2 -> choice2(choices[0].taskName(), choices[0], choices[1].taskName(), choices[1])
+            else ->
+                choice3(
+                    choices[0].taskName(),
+                    choices[0],
+                    choices[1].taskName(),
+                    choices[1],
+                    choices[2].taskName(),
+                    choices[2],
+                )
+        }
+
+    private fun AssignmentRoll.taskName(): String =
+        when (this) {
+            is AssignmentRoll.Regular -> masterTask.task.nameUppercase
+            is AssignmentRoll.Boss -> boss.task.nameUppercase
+        }
 
     private suspend fun Dialogue.defaultAssignedDialogue(taskName: String, count: Int) {
         chatNpc(neutral, "Excellent, you're doing great. Your new task is to kill $count $taskName.")

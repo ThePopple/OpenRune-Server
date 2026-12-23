@@ -1,0 +1,418 @@
+[[league_task_defeat_the_giant_mole_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_mole_kills"
+
+[[league_task_defeat_the_giant_mole_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_mole_kills"
+
+[[league_task_defeat_royal_titans_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_royal_titan_kills"
+
+[[action_defeat_cerberus_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_cerberus_kills"
+
+[[action_defeat_cerberus_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_cerberus_kills"
+
+[[action_defeat_cerberus_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_cerberus_kills"
+
+[[action_defeat_nex_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_nex_kills"
+
+[[action_defeat_nex_100_times]]
+trigger = "var"
+value = 100
+varp = "varp.total_nex_kills"
+
+[[action_defeat_nex_200_times]]
+trigger = "var"
+value = 200
+varp = "varp.total_nex_kills"
+
+[[league_task_defeat_whisperer_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_whisperer_kills"
+
+[[league_task_defeat_whisperer_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_whisperer_kills"
+
+[[league_task_defeat_whisperer_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_whisperer_kills"
+
+[[league_task_defeat_any_god_wars_dungeon_boss_100_times]]
+trigger = "kill"
+npc = [
+    "npc.godwars_bandos_avatar",
+    "npc.godwars_armadyl_avatar",
+    "npc.godwars_saradomin_avatar",
+    "npc.godwars_zamorak_avatar",
+    "npc.nex",
+    "npc.nex_deflect",
+    "npc.nex_dying",
+]
+times = 100
+counter = "varbit.league_counter_kill_godwars_bosses"
+
+[[league_task_defeat_any_god_wars_dungeon_boss_250_times]]
+trigger = "kill"
+npc = [
+    "npc.godwars_bandos_avatar",
+    "npc.godwars_armadyl_avatar",
+    "npc.godwars_saradomin_avatar",
+    "npc.godwars_zamorak_avatar",
+    "npc.nex",
+    "npc.nex_deflect",
+    "npc.nex_dying",
+]
+times = 250
+counter = "varbit.league_counter_kill_godwars_bosses"
+
+[[league_task_defeat_any_god_wars_dungeon_boss_500_times]]
+trigger = "kill"
+npc = [
+    "npc.godwars_bandos_avatar",
+    "npc.godwars_armadyl_avatar",
+    "npc.godwars_saradomin_avatar",
+    "npc.godwars_zamorak_avatar",
+    "npc.nex",
+    "npc.nex_deflect",
+    "npc.nex_dying",
+]
+times = 500
+counter = "varbit.league_counter_kill_godwars_bosses"
+
+[[league_task_defeat_the_giant_mole]]
+trigger = "var"
+value = 1
+varp = "varp.total_mole_kills"
+
+[[league_task_defeat_royal_titans]]
+trigger = "var"
+value = 1
+varp = "varp.total_royal_titan_kills"
+
+[[action_defeat_cerberus]]
+trigger = "var"
+value = 1
+varp = "varp.total_cerberus_kills"
+
+[[league_task_defeat_commander_zilyana]]
+trigger = "var"
+value = 1
+varp = "varp.total_saradomin_kills"
+
+[[league_task_defeat_general_graardor]]
+trigger = "var"
+value = 1
+varp = "varp.total_bandos_kills"
+
+[[league_task_defeat_kril_tsutsaroth]]
+trigger = "var"
+value = 1
+varp = "varp.total_zamorak_kills"
+
+[[league_task_defeat_kreearra]]
+trigger = "var"
+value = 1
+varp = "varp.total_armadyl_kills"
+
+[[action_defeat_nex]]
+trigger = "var"
+value = 1
+varp = "varp.total_nex_kills"
+
+[[league_task_defeat_whisperer]]
+trigger = "var"
+value = 1
+varp = "varp.total_whisperer_kills"
+
+[[league_task_defeat_a_skeletal_wyvern]]
+trigger = "kill"
+npc = [
+    "npc.skeletal_wyvern1",
+    "npc.skeletal_wyvern2",
+    "npc.skeletal_wyvern3",
+    "npc.skeletal_wyvern4",
+]
+
+[[league_task_kill_5_spinners]]
+trigger = "kill"
+npc = [
+    "npc.pest_spinner_1",
+    "npc.pest_spinner_2",
+    "npc.pest_spinner_3",
+    "npc.pest_spinner_4",
+    "npc.pest_spinner_5",
+]
+times = 5
+counter = "varbit.league_task_kill_spinners"
+
+[[league_task_equip_a_dragon_defender]]
+trigger = "equip"
+obj = "obj.dragon_parryingdagger"
+
+[[league_task_equip_a_saradomin_sword]]
+trigger = "equip"
+obj = "obj.saradomin_sword"
+
+[[league_task_equip_a_zamorakian_spear]]
+trigger = "equip"
+obj = "obj.zamorak_spear"
+
+[[league_task_equip_a_staff_of_the_dead]]
+trigger = "equip"
+obj = "obj.sotd"
+
+[[league_task_equip_a_zaryte_crossbow]]
+trigger = "equip"
+obj = "obj.zaryte_xbow"
+
+[[league_task_equip_an_armadyl_crossbow]]
+trigger = "equip"
+obj = "obj.acb"
+
+[[league_task_equip_some_zaryte_vambraces]]
+trigger = "equip"
+obj = "obj.zaryte_vambraces"
+
+[[league_task_equip_the_bellator_ring]]
+trigger = "equip"
+obj = "obj.bellator_ring"
+
+[[league_task_equip_some_primordial_pegasian_or_eternal_boots]]
+trigger = "equip"
+obj = [
+    "obj.primordial_boots",
+    "obj.pegasian_boots",
+    "obj.eternal_boots",
+    "obj.avernic_treads_melee",
+    "obj.avernic_treads_ranged",
+    "obj.avernic_treads_magic",
+    "obj.avernic_treads_melee_ranged",
+    "obj.avernic_treads_melee_magic",
+    "obj.avernic_treads_ranged_magic",
+    "obj.avernic_treads_max",
+]
+
+[[league_task_equip_a_full_void_knight_set]]
+trigger = "equip"
+obj = [
+    "obj.pest_void_knight_top",
+    "obj.elite_void_knight_top",
+    "obj.pest_void_knight_robes",
+    "obj.elite_void_knight_robes",
+    "obj.pest_void_knight_gloves",
+    "obj.game_pest_mage_helm",
+    "obj.game_pest_archer_helm",
+    "obj.game_pest_melee_helm",
+]
+times = 4
+
+[[league_task_equip_a_full_armadyl_armour_set]]
+trigger = "equip"
+obj = ["obj.armadyl_helmet", "obj.armadyl_chestplate", "obj.armadyl_skirt"]
+times = 3
+
+[[league_task_equip_a_piece_of_the_armadyl_armour_set]]
+trigger = "equip"
+obj = ["obj.armadyl_helmet", "obj.armadyl_chestplate", "obj.armadyl_skirt"]
+
+[[league_task_equip_a_full_bandos_armour_set]]
+trigger = "equip"
+obj = ["obj.bandos_chestplate", "obj.bandos_skirt"]
+times = 2
+
+[[league_task_equip_a_piece_of_the_bandos_armour_set]]
+trigger = "equip"
+obj = ["obj.bandos_chestplate", "obj.bandos_skirt", "obj.bandos_boots"]
+
+[[league_task_equip_a_full_set_of_torva_armour]]
+trigger = "equip"
+obj = [
+    "obj.torva_helm",
+    "obj.torva_helm_legacy",
+    "obj.torva_chest",
+    "obj.torva_chest_legacy",
+    "obj.torva_legs",
+    "obj.torva_legs_legacy",
+]
+times = 3
+
+[[league_task_equip_a_piece_of_torva_armour]]
+trigger = "equip"
+obj = [
+    "obj.torva_helm",
+    "obj.torva_chest",
+    "obj.torva_legs",
+    "obj.torva_helm_legacy",
+    "obj.torva_chest_legacy",
+    "obj.torva_legs_legacy",
+]
+
+[[league_task_equip_a_godsword]]
+trigger = "equip"
+obj = [
+    "obj.ags",
+    "obj.bgs",
+    "obj.sgs",
+    "obj.zgs",
+    "obj.agsg",
+    "obj.bgsg",
+    "obj.sgsg",
+    "obj.zgsg",
+    "obj.hw16_bgs_prop",
+    "obj.mistmyst_bgs_prop",
+    "obj.rotten_ags",
+    "obj.ancient_godsword",
+]
+
+[[league_task_craft_an_air_rune]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.airrune"
+
+[[league_task_craft_a_body_rune]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.bodyrune"
+
+[[league_task_craft_50_law_runes]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.lawrune"
+times = 50
+counter = "varbit.league_counter_craft_law_runes"
+
+[[league_task_make_50_ancient_brews]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1doseancientbrew",
+    "obj.2doseancientbrew",
+    "obj.3doseancientbrew",
+    "obj.4doseancientbrew",
+]
+times = 50
+counter = "varbit.league_counter_make_ancient_brews"
+
+[[league_task_obtain_20_golden_nuggets]]
+trigger = "obtain"
+obj = "obj.motherlode_nugget"
+times = 20
+counter = "varbit.league_task_motherlode_nugget"
+
+[[league_task_purchase_a_celestial_ring]]
+trigger = "shop_buy"
+obj = "obj.celestial_ring"
+
+[[league_task_equip_a_full_prospector_outfit]]
+trigger = "equip"
+obj = [
+    "obj.motherlode_reward_hat",
+    "obj.motherlode_reward_top",
+    "obj.motherlode_reward_legs",
+    "obj.motherlode_reward_boots",
+    "obj.motherlode_reward_hat_gold",
+    "obj.motherlode_reward_top_gold",
+    "obj.motherlode_reward_legs_gold",
+    "obj.motherlode_reward_boots_gold",
+    "obj.fossil_motherlode_reward_hat",
+    "obj.fossil_motherlode_reward_top",
+    "obj.fossil_motherlode_reward_legs",
+    "obj.fossil_motherlode_reward_boots",
+]
+times = 4
+
+[[league_task_equip_a_full_set_of_golden_prospector]]
+trigger = "equip"
+obj = [
+    "obj.motherlode_reward_hat_gold",
+    "obj.motherlode_reward_top_gold",
+    "obj.motherlode_reward_legs_gold",
+    "obj.motherlode_reward_boots_gold",
+]
+times = 4
+
+[[league_task_equip_a_full_rogue_outfit]]
+trigger = "equip"
+obj = [
+    "obj.roguesden_helm",
+    "obj.roguesden_body",
+    "obj.roguesden_legs",
+    "obj.roguesden_gloves",
+    "obj.roguesden_boots",
+]
+times = 5
+
+[[league_task_complete_a_porcine_of_interest]]
+trigger = "var"
+value = 40
+varbit = "varbit.porcine"
+
+[[league_task_complete_witchs_potion]]
+trigger = "var"
+value = 3
+varp = "varp.hetty"
+
+[[league_task_equip_amys_saw]]
+trigger = "equip"
+obj = "obj.wearable_saw"
+
+[[league_task_open_an_ornate_lockbox]]
+trigger = "interact"
+loc = "loc.camdozaal_vault_chest_large_available"
+option = 1
+
+[[league_task_obtain_the_plank_sack]]
+trigger = "obtain"
+obj = "obj.plank_sack"
+
+[[league_task_equip_a_full_set_of_the_carpenters_outfit]]
+trigger = "equip"
+obj = [
+    "obj.construction_hat",
+    "obj.construction_shirt",
+    "obj.construction_trousers",
+    "obj.construction_boots",
+]
+times = 4
+
+[[league_task_equip_an_imcando_hammer]]
+trigger = "equip"
+obj = "obj.imcando_hammer"
+
+[[league_task_equip_holy_moleys]]
+trigger = "equip"
+obj = "obj.holy_moleys"
+
+[[league_task_enter_the_taverley_dungeon]]
+trigger = "enter"
+area = "area.taverley_dungeon"
+
+[[league_task_open_the_crystal_chest]]
+trigger = "var"
+value = 1
+varp = "varp.kc_crystal_chest"
+
+[[league_task_unlock_a_gate_in_taverley_dungeon]]
+trigger = "travel"
+loc = "loc.deepdungeondoor"

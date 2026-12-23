@@ -46,6 +46,10 @@ class ToaRaid(
 
     val players: MutableList<Player> = lobbyParty.members.toMutableList()
 
+    val league: Boolean = players.all { it.worldType.isLeague }
+
+    val leagueBuffed: Boolean = league && settings.raidLevel >= LEAGUE_BUFF_RAID_LEVEL
+
     var leader: Player = players.first()
         private set
 
@@ -123,6 +127,15 @@ class ToaRaid(
 
     val finished: Boolean
         get() = endCycle >= 0
+
+    internal fun buffDamage(damage: Int): Int =
+        if (leagueBuffed) damage * LEAGUE_DAMAGE_PERCENT / 100 else damage
+
+    internal fun buffDefence(level: Int): Int =
+        if (leagueBuffed) level * LEAGUE_DEFENCE_PERCENT / 100 else level
+
+    internal fun buffHitpoints(hitpoints: Int): Int =
+        if (leagueBuffed) hitpoints * LEAGUE_HITPOINTS_PERCENT / 100 else hitpoints
 
     fun isActive(symbol: String): Boolean = settings.isActive(ToaInvocation.of(symbol))
 
@@ -306,6 +319,11 @@ class ToaRaid(
 
         private const val DAMAGE_PER_RAID_LEVEL = 0.004
         private const val MAX_DAMAGE_MULTIPLIER = 2.5
+
+        private const val LEAGUE_BUFF_RAID_LEVEL = 500
+        private const val LEAGUE_DAMAGE_PERCENT = 125
+        private const val LEAGUE_DEFENCE_PERCENT = 125
+        private const val LEAGUE_HITPOINTS_PERCENT = 150
 
         const val TICKS_PER_MINUTE = 100
 

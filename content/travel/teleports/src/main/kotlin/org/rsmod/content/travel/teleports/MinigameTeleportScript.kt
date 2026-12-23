@@ -114,7 +114,7 @@ constructor(
             mes("You need to wait another $minutesLeft $unit to use a minigame teleport.")
             return
         }
-        if (!canTeleport()) {
+        if (!canTeleport(landing.coords)) {
             return
         }
         ifClose()
@@ -143,7 +143,7 @@ constructor(
         vars[BUSY] = 1
         delay(LANDING_TICK - stage.tick)
         player.clearWalkTrigger()
-        val allowed = canTeleport()
+        val allowed = canTeleport(CoordGrid(task.destination))
         if (allowed) {
             vars[TIMER] = epochMinute()
         }
@@ -156,8 +156,8 @@ constructor(
         resetSpotanim()
     }
 
-    private fun ProtectedAccess.canTeleport(): Boolean {
-        val denial = teleportValidator.validate(player, TeleportType.Minigame, areaChecker)
+    private fun ProtectedAccess.canTeleport(dest: CoordGrid): Boolean {
+        val denial = teleportValidator.validate(player, dest, TeleportType.Minigame, areaChecker)
         if (denial == null) {
             return true
         }

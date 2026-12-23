@@ -1,11 +1,15 @@
 package org.rsmod.content.areas.misc.deathsoffice
 
+import com.google.inject.AbstractModule
+import com.google.inject.multibindings.Multibinder
 import dev.openrune.ServerCacheManager
 import dev.openrune.definition.type.widget.IfEvent
 import dev.openrune.types.ItemServerType
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
+import org.rsmod.api.death.PlayerRespawnHook
+import org.rsmod.api.death.PlayerRespawnPoint
 import org.rsmod.api.player.ui.ifOpenMainModal
 import org.rsmod.api.player.ui.ifSetEvents
 import org.rsmod.api.testing.GameTestState
@@ -151,7 +155,7 @@ class DeathsOfficeTest {
         }
 
     private fun GameTestState.runOfficeTest(body: GameTestScope.() -> Unit) =
-        runGameTest(DeathsOfficeScript::class) {
+        runInjectedGameTest(PlayerRespawnPoint::class, RespawnHooks, DeathsOfficeScript::class) {
             player.placeAt(CoordGrid(3171, 5726))
             player.clearAllInvs()
             player.deathOffice.fillNulls()
@@ -183,5 +187,11 @@ class DeathsOfficeTest {
         const val TAKE_1 = "component.death_office:1"
         const val TAKE_X = "component.death_office:x"
         const val TAKE_EVERYTHING = "component.death_office:takeall"
+    }
+
+    private object RespawnHooks : AbstractModule() {
+        override fun configure() {
+            Multibinder.newSetBinder(binder(), PlayerRespawnHook::class.java)
+        }
     }
 }

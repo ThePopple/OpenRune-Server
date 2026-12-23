@@ -1,0 +1,20 @@
+# `slayer_task_sublist:task_subtable_id` -> `region_data:region_id`, for bosses whose spawns do not
+# show their region: those fought in instances, and the Dagannoth Kings.
+[[enum]]
+isServerOnly = true
+id = "enum.league_slayer_boss_regions"
+keyType = "INT"
+valueType = "INT"
+
+[enum.values]
+5 = 8
+11 = 11
+16 = 7
+17 = 5
+22 = 5
+26 = 8
+27 = 21
+28 = 8
+29 = 3
+30 = 6
+31 = 5

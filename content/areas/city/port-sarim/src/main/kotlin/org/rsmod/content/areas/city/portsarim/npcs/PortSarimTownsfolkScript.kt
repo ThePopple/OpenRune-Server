@@ -2,6 +2,8 @@ package org.rsmod.content.areas.city.portsarim.npcs
 
 import jakarta.inject.Inject
 import org.rsmod.api.player.dialogue.Dialogue
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.stat.baseSmithingLvl
 import org.rsmod.api.script.onOpNpc1
 import org.rsmod.content.quest.area.falador.knightssword.KnightsSwordQuest
@@ -69,6 +71,7 @@ class PortSarimTownsfolkScript @Inject constructor(private val knightsSword: Kni
         if (access.invDel(access.inv, REDBERRY_PIE, 1).failure) {
             return
         }
+        access.publish(PlayerActivityEvent(player, PlayerActivity.GiveThurgoPie))
         objbox(
             REDBERRY_PIE,
             zoom = 400,

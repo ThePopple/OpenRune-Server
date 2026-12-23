@@ -15,7 +15,7 @@ sources:
     resource: repo://engine/plugin/src/main/kotlin/org/rsmod/plugin/scripts/PluginScript.kt
   - id: openwiki-source-43732b2b08462cf50ea3e845
     resource: repo://server/app/src/main/kotlin/org/rsmod/server/app/GameServer.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # External and hot-loaded plugins

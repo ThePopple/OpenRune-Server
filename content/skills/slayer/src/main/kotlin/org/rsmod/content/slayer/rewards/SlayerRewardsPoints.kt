@@ -8,6 +8,10 @@ import org.rsmod.game.entity.Player
 /** Slayer reward point balance and client sync. */
 object SlayerRewardsPoints {
 
+    /** [cost], or nothing for a player whose perk makes Slayer rewards free. */
+    fun price(player: Player, cost: Int): Int =
+        if (player.vars["varbit.slayer_perk_free_rewards"] != 0) 0 else cost
+
     fun getPoints(player: Player): Int = player.vars["varbit.slayer_points"]
 
     fun setPoints(player: Player, amount: Int) {

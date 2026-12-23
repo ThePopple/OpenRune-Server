@@ -19,7 +19,7 @@ sources:
     resource: repo://server/shared/build.gradle.kts
   - id: openwiki-source-e620d7484b72a53c7fa812cd
     resource: repo://settings.gradle.kts
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Architecture overview

@@ -239,7 +239,14 @@ constructor(
             return
         }
 
-        if (prepare.consumed) {
+        val smashed =
+            prepare.consumed && replacement.isType(EMPTY_VIAL) && vars[AUTO_SMASH] != 0
+
+        if (smashed) {
+            if (!invDel(inventory, type.internalName, count = 1, slot = slot).success) {
+                return
+            }
+        } else if (prepare.consumed) {
             val transaction =
                 invReplaceSlot(
                     inv = inventory,
@@ -285,6 +292,10 @@ constructor(
                 consumedIndex = if (prepare.consumed) doseIndex else doseIndex - 1,
             ),
         )
+
+        if (smashed) {
+            mes("You quickly smash the empty vial using the trick a Barbarian taught you.")
+        }
 
         publish(
             SkillingActionCompleteEvent(
@@ -395,6 +406,9 @@ constructor(
 
         const val DRINK_ANIMATION: String =
             "seq.human_eat"
+
+        const val EMPTY_VIAL = "obj.vial_empty"
+        const val AUTO_SMASH = "varbit.auto_smash_vials"
 
         const val FEROX_ENCLAVE: String = "area.ferox_enclave"
 

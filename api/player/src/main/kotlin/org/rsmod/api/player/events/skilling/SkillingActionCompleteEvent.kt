@@ -23,6 +23,7 @@ public sealed class SkillingActionContext {
         public val source: SkillingProductSource,
         public val isBonus: Boolean = false,
         public val inputCount: Int = 0,
+        public val byproducts: List<String> = emptyList(),
     ) : SkillingActionContext()
 
     /** Published once the spell's runes are paid for, before its effect happens. */

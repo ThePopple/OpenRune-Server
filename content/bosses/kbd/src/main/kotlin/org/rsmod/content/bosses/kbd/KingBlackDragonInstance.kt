@@ -61,7 +61,7 @@ class KingBlackDragonInstance @Inject constructor(
     }
 
     private suspend fun ProtectedAccess.enterPrivateInstance() {
-        val allowed = with(caster) { canTeleport(TeleportType.WildernessLevelExempt) }
+        val allowed = with(caster) { canTeleport(TeleportType.WildernessLevelExempt, LAIR) }
         if (allowed) {
             defaultInstanceEntry()
         }
@@ -71,7 +71,7 @@ class KingBlackDragonInstance @Inject constructor(
         loc: BoundLocInfo,
         lever: TeleportLeverRow,
     ) {
-        if (!with(levers) { pullAndCast(loc, lever) }) {
+        if (!with(levers) { pullAndCast(loc, lever, LAIR) }) {
             return
         }
         enterPublicRoom(INSTANCE)
@@ -96,7 +96,7 @@ class KingBlackDragonInstance @Inject constructor(
             enter()
             return
         }
-        if (!with(levers) { pullAndCast(loc, lever, pullMessage = null) }) {
+        if (!with(levers) { pullAndCast(loc, lever, LAIR, pullMessage = null) }) {
             return
         }
         if (manager.sessionForId(session.id) == null) {
@@ -107,7 +107,7 @@ class KingBlackDragonInstance @Inject constructor(
     }
 
     private suspend fun ProtectedAccess.pullOut(loc: BoundLocInfo, lever: TeleportLeverRow) {
-        if (!with(levers) { pullAndCast(loc, lever) }) {
+        if (!with(levers) { pullAndCast(loc, lever, OUTSIDE) }) {
             return
         }
         if (manager.sessionForPlayer(player) != null) {
@@ -137,6 +137,8 @@ class KingBlackDragonInstance @Inject constructor(
 
     private companion object {
         private val ENTRANCE_LEVER = CoordGrid(3067, 10253, 0)
+        private val LAIR = CoordGrid(2271, 4680, 0)
+        private val OUTSIDE = CoordGrid(3067, 10254, 0)
 
         private val INSTANCE = InstanceArea.copyRegions(
             regionIds = listOf(9033),

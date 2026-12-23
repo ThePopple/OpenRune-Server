@@ -23,7 +23,7 @@ sources:
     resource: repo://server/shared/src/main/kotlin/org/rsmod/server/shared/loader/PluginModuleLoader.kt
   - id: openwiki-source-3597a7bbbcdea40f139fb396
     resource: repo://server/shared/src/main/kotlin/org/rsmod/server/shared/loader/PluginScriptLoader.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Writing content plugins

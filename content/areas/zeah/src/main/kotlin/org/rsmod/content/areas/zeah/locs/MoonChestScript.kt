@@ -5,6 +5,8 @@ import jakarta.inject.Inject
 import org.rsmod.api.droptable.DropTableRegistry
 import org.rsmod.api.droptable.toDropList
 import org.rsmod.api.player.events.LootSource
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.repo.loc.LocRepository
@@ -54,6 +56,7 @@ constructor(
         mes("You find some treasure in the chest!")
 
         VarPlayerIntMapSetter.set(player, VARP_KC, player.vars[VARP_KC] + 1)
+        publish(PlayerActivityEvent(player, PlayerActivity.OpenMoonChest))
 
         val table = dropRegistry.forLoc(CHEST_CLOSED) ?: return
         loot.give(player, LootSource.Loc(CHEST_CLOSED), table.roll(player, ArgMap()).toDropList())

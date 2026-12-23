@@ -18,6 +18,9 @@ object AmuletOfChemistry {
     const val AMULET = "obj.amulet_of_chemistry"
     // TODO: Implement the alchemist's amulet's separate charges, Check, Charge, and non-crumbling bonus.
 
+    private const val STRENGTH_3_DOSE = "obj.3dose1strength"
+    private const val STRENGTH_4_DOSE = "obj.strength4"
+
     private val ALWAYS_FOUR_DOSE_UNF_POTS = setOf("obj.torstol")
     private val DOSE_PATTERN = Regex("^obj\\.(\\d)dose(.+)$")
     private val PLUS_DOSE_PATTERN = Regex("^obj\\.(.+)\\+(\\d+)$")
@@ -94,6 +97,9 @@ object AmuletOfChemistry {
         val dose = parseDose(output) ?: return null
         if (dose >= 4) {
             return null
+        }
+        if (output == STRENGTH_3_DOSE) {
+            return STRENGTH_4_DOSE
         }
         PLUS_DOSE_PATTERN.matchEntire(output)?.let { match ->
             return "obj.${match.groupValues[1]}+${dose + 1}"

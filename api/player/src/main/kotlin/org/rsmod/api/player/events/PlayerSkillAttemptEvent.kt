@@ -11,7 +11,8 @@ import org.rsmod.game.inv.InvObj
  * must only set fields. Set whichever apply; a skill only reads the ones it uses.
  *
  * - [cycles] is the ticks between attempts, 0 when the skill is checking something else. It is read
- *   by gathering, cooking, firemaking, herblore, prayer, smithing, crafting and alchemy.
+ *   by gathering, farming, cooking, firemaking, herblore, prayer, smithing, fletching, crafting
+ *   and alchemy.
  * - [tool] is the best tool found, or null. Set it to let the skill work without one: a substitute is
  *   used for the success rate and animation but is never added to the player. Fishing only checks
  *   that it is not null, because its animation comes from the method. Read by woodcutting, mining
@@ -20,6 +21,8 @@ import org.rsmod.game.inv.InvObj
  *   Pair it with `SkillingProduct.destination`, or the award still fails for lack of room.
  * - [needsBait] false means fishing neither checks for nor spends bait.
  * - [canBeCaught] false means nothing spots the player at a stall.
+ * - [batch] true makes a processing skill finish every item of the action at once. Read by
+ *   fletching and herblore.
  *
  * To stop a resource running out, set `SkillingProduct.depletes` in the prepare event instead.
  */
@@ -32,4 +35,5 @@ public class PlayerSkillAttemptEvent(
     public var needsSpace: Boolean = true,
     public var needsBait: Boolean = true,
     public var canBeCaught: Boolean = true,
+    public var batch: Boolean = false,
 ) : UnboundEvent, PlayerEvent

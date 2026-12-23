@@ -7,6 +7,7 @@ import dev.openrune.types.aconverted.SynthType
 import kotlin.math.min
 import org.rsmod.api.config.constants
 import org.rsmod.api.config.refs.BaseParams
+import org.rsmod.api.config.refs.done.hitmark_groups
 import org.rsmod.api.player.death.recordDeathCause
 import org.rsmod.api.player.death.resolveDeathCause
 import org.rsmod.api.player.events.PlayerHitEvents
@@ -37,6 +38,19 @@ public object StandardPlayerHitProcessor : QueuedPlayerHitProcessor {
         if (!hit.isValid(this)) {
             return
         }
+        val landing = PlayerHitEvents.Land(player, hit)
+        publish(landing)
+        land(if (landing.blocked) hit.blocked() else hit)
+    }
+
+    private fun Hit.blocked(): Hit {
+        val lit = hitmark_groups.zero_damage.lit.asRSCM(RSCMType.HITMARK)
+        val tint = hitmark_groups.zero_damage.tint?.asRSCM(RSCMType.HITMARK)
+        val public = if (hitmark.isPrivate) null else tint
+        return copy(hitmark = hitmark.copy(self = lit, source = lit, public = public, damage = 0))
+    }
+
+    private fun ProtectedAccess.land(hit: Hit) {
         preventLogout("You can't log out until 10 seconds after the end of combat.", 16)
 
         // TODO(combat): Process degradation, ring of recoil, retribution, etc.

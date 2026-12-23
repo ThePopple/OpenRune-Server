@@ -15,6 +15,7 @@ data class TeleportDestination(
     val quests: List<String> = emptyList(),
     val questsStarted: List<String> = emptyList(),
     val unlockVarbit: String? = null,
+    val row: Int? = null,
 )
 
 /**
@@ -105,6 +106,7 @@ object TeleportNetworks {
                             it.unlockVarbit?.let { id ->
                                 RSCM.getReverseMapping(RSCMType.VARBIT, id)
                             },
+                        row = it.rowId,
                     )
                 }
             }

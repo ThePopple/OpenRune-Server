@@ -4,8 +4,8 @@ title: Quickstart
 description: Entry point to the OpenRune-Server wiki — what the project is, how to install, build, run and test it, and which page to read for each common task.
 tags: [quickstart, overview, onboarding, routing]
 verified:
-  - by: openwiki/0.7.0
-    at: 2026-10-02T20:46:41.242Z
+  - by: openwiki/0.9.0
+    at: 2026-12-20T19:58:45.706Z
 sources:
   - id: openwiki-source-2a9daaac1604f238ef4c63fb
     resource: repo://build.gradle.kts
@@ -17,12 +17,12 @@ sources:
     resource: repo://server/app/src/main/kotlin/org/rsmod/server/app/GameServer.kt
   - id: openwiki-source-e620d7484b72a53c7fa812cd
     resource: repo://settings.gradle.kts
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # OpenRune-Server quickstart
 
-OpenRune-Server is an OSRS-compatible game server (revision 241) written in Kotlin, a modular
+OpenRune-Server is an OSRS-compatible game server (revision 243) written in Kotlin, a modular
 fork of RSMod/Alter. The engine and API layers are libraries; gameplay is shipped as
 auto-discovered plugins in `content/`.
 
@@ -36,7 +36,7 @@ auto-discovered plugins in `content/`.
 | Tests | `gradlew test` or `gradlew :<module>:test` |
 | Format | `gradlew spotlessApply` |
 
-Java 21 toolchain. A successful boot logs `Server ready in <time> (<phase breakdown>)`. If boot
+Java 21 toolchain. A successful boot logs `Server ready in <time> | world ... | revision ... | port ...`. If boot
 says to run the install task, the `.data/cache` directories or `game.yml` are missing. Password
 login requires OpenRune Central; the example config runs it embedded (`central.same-instance:
 true`).
@@ -55,6 +55,8 @@ true`).
 | build or wire a custom interface / clientscript | [Interfaces and clientscripts](interfaces/interfaces-and-clientscripts.md) |
 | change inventories, store player state, make a shop | [Inventories, vars and player state](gameplay/inventories-and-player-state.md) |
 | touch combat, specials, weapons or spells | [Combat system](gameplay/combat.md) |
+| work on leagues or another gameplay mode | [World types](gameplay/world-types.md) |
+| add or fix a league relic, or see what is missing | [League relics](gameplay/league-relics.md) |
 | write NPC behaviour or a boss | [NPC AI, hunting and bosses](gameplay/npc-ai-and-bosses.md) |
 | add loot tables or an instanced boss | [Drop tables and instances](gameplay/drops-and-instances.md) |
 | work on login, packets or the central server | [Networking, login and central server link](networking/protocol-and-central.md) |
@@ -72,12 +74,12 @@ true`).
   threads and hand results back to it.
 - `PROGRESS.md` and the README progress block are generated — do not edit them by hand.
 - `docs/` holds detailed guides: `drops.md`, `boss-dsl.md`, `boss-hp-bar.md`, `instances.md`,
-  `external-plugins.md`, `doors.md`, `gates.md`, `ironman.md`, `quirks.md`, `RELEASE_CI.md`.
+  `external-plugins.md`, `league-relics.md`, `doors.md`, `gates.md`, `ironman.md`, `quirks.md`, `RELEASE_CI.md`.
 
 ## Known discrepancies with AGENTS.md
 
 - AGENTS.md names `game.yml` revision 240.2 and a success line "OpenRune Server Successfully
-  initialized"; the code and example config use revision 241 and log `Server ready in ...`.
+  initialized"; the code and example config use revision 243 and log `Server ready in ...`.
 - AGENTS.md describes a `buildInterface()` Kotlin DSL with `SpawnInterface.kt` /
   `ToolbeltInterface.kt` examples; neither file exists. The spawn menu is defined in
   `content/other/spawn/pack/src/main/resources/pack/interfaces/spawn_menu.if3`.

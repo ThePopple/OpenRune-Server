@@ -1,5 +1,6 @@
 package org.rsmod.content.travel.teleports
 
+import org.rsmod.api.player.events.PlayerTravelEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.content.travel.teleports.TravelRequirements.canReach
 import org.rsmod.content.travel.teleports.TravelRequirements.checkReach
@@ -35,7 +36,7 @@ object RouteTravel {
                 continue
             }
             val choices = if (here == HUB) stops.indices.filter { it != HUB } else listOf(HUB)
-            choose(stops, choices, title, depart, travel)
+            choose(stops, here, choices, title, depart, travel)
             return
         }
         mes("Nothing leaves from here.")
@@ -48,11 +49,13 @@ object RouteTravel {
         depart: (String) -> String,
     ) {
         val here = stops.indexOfFirst { it.coords.chebyshevDistance(coords) <= NEARBY }
-        choose(stops, stops.indices.filter { it != here }, title, depart, DEFAULT_TRAVEL)
+        val choices = stops.indices.filter { it != here }
+        choose(stops, here, choices, title, depart, DEFAULT_TRAVEL)
     }
 
     private suspend fun ProtectedAccess.choose(
         stops: List<TeleportDestination>,
+        here: Int,
         choices: List<Int>,
         title: String,
         depart: (String) -> String,
@@ -67,6 +70,9 @@ object RouteTravel {
         val picked = menu(title, hotkeys = true, choices = labels)
         val stop = open.getOrNull(picked)?.let(stops::get) ?: return
         travel(stop, depart(stop.name))
+        if (coords == stop.coords) {
+            publish(PlayerTravelEvent(player, stops.getOrNull(here)?.row, stop.row))
+        }
     }
 
     suspend fun ProtectedAccess.ride(stop: TeleportDestination, message: String) {

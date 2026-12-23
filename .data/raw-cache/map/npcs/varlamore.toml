@@ -521,12 +521,20 @@ npc = "npc.fortis_shop_baker"
 coords = "0_26_48_24_38"
 
 [[spawn]]
+npc = "npc.fortis_shop_blacksmith"
+coords = "0_25_49_58_4"
+
+[[spawn]]
 npc = "npc.fortis_shop_farming"
 coords = "0_24_48_58_31"
 
 [[spawn]]
 npc = "npc.fortis_shop_gems"
 coords = "0_26_48_11_30"
+
+[[spawn]]
+npc = "npc.fortis_shop_general_1"
+coords = "0_26_48_5_50"
 
 [[spawn]]
 npc = "npc.fortis_shop_general_2"
@@ -2178,3 +2186,64 @@ coords = "0_26_148_32_14"
 
 ## Varlamore Temple Crypt End
 
+## Civitas illa Fortis charter
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_man3"
+coords = "0_27_48_14_61"
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_woman3"
+coords = "0_27_49_13_1"
+
+## Aldarin charter
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_man1"
+coords = "0_22_46_47_25"
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_woman1"
+coords = "0_22_46_44_24"
+
+## Sunset Coast charter
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_man2"
+coords = "0_23_46_42_28"
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_woman2"
+coords = "0_23_46_43_31"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_1"
+coords = "0_24_48_20_46"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_2"
+coords = "0_24_48_21_42"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_1"
+coords = "0_24_48_22_49"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_2"
+coords = "0_24_48_25_41"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_1"
+coords = "0_24_48_26_49"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_2"
+coords = "0_24_48_27_38"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_1"
+coords = "0_24_48_27_45"
+
+[[spawn]]
+npc = "npc.varlamore_alpaca_1"
+coords = "0_23_50_21_25"

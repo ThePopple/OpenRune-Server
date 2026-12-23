@@ -5,6 +5,8 @@ import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ItemServerType
 import jakarta.inject.Inject
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
 import org.rsmod.api.player.events.skilling.SkillingActionContext
 import org.rsmod.api.player.events.skilling.SkillingProduct
@@ -305,6 +307,9 @@ constructor(
         val name = type.name.lowercase().removePrefix("raw ")
         val article = if (active.article == "some") "some" else if (name.firstOrNull() in vowels) "an" else "a"
         spam("You catch $article $name.")
+        if (active.rowId == "dbrow.fishing_method_barehand".asRSCM(RSCMType.DBROW)) {
+            publish(PlayerActivityEvent(player, PlayerActivity.BarehandCatch, obj = type))
+        }
         if (caught.strXpTenths > 0) {
             statAdvance("stat.strength", caught.strXpTenths / 10.0 * xpMods.get(player, "stat.strength"))
         }

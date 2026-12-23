@@ -25,7 +25,7 @@ sources:
     resource: repo://server/install/src/main/kotlin/org/rsmod/server/install/GameServerLogbackCopy.kt
   - id: openwiki-source-351c1d72baa6befe37448a9c
     resource: repo://tools/progress/content-progress.mjs
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Configuration and operations

@@ -14,7 +14,9 @@ import org.rsmod.game.inv.Inventory
  */
 object ClueOutfits {
     fun wearing(player: Player, step: ClueStep): Boolean =
-        step.outfits.isEmpty() || step.outfits.any { wearing(player, it) }
+        step.outfits.isEmpty() ||
+            step.outfits.any { wearing(player, it) } ||
+            (step.kind == ClueKind.Emote && !TrailEvents.itemsRequired(player))
 
     fun wearing(player: Player, outfit: CluehelperOutfitRow?): Boolean {
         if (outfit == null) return true

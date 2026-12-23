@@ -37,6 +37,7 @@ behind it, so there is no "add a row" path.
 | `shattered_relics_league` | Shattered Relics League |
 | `trailblazer_reloaded_league` | Trailblazer Reloaded League |
 | `raging_echoes_league` | Raging Echoes League |
+| `demonic_pacts_league` | Demonic Pacts League |
 | `gridmaster` | Gridmaster |
 
 `key` is the identifier everywhere: the `game.yml` entry, the Postgres schema name, and the value in
@@ -104,6 +105,25 @@ Advancing updates supported patches and inventory/banked saplings immediately.
 It neither harvests crops nor grants XP. These commands do not affect other players.
 Rate overrides use the same `1`–`100` range. An advance is rejected if it would leave
 less than ten years of clock range at the maximum supported rate.
+
+### Opening every league region
+
+```yaml
+gameplay:
+  leagues:
+    all-regions-unlocked: true
+```
+
+Off by default. While on, no league region is locked: teleports reach all of them, relic teleport
+menus grey nothing out, the Leagues Tutor treats Fremennik as unlocked, and the "new area" prompts
+stop. Clicking any region's shield in the areas menu offers its teleport, and there is nothing to
+pick. Restart the server after changing it.
+
+Players' region choices are left alone, so turning the mode off restores exactly what each of them
+had. Anyone who passed an unlock milestone meanwhile can then pick from the areas menu as usual.
+
+The client colours the areas map itself from `varbit.league_area_selection_0..5`. Six slots cannot
+hold every region, so regions a player has not chosen still look locked on that map.
 
 ## Switching mode
 

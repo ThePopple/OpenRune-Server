@@ -3,6 +3,7 @@ package org.rsmod.api.combat.manager
 import dev.openrune.util.Wearpos
 import jakarta.inject.Inject
 import org.rsmod.api.obj.charges.ObjChargeManager
+import org.rsmod.api.obj.charges.RevenantEther
 import org.rsmod.api.player.events.ResourceKind
 import org.rsmod.api.player.events.attackRecord
 import org.rsmod.api.player.righthand
@@ -43,5 +44,25 @@ constructor(private val manager: ObjChargeManager, private val random: GameRando
             record?.addResource(ResourceKind.Charge, weapon, decrement, false)
         }
         return result
+    }
+
+    /** Uses one ether of a charged revenant weapon, or returns `false` if only its deposit is left. */
+    public fun useRevenantEther(player: Player): Boolean {
+        val weapon = player.righthand ?: return false
+        if (RevenantEther.usable(weapon) == 0) {
+            return false
+        }
+        val record = player.attackRecord
+        val saved = record?.rollSave(random) == true
+        if (!saved) {
+            manager.setValue(
+                player.worn,
+                Wearpos.RightHand.slot,
+                RevenantEther.CHARGES_VAROBJ,
+                RevenantEther.stored(weapon) - 1,
+            )
+        }
+        record?.addResource(ResourceKind.Charge, getOrNull(weapon), 1, saved)
+        return true
     }
 }

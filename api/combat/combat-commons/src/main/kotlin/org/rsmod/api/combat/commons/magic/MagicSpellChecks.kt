@@ -63,4 +63,36 @@ public object MagicSpellChecks {
             "obj.75_fire_wave",
             "obj.95_fire_surge",
         )
+
+    public fun isSmokeSpell(spell: ItemServerType): Boolean =
+        spell.isAnyType(
+            "obj.50_smoke_rush",
+            "obj.62_smoke_burst",
+            "obj.74_smoke_blitz",
+            "obj.86_smoke_barrage",
+        )
+
+    public fun isShadowSpell(spell: ItemServerType): Boolean =
+        spell.isAnyType(
+            "obj.52_shadow_rush",
+            "obj.64_shadow_burst",
+            "obj.76_shadow_blitz",
+            "obj.88_shadow_barrage",
+        )
+
+    public fun isBloodSpell(spell: ItemServerType): Boolean =
+        spell.isAnyType(
+            "obj.56_blood_rush",
+            "obj.68_blood_burst",
+            "obj.80_blood_blitz",
+            "obj.92_blood_barrage",
+        )
+
+    public fun isIceSpell(spell: ItemServerType): Boolean =
+        spell.isAnyType(
+            "obj.58_ice_rush",
+            "obj.70_ice_burst",
+            "obj.82_ice_blitz",
+            "obj.94_ice_barrage",
+        )
 }

@@ -3,20 +3,27 @@ package org.rsmod.content.travel.teleports
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.util.Wearpos
+import jakarta.inject.Inject
 import net.rsprot.protocol.game.incoming.resumed.ResumePauseButton
 import net.rsprot.protocol.util.CombinedId
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
 import org.rsmod.api.net.rsprot.handlers.ResumePauseButtonHandler
+import org.rsmod.api.player.stopInvTransmit
+import org.rsmod.api.player.ui.ifClose
+import org.rsmod.api.shops.Shops
 import org.rsmod.api.table.CharteringDestinationsRow
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.api.testing.scope.GameTestScope
 import org.rsmod.content.quest.manager.QuestRequirementMode
 import org.rsmod.content.quest.manager.QuestRequirementPolicy
 import org.rsmod.content.quest.manager.QuestRequirements
+import org.rsmod.events.EventBus
 import org.rsmod.game.inv.InvObj
 import org.rsmod.map.CoordGrid
+
+class ShopsHolder @Inject constructor(val shops: Shops, val events: EventBus)
 
 @Execution(ExecutionMode.SAME_THREAD)
 class CharterShipsTest {
@@ -101,6 +108,26 @@ class CharterShipsTest {
             assertEquals(27, player.inv.count("obj.kebab"))
             assertEquals(PORT_SARIM, player.coords)
             assertEquals(0, player.vars["varbit.chartering_previous_destination"])
+        }
+
+    @Test
+    fun GameTestState.`crews trade at the two ports with stock and nowhere else`() =
+        runInjectedGameTest(ShopsHolder::class, null, CharterShipScript::class) { holder ->
+            for ((tile, stock) in listOf(
+                CoordGrid(0, 23, 46, 42, 28) to "inv.trader_shop_sunsetcoast",
+                CoordGrid(0, 23, 46, 43, 31) to "inv.trader_shop_sunsetcoast",
+                CoordGrid(0, 27, 48, 14, 61) to "inv.trader_shop_fortis",
+                CoordGrid(0, 27, 49, 13, 1) to "inv.trader_shop_fortis",
+                PORT_SARIM to null,
+            )) {
+                allocZoneCollision(tile)
+                player.teleport(tile)
+                player.openedShop = null
+                player.withProtectedAccess { with(CharterShips) { trade(holder.shops) } }
+                assertEquals(stock, player.openedShop?.inv?.type?.gameval)
+                player.openedShop?.let { player.stopInvTransmit(it.inv) }
+                player.ifClose(holder.events)
+            }
         }
 
     private fun GameTestScope.prepare(coins: Int) {

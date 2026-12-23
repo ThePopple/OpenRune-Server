@@ -2,6 +2,8 @@ package org.rsmod.content.other.special.weapons.melee
 
 import jakarta.inject.Inject
 import org.rsmod.api.combat.commons.CombatAttack
+import org.rsmod.api.combat.manager.CombatChargeManager
+import org.rsmod.api.obj.charges.ObjChargeManager.Companion.isFailure
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.repo.world.WorldRepository
 import org.rsmod.api.weapons.MeleeWeapon
@@ -15,15 +17,21 @@ import org.rsmod.game.map.CardinalDirection
 import org.rsmod.game.map.Direction
 import org.rsmod.game.map.translate
 
-class ScytheOfViturWeapons @Inject constructor(private val worldRepo: WorldRepository) :
+class ScytheOfViturWeapons
+@Inject
+constructor(private val charges: CombatChargeManager, private val worldRepo: WorldRepository) :
     WeaponMap {
     override fun WeaponRepository.register(manager: WeaponAttackManager) {
-        register("obj.scythe_of_vitur", ScytheOfVitur(manager, worldRepo))
+        for (scythe in SCYTHES) {
+            register(scythe.charged, ScytheOfVitur(manager, worldRepo, charges))
+            register(scythe.uncharged, ScytheOfVitur(manager, worldRepo, charges = null))
+        }
     }
 
     private class ScytheOfVitur(
         private val manager: WeaponAttackManager,
         private val worldRepo: WorldRepository,
+        private val charges: CombatChargeManager?,
     ) : MeleeWeapon {
         override suspend fun ProtectedAccess.attack(
             target: Npc,
@@ -49,6 +57,7 @@ class ScytheOfViturWeapons @Inject constructor(private val worldRepo: WorldRepos
                 manager.queueMeleeHit(this, target, damage)
             }
 
+            spendCharge(totalDamage)
             manager.giveCombatXp(this, target, attack, totalDamage)
             manager.continueCombat(this, target)
             return true
@@ -68,10 +77,21 @@ class ScytheOfViturWeapons @Inject constructor(private val worldRepo: WorldRepos
                     accuracyMultiplier = 1.0,
                     maxHitMultiplier = 1.0,
                 )
+            spendCharge(damage)
             manager.giveCombatXp(this, target, attack, damage)
             manager.queueMeleeHit(this, target, damage)
             manager.continueCombat(this, target)
             return true
+        }
+
+        private fun ProtectedAccess.spendCharge(damage: Int) {
+            if (charges == null || damage <= 0) {
+                return
+            }
+            val result = charges.attemptDetractWeapon(player, SCYTHE_CHARGES)
+            if (result.isFailure() || result.fullyUncharged) {
+                mes("<col=ff0000>Your scythe has run out of charges.</col>")
+            }
         }
 
         private fun ProtectedAccess.playSpecGfx(target: PathingEntity) {
@@ -88,6 +108,17 @@ class ScytheOfViturWeapons @Inject constructor(private val worldRepo: WorldRepos
         }
     }
 }
+
+internal class ScythePair(val charged: String, val uncharged: String)
+
+internal const val SCYTHE_CHARGES = "varobj.tumeken_charges"
+
+internal val SCYTHES =
+    listOf(
+        ScythePair("obj.scythe_of_vitur", "obj.scythe_of_vitur_uncharged"),
+        ScythePair("obj.scythe_of_vitur_or", "obj.scythe_of_vitur_uncharged_or"),
+        ScythePair("obj.scythe_of_vitur_bl", "obj.scythe_of_vitur_uncharged_bl"),
+    )
 
 private fun CardinalDirection.toDirection(): Direction =
     when (this) {

@@ -1,0 +1,329 @@
+[[league_task_defeat_duke_sucellus_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_duke_sucellus_kills"
+
+[[league_task_defeat_duke_sucellus_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_duke_sucellus_kills"
+
+[[league_task_defeat_duke_sucellus_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_duke_sucellus_kills"
+
+[[action_defeat_phantom_muspah_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_muspah_kills"
+
+[[action_defeat_phantom_muspah_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_muspah_kills"
+
+[[action_defeat_phantom_muspah_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_muspah_kills"
+
+[[league_task_defeat_vorkath_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_vorkath_kills"
+
+[[league_task_defeat_vorkath_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_vorkath_kills"
+
+[[league_task_defeat_vorkath_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_vorkath_kills"
+
+[[league_task_defeat_each_dagannoth_king_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_prime_kills"
+
+[[league_task_defeat_each_dagannoth_king_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_rex_kills"
+
+[[league_task_defeat_each_dagannoth_king_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_supreme_kills"
+
+[[league_task_defeat_each_dagannoth_king_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_prime_kills"
+
+[[league_task_defeat_each_dagannoth_king_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_rex_kills"
+
+[[league_task_defeat_each_dagannoth_king_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_supreme_kills"
+
+[[league_task_defeat_each_dagannoth_king_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_prime_kills"
+
+[[league_task_defeat_each_dagannoth_king_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_rex_kills"
+
+[[league_task_defeat_each_dagannoth_king_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_supreme_kills"
+
+[[league_task_defeat_duke_sucellus]]
+trigger = "var"
+value = 1
+varp = "varp.total_duke_sucellus_kills"
+
+[[action_defeat_phantom_muspah]]
+trigger = "var"
+value = 1
+varp = "varp.total_muspah_kills"
+
+[[league_task_defeat_vorkath]]
+trigger = "var"
+value = 1
+varp = "varp.total_vorkath_kills"
+
+[[league_task_kill_a_rooster]]
+trigger = "kill"
+npc = ["npc.rooster", "npc.farm_rooster", "npc.misc_rooster"]
+
+[[league_task_kill_a_yak]]
+trigger = "kill"
+npc = "npc.yak"
+
+[[league_task_kill_a_brine_rat]]
+trigger = "kill"
+npc = "npc.olaf2_brine_rats"
+
+[[league_task_kill_a_suqah]]
+trigger = "kill"
+npc = [
+    "npc.lunar_suqka",
+    "npc.lunar_suqka2",
+    "npc.lunar_suqka3",
+    "npc.lunar_suqka4",
+    "npc.lunar_suqka5",
+    "npc.lunar_suqka6",
+    "npc.lunar_suqka7",
+]
+
+[[league_task_defeat_a_basilisk_knight]]
+trigger = "kill"
+npc = "npc.basilisk_knight"
+
+[[league_task_kill_a_rock_lobster]]
+trigger = "kill"
+npc = "npc.dagannoth_rock_lobster_2x2"
+
+[[league_task_equip_a_helm_of_neitiznot]]
+trigger = "equip"
+obj = "obj.fris_kingly_helm"
+
+[[league_task_equip_a_berserker_ring]]
+trigger = "equip"
+obj = "obj.berzerker_ring"
+
+[[league_task_equip_a_brine_sabre]]
+trigger = "equip"
+obj = "obj.olaf2_brine_sabre"
+
+[[league_task_equip_a_leafbladed_battleaxe]]
+trigger = "equip"
+obj = "obj.leafbladed_battleaxe"
+
+[[league_task_equip_a_mud_battlestaff]]
+trigger = "equip"
+obj = "obj.mud_battlestaff"
+
+[[league_task_equip_a_seercull]]
+trigger = "equip"
+obj = "obj.daganoth_cave_magic_shortbow"
+
+[[league_task_equip_a_warrior_ring]]
+trigger = "equip"
+obj = "obj.warrior_ring"
+
+[[league_task_equip_an_avas_assembler]]
+trigger = "equip"
+obj = "obj.avas_assembler"
+
+[[league_task_equip_a_dragon_crossbow]]
+trigger = "equip"
+obj = "obj.xbows_crossbow_dragon"
+
+[[league_task_equip_a_dragonbone_necklace]]
+trigger = "equip"
+obj = "obj.dragonbone_necklace"
+
+[[league_task_equip_a_dragonfire_ward]]
+trigger = "equip"
+obj = ["obj.dragonfire_ward", "obj.dragonfire_ward_uncharged"]
+
+[[league_task_equip_a_neitiznot_faceguard]]
+trigger = "equip"
+obj = "obj.neitiznot_faceguard"
+
+[[league_task_equip_the_magus_ring]]
+trigger = "equip"
+obj = "obj.magus_ring"
+
+[[league_task_equip_the_venator_bow]]
+trigger = "equip"
+obj = ["obj.venator_bow", "obj.rotten_venator_bow"]
+
+[[league_task_equip_a_full_rockshell_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.dagganoth_melee_helm",
+    "obj.dagganoth_melee_body",
+    "obj.dagganoth_melee_legs",
+    "obj.dagganoth_melee_gloves",
+    "obj.dagganoth_melee_feet",
+]
+times = 5
+
+[[league_task_equip_a_full_skeletal_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.dagganoth_mage_helm",
+    "obj.dagganoth_mage_body",
+    "obj.dagganoth_mage_legs",
+    "obj.dagganoth_mage_gloves",
+    "obj.dagganoth_mage_feet",
+]
+times = 5
+
+[[league_task_equip_a_full_spined_armour_set]]
+trigger = "equip"
+obj = [
+    "obj.dagganoth_ranged_helm",
+    "obj.dagganoth_ranged_body",
+    "obj.dagganoth_ranged_legs",
+    "obj.dagganoth_range_gloves",
+    "obj.dagganoth_range_feet",
+]
+times = 5
+
+[[league_task_equip_a_seers_ring]]
+trigger = "equip"
+obj = ["obj.seer_ring", "obj.nzone_seer_ring"]
+
+[[league_task_equip_an_archers_ring]]
+trigger = "equip"
+obj = ["obj.ranger_ring", "obj.nzone_ranger_ring"]
+
+[[league_task_equip_a_full_set_of_yakhide_armour]]
+trigger = "equip"
+obj = ["obj.yak_hide_armour_body", "obj.yak_hide_armour_greaves"]
+times = 2
+
+[[league_task_craft_50_astral_runes]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.astralrune"
+times = 50
+counter = "varbit.league_counter_craft_astral_runes"
+
+[[league_task_make_50_forgotten_brews]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1doseforgottenbrew",
+    "obj.2doseforgottenbrew",
+    "obj.3doseforgottenbrew",
+    "obj.4doseforgottenbrew",
+]
+times = 50
+counter = "varbit.league_counter_make_forgotten_brews"
+
+[[league_task_mine_1000_ancient_essence]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.ancient_essence"
+times = 1000
+counter = "varbit.league_task_mine_1000_ancient_essence"
+
+[[league_task_steal_a_fish]]
+trigger = "steal"
+loc = [
+    "loc.viking_fish_market",
+    "loc.misc_fish_market",
+    "loc.etc_fish_market",
+    "loc.fish_stall_warrens",
+    "loc.vikingexile_fish_market",
+    "loc.barracuda_market_stall_fish",
+    "loc.tortugan_stall_fish",
+    "loc.pandemonium_fishing_stall",
+    "loc.port_roberts_market_stall_fish",
+]
+
+[[league_task_steal_a_wooden_stock]]
+trigger = "steal"
+obj = "obj.xbows_crossbow_stock_wood"
+loc = "loc.xbows_dwarf_market"
+
+[[league_task_steal_a_chisel]]
+trigger = "steal"
+obj = "obj.chisel"
+loc = ["loc.mm_stall_crafting", "loc.dwarf_market_crafting", "loc.tortugan_stall_crafting"]
+
+[[league_task_chop_down_an_arctic_pine_tree]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.arctic_pine_log"
+
+[[league_task_complete_royal_trouble]]
+trigger = "var"
+value = 30
+varbit = "varbit.royal_quest"
+
+[[league_task_complete_throne_of_miscellania]]
+trigger = "var"
+value = 100
+varp = "varp.misc_quest"
+
+[[league_task_equip_a_completed_god_book]]
+trigger = "equip"
+obj = [
+    "obj.saradominbook_complete",
+    "obj.zamorakbook_complete",
+    "obj.guthixbook_complete",
+    "obj.armadylbook_complete",
+    "obj.bandosbook_complete",
+    "obj.zarosbook_complete",
+]
+
+[[league_task_pick_up_snapegrass]]
+trigger = "obtain"
+obj = "obj.snape_grass"
+
+[[league_task_equip_a_damaged_god_book]]
+trigger = "equip"
+obj = [
+    "obj.unfinished_saradominbook",
+    "obj.unfinished_zamorakbook",
+    "obj.unfinished_guthixbook",
+    "obj.unfinished_bandosbook",
+    "obj.unfinished_armadylbook",
+    "obj.unfinished_zarosbook",
+]

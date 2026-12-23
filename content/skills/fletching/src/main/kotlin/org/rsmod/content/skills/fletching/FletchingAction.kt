@@ -7,8 +7,13 @@ import org.rsmod.api.invtx.add
 import org.rsmod.api.invtx.delete
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
+import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
+import org.rsmod.api.player.events.skilling.SkillingActionContext
+import org.rsmod.api.player.events.skilling.SkillingProductSource
 import org.rsmod.api.player.output.ChatType
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.player.stat.skillBatches
+import org.rsmod.api.player.stat.skillCycles
 import org.rsmod.api.script.onPlayerQueueWithArgs
 import org.rsmod.api.stats.xpmod.XpModifiers
 import org.rsmod.api.table.QuestRow
@@ -26,6 +31,7 @@ private const val SLAYER_UNLOCKS = "varp.slayer_rewards_unlocks"
 private const val SLAYER_UNLOCKS_EXTRA = "varp.slayer_rewards_unlocks1"
 private const val UNLOCK_BITS_PER_VARP = 32
 private const val SPOOL = "obj.bowstring_spool"
+private const val BATCH_STACK_CRAFTS = 10
 
 data class FletchingTask(val recipe: FletchingRecipe, val amount: Int, val created: Int)
 
@@ -119,8 +125,10 @@ suspend fun ProtectedAccess.startFletching(
     val capped = minOf(amount, recipe.craftsAvailable(inv, spoolSupply()))
     if (capped <= 0) return
 
-    if (recipe.ticks <= 0) {
-        repeat(capped) {
+    val batched = player.skillBatches("stat.fletching", recipe.output.internalName)
+    if (recipe.ticks <= 0 || batched) {
+        val crafts = if (batched && recipe.output.isStackable) minOf(capped, BATCH_STACK_CRAFTS) else capped
+        repeat(crafts) {
             beginCycle(recipe, looping = false)
             if (!fletchOnce(recipe, xpMods)) return
         }
@@ -128,7 +136,11 @@ suspend fun ProtectedAccess.startFletching(
     }
 
     beginCycle(recipe, looping = capped > 1)
-    weakQueue(FLETCH_QUEUE, recipe.firstTicks.coerceAtLeast(1), FletchingTask(recipe, capped, 0))
+    weakQueue(
+        FLETCH_QUEUE,
+        fletchCycles(recipe, recipe.firstTicks).coerceAtLeast(1),
+        FletchingTask(recipe, capped, 0),
+    )
 }
 
 /**
@@ -250,7 +262,20 @@ private fun ProtectedAccess.fletchOnce(recipe: FletchingRecipe, xpMods: XpModifi
         player.spoolStrings -= fromSpool
     }
 
-    statAdvance("stat.fletching", recipe.xpFor(made) * xpMods.get(player, "stat.fletching"))
+    val xp = recipe.xpFor(made) * xpMods.get(player, "stat.fletching")
+    statAdvance("stat.fletching", xp)
+    publish(
+        SkillingActionCompleteEvent(
+            player,
+            SkillingActionContext.Product(
+                skill = "stat.fletching",
+                item = recipe.output.gameval,
+                count = made,
+                experienceGranted = xp,
+                source = SkillingProductSource.Fletching(recipe.inputs.map { it.obj }),
+            ),
+        )
+    )
     if (recipe.message.isNotEmpty()) {
         mes(recipe.message.replace("{count}", made.toString()), ChatType.Spam)
     }
@@ -278,7 +303,10 @@ private fun ProtectedAccess.processFletchTick(task: FletchingTask, xpMods: XpMod
     // cycle, so a re-queue arrives a cycle sooner than the opening one in startFletching.
     weakQueue(
         FLETCH_QUEUE,
-        recipe.repeatTicks(created, hasFletchingKnife()) + 1,
+        fletchCycles(recipe, recipe.repeatTicks(created, hasFletchingKnife())) + 1,
         FletchingTask(recipe, task.amount, created),
     )
 }
+
+private fun ProtectedAccess.fletchCycles(recipe: FletchingRecipe, ticks: Int): Int =
+    player.skillCycles("stat.fletching", ticks, recipe.output.internalName)

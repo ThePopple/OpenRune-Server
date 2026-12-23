@@ -1,6 +1,8 @@
 package org.rsmod.content.other.windmill
 
 import jakarta.inject.Inject
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.player.vars.intVarBit
@@ -73,6 +75,7 @@ class FlourMillScript @Inject constructor(private val locRepo: LocRepository) : 
         invAdd(inv, POT_FLOUR)
         player.flourInBin--
         player.showFlour = player.flourInBin
+        publish(PlayerActivityEvent(player, PlayerActivity.MillFlour))
         if (player.flourInBin == 0) {
             mes("You fill a pot with the last of the flour in the bin.")
         } else {

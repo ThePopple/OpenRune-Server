@@ -1,0 +1,139 @@
+[[varp]]
+id = "varp.league_minion_npc"
+scope = "Temp"
+transmit = "Never"
+
+[[varp]]
+id = "varp.league_minion_target"
+scope = "Temp"
+transmit = "Never"
+
+[[varp]]
+id = "varp.league_minion_until"
+scope = "Temp"
+transmit = "Never"
+
+[[varp]]
+id = "varp.league_minion_next_attack"
+scope = "Temp"
+transmit = "Never"
+
+[[varp]]
+id = "varp.league_minion_items_1"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.league_minion_items_2"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.league_minion_items_3"
+scope = "Perm"
+transmit = "Never"
+
+[[varbit]]
+id = "varbit.league_minion_item_1"
+varp = "varp.league_minion_items_1"
+startBit = 0
+endBit = 15
+
+[[varbit]]
+id = "varbit.league_minion_item_2"
+varp = "varp.league_minion_items_1"
+startBit = 16
+endBit = 31
+
+[[varbit]]
+id = "varbit.league_minion_item_3"
+varp = "varp.league_minion_items_2"
+startBit = 0
+endBit = 15
+
+[[varbit]]
+id = "varbit.league_minion_item_4"
+varp = "varp.league_minion_items_2"
+startBit = 16
+endBit = 31
+
+[[varbit]]
+id = "varbit.league_minion_item_5"
+varp = "varp.league_minion_items_3"
+startBit = 0
+endBit = 15
+
+# Zamorak items the minion whistle consumes, from the wiki relic page.
+[[enum]]
+isServerOnly = true
+id = "enum.league_minion_offerings"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.zamorak_staff" = 1
+"obj.zamorak_cape" = 1
+"obj.ma2_zamorak_cape" = 1
+"obj.skillcape_max_zamorak" = 1
+"obj.skillcape_max_zamorak2" = 1
+"obj.skillcape_max_hood_zamorak" = 1
+"obj.skillcape_max_hood_zamorak2" = 1
+"obj.elderchaos_hood" = 1
+"obj.elderchaos_top" = 1
+"obj.elderchaos_bottom" = 1
+"obj.dagonhai_hat" = 1
+"obj.dagonhai_robe_top" = 1
+"obj.dagonhai_robe_bottom" = 1
+"obj.wild_cave_sceptre_charged" = 1
+"obj.wild_cave_sceptre_uncharged" = 1
+"obj.wild_cave_sceptre_charged_recol" = 1
+"obj.wild_cave_sceptre_uncharged_recol" = 1
+"obj.wild_cave_accursed_charged" = 1
+"obj.wild_cave_accursed_uncharged" = 1
+"obj.wild_cave_accursed_charged_recol" = 1
+"obj.wild_cave_accursed_uncharged_recol" = 1
+"obj.wild_cave_chainmace_charged" = 1
+"obj.wild_cave_chainmace_uncharged" = 1
+"obj.wild_cave_ursine_charged" = 1
+"obj.wild_cave_ursine_uncharged" = 1
+"obj.blessing_zamorak" = 1
+"obj.rune_full_helm_zamorak" = 1
+"obj.rune_platebody_zamorak" = 1
+"obj.rune_platelegs_zamorak" = 1
+"obj.rune_plateskirt_zamorak" = 1
+"obj.rune_kiteshield_zamorak" = 1
+"obj.trail_zamorak_coif" = 1
+"obj.trail_zamorak_chest" = 1
+"obj.trail_zamorak_chaps" = 1
+"obj.trail_zamorak_vambraces" = 1
+"obj.blessed_boots_zamorak" = 1
+"obj.blessed_dhide_shield_zamorak" = 1
+"obj.trail_zamorak_robe_t" = 1
+"obj.trail_zamorak_robe_l" = 1
+"obj.trail_zamorak_mitre" = 1
+"obj.trail_zamorak_cloak" = 1
+"obj.trail_zamorak_staff" = 1
+"obj.trail_zamorak_scarf" = 1
+"obj.unfinished_zamorakbook" = 1
+"obj.zamorakbook_complete" = 1
+"obj.zgs" = 1
+"obj.zgsg" = 1
+"obj.zamorak_spear" = 1
+"obj.zamorak_hasta" = 1
+"obj.sotd" = 1
+"obj.staff_of_light" = 1
+"obj.toxic_sotd_charged" = 1
+"obj.inquisitors_helm" = 1
+"obj.inquisitors_body" = 1
+"obj.inquisitors_skirt" = 1
+"obj.oathplate_helm" = 1
+"obj.oathplate_chest" = 1
+"obj.oathplate_legs" = 1
+"obj.radiant_oathplate_helm" = 1
+"obj.radiant_oathplate_chest" = 1
+"obj.radiant_oathplate_legs" = 1
+"obj.dragonhunter_lance" = 1
+"obj.castlewars_zamorak_halo" = 1
+"obj.zamrobetop" = 1
+"obj.zamrobebottom" = 1
+"obj.blessedsnake" = 1

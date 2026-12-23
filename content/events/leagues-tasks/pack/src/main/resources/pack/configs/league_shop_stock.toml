@@ -1,0 +1,15 @@
+[[enum]]
+isServerOnly = true
+id = "enum.league_shop_stock"
+keyType = "INV"
+valueType = "INV"
+
+[enum.values]
+"inv.slayershop" = "inv.league_trailblazer_slayershop"
+"inv.slayershop_pre_porcine" = "inv.league_trailblazer_slayershop_preporcine"
+"inv.fortis_shop_general_1" = "inv.fortis_shop_general_league_6"
+"inv.fortis_shop_general_2" = "inv.fortis_shop_general_league_6"
+"inv.fortis_shop_blacksmith" = "inv.fortis_shop_blacksmith_league_6"
+"inv.tal_teklan_archershop" = "inv.tal_teklan_archershop_league_6"
+"inv.trader_shop_sunsetcoast" = "inv.trader_shop_sunsetcoast_leagues"
+"inv.adventurershop" = "inv.adventurershop_leagues"

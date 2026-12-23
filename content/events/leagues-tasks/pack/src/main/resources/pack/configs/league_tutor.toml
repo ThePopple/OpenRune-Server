@@ -1,0 +1,87 @@
+[[npc]]
+id = "npc.league6_yama_throne"
+inherit = "npc.league6_yama_throne"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league_sage"
+inherit = "npc.league_sage"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_greater_demon_guard_01"
+inherit = "npc.league6_greater_demon_guard_01"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_greater_demon_guard_02"
+inherit = "npc.league6_greater_demon_guard_02"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_judge_of_yama"
+inherit = "npc.league6_judge_of_yama"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_greater_demon_study_01"
+inherit = "npc.league6_greater_demon_study_01"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_greater_demon_study_02"
+inherit = "npc.league6_greater_demon_study_02"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_imp_relic_tinker_1"
+inherit = "npc.league6_imp_relic_tinker_1"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_imp_reading_1"
+inherit = "npc.league6_imp_reading_1"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league6_imp_jumping_1"
+inherit = "npc.league6_imp_jumping_1"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.league_6_tutor"
+inherit = "npc.league_6_tutor"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+# What the Leagues Tutor hands back, by the relic that grants it.
+[[enum]]
+isServerOnly = true
+id = "enum.league_tutor_items"
+keyType = "OBJ"
+valueType = "STRING"
+
+[enum.values]
+"obj.barbarian_knapsack" = "Barbarian Gathering"
+"obj.league_relic_agility_boots" = "Hotfoot"
+"obj.foragers_pouch" = "Friendly Forager"
+"obj.league_bank_heist_teleport" = "Bank Heist"
+"obj.league_evil_eye_necklace" = "Evil Eye"
+"obj.league_agility_map" = "Map of Alacrity"
+"obj.league_transmute_book" = "Transmute"
+"obj.league_butlers_bell" = "Butler's Bell"
+"obj.league_trailblazer_fairys_flight_teleport" = "Nature's Accord"
+"obj.league_3_magic_book" = "Grimoire"
+"obj.league_executioner_weapon" = "Executioner"
+"obj.league_guardian_summon" = "Minion"
+"obj.league_flask_of_fervour" = "Flask of Fervour"

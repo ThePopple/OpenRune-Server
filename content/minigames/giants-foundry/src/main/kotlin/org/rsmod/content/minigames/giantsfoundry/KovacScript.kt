@@ -9,6 +9,7 @@ import org.rsmod.api.invtx.delete
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.api.player.dialogue.Dialogue
+import org.rsmod.api.player.events.PlayerMinigameEvents
 import org.rsmod.api.player.ironman.isUltimateIronman
 import org.rsmod.api.player.output.UpdateRun
 import org.rsmod.api.player.protect.ProtectedAccess
@@ -273,7 +274,9 @@ class KovacScript @Inject constructor(private val random: GameRandom) : PluginSc
         access.closeHud()
 
         access.statAdvance("stat.smithing", xp.toDouble())
-        player.foundryReputation += quality
+        val points = PlayerMinigameEvents.PointsEarned(player, quality)
+        access.publish(points)
+        player.foundryReputation += points.points
         player.swordsMade += 1
         player.runEnergy = (player.runEnergy + RUN_ENERGY_MAX / 2).coerceAtMost(RUN_ENERGY_MAX)
         UpdateRun.energy(player, player.runEnergy)

@@ -15,6 +15,7 @@ class ToaInvocationEffectsScript : PluginScript() {
             if (!hit.isFromNpc) return@onEvent
             val raid = ToaRooms.roomOf(player)?.raid ?: return@onEvent
             if (raid.isActive(QUIET_PRAYERS)) hit.penetration += QUIET_PRAYERS_PENETRATION
+            hit.damage = raid.buffDamage(hit.damage)
         }
         onEvent<PlayerHitEvents.Impact> {
             if (!hit.isFromNpc || hit.damage <= 0) return@onEvent

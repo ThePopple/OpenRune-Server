@@ -7,6 +7,7 @@ import org.rsmod.api.combat.commons.types.RangedAttackType
 import org.rsmod.api.combat.formulas.attributes.CombatRangedAttributes
 import org.rsmod.api.config.constants
 import org.rsmod.api.config.refs.BaseParams
+import org.rsmod.api.obj.charges.RevenantEther
 import org.rsmod.api.player.front
 import org.rsmod.api.player.hat
 import org.rsmod.api.player.legs
@@ -79,7 +80,7 @@ public class CombatRangedAttributeCollector {
         }
 
         val helmType = getOrNull(helm)
-        if (helmType != null && helmType.hasImbuedBlackMaskAttribute()) {
+        if (player.hasBuiltInSlayerHelm() || helmType?.hasImbuedBlackMaskAttribute() == true) {
             attributes += CombatRangedAttributes.BlackMaskI
         }
 
@@ -93,7 +94,8 @@ public class CombatRangedAttributeCollector {
                     CombatRangedAttributes.EclipseAtlatl
                 }
 
-                weapon.isAnyType("obj.wild_cave_bow_charged", "obj.wild_cave_webweaver_charged") -> {
+                weapon.isAnyType("obj.wild_cave_bow_charged", "obj.wild_cave_webweaver_charged") &&
+                    RevenantEther.usable(weapon) > 0 -> {
                     CombatRangedAttributes.RevenantWeapon
                 }
 

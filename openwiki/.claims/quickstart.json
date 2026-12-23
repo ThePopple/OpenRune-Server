@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2728d7e120349fb0694074a4591c24d598d22f0f95ff56da00b377cc3214bb94",
+  "pageVersion": "sha256:6bfb0765a4832576b793c337782a9baa7a27938a569296d47a381cd8eb228fa9",
   "claims": [
     {
       "id": "claim_bc6ef82e4411465b8180acfec2144265",
@@ -14,21 +14,25 @@
     },
     {
       "id": "claim_40caa5b0161f4a829729eb957088d1fe",
-      "statement": "A successful server boot logs 'Server ready in' followed by the total time and per-phase breakdown.",
+      "statement": "A successful server boot logs 'Server ready in' followed by the boot time, world, revision, ports, supported clients and dev mode.",
       "evidence": [
         {
-          "resource": "repo://server/app/src/main/kotlin/org/rsmod/server/app/GameServer.kt#L226-L228",
-          "version": "repo-lines-v1:sha256:099193b5531187772fe29c40f8a0817e98977fedc4ba7b5f452023bc83b087f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk4YTc0NDBhNmQ3Y2M3NDZiMjI1NTZlMTI5OWVmNWY5MDEzY2UzMDI0NDRmNmVjZjBhZWE5MGM3MjEyNzBiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllYWI3ZjIxZjRmOGMwMTQ0NmUxZWE0ZjFkNjhkMjUzYzcxZDZhYmUxY2U2NDc4MGM4NzNiMjY5OTk2YzE0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmU0NzY5MzM2NWJlYjk2NjFlZjkxYTE0YzAzN2Y5OWRlNjMzNWViMmEzMWE4YmNhMmNhYjlhNmQyMWZmNzEyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFmMTFlOTBiMmYzZWQ2MGNlOTk4ODgxZjEzOThiNTFjY2MyZWZlZmI3NDY5Y2YyNDhhOWNiYjllYzU5Njg1MyJ9"
+          "resource": "repo://server/app/src/main/kotlin/org/rsmod/server/app/GameServer.kt#L284-L294",
+          "version": "repo-lines-v1:sha256:4a9b99a562582272614f74308aac475ab32a96ad62357ff02b10a06fca9881fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Mzc1ZDMxOTY4ZTcxMDY0NDZiODEwYjQxMGQzYTNiNzk3ODAzMDBhYzM2Mjg4ZGFkZTY1YzJhN2FkMDk3ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MDNjNGIxYjhjYmM2MjM4ZGViNTEwOTYyYWI1MDhlZGQ4ZGZkY2E5ZWI1ZWQ3ODVhMGNlZmEyN2VkMTFhMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZWMyOWQ5NDk2MjMyYjJjMDBjZTBmYjQ3ZTdlMGNjY2FiYjE1NzVmNmVlOGVhYTFkNmQ1NWJlM2Q1NzFiMmEifQ"
         }
       ]
     },
     {
       "id": "claim_cbb217df4d764f64a5cdd095a3e44afb",
-      "statement": "The example game config targets revision 241 and enables the same-instance central server.",
+      "statement": "The example game config targets revision 243 and enables the same-instance central server.",
       "evidence": [
         {
-          "resource": "repo://game.example.yml#L1-L26",
-          "version": "repo-lines-v1:sha256:f55b3980256efebb98b26f1393822acdb0f1626695359e41857691f4b0bba144:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNGRjZjU2NjNjNDg0ZGQ4ZGI3MjgzZjZlYjdmNDE5ZWMwYmE0MDJiZmNiOGRjZDVjMGIxYTIzMGZjZmQ3NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNjlkY2U0MmU3NDQxYWIzM2RkOWYyMzFlZDk0YWIwMGJjOTMxZmMyOTQ5NDQ5YmMxYjQzNjgwZmU2ZjBlYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzMmNiYmJhYjYyN2NjMDJkNDk2Y2Y4YzAxNDQ0MTM5YTRkNWEzYmRlYmRjNWRhMDk3M2M0NWVkZmFkYzY5YWUifQ"
+          "resource": "repo://game.example.yml#L1-L10",
+          "version": "repo-lines-v1:sha256:d961065631f02eb2254a415510dcc6f1c776bfd0a81ea72deadc060b768d437e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNGRjZjU2NjNjNDg0ZGQ4ZGI3MjgzZjZlYjdmNDE5ZWMwYmE0MDJiZmNiOGRjZDVjMGIxYTIzMGZjZmQ3NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiODI4NDI2NWIwZjY4NmM2ZWM4ZTg4NWVkOGE0NTZlOWI1MjIwNzlhYTJhNjExYjkyODBiYjFkOGQ5NTRhZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4MGI5ZWU4NTkxYTcwOWM3MGRhYjVhNDg1NzEwZWEyMjNmNWQwNjc3ZjJiNDMwY2ViMjBiNzM4NDlhYjMyZjAifQ"
+        },
+        {
+          "resource": "repo://game.example.yml#L75-L92",
+          "version": "repo-lines-v1:sha256:2c60e42a77f165946a3ae7db129f6c60b3589bf599820a6166a4d38d1cde4dac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNGJhODc5MTY4MTQ1Njk3NzlmMWIxYTRlYWI2ZjcyNjdkYTUwNjdlNDUzYzIyYmJjYTFkOGFjYmVhNzBhYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNjIxMzcxNGNlY2VhMzIxYzI3YmU1ZWJmNTYxZGU0NTE2OWFiMWE3NDI1MDU4MTc3OTBlNTQ0MWJmNDhkN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNjBjZjg0NzBkMzYxNzY1NzgzYjc0MjQzZDg1YTc5YjIwNjAyNzIwODM0YzFkNTg3MGFkNTllMWQ4OWQyNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYmY0N2E5ZGRjZmYyZTU1YjhmMTRjZGZhZWJkYWQ4NmRjMWE0NTE1OTc2N2E1NWRhYzZmMzQzZGY2ZTk1YjMifQ"
         }
       ]
     },
@@ -47,14 +51,14 @@
       "statement": "The project includes api, content, engine, server, or-cache, example-plugin and tools subprojects in its Gradle settings.",
       "evidence": [
         {
-          "resource": "repo://settings.gradle.kts#L29-L43",
-          "version": "repo-lines-v1:sha256:eb58a25ae787a8c3842b89d376ca736871cea2b3255db8196df6c951c5b7642b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4Njk2ZDM1Mzg1YzQ1NWM3YjM2NjdmYjZiNGI3OTQ0M2NlNWUxZjRiZjkzYmJhN2VmOTZkYjIxMzQ1OTk1NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZTczYTYwYjhiZThlMmJiYWY5MzE2MTM1OWQ0MzNjZmJhNTg4NTRiMTgwMDc2NTlkNDc5MDU2ODMzMTU5YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5YjAyMjAwNzkxODdkZmIyNmExY2UxOGVjYzBiMTIzMTM1MzJmN2E1MTc5ZjY5YmFjOGNhMzY5YjNlY2VmODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1NTRlYmEwNTUyZGM0MTZmNDkyMmVmOGY4ZDliODEzZTBlNTYyNjhlYTY2ZjVhNmQzNjc4NDExYWFiMGRjMGIifQ"
+          "resource": "repo://settings.gradle.kts#L31-L49",
+          "version": "repo-lines-v1:sha256:5b66e6e7bfd38e530080cc581f12daa10778e4272a475d8a08683bf3065cdc19:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4Njk2ZDM1Mzg1YzQ1NWM3YjM2NjdmYjZiNGI3OTQ0M2NlNWUxZjRiZjkzYmJhN2VmOTZkYjIxMzQ1OTk1NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZTczYTYwYjhiZThlMmJiYWY5MzE2MTM1OWQ0MzNjZmJhNTg4NTRiMTgwMDc2NTlkNDc5MDU2ODMzMTU5YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5YjAyMjAwNzkxODdkZmIyNmExY2UxOGVjYzBiMTIzMTM1MzJmN2E1MTc5ZjY5YmFjOGNhMzY5YjNlY2VmODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwMGEwZDVjZTliNzBkN2Y0ZjA5NmUyZGQwNjUzODk1ODdiYjQ1NzVlNjUzMmYzNjE1YzYxMGU3ZTYyNTEwNWUifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.0",
-    "at": "2026-10-02T20:46:41.242Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-20T19:58:45.706Z"
   }
 }

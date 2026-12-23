@@ -10,6 +10,7 @@ import org.rsmod.api.combat.formulas.accuracy.AccuracyOperations
 import org.rsmod.api.combat.formulas.attributes.CombatNpcAttributes
 import org.rsmod.api.combat.formulas.attributes.CombatRangedAttributes
 import org.rsmod.api.combat.formulas.scale
+import org.rsmod.api.player.bonus.CombatPacts
 import org.rsmod.api.player.stat.defenceLvl
 import org.rsmod.api.player.stat.rangedLvl
 import org.rsmod.api.player.worn.EquipmentChecks
@@ -180,7 +181,11 @@ public object RangedAccuracyOperations {
         attackStyle: RangedAttackStyle?,
     ): Int {
         val styleBonus = attackStyle.offensiveStyleBonus()
-        val prayerBonus = vars.offensivePrayerBonus()
+        val prayerBonus =
+            CombatPacts.modifyRangedPrayer(
+                buffed = vars["varbit.talent_buffed_ranged_prayers"] > 0,
+                multiplier = vars.offensivePrayerBonus(),
+            )
         val voidBonus = worn.offensiveVoidBonus()
         return PlayerRangedAccuracy.calculateEffectiveRanged(
             visibleRangedLvl = visLevel,

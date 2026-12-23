@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f7a4a2f26cd64361ee947cae5ebb0b3ea4897c2ae60ae8582800cf7e74210018",
+  "claims": [
+    {
+      "id": "claim_26f4016bb7814900959b065a280b17db",
+      "statement": "WorldType is a closed enum whose key identifies the mode in game.yml, the per-mode Postgres schema and accounts.active_world_type; supportedFrom treats an empty world-types list as main only and fails startup on an unknown key.",
+      "evidence": [
+        {
+          "resource": "repo://engine/game/src/main/kotlin/org/rsmod/game/world/WorldType.kt#L3-L58",
+          "version": "repo-lines-v1:sha256:d0c2e491e6dc378c4bf3a0c7147e0d1ae3f0e04bfa3387b3dd0cae2ace0e0c3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZDVhYmFjYTIyNjgwYWU5NTMzNjcwMGRmNzY2MzYxOTdhN2NiNmMwMDRmNGNkNzlhYzFiMWZkMmYwYWM0YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMDdiMjQxMzQwZmVlYjAzNGZmZWVhZDVkNDVhNmI2MDI3YTVlNDk0MTA5MmYyMjNlYjY3MzI0YjI4YzEwYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ac67ac7658440eb9f66aa524c2a9eba",
+      "statement": "At login the world type resolves to a pinned switch target, else the stored active world type if served, else main if served, else the first configured world type.",
+      "evidence": [
+        {
+          "resource": "repo://api/account/src/main/kotlin/org/rsmod/api/account/loader/AccountLoaderService.kt#L225-L250",
+          "version": "repo-lines-v1:sha256:82f0a447f4ea84f9c9a32eece18f93a7d2a9805304a712bbd07aa6afaaef75f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MzVhNmY5ZGNmZmUyNDcwZDU2MzI2MzU0Mjg5YWVlMzkwNDI3NGJiNTZkY2JjZWExMzFmNmMzNTk1YjhmMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MWMyN2Y5NmNkMzgxY2JkNTljYTRmZjliYTdkMjllODQ4OWE3Y2NmZTQ5MzBhYTVhZjhlM2E2NWZiNTkzMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczNGU5N2I0YTViZTFhNTlmNmRlZjNiMzBlODU0MDU3ZTI2ZWU0ZTY0NDUwY2IwYjI3NTY2YjlhYWEzYzk3OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlYmJiMDM1ZGNjZTNkMjU2ZTZiMjliNzE4YjQ3YjkxMTcwNzc0MGYxMmZkOTgwMGE0ODFhYjhmMTBhM2Y2YTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e650c54d3454357acbdc2847dde4d67",
+      "statement": "Schema-scoped transactions set a transaction-local search_path of the mode schema plus public and throw if the effective current_schema does not match, rather than reading or writing another mode's save.",
+      "evidence": [
+        {
+          "resource": "repo://api/db/src/main/kotlin/org/rsmod/api/db/jdbc/GameDatabase.kt#L114-L150",
+          "version": "repo-lines-v1:sha256:2e2eaed9883bf1215bb3293ab28cf82de064462cb841999caf0ac7aeede55a08:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NTc1ZTViZDU3ZGI3YzRiNzA1MTY4MGRkN2U0MzYxNGE0ZTAxOTFhZWJkOTMyOWY1NjUwNTQ3MDkyYmMyOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNzY5Y2QyYmFlYWY1NmI3Y2EwODNkYzc0OGMyZDYyMGI2NDdmMTdkNjA2NmNkYWM2OWUwNDFlMmQ3YzYyZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NTRlYmJmZDhlZmVhNGQ0OWVjNWM3YTM4Yjg3MTYwNWNlNGYzMGM5NTY3NmQ2ZTU5MTBmYzQ4ZjUwMzQ1MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1ZTE2NDU3NjZiMjZkMWZkY2Y2MmU3ZWY4NWY5MzAwNDIxNjBkNjQ4ODdlOWQzZDIyNzZhNzFhODNjMWJiNjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_93b7792974264d4f96ae594d9a1d8541",
+      "statement": "Account saves snapshot the account data, save segments and the player's world type on the game thread at end of tick, and the saver writes the snapshot inside a schema transaction for that captured world type.",
+      "evidence": [
+        {
+          "resource": "repo://api/account/src/main/kotlin/org/rsmod/api/account/AccountManager.kt#L28-L48",
+          "version": "repo-lines-v1:sha256:42b0577ce0c57aa40fc73d77d1faca5f3b40c7e2f936d8f0eddc42fc2b994fbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MmUwOTczMjQwYmZlMWRiZDBjYWNkOWUwOTljNGQzN2RkYTg3ODk0OWJhNTVhMmE2MzU2N2M1MGU0MWQxNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzM2ZmN2MwOGE0YmVlYTc2YTMxY2FiMjc5M2Y0MmIxNTA5OWQ4ZjQzODZjZmFhMTdjYzMzMDhlMzNiNzBmZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxZjYwNzI3Mjk2YTJmNGJlMjEzMmRjMThlYWVhY2JiZDUwYTMxYTBiZjI4YTYzZWU0MjRmNmUzNzVhMzE5ODkifQ"
+        },
+        {
+          "resource": "repo://api/account/src/main/kotlin/org/rsmod/api/account/saver/AccountSavingService.kt#L99-L111",
+          "version": "repo-lines-v1:sha256:0b7edc4b9ddb311afa0cf89efb56abfa3451ed07a0f4b3e9c8bd3d7572ecb6f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTc4ODkwOGJhZjg4YTM4ZTgyYTdjNmVkYjA4MjRiMTVmMzZkYjg5Y2RmZmFjOWI5ZmM2MDc4ODMxZTFhYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NTRlYmJmZDhlZmVhNGQ0OWVjNWM3YTM4Yjg3MTYwNWNlNGYzMGM5NTY3NmQ2ZTU5MTBmYzQ4ZjUwMzQ1MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkODcyNmY2NGMzMjk1MzBmY2E5YjQ2MTQ2OWRiMDIyM2ExY2MzOGU2ZmRlOGNjOWU2NDk3Mzk1NTk2MzY0NTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6306ae22fd394164becc2886c62c2f2e",
+      "statement": "An in-place world type switch is refused whenever logout would be refused, and when applied it suspends persistence, clears Perm inventories, stats, vars and attrs, applies the target save, rebuilds the scene, re-publishes the login session events and then publishes WorldTypeChangedEvent; failure force-disconnects the player.",
+      "evidence": [
+        {
+          "resource": "repo://api/game-process/src/main/kotlin/org/rsmod/api/game/process/player/WorldTypeSwitchService.kt#L107-L222",
+          "version": "repo-lines-v1:sha256:54513695987830d7b62d3279432ead8689eede2eabd6b74d57606c660673c412:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiYzI5ZWU3ZTNhZGYxN2E2YTg2MmI4ZWI0MzNlNjNhNDgyNTNhOGM2MzIwNGNiYzJmYmQwODU4MTI5NmYxMDQxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzMGQwNTg0ZDM1MzJlYzE2NWJiYjc5NzE2YmVlY2FiYTAzMDdkNzFjODhjNzk2ZTY5ZWI4NTUzN2FhMDc0NjE2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNjgxOTBlZDZjMTI0NGYzODMwMmQzZDVjNzUxZmI4OWIwNGIzMDQ1NDE4NDRmMjM5MzQzOTc1N2FiYTJjODE0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjNzU0ZWJiZmQ4ZWZlYTRkNDllYzVjN2EzOGI4NzE2MDVjZTRmMzBjOTU2NzZkNmU1OTEwZmM0OGY1MDM0NTEwIn0"
+        },
+        {
+          "resource": "repo://api/game-process/src/main/kotlin/org/rsmod/api/game/process/player/WorldTypeSwitchService.kt#L258-L270",
+          "version": "repo-lines-v1:sha256:a533e86db72e380dcc3b01288178d3264eae70693a86f6159a089411638ec7d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YWRiMTAxMGFkMGFlNWI0ZTA5MTZkYjkzZDM2NjllZjQyNDQxODQxMzJlMjVkODg0MGVkZDlhNDU0MjM2MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxOTM1NmFiNTQ2YTUyNDFlN2YxYjZlMzE2M2MwNWVmZDU0ZWRkOGJmMTdkYjRjYjQzMGJmYWFlY2RhOWQyMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1NmVhYzEzOTIwZDQzNTc4MDBkMjI4NDM0M2RiMGM1ZTJkMDM0ODkxYWJmMjc3OGYzYzExZWNjNzljYWY3NTgifQ"
+        },
+        {
+          "resource": "repo://api/player/src/main/kotlin/org/rsmod/api/player/PlayerExtensions.kt#L161-L162",
+          "version": "repo-lines-v1:sha256:f726e988596c1434ae577e6ae8a24b07bfaaff4e8c51bc63ad5f4828a92a5da2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRlMmFlNDMwOTExNDYzNDJkYzQyYmU2NjUyZGZkZDJkNTIyODEwYjg2YzczNTMyNzhmMmZlOTQzZWZlNmEzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNkYjc0ZjQ1MDRkZTE4MjhmZTlmZDkxOTY3ODU5MzMzNTk3MWIwNzZmNTE5NGRiZjhiNThiYWI4YTdhMDE3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJmYzkwMWMwYWQ4OWVhZmJkY2RkMGI4OGFjMGVkMzQ0YmU2MzQwMzg3NTY3ODY3ZGNmYTdmZDA1YWRmMmU0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNhMjFjYzZhOTk0N2FiNDE4MDcwYzVkOGFjOGYwYjVhYzNkNzY3NzEzM2IyYTc1OGE5YmE3YWEzYWY3NGY4NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_62ab6d975c004f7ebac831647ffa023a",
+      "statement": "PluginScript exposes worldTypes (empty meaning all modes) and worldTypeDenyMessage; scoped scripts are skipped when the world serves none of their modes and otherwise register through a gated script context.",
+      "evidence": [
+        {
+          "resource": "repo://api/script/src/main/kotlin/org/rsmod/api/script/WorldTypeScriptContext.kt#L24-L39",
+          "version": "repo-lines-v1:sha256:841fb54b26b87836561084809044bf84770b67bb744c67dfc82aee45db3665d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYmM4NmE2YjhhZTZlODZjZDkyYjc5ZGU4NTQ0MmE5OTBiMjBhMWM4NWE0ZWQ5MTNhYTBmZWNmYzY3YTE3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTlhNmRjYzA0ZTIxM2EzYzdhNzdhNDU2YjAxZTc2ZDFlZjc4Y2QwMGJiZWMxZDhmODE0NThmZTkzZWRjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxNWEwNzc2ZWJjMGIwNWUwZTk5ZmRhNjQ3MGM0MGQ3NWQwMTg2ZGQ4NGM5YjM1NzIyMmEzOTA0ZDY1YWM0YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNjliNWRkZDBmMDJjMjUyZjBlZjAyMDQ5NDBjZTY4MmM2NTlkNTY4MmIxNDc3MDYyNzkwMTg2ODllZTJjZjAifQ"
+        },
+        {
+          "resource": "repo://engine/plugin/src/main/kotlin/org/rsmod/plugin/scripts/PluginScript.kt#L15-L28",
+          "version": "repo-lines-v1:sha256:354a80394b8abd805ff54ee98d9781077d913b8c93cdd91bcd38687381454ce6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMzZlYjY0MjJlNGM3ZDM4MWZmYjhiYjM5NGExZjI0YzBhMmYyZmRhN2QwYTU2NTk4NzVjZDQzYjAxMTA5ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNjg1NmQzNTY5ZWNkM2RmYjY3N2EwNmVmMmFmYzU4YjQzNmVlOWIwNzQzNjFjOTU1YzYyYjY4M2UwYmJkYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1ODU3MzBiYTcxYmIzMjU1MWEwOTFkYTA0YWMzOTMwNDZiY2NhZTM3YWZjNmYxZjllOWVkOTZhMTM1NjRiOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlYjM5MWE5MzQzNzg5ZDJkZThlZTM4MWUzNGY4NjU5ZjMyOTkyMTI3NWE2YzM5NTE0NTlmNjc4ODIyZjhiZGIifQ"
+        },
+        {
+          "resource": "repo://server/app/src/main/kotlin/org/rsmod/server/app/GameServer.kt#L188-L219",
+          "version": "repo-lines-v1:sha256:e112efd8241be32b7c6cf1ad5be44b5a38bd1f34a81b9c802fab6962461711f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxODA0NWM0OWU3OGI4ZmFiNGM1NWU4OTY3NWNiM2E4YTgyOWE2ZDhiYjJjZjBkMTg5NzEzY2U0ZTczYTAzYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNTFiZmFiY2ZiNmQ4OWZkOWY0ZTNiN2JjNGExNzRmZDkwYzk5ODE4NmU0ZmRlMmM4ZmEzNGU2ZDVjMjkzYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczNWUyNDVkN2I3NDkwZTBiZDM5YTljZTg4MzU3OWZjNGViNTYwMDIwNzZhMmM1ZjIwYzY0ZTc3YzdkYjY2NWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzNWIzM2IyMGM2YjIzZWExNjM1NmU2ZGUwYTNmYWNlYzkzOWRmMDVlMGIxNjJlZjQwY2Q1MWFiZTYyZjgzNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e05de6b078d248fb821ad5adfc82aadf",
+      "statement": "Mode-specific NPC spawns are read from .data/world-spawns/<world-type>/*.toml for each served world type and queued through the delayed spawn flush.",
+      "evidence": [
+        {
+          "resource": "repo://server/app/src/main/kotlin/org/rsmod/server/app/GameServer.kt#L228-L235",
+          "version": "repo-lines-v1:sha256:d4c2cff10e28f27793361e4512dee5b83ec9d51313cd4e290c070bee28261ba4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RmMzdhMGRmNWViNzY4ZTM3MTFiNGQ4NDhmMzgxMWYyNzk5MTk3ZTNiN2QwY2JlMGU5ZjE5MGMzOWNmYjdmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RlYzdjMTBkOTM2MzY5Zjk1MDdlYmZlZDRjMmUyMjExNTRlM2E1NzI5MGI0MDhkMGM2N2Q3Njc2NjZkMzg1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWIyZjQ1YTVhMmFlYTE0ZTY1ZjI5Yjg4ZTAzN2MzODZhYzhkMzA5NGZhZjg3NjA2M2FmOGE1NDVkYTg4ZDMyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQxOWU2MDYxNjgwY2U2NjJhMDAzNDMxMTAxZDQzOTVkZmJlMzdjNTc3Njk5MjJiZDU3Yjk2YWEzOGI1ZTFiNSJ9"
+        },
+        {
+          "resource": "repo://server/app/src/main/kotlin/org/rsmod/server/app/WorldTypeNpcSpawns.kt#L28-L112",
+          "version": "repo-lines-v1:sha256:c9757451b59221569b27edc703549d917e455086821a9ee2aeb82fa71fee19fc:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNjFhODEzNWJiYWVmZTdlYzk1NDNjOTU0YTcxM2U0NTJhYTBlMDQyOWM5NTBkMGJkMmUwODVkODg1NmZmNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhODUyNDJiYWVhZWFjOWYxZGYzZDgxMjQ5OTI4NWU4YzMxZTA5YTAzODg0MTM1MjdmMjI3NWQxNWFmZGY1M2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNjVjOGU2MTVhYzljYzBlMDY1NDc1ZmRjM2ExNTRmODcyMGJkOGQwYjYwNTE5MTFjMDVhYWZmZWJmNzczODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmYmNjYjkyZTI2MzkxZTkyZmNlMGYzMmM5MzEyMDcxY2JiYWFlYTg3MTA2YzEwNmI4YTE2NmU2YTBjYzAwODIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-20T13:05:31.973Z"
+  }
+}

@@ -1,5 +1,6 @@
 package org.rsmod.content.slayer.requirements
 
+import dev.openrune.rscm.RSCM.asRSCM
 import jakarta.inject.Inject
 import org.rsmod.api.combat.commons.npc.NpcAttackOverride
 import org.rsmod.api.combat.commons.npc.NpcAttackOverrideHook
@@ -17,6 +18,8 @@ import org.rsmod.game.type.getOrNull
 internal object SlayerGear {
     const val ENGAGEMENT_RESET_TICKS = 20
 
+    private val slayerHelmet = "content.slayer_helmet".asRSCM()
+
     private val drains: Map<Int, List<Pair<String, Int>>> =
         SlayerGearRow.all().associate { row ->
             val percents = row.drains?.backing.orEmpty()
@@ -31,6 +34,9 @@ internal object SlayerGear {
             val type = getOrNull(obj) ?: return@any false
             type.id == gear.item?.id || (gear.group != null && type.contentGroup == gear.group)
         }
+
+    fun helmProtects(player: Player, gear: SlayerGearRow): Boolean =
+        gear.group == slayerHelmet && player.vars["varbit.slayer_perk_helm"] != 0
 
     fun startsEngagement(
         lastTargetUid: Int,
@@ -75,7 +81,8 @@ internal object SlayerGear {
 internal class SlayerGearAttackHook @Inject constructor() : NpcAttackOverrideHook {
     override fun override(npc: Npc, target: Player): NpcAttackOverride? {
         val gear = SlayerRules.gear(npc) ?: return null
-        val protected = SlayerGear.isProtected(target.worn.objs, gear)
+        val protected =
+            SlayerGear.isProtected(target.worn.objs, gear) || SlayerGear.helmProtects(target, gear)
         val engagementStart = gear.firstHitOnly == true && beginsEngagement(npc, target)
         if (!protected) {
             for ((stat, amount) in SlayerGear.drainAmounts(gear) { target.stat(it) }) {

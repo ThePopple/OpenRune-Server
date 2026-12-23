@@ -6,6 +6,7 @@ import org.rsmod.api.player.events.interact.HeldUDefaultEvents
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.skilling.SkillingAwardResult
 import org.rsmod.api.player.skilling.awardSkillingProduct
+import org.rsmod.api.player.stat.skillBatches
 import org.rsmod.api.player.stat.skillCycles
 import org.rsmod.api.random.GameRandom
 import org.rsmod.api.script.onOpHeldU
@@ -30,7 +31,15 @@ constructor(
         }
 
         onPlayerQueueWithArgs<FinishedPotionTask>("queue.herblore_finished") {
-            processFinishedTick(it.args)
+            var task: FinishedPotionTask? = it.args
+            val batched = player.skillBatches("stat.herblore", it.args.potion.outputGameval)
+            do {
+                task = processFinishedTick(checkNotNull(task))
+            } while (batched && task != null)
+            task?.let { next ->
+                val delay = player.skillCycles("stat.herblore", next.potion.brewTicks.getOrNull(1) ?: 4)
+                queueFinishedPotion(next, delay)
+            }
         }
     }
 
@@ -115,16 +124,16 @@ constructor(
         weakQueue("queue.herblore_finished", delay, task)
     }
 
-    private suspend fun ProtectedAccess.processFinishedTick(task: FinishedPotionTask) {
+    private suspend fun ProtectedAccess.processFinishedTick(task: FinishedPotionTask): FinishedPotionTask? {
         val potion = task.potion
         if (!meetsStatReqs(potion.statReq)) {
             resetAnim()
-            return
+            return null
         }
 
         if (!potion.hasRequiredMaterials(inv)) {
             resetAnim()
-            return
+            return null
         }
 
         val bonus = hooks.firstNotNullOfOrNull { it.brewBonus(player, potion) }
@@ -142,12 +151,12 @@ constructor(
             SkillingAwardResult.InventoryFull -> {
                 mes("You don't have enough inventory space to make this potion.")
                 resetAnim()
-                return
+                return null
             }
             SkillingAwardResult.Cancelled -> {
                 if (!product.cancelled) mes(Constants.dm_default)
                 resetAnim()
-                return
+                return null
             }
         }
         AmuletOfChemistry.applyBrewOutput(player, brewResult)
@@ -167,14 +176,14 @@ constructor(
 
         if (brewResult.crumbled && player.shouldStopBrewingOnChemistryCrumble()) {
             resetAnim()
-            return
+            return null
         }
 
         val created = task.created + 1
         if (created < task.amount && potion.hasRequiredMaterials(inv)) {
-            val delay = player.skillCycles("stat.herblore", potion.brewTicks.getOrNull(1) ?: 4)
-            queueFinishedPotion(task.copy(created = created), delay)
+            return task.copy(created = created)
         }
+        return null
     }
 
     private fun ProtectedAccess.showChemistryProc(result: AmuletOfChemistry.BrewResult) {

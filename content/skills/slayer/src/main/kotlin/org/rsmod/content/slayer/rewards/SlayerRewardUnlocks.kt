@@ -43,11 +43,11 @@ internal object SlayerRewardUnlocks {
     fun confirmPurchase(access: ProtectedAccess, unlockRow: SlayerUnlockRow) {
         if (SlayerTaskManager.hasUnlockedReward(access, unlockRow.bit)) return
 
-        val cost = unlockRow.cost
-        if (cost <= 0) {
+        if (unlockRow.cost <= 0) {
             access.mes("This reward cannot be purchased.")
             return
         }
+        val cost = SlayerRewardsPoints.price(access.player, unlockRow.cost)
 
         if (SlayerRewardsPoints.getPoints(access.player) < cost) {
             access.mes("You do not have enough Slayer Points to purchase '${unlockRow.name}'.")
@@ -67,7 +67,7 @@ internal object SlayerRewardUnlocks {
         for (row in SlayerUnlockRow.all().filter { it.listPosition.first() == EXTEND_TAB }) {
             if (SlayerTaskManager.hasUnlockedReward(access, row.bit)) continue
             if (row.cost <= 0) continue
-            totalCost += row.cost
+            totalCost += SlayerRewardsPoints.price(access.player, row.cost)
             toUnlock += row.bit
         }
 

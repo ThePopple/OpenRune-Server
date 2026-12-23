@@ -8,7 +8,9 @@ import org.rsmod.map.CoordGrid
 @Singleton
 public class PlayerRespawnPoint
 @Inject
-constructor(private val respawnHooks: Set<PlayerRespawnHook>) {
+constructor(respawnHooks: Set<PlayerRespawnHook>) {
+    private val respawnHooks = respawnHooks.sortedBy { it.isFallback }
+
     public fun hooked(player: Player): CoordGrid? =
         respawnHooks.firstNotNullOfOrNull { it.respawnCoords(player) }
 

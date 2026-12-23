@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
 import org.rsmod.api.net.rsprot.handlers.OpObjHandler
+import org.rsmod.api.player.events.PlayerObjTakePrepareEvent
+import org.rsmod.api.player.events.skilling.SkillingProductStore
 import org.rsmod.api.repo.obj.ObjRepository
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.api.testing.scope.GameTestScope
@@ -73,6 +75,36 @@ class ObjTakePluginTest {
             advance(ticks = 5)
 
             assertEquals(0, player.count(stack))
+            assertEquals(7, deps.onGround(stack))
+        }
+
+    @Test
+    fun GameTestState.`a pickup a store takes leaves the ground and skips the full inv`() =
+        runTakeTest { deps ->
+            var stored = 0
+            val store =
+                object : SkillingProductStore {
+                    override fun fits(item: String, count: Int): Boolean = stored + count <= 10
+
+                    override fun store(item: String, count: Int) {
+                        stored += count
+                    }
+                }
+            eventBus.subscribeUnbound(PlayerObjTakePrepareEvent::class.java) { this.store = store }
+            player.fillInv(InvObj(filler, 1))
+            val first = deps.repo.add(stack, GROUND, duration = 100, receiver = player, count = 7)
+
+            deps.opTake(player, first)
+            advance(ticks = 3)
+
+            assertEquals(7, stored)
+            assertEquals(0, deps.onGround(stack))
+
+            val second = deps.repo.add(stack, GROUND, duration = 100, receiver = player, count = 7)
+            deps.opTake(player, second)
+            advance(ticks = 3)
+
+            assertEquals(7, stored)
             assertEquals(7, deps.onGround(stack))
         }
 

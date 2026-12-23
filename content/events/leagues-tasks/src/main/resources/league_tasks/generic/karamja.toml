@@ -1,0 +1,75 @@
+[[league_task_equip_a_toktzketxil]]
+trigger = "equip"
+obj = "obj.tzhaar_spikeshield"
+
+[[league_task_equip_a_toktzxilak]]
+trigger = "equip"
+obj = "obj.tzhaar_splitsword"
+
+[[league_task_equip_a_toktzxilek]]
+trigger = "equip"
+obj = "obj.tzhaar_knife"
+
+[[league_task_equip_an_obsidian_cape]]
+trigger = "equip"
+obj = "obj.tzhaar_cape_obsidian"
+
+[[league_task_equip_a_fire_cape]]
+trigger = "equip"
+obj = ["obj.tzhaar_cape_fire", "obj.tzhaar_cape_fire_dummy"]
+
+[[league_task_equip_an_infernal_cape]]
+trigger = "equip"
+obj = ["obj.infernal_cape", "obj.infernal_cape_dummy"]
+
+[[league_task_equip_some_dragon_platelegs_or_a_dragon_plateskirt]]
+trigger = "equip"
+obj = ["obj.dragon_platelegs", "obj.dragon_plateskirt"]
+
+[[league_task_equip_a_full_obsidian_armour_set]]
+trigger = "equip"
+obj = ["obj.obsidian_helmet", "obj.obsidian_platebody", "obj.obsidian_platelegs"]
+times = 3
+
+[[league_task_cook_100_karambwans]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.tbwt_cooked_karambwan"
+times = 100
+counter = "varbit.league_counter_cook_karambwans"
+
+[[league_task_craft_50_nature_runes]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.naturerune"
+times = 50
+counter = "varbit.league_counter_craft_nature_runes"
+
+[[league_task_equip_a_pirate_hook]]
+trigger = "equip"
+obj = "obj.piratehook"
+
+[[league_task_receive_an_agility_arena_ticket]]
+trigger = "obtain"
+obj = ["obj.agilityarena_ticket", "obj.agilityarena_ticket_new"]
+
+[[league_task_buy_a_snapdragon_from_pirate_jackie_the_fruit]]
+trigger = "shop_buy"
+obj = "obj.snapdragon_seed"
+
+[[league_task_equip_a_red_topaz_machete]]
+trigger = "equip"
+obj = "obj.machette_redtopaz"
+
+[[league_task_purchase_an_onyx_in_mor_ul_rek]]
+trigger = "shop_buy"
+obj = "obj.onyx"
+
+[[league_task_enter_the_brimhaven_dungeon]]
+trigger = "enter"
+area = "area.brimhaven_dungeon"
+
+[[league_task_fill_a_crate_with_bananas]]
+trigger = "var"
+varbit = "varbit.pirates_treasure_crate_bananas"
+value = 10

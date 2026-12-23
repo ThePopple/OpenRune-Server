@@ -34,3 +34,25 @@ public class ClueStepRollEvent(
     public val candidates: List<Int>,
     public var rowId: Int,
 ) : UnboundEvent, PlayerEvent
+
+public data class ClueReward(val obj: String, val count: Int)
+
+/** Published once a casket's loot is rolled; [extras] are handed out with it. */
+public class ClueCasketRewardsEvent(
+    override val player: Player,
+    public val tier: ClueTier,
+    public val extras: MutableList<ClueReward> = mutableListOf(),
+) : UnboundEvent, PlayerEvent
+
+/** Published as a skilling product rolls for a clue vessel, at one in [denominator]. */
+public class ClueVesselRollEvent(
+    override val player: Player,
+    public val tier: ClueTier,
+    public var denominator: Int,
+) : UnboundEvent, PlayerEvent
+
+/** Published when an emote step or one of Falo's songs checks for its items. */
+public class ClueItemCheckEvent(
+    override val player: Player,
+    public var required: Boolean = true,
+) : UnboundEvent, PlayerEvent

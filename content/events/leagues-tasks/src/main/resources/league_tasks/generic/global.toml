@@ -1,0 +1,2556 @@
+[[action_defeat_the_abyssal_sire_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_abyssalsire_kills"
+
+[[action_defeat_the_abyssal_sire_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_abyssalsire_kills"
+
+[[action_defeat_the_abyssal_sire_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_abyssalsire_kills"
+
+[[league_task_use_the_protect_from_melee_prayer]]
+trigger = "var"
+value = 1
+varbit = "varbit.prayer_protectfrommelee"
+
+[[league_task_perform_a_special_attack]]
+trigger = "special_attack"
+
+[[league_task_shoot_6_iron_arrows]]
+trigger = "ammo"
+obj = ["obj.iron_arrow", "obj.iron_arrow_p", "obj.iron_arrow_p+", "obj.iron_arrow_p++"]
+times = 6
+counter = "varbit.league_task_iron_arrows_shot"
+
+[[league_task_kill_a_scorpion_with_a_mithril_spear]]
+trigger = "kill"
+npc = [
+    "npc.sos_pest_scorpion",
+    "npc.sos_pest_scorpion2",
+    "npc.scorpion",
+    "npc.mm_jungle_scorpion",
+    "npc.varlamore_scorpion_savannah",
+    "npc.wandering_doomscorpion",
+    "npc.tinyscorpion",
+]
+tool = [
+    "obj.mithril_spear",
+    "obj.mithril_spear_p",
+    "obj.mithril_spear_p+",
+    "obj.mithril_spear_p++",
+    "obj.tbwt_mithril_spear_kp",
+]
+
+[[league_task_kill_5_creatures_with_a_mace]]
+trigger = "kill"
+tool = [
+    "obj.bronze_mace",
+    "obj.iron_mace",
+    "obj.steel_mace",
+    "obj.black_mace",
+    "obj.white_mace",
+    "obj.mithril_mace",
+    "obj.adamant_mace",
+    "obj.rune_mace",
+    "obj.dragon_mace",
+    "obj.pest_void_knight_mace",
+    "obj.ancient_goblin_mace",
+    "obj.inquisitors_mace",
+    "obj.barronite_mace",
+]
+times = 5
+counter = "varbit.league_task_creatures_with_mace"
+
+[[action_defeat_the_abyssal_sire]]
+trigger = "var"
+value = 1
+varp = "varp.total_abyssalsire_kills"
+
+[[league_task_kill_a_frog]]
+trigger = "kill"
+npc = [
+    "npc.macro_frog_nohat",
+    "npc.little_frog",
+    "npc.makeover_mage_frog",
+    "npc.macro_frog_crier",
+    "npc.macro_frog_generic",
+    "npc.macro_frog_sulking",
+    "npc.macro_frog_noncombat",
+    "npc.fairy_frog",
+    "npc.little_frog_nodrops",
+    "npc.camdozaal_little_frog",
+    "npc.frog_quest_gary_unnamed_noop",
+    "npc.frog_quest_gary_unnamed",
+    "npc.frog_quest_dave_unnamed_noop",
+    "npc.frog_quest_dave_unnamed",
+    "npc.frog_quest_sue_unnamed_noop",
+    "npc.frog_quest_sue_unnamed",
+    "npc.frog_quest_jane_unnamed_noop",
+    "npc.frog_quest_jane_unnamed",
+    "npc.frog_quest_cuthbert_unnamed_noop",
+    "npc.frog_quest_cuthbert_unnamed",
+    "npc.pmoon_little_frog",
+]
+
+[[league_task_kill_a_rat]]
+trigger = "kill"
+npc = [
+    "npc.pitrat_sarim_def",
+    "npc.pitrat_sarim_agr",
+    "npc.pitrat_sarim_neu",
+    "npc.sos_war_rat",
+    "npc.sos_fam_rat",
+    "npc.rat",
+    "npc.rat_indoors",
+    "npc.vc_party_rat",
+    "npc.vc_rat",
+    "npc.pitrat_varrock_def",
+    "npc.pitrat_varrock_agr",
+    "npc.pitrat_varrock_neu",
+    "npc.pitrat_ardougne_def",
+    "npc.pitrat_ardougne_agr",
+    "npc.pitrat_ardougne_neu",
+    "npc.pitrat_keldagrim_def",
+    "npc.pitrat_keldagrim_agr",
+    "npc.pitrat_keldagrim_neu",
+    "npc.bim_rat",
+    "npc.rat_lowwander",
+    "npc.sailing_bt_rat",
+]
+
+[[league_task_kill_5_bunnies]]
+trigger = "kill"
+npc = [
+    "npc.fairy2_rabbit1",
+    "npc.fairy2_rabbit2",
+    "npc.regicide_rabbit",
+    "npc.regicide_bunny1",
+    "npc.regicide_bunny2",
+    "npc.misc_rabbit",
+    "npc.misc_rabbit2",
+    "npc.viking_bunny_1",
+    "npc.viking_bunny_2",
+    "npc.castlewars_rabbit",
+    "npc.farming_guild_rabbit1",
+    "npc.farming_guild_rabbit2",
+    "npc.farming_guild_rabbit3",
+    "npc.caerbannog",
+    "npc.rabbit_1",
+    "npc.rabbit_2",
+    "npc.rabbit_3",
+]
+times = 5
+counter = "varbit.league_counter_kill_bunnies"
+
+[[league_task_equip_a_yew_shortbow]]
+trigger = "equip"
+obj = "obj.yew_shortbow"
+
+[[league_task_equip_a_magic_shortbow]]
+trigger = "equip"
+obj = "obj.magic_shortbow"
+
+[[league_task_equip_a_mist_battlestaff]]
+trigger = "equip"
+obj = "obj.mist_battlestaff"
+
+[[league_task_equip_a_rune_crossbow]]
+trigger = "equip"
+obj = "obj.xbows_crossbow_runite"
+
+[[league_task_equip_a_dragonfire_shield]]
+trigger = "equip"
+obj = ["obj.dragonfire_shield", "obj.dragonfire_shield_uncharged"]
+
+[[league_task_equip_an_abyssal_bludgeon]]
+trigger = "equip"
+obj = "obj.abyssal_bludgeon"
+
+[[league_task_equip_an_abyssal_dagger]]
+trigger = "equip"
+obj = "obj.abyssal_dagger"
+
+[[league_task_equip_an_abyssal_whip]]
+trigger = "equip"
+obj = "obj.abyssal_whip"
+
+[[league_task_equip_the_soulreaper_axe]]
+trigger = "equip"
+obj = "obj.soulreaper"
+
+[[league_task_equip_a_scythe_of_vitur]]
+trigger = "equip"
+obj = ["obj.scythe_of_vitur", "obj.rotten_scythe"]
+
+[[league_task_equip_a_twisted_bow]]
+trigger = "equip"
+obj = "obj.twisted_bow"
+
+[[league_task_equip_the_tumekens_shadow]]
+trigger = "equip"
+obj = "obj.tumekens_shadow"
+
+[[league_task_equip_an_elemental_staff]]
+trigger = "equip"
+obj = ["obj.staff_of_air", "obj.staff_of_water", "obj.staff_of_earth", "obj.staff_of_fire"]
+
+[[league_task_reach_combat_level_25]]
+trigger = "combat_level"
+value = 25
+
+[[league_task_reach_combat_level_50]]
+trigger = "combat_level"
+value = 50
+
+[[league_task_reach_combat_level_75]]
+trigger = "combat_level"
+value = 75
+
+[[league_task_reach_combat_level_100]]
+trigger = "combat_level"
+value = 100
+
+[[league_task_reach_combat_level_110]]
+trigger = "combat_level"
+value = 110
+
+[[league_task_reach_combat_level_120]]
+trigger = "combat_level"
+value = 120
+
+[[league_task_reach_combat_level_126]]
+trigger = "combat_level"
+value = 126
+
+[[league_task_equip_a_full_adamant_set]]
+trigger = "equip"
+obj = [
+    "obj.adamant_platebody",
+    "obj.adamant_full_helm",
+    "obj.adamant_platelegs",
+    "obj.adamant_plateskirt",
+]
+times = 3
+
+[[league_task_equip_a_full_blue_dragonhide_set]]
+trigger = "equip"
+obj = ["obj.blue_dragonhide_body", "obj.blue_dragonhide_chaps", "obj.blue_dragon_vambraces"]
+times = 3
+
+[[league_task_equip_a_full_bronze_set]]
+trigger = "equip"
+obj = [
+    "obj.bronze_platebody",
+    "obj.bronze_full_helm",
+    "obj.bronze_platelegs",
+    "obj.bronze_plateskirt",
+]
+times = 3
+
+[[league_task_equip_a_full_red_dragonhide_set]]
+trigger = "equip"
+obj = ["obj.red_dragonhide_body", "obj.red_dragonhide_chaps", "obj.red_dragon_vambraces"]
+times = 3
+
+[[league_task_equip_a_full_black_dragonhide_set]]
+trigger = "equip"
+obj = ["obj.black_dragonhide_body", "obj.black_dragonhide_chaps", "obj.black_dragon_vambraces"]
+times = 3
+
+[[league_task_equip_a_full_rune_set]]
+trigger = "equip"
+obj = ["obj.rune_platebody", "obj.rune_full_helm", "obj.rune_platelegs", "obj.rune_plateskirt"]
+times = 3
+
+[[league_task_equip_an_elemental_battlestaff_or_mystic_staff]]
+trigger = "equip"
+obj = [
+    "obj.fire_battlestaff",
+    "obj.water_battlestaff",
+    "obj.air_battlestaff",
+    "obj.earth_battlestaff",
+    "obj.mystic_fire_staff",
+    "obj.mystic_water_staff",
+    "obj.mystic_air_staff",
+    "obj.mystic_earth_staff",
+]
+
+[[league_task_equip_a_combination_battlestaff_or_mystic_staff]]
+trigger = "equip"
+obj = [
+    "obj.lava_battlestaff",
+    "obj.mud_battlestaff",
+    "obj.steam_battlestaff",
+    "obj.smoke_battlestaff",
+    "obj.steam_battlestaff_pretty",
+    "obj.mist_battlestaff",
+    "obj.dust_battlestaff",
+    "obj.lava_battlestaff_pretty",
+    "obj.mystic_lava_staff",
+    "obj.mystic_mud_staff",
+    "obj.mystic_steam_battlestaff",
+    "obj.mystic_smoke_battlestaff",
+    "obj.mystic_steam_battlestaff_pretty",
+    "obj.mystic_mist_battlestaff",
+    "obj.mystic_dust_battlestaff",
+    "obj.mystic_lava_staff_pretty",
+]
+
+[[league_task_equip_a_piece_of_a_mystic_set]]
+trigger = "equip"
+obj = [
+    "obj.mystic_hat",
+    "obj.mystic_robe_top",
+    "obj.mystic_robe_bottom",
+    "obj.mystic_gloves",
+    "obj.mystic_boots",
+    "obj.mystic_hat_dark",
+    "obj.mystic_robe_top_dark",
+    "obj.mystic_robe_bottom_dark",
+    "obj.mystic_gloves_dark",
+    "obj.mystic_boots_dark",
+    "obj.mystic_hat_light",
+    "obj.mystic_robe_top_light",
+    "obj.mystic_robe_bottom_light",
+    "obj.mystic_gloves_light",
+    "obj.mystic_boots_light",
+    "obj.mystic_hat_dusk",
+    "obj.mystic_robe_top_dusk",
+    "obj.mystic_robe_bottom_dusk",
+    "obj.mystic_gloves_dusk",
+    "obj.mystic_boots_dusk",
+]
+
+[[league_task_equip_full_virtus]]
+trigger = "equip"
+obj = ["obj.virtus_mask", "obj.virtus_top", "obj.virtus_legs"]
+times = 3
+
+[[league_task_equip_a_piece_of_virtus]]
+trigger = "equip"
+obj = ["obj.virtus_mask", "obj.virtus_top", "obj.virtus_legs"]
+
+[[league_task_equip_an_eternal_slayer_ring]]
+trigger = "equip"
+obj = "obj.slayer_ring_eternal"
+
+[[league_task_equip_a_mithril_weapon]]
+trigger = "equip"
+obj = [
+    "obj.mithril_dagger",
+    "obj.mithril_dagger_p",
+    "obj.mithril_spear",
+    "obj.mithril_spear_p",
+    "obj.mithril_sword",
+    "obj.mithril_longsword",
+    "obj.mithril_2h_sword",
+    "obj.mithril_scimitar",
+    "obj.mithril_warhammer",
+    "obj.mithril_battleaxe",
+    "obj.mithril_mace",
+    "obj.mithril_claws",
+    "obj.mithril_halberd",
+    "obj.mithril_dagger_p+",
+    "obj.mithril_dagger_p++",
+    "obj.mithril_spear_p+",
+    "obj.mithril_spear_p++",
+    "obj.brut_mithril_spear",
+    "obj.brut_mithril_spear_p",
+    "obj.brut_mithril_spear_p+",
+    "obj.brut_mithril_spear_p++",
+]
+
+[[league_task_equip_an_adamant_weapon]]
+trigger = "equip"
+obj = [
+    "obj.adamant_dagger",
+    "obj.adamant_dagger_p",
+    "obj.adamant_spear",
+    "obj.adamant_spear_p",
+    "obj.adamant_sword",
+    "obj.adamant_longsword",
+    "obj.adamant_2h_sword",
+    "obj.adamant_scimitar",
+    "obj.adamnt_warhammer",
+    "obj.adamant_battleaxe",
+    "obj.adamant_mace",
+    "obj.adamant_claws",
+    "obj.adamant_halberd",
+    "obj.adamant_dagger_p+",
+    "obj.adamant_dagger_p++",
+    "obj.adamant_spear_p+",
+    "obj.adamant_spear_p++",
+    "obj.brut_adamant_spear",
+    "obj.brut_adamant_spear_p",
+    "obj.brut_adamant_spear_p+",
+    "obj.brut_adamant_spear_p++",
+]
+
+[[league_task_equip_a_rune_weapon]]
+trigger = "equip"
+obj = [
+    "obj.rune_dagger",
+    "obj.rune_dagger_p",
+    "obj.rune_spear",
+    "obj.rune_spear_p",
+    "obj.rune_sword",
+    "obj.rune_longsword",
+    "obj.rune_2h_sword",
+    "obj.rune_scimitar",
+    "obj.rune_warhammer",
+    "obj.rune_battleaxe",
+    "obj.rune_mace",
+    "obj.rune_claws",
+    "obj.rune_halberd",
+    "obj.rune_dagger_p+",
+    "obj.rune_dagger_p++",
+    "obj.rune_spear_p+",
+    "obj.rune_spear_p++",
+    "obj.magictraining_rune_longsword",
+    "obj.brut_rune_spear",
+    "obj.brut_rune_spear_p",
+    "obj.brut_rune_spear_p+",
+    "obj.brut_rune_spear_p++",
+    "obj.rune_scimitar_guthix",
+    "obj.rune_scimitar_saradomin",
+    "obj.rune_scimitar_zamorak",
+    "obj.hw21_rune_scimitar",
+]
+
+[[league_task_equip_a_dragon_weapon]]
+trigger = "equip"
+obj = [
+    "obj.dragon_dagger",
+    "obj.dragon_dagger_p",
+    "obj.dragon_spear",
+    "obj.dragon_spear_p",
+    "obj.dragon_longsword",
+    "obj.dragon_battleaxe",
+    "obj.dragon_mace",
+    "obj.dragon_halberd",
+    "obj.dragon_scimitar",
+    "obj.dragon_dagger_p+",
+    "obj.dragon_dagger_p++",
+    "obj.dragon_spear_p+",
+    "obj.dragon_spear_p++",
+    "obj.dragon_2h_sword",
+    "obj.dragon_warhammer",
+    "obj.dragon_claws",
+    "obj.dragon_shortsword",
+    "obj.brut_dragon_spear",
+    "obj.brut_dragon_spear_p",
+    "obj.brut_dragon_spear_p+",
+    "obj.brut_dragon_spear_p++",
+]
+
+[[league_task_bury_6_bones]]
+trigger = "bury"
+times = 6
+counter = "varbit.league_task_bones_counter"
+
+[[league_task_bury_some_wyvern_or_dragon_bones]]
+trigger = "bury"
+obj = ["obj.wyvern_bones", "obj.dragon_bones"]
+
+[[league_task_complete_1_slayer_task]]
+trigger = "slayer_task_complete"
+
+[[league_task_complete_200_slayer_tasks]]
+trigger = "slayer_task_complete"
+times = 200
+counter = "varbit.league_counter_complete_slayer_tasks"
+
+[[league_task_slay_250_creatures]]
+trigger = "slayer_kill"
+times = 250
+counter = "varbit.league_counter_slay_task_creatures"
+
+[[league_task_slay_an_abyssal_demon]]
+trigger = "slayer_kill"
+npc = [
+    "npc.slayer_abyssal",
+    "npc.slayer_abyssal_strongholdcave",
+    "npc.kourend_abyssal",
+    "npc.wild_cave_abyssal",
+]
+
+[[league_task_defeat_a_superior_slayer_creature]]
+trigger = "superior_kill"
+counter = "varbit.league_counter_kill_superiors"
+
+[[league_task_defeat_10_superior_slayer_creatures]]
+trigger = "superior_kill"
+times = 10
+counter = "varbit.league_counter_kill_superiors"
+
+[[league_task_defeat_20_superior_slayer_creatures]]
+trigger = "superior_kill"
+times = 20
+counter = "varbit.league_counter_kill_superiors"
+
+[[league_task_25_superior_slayer_encounters]]
+trigger = "superior_kill"
+times = 25
+counter = "varbit.league_counter_kill_superiors"
+
+[[league_task_defeat_50_superior_slayer_creatures]]
+trigger = "superior_kill"
+times = 50
+counter = "varbit.league_counter_kill_superiors"
+
+[[league_task_75_superior_slayer_encounters]]
+trigger = "superior_kill"
+times = 75
+counter = "varbit.league_counter_kill_superiors"
+
+[[league_task_100_superior_slayer_encounters]]
+trigger = "superior_kill"
+times = 100
+counter = "varbit.league_counter_kill_superiors"
+
+[[league_task_cook_shrimp]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.shrimp"
+
+[[action_make_a_meat_pizza]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.meat_pizza"
+
+[[league_task_cook_100_swordfish]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.swordfish"
+times = 100
+counter = "varbit.league_counter_cook_swordfish"
+
+[[league_task_cook_50_tuna]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.tuna"
+times = 50
+counter = "varbit.league_counter_cook_tuna"
+
+[[league_task_cook_100_sharks]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.shark"
+times = 100
+counter = "varbit.league_counter_cook_sharks"
+
+[[league_task_cook_25_meat_pies]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.meat_pie"
+times = 25
+counter = "varbit.league_counter_cook_meat_pies"
+
+[[action_craft_leather_chaps]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.leather_chaps"
+
+[[action_cut_a_ruby]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.ruby"
+
+[[league_task_spin_a_ball_of_wool]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.ball_of_wool"
+
+[[league_task_successfully_cut_a_red_topaz]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.red_topaz"
+
+[[action_craft_a_sapphire_amulet]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.unstrung_sapphire_amulet"
+
+[[league_task_craft_an_emerald_ring]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.emerald_ring"
+
+[[league_task_craft_a_dragonstone_amulet]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.unstrung_dragonstone_amulet"
+
+[[league_task_craft_an_onyx_amulet]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.unstrung_onyx_amulet"
+
+[[league_task_blow_100_light_orbs]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.dorgesh_lightbulb_nofilament"
+times = 100
+counter = "varbit.league_counter_blow_light_orbs"
+
+[[league_task_craft_100_unpowered_orbs]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.stafforb"
+times = 100
+counter = "varbit.league_counter_craft_unpowered_orbs"
+
+[[league_task_craft_30_blue_dragonhide_bodies]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.blue_dragonhide_body"
+times = 30
+counter = "varbit.league_counter_craft_blue_dragonhide_bodies"
+
+[[league_task_craft_any_combination_rune]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = [
+    "obj.mistrune",
+    "obj.dustrune",
+    "obj.mudrune",
+    "obj.smokerune",
+    "obj.steamrune",
+    "obj.lavarune",
+    "obj.sunfirerune",
+]
+
+[[league_task_burn_some_normal_logs]]
+trigger = "firemaking"
+obj = "obj.logs"
+
+[[league_task_burn_some_oak_logs]]
+trigger = "firemaking"
+obj = "obj.oak_logs"
+
+[[league_task_burn_some_magic_logs]]
+trigger = "firemaking"
+obj = "obj.magic_logs"
+
+[[league_task_burn_25_maple_logs]]
+trigger = "firemaking"
+obj = "obj.maple_logs"
+times = 25
+counter = "varbit.league_task_burn_maple_logs"
+
+[[league_task_burn_100_willow_logs]]
+trigger = "firemaking"
+obj = "obj.willow_logs"
+times = 100
+counter = "varbit.league_counter_burn_willow_logs"
+
+[[league_task_burn_100_yew_logs]]
+trigger = "firemaking"
+obj = "obj.yew_logs"
+times = 100
+counter = "varbit.league_counter_burn_yew_logs"
+
+[[league_task_catch_a_herring]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_herring"
+
+[[league_task_catch_a_shrimp]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_shrimp"
+
+[[league_task_catch_an_anchovy]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_anchovies"
+
+[[league_task_catch_10_cod]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_cod"
+times = 10
+counter = "varbit.league_counter_catch_cod"
+
+[[league_task_catch_100_swordfish]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_swordfish"
+times = 100
+counter = "varbit.league_counter_catch_swordfish"
+
+[[league_task_catch_50_tuna]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_tuna"
+times = 50
+counter = "varbit.league_counter_catch_tuna"
+
+[[league_task_catch_100_tuna]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_tuna"
+times = 100
+counter = "varbit.league_counter_catch_tuna"
+
+[[league_task_catch_20_mackerel]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_mackerel"
+times = 20
+counter = "varbit.league_counter_catch_mackerel"
+
+[[league_task_catch_75_lobsters]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_lobster"
+times = 75
+counter = "varbit.league_counter_catch_lobsters"
+
+[[league_task_catch_75_trout]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_trout"
+times = 75
+counter = "varbit.league_counter_catch_trout"
+
+[[league_task_catch_100_shark]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.raw_shark"
+times = 100
+counter = "varbit.league_counter_catch_shark"
+
+[[league_task_clean_a_grimy_guam]]
+trigger = "product"
+stat = "stat.herblore"
+obj = "obj.guam_leaf"
+
+[[league_task_clean_a_grimy_avantoe]]
+trigger = "product"
+stat = "stat.herblore"
+obj = "obj.avantoe"
+
+[[league_task_clean_15_grimy_tarromin]]
+trigger = "product"
+stat = "stat.herblore"
+obj = "obj.tarromin"
+times = 15
+counter = "varbit.league_task_clean_grimy_tarromin"
+
+[[league_task_clean_25_grimy_guam_leafs]]
+trigger = "product"
+stat = "stat.herblore"
+obj = "obj.guam_leaf"
+times = 25
+counter = "varbit.league_task_clean_grimy_guam_leafs"
+
+[[league_task_clean_50_grimy_cadantine]]
+trigger = "product"
+stat = "stat.herblore"
+obj = "obj.cadantine"
+times = 50
+counter = "varbit.league_task_clean_grimy_cadantine"
+
+[[league_task_clean_50_grimy_ranarr_weed]]
+trigger = "product"
+stat = "stat.herblore"
+obj = "obj.ranarr_weed"
+times = 50
+counter = "varbit.league_task_clean_grimy_ranarr_weed"
+
+[[league_task_clean_100_grimy_avantoe]]
+trigger = "product"
+stat = "stat.herblore"
+obj = "obj.avantoe"
+times = 100
+counter = "varbit.league_task_clean_grimy_avantoe"
+
+[[league_task_clean_50_grimy_lantadyme]]
+trigger = "product"
+stat = "stat.herblore"
+obj = "obj.lantadyme"
+times = 50
+counter = "varbit.league_task_clean_grimy_lantadyme"
+
+[[league_task_create_an_antipoison]]
+trigger = "product"
+stat = "stat.herblore"
+obj = ["obj.1doseantipoison", "obj.2doseantipoison", "obj.3doseantipoison", "obj.4doseantipoison"]
+
+[[league_task_make_a_saradomin_brew]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1dosepotionofsaradomin",
+    "obj.2dosepotionofsaradomin",
+    "obj.3dosepotionofsaradomin",
+    "obj.4dosepotionofsaradomin",
+]
+
+[[league_task_make_a_super_combat_potion]]
+trigger = "product"
+stat = "stat.herblore"
+obj = ["obj.1dose2combat", "obj.2dose2combat", "obj.3dose2combat", "obj.4dose2combat"]
+
+[[league_task_make_20_stamina_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = ["obj.1dosestamina", "obj.2dosestamina", "obj.3dosestamina", "obj.4dosestamina"]
+times = 20
+counter = "varbit.league_counter_make_stamina_potions"
+
+[[league_task_make_30_prayer_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1doseprayerrestore",
+    "obj.2doseprayerrestore",
+    "obj.3doseprayerrestore",
+    "obj.4doseprayerrestore",
+]
+times = 30
+counter = "varbit.league_counter_make_prayer_potions"
+
+[[league_task_make_20_ranging_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1doserangerspotion",
+    "obj.2doserangerspotion",
+    "obj.3doserangerspotion",
+    "obj.4doserangerspotion",
+]
+times = 20
+counter = "varbit.league_counter_make_ranging_potions"
+
+[[league_task_obtain_a_bird_nest]]
+trigger = "obtain"
+obj = [
+    "obj.bird_nest_egg_red",
+    "obj.bird_nest_egg_green",
+    "obj.bird_nest_egg_blue",
+    "obj.bird_nest_seeds",
+    "obj.bird_nest_ring",
+    "obj.bird_nest_empty",
+    "obj.bird_nest_cheapseeds",
+    "obj.bird_nest_decentseeds",
+]
+
+[[action_obtain_an_old_boot_from_a_fishing_spot]]
+trigger = "product"
+stat = "stat.fishing"
+obj = "obj.old_boot"
+
+[[league_task_achieve_your_first_level_up]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 2
+
+[[league_task_achieve_your_first_level_5]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 5
+
+[[league_task_achieve_your_first_level_10]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 10
+
+[[league_task_achieve_your_first_level_20]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 20
+
+[[league_task_achieve_your_first_level_30]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 30
+
+[[league_task_achieve_your_first_level_40]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 40
+
+[[league_task_achieve_your_first_level_50]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 50
+
+[[league_task_achieve_your_first_level_60]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 60
+
+[[league_task_achieve_your_first_level_70]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 70
+
+[[league_task_achieve_your_first_level_80]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 80
+
+[[league_task_achieve_your_first_level_90]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 90
+
+[[league_task_achieve_your_first_level_95]]
+trigger = "level"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 95
+
+[[action_reach_level_99_attack]]
+trigger = "level"
+stat = "stat.attack"
+value = 99
+
+[[action_reach_level_99_strength]]
+trigger = "level"
+stat = "stat.strength"
+value = 99
+
+[[action_reach_level_99_defence]]
+trigger = "level"
+stat = "stat.defence"
+value = 99
+
+[[action_reach_level_99_magic]]
+trigger = "level"
+stat = "stat.magic"
+value = 99
+
+[[action_reach_level_99_ranged]]
+trigger = "level"
+stat = "stat.ranged"
+value = 99
+
+[[action_reach_level_99_hitpoints]]
+trigger = "level"
+stat = "stat.hitpoints"
+value = 99
+
+[[action_reach_level_99_prayer]]
+trigger = "level"
+stat = "stat.prayer"
+value = 99
+
+[[action_reach_level_99_cooking]]
+trigger = "level"
+stat = "stat.cooking"
+value = 99
+
+[[action_reach_level_99_woodcutting]]
+trigger = "level"
+stat = "stat.woodcutting"
+value = 99
+
+[[action_reach_level_99_fletching]]
+trigger = "level"
+stat = "stat.fletching"
+value = 99
+
+[[action_reach_level_99_fishing]]
+trigger = "level"
+stat = "stat.fishing"
+value = 99
+
+[[action_reach_level_99_firemaking]]
+trigger = "level"
+stat = "stat.firemaking"
+value = 99
+
+[[action_reach_level_99_crafting]]
+trigger = "level"
+stat = "stat.crafting"
+value = 99
+
+[[action_reach_level_99_smithing]]
+trigger = "level"
+stat = "stat.smithing"
+value = 99
+
+[[action_reach_level_99_mining]]
+trigger = "level"
+stat = "stat.mining"
+value = 99
+
+[[action_reach_level_99_herblore]]
+trigger = "level"
+stat = "stat.herblore"
+value = 99
+
+[[action_reach_level_99_agility]]
+trigger = "level"
+stat = "stat.agility"
+value = 99
+
+[[action_reach_level_99_thieving]]
+trigger = "level"
+stat = "stat.thieving"
+value = 99
+
+[[action_reach_level_99_slayer]]
+trigger = "level"
+stat = "stat.slayer"
+value = 99
+
+[[action_reach_level_99_farming]]
+trigger = "level"
+stat = "stat.farming"
+value = 99
+
+[[action_reach_level_99_runecraft]]
+trigger = "level"
+stat = "stat.runecrafting"
+value = 99
+
+[[action_reach_level_99_hunter]]
+trigger = "level"
+stat = "stat.hunter"
+value = 99
+
+[[action_reach_level_99_construction]]
+trigger = "level"
+stat = "stat.construction"
+value = 99
+
+[[league_task_reach_base_level_5]]
+trigger = "base_level"
+value = 5
+
+[[league_task_reach_base_level_10]]
+trigger = "base_level"
+value = 10
+
+[[league_task_reach_base_level_20]]
+trigger = "base_level"
+value = 20
+
+[[league_task_reach_base_level_30]]
+trigger = "base_level"
+value = 30
+
+[[league_task_reach_base_level_40]]
+trigger = "base_level"
+value = 40
+
+[[league_task_reach_base_level_50]]
+trigger = "base_level"
+value = 50
+
+[[league_task_reach_base_level_60]]
+trigger = "base_level"
+value = 60
+
+[[league_task_reach_base_level_70]]
+trigger = "base_level"
+value = 70
+
+[[league_task_reach_base_level_80]]
+trigger = "base_level"
+value = 80
+
+[[league_task_reach_base_level_90]]
+trigger = "base_level"
+value = 90
+
+[[league_task_reach_base_level_95]]
+trigger = "base_level"
+value = 95
+
+[[league_task_reach_total_level_100]]
+trigger = "total_level"
+value = 100
+
+[[league_task_reach_total_level_250]]
+trigger = "total_level"
+value = 250
+
+[[league_task_reach_total_level_750]]
+trigger = "total_level"
+value = 750
+
+[[league_task_reach_total_level_1000]]
+trigger = "total_level"
+value = 1000
+
+[[league_task_reach_total_level_1250]]
+trigger = "total_level"
+value = 1250
+
+[[league_task_reach_total_level_1500]]
+trigger = "total_level"
+value = 1500
+
+[[league_task_reach_total_level_1750]]
+trigger = "total_level"
+value = 1750
+
+[[league_task_reach_total_level_2000]]
+trigger = "total_level"
+value = 2000
+
+[[league_task_reach_total_level_2100]]
+trigger = "total_level"
+value = 2100
+
+[[league_task_reach_total_level_2200]]
+trigger = "total_level"
+value = 2200
+
+[[league_task_reach_total_level_2277]]
+trigger = "total_level"
+value = 2277
+
+[[action_total_level_666]]
+trigger = "total_level"
+value = 666
+
+[[league_task_obtain_25_million_cooking_xp]]
+trigger = "xp"
+stat = "stat.cooking"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_cooking_xp]]
+trigger = "xp"
+stat = "stat.cooking"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_woodcutting_xp]]
+trigger = "xp"
+stat = "stat.woodcutting"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_woodcutting_xp]]
+trigger = "xp"
+stat = "stat.woodcutting"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_fletching_xp]]
+trigger = "xp"
+stat = "stat.fletching"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_fletching_xp]]
+trigger = "xp"
+stat = "stat.fletching"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_fishing_xp]]
+trigger = "xp"
+stat = "stat.fishing"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_fishing_xp]]
+trigger = "xp"
+stat = "stat.fishing"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_firemaking_xp]]
+trigger = "xp"
+stat = "stat.firemaking"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_firemaking_xp]]
+trigger = "xp"
+stat = "stat.firemaking"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_crafting_xp]]
+trigger = "xp"
+stat = "stat.crafting"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_crafting_xp]]
+trigger = "xp"
+stat = "stat.crafting"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_smithing_xp]]
+trigger = "xp"
+stat = "stat.smithing"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_smithing_xp]]
+trigger = "xp"
+stat = "stat.smithing"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_mining_xp]]
+trigger = "xp"
+stat = "stat.mining"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_mining_xp]]
+trigger = "xp"
+stat = "stat.mining"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_herblore_xp]]
+trigger = "xp"
+stat = "stat.herblore"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_herblore_xp]]
+trigger = "xp"
+stat = "stat.herblore"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_agility_xp]]
+trigger = "xp"
+stat = "stat.agility"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_agility_xp]]
+trigger = "xp"
+stat = "stat.agility"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_thieving_xp]]
+trigger = "xp"
+stat = "stat.thieving"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_thieving_xp]]
+trigger = "xp"
+stat = "stat.thieving"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_slayer_xp]]
+trigger = "xp"
+stat = "stat.slayer"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_slayer_xp]]
+trigger = "xp"
+stat = "stat.slayer"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_farming_xp]]
+trigger = "xp"
+stat = "stat.farming"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_farming_xp]]
+trigger = "xp"
+stat = "stat.farming"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_runecraft_xp]]
+trigger = "xp"
+stat = "stat.runecrafting"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_runecraft_xp]]
+trigger = "xp"
+stat = "stat.runecrafting"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_hunter_xp]]
+trigger = "xp"
+stat = "stat.hunter"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_hunter_xp]]
+trigger = "xp"
+stat = "stat.hunter"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_construction_xp]]
+trigger = "xp"
+stat = "stat.construction"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_construction_xp]]
+trigger = "xp"
+stat = "stat.construction"
+value = 35000000
+times = 1
+
+[[league_task_obtain_25_million_prayer_xp]]
+trigger = "xp"
+stat = "stat.prayer"
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_prayer_xp]]
+trigger = "xp"
+stat = "stat.prayer"
+value = 35000000
+times = 1
+
+[[league_task_obtain_50_million_attack_xp]]
+trigger = "xp"
+stat = "stat.attack"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_strength_xp]]
+trigger = "xp"
+stat = "stat.strength"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_defence_xp]]
+trigger = "xp"
+stat = "stat.defence"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_magic_xp]]
+trigger = "xp"
+stat = "stat.magic"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_ranged_xp]]
+trigger = "xp"
+stat = "stat.ranged"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_hitpoints_xp]]
+trigger = "xp"
+stat = "stat.hitpoints"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_prayer_xp]]
+trigger = "xp"
+stat = "stat.prayer"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_cooking_xp]]
+trigger = "xp"
+stat = "stat.cooking"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_woodcutting_xp]]
+trigger = "xp"
+stat = "stat.woodcutting"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_fletching_xp]]
+trigger = "xp"
+stat = "stat.fletching"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_fishing_xp]]
+trigger = "xp"
+stat = "stat.fishing"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_firemaking_xp]]
+trigger = "xp"
+stat = "stat.firemaking"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_crafting_xp]]
+trigger = "xp"
+stat = "stat.crafting"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_smithing_xp]]
+trigger = "xp"
+stat = "stat.smithing"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_mining_xp]]
+trigger = "xp"
+stat = "stat.mining"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_herblore_xp]]
+trigger = "xp"
+stat = "stat.herblore"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_agility_xp]]
+trigger = "xp"
+stat = "stat.agility"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_thieving_xp]]
+trigger = "xp"
+stat = "stat.thieving"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_slayer_xp]]
+trigger = "xp"
+stat = "stat.slayer"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_farming_xp]]
+trigger = "xp"
+stat = "stat.farming"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_runecraft_xp]]
+trigger = "xp"
+stat = "stat.runecrafting"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_hunter_xp]]
+trigger = "xp"
+stat = "stat.hunter"
+value = 50000000
+times = 1
+
+[[league_task_obtain_50_million_construction_xp]]
+trigger = "xp"
+stat = "stat.construction"
+value = 50000000
+times = 1
+
+[[league_task_obtain_25_million_xp_combat_skill]]
+trigger = "xp"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+]
+value = 25000000
+times = 1
+
+[[league_task_obtain_35_million_xp_combat_skill]]
+trigger = "xp"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+]
+value = 35000000
+times = 1
+
+[[league_task_obtain_100_million_xp_combat_skill]]
+trigger = "xp"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+    "stat.prayer",
+]
+value = 100000000
+times = 1
+
+[[league_task_obtain_200_million_xp_combat_skill]]
+trigger = "xp"
+stat = [
+    "stat.attack",
+    "stat.strength",
+    "stat.defence",
+    "stat.magic",
+    "stat.ranged",
+    "stat.hitpoints",
+]
+value = 200000000
+times = 1
+
+[[league_task_obtain_100_million_xp_noncombat_skill]]
+trigger = "xp"
+stat = [
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 100000000
+times = 1
+
+[[league_task_obtain_200_million_xp_noncombat_skill]]
+trigger = "xp"
+stat = [
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 200000000
+times = 1
+
+[[league_task_obtain_25_million_xp_5_noncombat_skills]]
+trigger = "xp"
+stat = [
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 25000000
+times = 5
+
+[[league_task_obtain_35_million_xp_3_noncombat_skills]]
+trigger = "xp"
+stat = [
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+]
+value = 35000000
+times = 3
+
+[[league_task_obtain_50_million_xp_3_noncombat_skills]]
+trigger = "xp"
+stat = [
+    "stat.cooking",
+    "stat.woodcutting",
+    "stat.fletching",
+    "stat.fishing",
+    "stat.firemaking",
+    "stat.crafting",
+    "stat.smithing",
+    "stat.mining",
+    "stat.herblore",
+    "stat.agility",
+    "stat.thieving",
+    "stat.slayer",
+    "stat.farming",
+    "stat.runecrafting",
+    "stat.hunter",
+    "stat.construction",
+    "stat.prayer",
+]
+value = 50000000
+times = 3
+
+[[league_task_teleport_using_law_runes]]
+trigger = "spell"
+obj = [
+    "obj.25_varrock_teleport",
+    "obj.31_lumbridge_teleport",
+    "obj.37_falador_teleport",
+    "obj.67_house_teleport",
+    "obj.45_camelot_teleport",
+    "obj.cert_deadman_level99_lamp",
+    "obj.51_ardougne_teleport",
+    "obj.placeholder_blighted_sack_snare",
+    "obj.58_watchtower_teleport",
+    "obj.61_trollheim_teleport",
+    "obj.64_ape_atoll_teleport",
+    "obj.54_paddewwa_teleport",
+    "obj.60_senntisten_teleport",
+    "obj.66_kharyllyl_teleport",
+    "obj.72_lassar_teleport",
+    "obj.78_dareeyak_teleport",
+    "obj.84_carrallagar_teleport",
+    "obj.90_annakarl_teleport",
+    "obj.96_ghorrock_teleport",
+    "obj.br_mithril_platebody",
+    "obj.br_mithril_platelegs",
+    "obj.23_teleport_battlefront",
+    "obj.br_greendhide_body",
+    "obj.poh_guide_guildtrophy",
+    "obj.br_greendhide_chaps",
+    "obj.br_moonclan_body",
+    "obj.br_moonclan_legs",
+    "obj.br_xeric_body",
+    "obj.br_xeric_legs",
+    "obj.br_air_staff",
+    "obj.br_dragon_helm",
+]
+
+[[league_task_mine_5_tin_ore]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.tin_ore"
+times = 5
+counter = "varbit.league_counter_mine_tin_ore"
+
+[[action_mine_some_clay]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.clay"
+
+[[league_task_mine_some_ore_with_a_steel_pickaxe]]
+trigger = "product"
+stat = "stat.mining"
+tool = "obj.steel_pickaxe"
+
+[[league_task_mine_some_ore_with_a_rune_pickaxe]]
+trigger = "product"
+stat = "stat.mining"
+tool = "obj.rune_pickaxe"
+
+[[league_task_mine_10_silver]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.silver_ore"
+times = 10
+counter = "varbit.league_counter_mine_silver_ore"
+
+[[league_task_mine_50_iron_ore]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.iron_ore"
+times = 50
+counter = "varbit.league_counter_mine_iron_ore"
+
+[[league_task_mine_50_mithril_ore]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.mithril_ore"
+times = 50
+counter = "varbit.league_task_mine_mithril_ore"
+
+[[league_task_mine_50_adamantite_ore]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.adamantite_ore"
+times = 50
+counter = "varbit.league_counter_mine_adamantite_ore"
+
+[[action_cast_low_level_alchemy]]
+trigger = "spell"
+obj = "obj.21_low_alchemy"
+
+[[action_alchemy_500]]
+trigger = "alchemy"
+value = 500
+
+[[league_task_drink_a_strength_potion]]
+trigger = "consume"
+obj = [
+    "obj.strength4",
+    "obj.3dose1strength",
+    "obj.2dose1strength",
+    "obj.1dose1strength",
+    "obj.4dosemoonlightpotion",
+    "obj.3dosemoonlightpotion",
+    "obj.2dosemoonlightpotion",
+    "obj.1dosemoonlightpotion",
+]
+
+[[league_task_smelt_a_bronze_bar]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.bronze_bar"
+
+[[league_task_smelt_an_iron_bar]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.iron_bar"
+
+[[league_task_smelt_a_steel_bar]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.steel_bar"
+
+[[league_task_smelt_a_runite_bar]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.runite_bar"
+
+[[league_task_smith_10_steel_bolts_unf]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.xbows_crossbow_bolts_steel_unfeathered"
+times = 10
+counter = "varbit.league_counter_smith_steel_bolts"
+
+[[league_task_smith_150_iron_arrowtips]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.iron_arrowheads"
+times = 150
+counter = "varbit.league_counter_smith_iron_arrowtips"
+
+[[league_task_smith_250_mithril_bolts_unf]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.xbows_crossbow_bolts_mithril_unfeathered"
+times = 250
+counter = "varbit.league_task_smith_mithril_bolts"
+
+[[action_smith_a_steel_2h_sword]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.steel_2h_sword"
+
+[[league_task_smith_a_rune_item]]
+trigger = "product"
+stat = "stat.smithing"
+obj = [
+    "obj.rune_dagger",
+    "obj.rune_axe",
+    "obj.rune_mace",
+    "obj.rune_med_helm",
+    "obj.rune_sword",
+    "obj.rune_scimitar",
+    "obj.rune_longsword",
+    "obj.rune_full_helm",
+    "obj.rune_sq_shield",
+    "obj.rune_warhammer",
+    "obj.rune_battleaxe",
+    "obj.rune_chainbody",
+    "obj.rune_kiteshield",
+    "obj.rune_claws",
+    "obj.rune_2h_sword",
+    "obj.rune_platelegs",
+    "obj.rune_plateskirt",
+    "obj.rune_platebody",
+    "obj.rune_knife",
+    "obj.xbows_crossbow_limbs_runite",
+]
+
+[[league_task_smith_a_dragonfire_shield]]
+trigger = "product"
+stat = "stat.smithing"
+obj = ["obj.dragonfire_shield", "obj.dragonfire_shield_uncharged"]
+
+[[league_task_pickpocket_a_citizen]]
+trigger = "pickpocket"
+npc = [
+    "npc.varrock_man1",
+    "npc.varrock_woman1",
+    "npc.man",
+    "npc.man2",
+    "npc.man3",
+    "npc.man4",
+    "npc.man4_for_musa_point",
+    "npc.woman",
+    "npc.woman2",
+    "npc.woman3",
+    "npc.al_kharid_man",
+    "npc.falador_man2",
+    "npc.falador_man3",
+    "npc.falador_woman2",
+    "npc.ardougnian_male1",
+    "npc.ardougnian_female1",
+    "npc.karamja_man",
+    "npc.death_man_indoors1",
+    "npc.man_indoor",
+    "npc.zeah_man",
+    "npc.zeah_man2",
+    "npc.zeah_man3",
+    "npc.zeah_woman",
+    "npc.zeah_woman2",
+    "npc.zeah_woman3",
+    "npc.zeah_woman_outside",
+    "npc.shayzien_woman_1",
+    "npc.shayzien_woman_2",
+    "npc.shayzien_man_1",
+    "npc.shayzien_man_2",
+    "npc.man5",
+    "npc.woman4",
+]
+
+[[league_task_pickpocket_a_master_farmer]]
+trigger = "pickpocket"
+npc = [
+    "npc.master_farmer_1",
+    "npc.master_farmer_2",
+    "npc.master_farmer_1_f",
+    "npc.master_farmer_2_f",
+    "npc.varlamore_master_farmer_m_1",
+    "npc.varlamore_master_farmer_m_2",
+    "npc.varlamore_master_farmer_m_3",
+    "npc.varlamore_master_farmer_m_4",
+    "npc.varlamore_master_farmer_f_1",
+    "npc.varlamore_master_farmer_f_2",
+    "npc.varlamore_master_farmer_f_3",
+    "npc.varlamore_master_farmer_f_4",
+    "npc.kastori_master_farmer_m_1",
+    "npc.kastori_master_farmer_m_2",
+    "npc.kastori_master_farmer_f_1",
+    "npc.kastori_master_farmer_f_2",
+]
+
+[[action_steal_some_bread]]
+trigger = "steal"
+obj = "obj.bread"
+loc = [
+    "loc.bakerymarket",
+    "loc.dwarf_market_bakery",
+    "loc.icthalarins_bakerymarket",
+    "loc.hos_stall_bread",
+    "loc.cakethiefstall",
+    "loc.contact_bakerymarket_vis",
+    "loc.cam_torum_market_bakery",
+    "loc.fortis_market_stall_bakers",
+    "loc.barracuda_market_stall_bakery",
+]
+
+[[league_task_steal_from_a_gem_stall]]
+trigger = "steal"
+loc = [
+    "loc.gemmarket",
+    "loc.dwarf_market_gems",
+    "loc.icthalarins_gemmarket",
+    "loc.gemthiefstall",
+    "loc.contact_gemmarket",
+    "loc.prif_marketstall_gem",
+    "loc.gemthiefstall_noop",
+    "loc.fortis_market_stall_gems",
+    "loc.aldarin_market_stall_gems",
+    "loc.barracuda_market_stall_gem",
+    "loc.port_roberts_market_stall_gems",
+]
+
+[[league_task_chop_some_logs]]
+trigger = "product"
+stat = "stat.woodcutting"
+
+[[league_task_chop_some_logs_with_a_steel_axe]]
+trigger = "product"
+stat = "stat.woodcutting"
+tool = "obj.steel_axe"
+
+[[league_task_chop_some_logs_with_a_rune_axe]]
+trigger = "product"
+stat = "stat.woodcutting"
+tool = "obj.rune_axe"
+
+[[league_task_chop_100_willow_logs]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.willow_logs"
+times = 100
+counter = "varbit.league_counter_chop_willow_logs"
+
+[[league_task_cut_50_maple_logs]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.maple_logs"
+times = 50
+counter = "varbit.league_task_cut_maple_logs"
+
+[[league_task_chop_100_yew_logs]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.yew_logs"
+times = 100
+counter = "varbit.league_task_chop_yew_logs"
+
+[[league_task_chop_75_magic_logs]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.magic_logs"
+times = 75
+counter = "varbit.league_counter_chop_magic_logs"
+
+[[league_task_5_collection_log_slots]]
+trigger = "collection_slots"
+value = 5
+
+[[league_task_15_collection_log_slots]]
+trigger = "collection_slots"
+value = 15
+
+[[league_task_30_collection_log_slots]]
+trigger = "collection_slots"
+value = 30
+
+[[league_task_50_collection_log_slots]]
+trigger = "collection_slots"
+value = 50
+
+[[league_task_100_collection_log_slots]]
+trigger = "collection_slots"
+value = 100
+
+[[league_task_200_collection_log_slots]]
+trigger = "collection_slots"
+value = 200
+
+[[league_task_350_collection_log_slots]]
+trigger = "collection_slots"
+value = 350
+
+[[league_task_500_collection_log_slots]]
+trigger = "collection_slots"
+value = 500
+
+[[league_task_750_collection_log_slots]]
+trigger = "collection_slots"
+value = 750
+
+[[league_task_fill_5_easy_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_easy_treasure_trails"
+value = 5
+
+[[league_task_fill_20_easy_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_easy_treasure_trails"
+value = 20
+
+[[league_task_fill_50_easy_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_easy_treasure_trails"
+value = 50
+
+[[league_task_fill_5_medium_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_medium_treasure_trails"
+value = 5
+
+[[league_task_fill_20_medium_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_medium_treasure_trails"
+value = 20
+
+[[league_task_fill_40_medium_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = "dbrow.collection_log_category_medium_treasure_trails"
+value = 40
+
+[[league_task_fill_3_hard_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_hard_treasure_trails",
+    "dbrow.collection_log_category_hard_treasure_trails_rare",
+]
+value = 3
+
+[[league_task_fill_15_hard_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_hard_treasure_trails",
+    "dbrow.collection_log_category_hard_treasure_trails_rare",
+]
+value = 15
+
+[[league_task_fill_30_hard_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_hard_treasure_trails",
+    "dbrow.collection_log_category_hard_treasure_trails_rare",
+]
+value = 30
+
+[[league_task_fill_3_elite_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_elite_treasure_trails",
+    "dbrow.collection_log_category_elite_treasure_trails_rare",
+]
+value = 3
+
+[[league_task_fill_10_elite_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_elite_treasure_trails",
+    "dbrow.collection_log_category_elite_treasure_trails_rare",
+]
+value = 10
+
+[[league_task_fill_25_elite_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_elite_treasure_trails",
+    "dbrow.collection_log_category_elite_treasure_trails_rare",
+]
+value = 25
+
+[[league_task_fill_5_master_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_master_treasure_trails",
+    "dbrow.collection_log_category_master_treasure_trails_rare",
+]
+value = 5
+
+[[league_task_fill_25_master_clue_collection_log_slots]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_master_treasure_trails",
+    "dbrow.collection_log_category_master_treasure_trails_rare",
+]
+value = 25
+
+[[league_task_equip_the_forestry_basket]]
+trigger = "equip"
+obj = "obj.forestry_basket_closed"
+
+[[league_task_equip_some_ranger_boots]]
+trigger = "equip"
+obj = "obj.boots_ranger"
+
+[[league_task_equip_a_twohanded_axe]]
+trigger = "equip"
+obj = [
+    "obj.bronze_axe_2h",
+    "obj.iron_axe_2h",
+    "obj.steel_axe_2h",
+    "obj.black_axe_2h",
+    "obj.mithril_axe_2h",
+    "obj.adamant_axe_2h",
+    "obj.rune_axe_2h",
+    "obj.dragon_axe_2h",
+    "obj.3a_axe_2h",
+    "obj.crystal_axe_2h",
+]
+
+[[league_task_equip_a_gilded_or_trimmed_wizard_item]]
+trigger = "equip"
+obj = [
+    "obj.rune_full_helm_goldplate",
+    "obj.rune_platebody_goldplate",
+    "obj.rune_platelegs_goldplate",
+    "obj.rune_plateskirt_goldplate",
+    "obj.rune_kiteshield_goldplate",
+    "obj.rune_med_helm_gold",
+    "obj.rune_chainbody_gold",
+    "obj.rune_sq_shield_gold",
+    "obj.rune_boots_gold",
+    "obj.trail_gilded_dhide_coif",
+    "obj.trail_gilded_dhide_top",
+    "obj.trail_gilded_dhide_chaps",
+    "obj.trail_gilded_dhide_vambraces",
+    "obj.bluewizhat_trim",
+    "obj.wizards_robe_trim",
+    "obj.blue_skirt_trim",
+    "obj.blackwizhat_trim",
+    "obj.black_wizards_robe_trim",
+    "obj.black_skirt_trim",
+]
+
+[[league_task_equip_a_trimmed_amulet]]
+trigger = "equip"
+obj = [
+    "obj.trail_amulet_of_glory_4",
+    "obj.trail_amulet_of_glory_3",
+    "obj.trail_amulet_of_glory_2",
+    "obj.trail_amulet_of_glory_1",
+    "obj.trail_amulet_of_glory",
+    "obj.trail_amulet_of_strength",
+    "obj.trail_amulet_of_magic",
+    "obj.trail_amulet_of_glory_6",
+    "obj.trail_amulet_of_glory_5",
+    "obj.amulet_of_defence_t",
+    "obj.trail_power_ammy",
+]
+
+[[league_task_butter_a_potato]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.potato_butter"
+
+[[league_task_equip_a_willow_shield]]
+trigger = "equip"
+obj = "obj.willow_shield"
+
+[[league_task_equip_an_iron_dagger]]
+trigger = "equip"
+obj = ["obj.iron_dagger", "obj.iron_dagger_p", "obj.iron_dagger_p+", "obj.iron_dagger_p++"]
+
+[[league_task_talk_to_any_port_master]]
+trigger = "interact"
+npc = [
+    "npc.port_task_master_port_sarim",
+    "npc.port_task_master_musa_point",
+    "npc.port_task_master_pandemonium",
+    "npc.port_task_master_catherby",
+    "npc.port_task_master_entrana",
+    "npc.port_task_master_ardougne",
+    "npc.port_task_master_brimhaven",
+    "npc.port_task_master_port_khazard",
+    "npc.port_task_master_corsair_cove",
+    "npc.port_task_master_ruins_of_unkah",
+    "npc.port_task_master_port_piscarillius",
+    "npc.port_task_master_civitas_illa_fortis",
+    "npc.port_task_master_rellekka",
+    "npc.port_task_master_lands_end",
+    "npc.port_task_master_hosidius",
+    "npc.port_task_master_cairn_isle",
+    "npc.port_task_master_sunset_coast",
+    "npc.port_task_master_the_summer_shore",
+    "npc.port_task_master_aldarin",
+    "npc.port_task_master_void_knights_outpost",
+    "npc.port_task_master_port_roberts",
+    "npc.port_task_master_red_rock",
+    "npc.port_task_master_mos_leharmless",
+    "npc.port_task_master_etceteria",
+    "npc.port_task_master_port_tyras",
+    "npc.port_task_master_deepfin_point",
+    "npc.port_task_master_jatizso",
+    "npc.port_task_master_neitiznot",
+    "npc.port_task_master_prifddinas",
+    "npc.port_task_master_piscatoris",
+    "npc.port_task_master_lunar_isle",
+]
+option = 1
+
+[[league_task_pick_6_flax]]
+trigger = "pick"
+obj = "obj.flax"
+times = 6
+counter = "varbit.league_task_flax_picked"
+
+[[league_task_pick_6_wheat_6_cabbages_and_6_potatoes]]
+trigger = "pick"
+obj = "obj.grain"
+times = 6
+counter = "varbit.league_task_wheat_picked"
+
+[[league_task_pick_6_wheat_6_cabbages_and_6_potatoes]]
+trigger = "pick"
+obj = "obj.cabbage"
+times = 6
+counter = "varbit.league_task_cabbage_picked"
+
+[[league_task_pick_6_wheat_6_cabbages_and_6_potatoes]]
+trigger = "pick"
+obj = "obj.potato"
+times = 6
+counter = "varbit.league_task_potatoes_picked"
+
+[[league_task_equip_some_steel_armour]]
+trigger = "equip"
+obj = ["obj.steel_platelegs", "obj.steel_platebody", "obj.steel_full_helm"]
+
+[[league_task_equip_a_piece_of_beekeepers_outfit]]
+trigger = "equip"
+obj = [
+    "obj.beekeeper_hat",
+    "obj.beekeeper_top",
+    "obj.beekeeper_legs",
+    "obj.beekeeper_gloves",
+    "obj.beekeeper_boots",
+]
+
+[[league_task_equip_a_piece_of_camouflage_outfit]]
+trigger = "equip"
+obj = ["obj.drill_top", "obj.drill_bottoms", "obj.drill_helm"]
+
+[[league_task_equip_a_piece_of_mime_outfit]]
+trigger = "equip"
+obj = [
+    "obj.macro_mime_mask",
+    "obj.macro_mime_top",
+    "obj.macro_mime_legs",
+    "obj.macro_mime_gloves",
+    "obj.macro_mime_boots",
+]
+
+[[league_task_equip_a_piece_of_zombie_outfit]]
+trigger = "equip"
+obj = [
+    "obj.macro_digger_shirt",
+    "obj.macro_digger_legs",
+    "obj.macro_digger_mask",
+    "obj.macro_digger_gloves",
+    "obj.macro_digger_boots",
+]
+
+[[league_task_eat_an_onion]]
+trigger = "consume"
+obj = "obj.onion"
+
+[[league_task_eat_a_rabbit]]
+trigger = "consume"
+obj = "obj.cooked_rabbit"
+
+[[league_task_feed_a_dog_some_bones]]
+trigger = "use_on"
+npc = [
+    "npc.dog_stray",
+    "npc.dog_stray2",
+    "npc.varlamore_dog_chiribaya_1",
+    "npc.varlamore_dog_chiribaya_2",
+    "npc.varlamore_dog_chiribaya_1_indoors",
+]
+category = "category.bones"
+
+[[league_task_dye_a_cape_purple]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.purple_cape"
+
+[[league_task_dye_a_cape_orange]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.orange_cape"

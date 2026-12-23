@@ -27,7 +27,7 @@ sources:
     resource: repo://engine/game/src/main/kotlin/org/rsmod/game/entity/PathingEntity.kt
   - id: openwiki-source-9089a92e1714d739bb597e26
     resource: repo://engine/game/src/main/kotlin/org/rsmod/game/entity/Player.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Events, coroutines and ProtectedAccess

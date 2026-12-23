@@ -152,7 +152,7 @@ class WineFermentationTest {
         WineEvents::class.java.getDeclaredMethod(
             "fermentAllUnfermented", Player::class.java, String::class.java,
             String::class.java, Int::class.javaPrimitiveType,
-        ).apply { isAccessible = true }.invoke(WineEvents(), player, UNFERMENTED, WINE, 68)
+        ).apply { isAccessible = true }.invoke(WineEvents(EventBus()), player, UNFERMENTED, WINE, 68)
     }
 
     companion object {

@@ -1,0 +1,27 @@
+# Set at login by whatever grants the perk, such as a league relic.
+[[varp]]
+isServerOnly = true
+id = "varp.slayer_perks"
+scope = "Temp"
+transmit = "Never"
+
+[[varbit]]
+isServerOnly = true
+id = "varbit.slayer_perk_helm"
+varp = "varp.slayer_perks"
+startBit = 0
+endBit = 0
+
+[[varbit]]
+isServerOnly = true
+id = "varbit.slayer_perk_free_rewards"
+varp = "varp.slayer_perks"
+startBit = 1
+endBit = 1
+
+[[varbit]]
+isServerOnly = true
+id = "varbit.slayer_perk_task_choice"
+varp = "varp.slayer_perks"
+startBit = 2
+endBit = 2

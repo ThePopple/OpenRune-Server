@@ -77,7 +77,11 @@ class AkkhaEncounter(
     override val fight =
         ToaFight(
             boss = { akkha },
-            combatants = listOf(ToaCombatant.Spec(AkkhaNpcs.SPAWN)),
+            combatants =
+                listOf(
+                    ToaCombatant.Spec(AkkhaNpcs.SPAWN),
+                    ToaCombatant.Spec(AkkhaNpcs.SHADOW, scaleHitpoints = false),
+                ),
             music = AkkhaMidis.FIGHT,
             attackRate = { ATTACK_RATE },
             death =

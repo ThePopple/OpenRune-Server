@@ -13,6 +13,9 @@ public enum class TeleportType {
     /** Minigame teleports - cannot be used anywhere in the Wilderness. */
     Minigame,
 
+    /** Ladders, stepping stones and the like, which no Wilderness restriction stops. */
+    Shortcut,
+
     /** Works at any Wilderness level, but not while teleblocked (e.g. teleport levers). */
     WildernessLevelExempt,
 

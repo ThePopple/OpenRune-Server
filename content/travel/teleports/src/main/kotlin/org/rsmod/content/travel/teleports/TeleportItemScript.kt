@@ -8,6 +8,7 @@ import dev.openrune.types.ItemServerType
 import jakarta.inject.Inject
 import org.rsmod.api.area.checker.AreaChecker
 import org.rsmod.api.config.refs.params
+import org.rsmod.api.player.events.PlayerTravelEvent
 import org.rsmod.api.player.hook.PlayerTeleportValidator
 import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.output.ChatType
@@ -233,7 +234,8 @@ constructor(
         if (destination.wilderness && !confirmWilderness(destination)) {
             return
         }
-        val denial = teleportValidator.validate(player, item.teleportType, areaChecker)
+        val denial =
+            teleportValidator.validate(player, destination.coords, item.teleportType, areaChecker)
         if (denial != null) {
             mes(denial, ChatType.Engine)
             return
@@ -253,6 +255,7 @@ constructor(
         telejump(destination.coords, TeleportType.Exempt)
         anim(TELEPORT_END_ANIM)
         item.arriveMessage?.let(::mes)
+        publish(PlayerTravelEvent(player, destination = destination.row))
     }
 
     private suspend fun ProtectedAccess.confirmWilderness(destination: TeleportDestination) =
@@ -273,7 +276,7 @@ constructor(
         private const val MENU_TITLE = "Where would you like to teleport to?"
         private const val NOWHERE = "Nowhere"
 
-        private val MENU_OPS = listOf("Teleport", "Rub", "Reminisce", "Commune", "Empty", "Squash")
+        private val MENU_OPS = listOf("Teleport", "Rub", "Reminisce", "Commune", "Empty", "Squash", "Crush")
         private val CHECK_OPS = listOf("Check", "Check-charge")
 
         /** Worn op 1 is `Remove`; the obj's `wear_op1` param is worn op 2. */

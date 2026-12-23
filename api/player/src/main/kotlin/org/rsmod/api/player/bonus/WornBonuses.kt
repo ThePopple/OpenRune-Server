@@ -122,7 +122,8 @@ public class WornBonuses {
 
         val usingChargebow = weapon != null && weapon.isCategoryType("category.chargebow")
         val usingThrown = weapon != null && weapon.isCategoryType("category.throwing_weapon")
-        val ignoreQuiverBonuses = usingChargebow || usingThrown
+        val usingEtherBow = EquipmentChecks.isRevenantBow(player.righthand)
+        val ignoreQuiverBonuses = usingChargebow || usingThrown || usingEtherBow
 
         for (wearpos in Wearpos.entries) {
             val obj = player.worn[wearpos.slot] ?: continue
@@ -193,6 +194,12 @@ public class WornBonuses {
         if (player.isWearingEliteMageVoid()) {
             magicDmg += 50
         }
+
+        val pacts = CombatPacts.worn(player, meleeStr, prayer)
+        meleeStr += pacts.meleeStrength
+        rangedStr += pacts.rangedStrength
+        magicDmg += pacts.magicDamage
+        offRange += pacts.rangedAccuracy
 
         // TODO: +10 off ranged and +1 ranged str with dizana's quiver.
         //  Verify if this is visible in equipment bonus interface. If it's not then it can be

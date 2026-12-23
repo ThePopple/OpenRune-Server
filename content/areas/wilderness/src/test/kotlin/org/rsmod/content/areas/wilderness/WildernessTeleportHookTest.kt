@@ -20,7 +20,7 @@ import org.rsmod.map.CoordGrid
 @ResourceLock("ServerCacheManager")
 class WildernessTeleportHookTest {
     private val hook = WildernessTeleportHook()
-    private val areas = mockk<AreaChecker> { every { inArea(any(), any()) } returns true }
+    private val areas = mockk<AreaChecker> { every { inArea(any<String>(), any()) } returns true }
     private val player = Player().apply { coords = CoordGrid(3105, 3956, 0) }
 
     @Test

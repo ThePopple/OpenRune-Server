@@ -10228,3 +10228,22 @@ coords = "0_26_57_10_26"
 
 ## Zeah Woodland Areas End
 
+## Port Piscarilius charter
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_man1"
+coords = "0_28_57_16_33"
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_woman1"
+coords = "0_28_57_15_28"
+
+## Land's End charter
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_man2"
+coords = "0_23_53_25_12"
+
+[[spawn]]
+npc = "npc.sailing_transport_trader_stan_crew_woman2"
+coords = "0_23_53_25_11"

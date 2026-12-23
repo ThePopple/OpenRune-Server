@@ -1,0 +1,77 @@
+[[npc]]
+id = "npc.fortis_shop_general_1"
+inherit = "npc.fortis_shop_general_1"
+
+[npc.params]
+"param.shop_sell_percentage" = 1300
+"param.shop_buy_percentage" = 400
+"param.shop_change_percentage" = 30
+"param.shop_inventory" = "inv.fortis_shop_general_1"
+"param.shop_name" = "Fortis General Store"
+
+[[npc]]
+id = "npc.fortis_shop_general_2"
+inherit = "npc.fortis_shop_general_2"
+
+[npc.params]
+"param.shop_sell_percentage" = 1300
+"param.shop_buy_percentage" = 400
+"param.shop_change_percentage" = 30
+"param.shop_inventory" = "inv.fortis_shop_general_2"
+"param.shop_name" = "Outer Fortis General Store"
+
+[[npc]]
+id = "npc.fortis_shop_blacksmith"
+inherit = "npc.fortis_shop_blacksmith"
+
+[npc.params]
+"param.shop_sell_percentage" = 1000
+"param.shop_buy_percentage" = 600
+"param.shop_change_percentage" = 20
+"param.shop_inventory" = "inv.fortis_shop_blacksmith"
+"param.shop_name" = "Fortis Blacksmith"
+
+[[npc]]
+id = "npc.tal_teklan_archery_trader"
+inherit = "npc.tal_teklan_archery_trader"
+
+[npc.params]
+"param.shop_sell_percentage" = 1000
+"param.shop_buy_percentage" = 550
+"param.shop_change_percentage" = 10
+"param.shop_inventory" = "inv.tal_teklan_archershop"
+"param.shop_name" = "Arcuani's Archery Supplies"
+
+[[npc]]
+id = "npc.fortis_shop_silk"
+inherit = "npc.fortis_shop_silk"
+
+[npc.params]
+"param.shop_sell_percentage" = 500
+"param.shop_buy_percentage" = 500
+"param.shop_change_percentage" = 0
+"param.shop_inventory" = "inv.fortis_shop_silk"
+"param.shop_name" = "Fortis Silk Stall"
+
+
+[[npc]]
+id = "npc.fortis_bartender_1"
+inherit = "npc.fortis_bartender_1"
+
+[npc.params]
+"param.shop_sell_percentage" = 1000
+"param.shop_buy_percentage" = 1000
+"param.shop_change_percentage" = 0
+"param.shop_inventory" = "inv.pub_fortis_1"
+"param.shop_name" = "The Flaming Arrow"
+
+[[npc]]
+id = "npc.fortis_bartender_2"
+inherit = "npc.fortis_bartender_2"
+
+[npc.params]
+"param.shop_sell_percentage" = 1000
+"param.shop_buy_percentage" = 1000
+"param.shop_change_percentage" = 0
+"param.shop_inventory" = "inv.pub_fortis_2"
+"param.shop_name" = "Atlazora's Rest"

@@ -412,6 +412,7 @@ valueType = "OBJ"
 
 [enum.values]
 0 = "obj.nature_staff_charged"
+1 = "obj.league_transmute_book"
 
 [[enum]]
 isServerOnly = true

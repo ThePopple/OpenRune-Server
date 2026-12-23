@@ -1,0 +1,1445 @@
+# League region bounds, from the wiki's league region of each place. Regions never overlap; tiles in
+# none of them (Zanaris, the Abyss, instances, sea) are open to everyone. Some land borders are
+# approximate, see docs/leagues/demonic-pacts/league-regions.md.
+
+[[area]]
+name = "League region: Asgarnia"
+area_id = "area.league_region_asgarnia"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1216, 1216], [1407, 1216], [1407, 1343], [1216, 1343]]
+
+[[area.polygons]]
+vertices = [[1728, 5120], [1791, 5120], [1791, 5247], [1728, 5247]]
+
+[[area.polygons]]
+vertices = [[1920, 6208], [1983, 6208], [1983, 6271], [1920, 6271]]
+
+[[area.polygons]]
+vertices = [[2176, 4928], [2239, 4928], [2239, 4991], [2176, 4991]]
+
+[[area.polygons]]
+vertices = [[2240, 4736], [2303, 4736], [2303, 4799], [2240, 4799]]
+
+[[area.polygons]]
+vertices = [[2240, 5504], [2303, 5504], [2303, 5567], [2240, 5567]]
+
+[[area.polygons]]
+vertices = [[2240, 6272], [2815, 6272], [2815, 6399], [2240, 6399]]
+
+[[area.polygons]]
+vertices = [[2240, 6400], [2751, 6400], [2751, 6463], [2240, 6463]]
+
+[[area.polygons]]
+vertices = [[2624, 2560], [2687, 2560], [2687, 2687], [2624, 2687]]
+
+[[area.polygons]]
+vertices = [[2752, 3776], [2943, 3776], [2943, 3903], [2752, 3903]]
+
+[[area.polygons]]
+vertices = [[2752, 9664], [2815, 9664], [2815, 9727], [2752, 9727]]
+
+[[area.polygons]]
+vertices = [[2752, 9792], [3071, 9792], [3071, 9855], [2752, 9855]]
+
+[[area.polygons]]
+vertices = [[2752, 9856], [2815, 9856], [2815, 9895], [2752, 9895]]
+
+[[area.polygons]]
+vertices = [[2752, 9896], [3007, 9896], [3007, 9919], [2752, 9919]]
+
+[[area.polygons]]
+vertices = [[2752, 10176], [2815, 10176], [2815, 10303], [2752, 10303]]
+
+[[area.polygons]]
+vertices = [[2800, 3328], [3071, 3328], [3071, 3395], [2800, 3395]]
+
+[[area.polygons]]
+vertices = [[2805, 3520], [2943, 3520], [2943, 3583], [2805, 3583]]
+
+[[area.polygons]]
+vertices = [[2816, 3496], [3071, 3496], [3071, 3510], [2816, 3510]]
+
+[[area.polygons]]
+vertices = [[2816, 3511], [3065, 3511], [3065, 3519], [2816, 3519]]
+
+[[area.polygons]]
+vertices = [[2816, 3584], [2943, 3584], [2943, 3775], [2816, 3775]]
+
+[[area.polygons]]
+vertices = [[2816, 5184], [2943, 5184], [2943, 5247], [2816, 5247]]
+
+[[area.polygons]]
+vertices = [[2816, 5248], [3007, 5248], [3007, 5311], [2816, 5311]]
+
+[[area.polygons]]
+vertices = [[2816, 5312], [2943, 5312], [2943, 5375], [2816, 5375]]
+
+[[area.polygons]]
+vertices = [[2816, 9728], [3071, 9728], [3071, 9791], [2816, 9791]]
+
+[[area.polygons]]
+vertices = [[2816, 9920], [3071, 9920], [3071, 9983], [2816, 9983]]
+
+[[area.polygons]]
+vertices = [[2816, 10048], [2943, 10048], [2943, 10111], [2816, 10111]]
+
+[[area.polygons]]
+vertices = [[2830, 3474], [3071, 3474], [3071, 3495], [2830, 3495]]
+
+[[area.polygons]]
+vertices = [[2840, 3448], [3071, 3448], [3071, 3473], [2840, 3473]]
+
+[[area.polygons]]
+vertices = [[2869, 3396], [3071, 3396], [3071, 3447], [2869, 3447]]
+
+[[area.polygons]]
+vertices = [[2880, 3191], [3071, 3191], [3071, 3327], [2880, 3327]]
+
+[[area.polygons]]
+vertices = [[2880, 5760], [3071, 5760], [3071, 5823], [2880, 5823]]
+
+[[area.polygons]]
+vertices = [[2880, 5824], [3007, 5824], [3007, 5887], [2880, 5887]]
+
+[[area.polygons]]
+vertices = [[2880, 9600], [3007, 9600], [3007, 9663], [2880, 9663]]
+
+[[area.polygons]]
+vertices = [[2880, 9664], [3071, 9664], [3071, 9727], [2880, 9727]]
+
+[[area.polygons]]
+vertices = [[2880, 9856], [3007, 9856], [3007, 9895], [2880, 9895]]
+
+[[area.polygons]]
+vertices = [[2880, 9984], [2943, 9984], [2943, 10047], [2880, 10047]]
+
+[[area.polygons]]
+vertices = [[2944, 4992], [3071, 4992], [3071, 5119], [2944, 5119]]
+
+[[area.polygons]]
+vertices = [[2944, 9536], [3087, 9536], [3087, 9599], [2944, 9599]]
+
+[[area.polygons]]
+vertices = [[2976, 3096], [3071, 3096], [3071, 3190], [2976, 3190]]
+
+[[area.polygons]]
+vertices = [[3008, 4944], [3071, 4944], [3071, 4991], [3008, 4991]]
+
+[[area.polygons]]
+vertices = [[3712, 5632], [3775, 5632], [3775, 5695], [3712, 5695]]
+
+[[area.polygons]]
+vertices = [[4032, 4608], [4095, 4608], [4095, 4671], [4032, 4671]]
+
+[[area.polygons]]
+vertices = [[4032, 4672], [4223, 4672], [4223, 4735], [4032, 4735]]
+
+[[area.polygons]]
+vertices = [[4096, 4736], [4159, 4736], [4159, 4863], [4096, 4863]]
+
+[[area]]
+name = "League region: Kandarin"
+area_id = "area.league_region_kandarin"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1344, 4224], [1407, 4224], [1407, 4287], [1344, 4287]]
+
+[[area.polygons]]
+vertices = [[1344, 4352], [1407, 4352], [1407, 4415], [1344, 4415]]
+
+[[area.polygons]]
+vertices = [[1472, 4224], [1535, 4224], [1535, 4351], [1472, 4351]]
+
+[[area.polygons]]
+vertices = [[1536, 4864], [1599, 4864], [1599, 4927], [1536, 4927]]
+
+[[area.polygons]]
+vertices = [[1600, 5248], [1663, 5248], [1663, 5375], [1600, 5375]]
+
+[[area.polygons]]
+vertices = [[1728, 5248], [1791, 5248], [1791, 5375], [1728, 5375]]
+
+[[area.polygons]]
+vertices = [[1856, 8896], [2111, 8896], [2111, 9151], [1856, 9151]]
+
+[[area.polygons]]
+vertices = [[1920, 4864], [1983, 4864], [1983, 4927], [1920, 4927]]
+
+[[area.polygons]]
+vertices = [[1920, 5120], [1983, 5120], [1983, 5183], [1920, 5183]]
+
+[[area.polygons]]
+vertices = [[1920, 5568], [2047, 5568], [2047, 5631], [1920, 5631]]
+
+[[area.polygons]]
+vertices = [[1984, 4928], [2047, 4928], [2047, 4991], [1984, 4991]]
+
+[[area.polygons]]
+vertices = [[2034, 4608], [2047, 4608], [2047, 4652], [2034, 4652]]
+
+[[area.polygons]]
+vertices = [[2048, 5632], [2175, 5632], [2175, 5695], [2048, 5695]]
+
+[[area.polygons]]
+vertices = [[2240, 3584], [2431, 3584], [2431, 3711], [2240, 3711]]
+
+[[area.polygons]]
+vertices = [[2240, 9984], [2303, 9984], [2303, 10047], [2240, 10047]]
+
+[[area.polygons]]
+vertices = [[2304, 3008], [2687, 3008], [2687, 3135], [2304, 3135]]
+
+[[area.polygons]]
+vertices = [[2304, 3456], [2839, 3456], [2839, 3473], [2304, 3473]]
+
+[[area.polygons]]
+vertices = [[2304, 3474], [2829, 3474], [2829, 3495], [2304, 3495]]
+
+[[area.polygons]]
+vertices = [[2304, 3496], [2815, 3496], [2815, 3519], [2304, 3519]]
+
+[[area.polygons]]
+vertices = [[2304, 3520], [2804, 3520], [2804, 3583], [2304, 3583]]
+
+[[area.polygons]]
+vertices = [[2304, 5056], [2367, 5056], [2367, 5119], [2304, 5119]]
+
+[[area.polygons]]
+vertices = [[2304, 9024], [2687, 9024], [2687, 9087], [2304, 9087]]
+
+[[area.polygons]]
+vertices = [[2304, 9088], [2815, 9088], [2815, 9215], [2304, 9215]]
+
+[[area.polygons]]
+vertices = [[2304, 9216], [2687, 9216], [2687, 9279], [2304, 9279]]
+
+[[area.polygons]]
+vertices = [[2304, 9344], [2495, 9344], [2495, 9407], [2304, 9407]]
+
+[[area.polygons]]
+vertices = [[2304, 9408], [2623, 9408], [2623, 9471], [2304, 9471]]
+
+[[area.polygons]]
+vertices = [[2368, 2944], [2687, 2944], [2687, 3007], [2368, 3007]]
+
+[[area.polygons]]
+vertices = [[2368, 3136], [2687, 3136], [2687, 3263], [2368, 3263]]
+
+[[area.polygons]]
+vertices = [[2368, 3264], [2815, 3264], [2815, 3311], [2368, 3311]]
+
+[[area.polygons]]
+vertices = [[2368, 3312], [2879, 3312], [2879, 3327], [2368, 3327]]
+
+[[area.polygons]]
+vertices = [[2368, 3328], [2799, 3328], [2799, 3395], [2368, 3395]]
+
+[[area.polygons]]
+vertices = [[2368, 3396], [2868, 3396], [2868, 3447], [2368, 3447]]
+
+[[area.polygons]]
+vertices = [[2368, 3448], [2839, 3448], [2839, 3455], [2368, 3455]]
+
+[[area.polygons]]
+vertices = [[2368, 9728], [2751, 9728], [2751, 9855], [2368, 9855]]
+
+[[area.polygons]]
+vertices = [[2432, 2816], [2687, 2816], [2687, 2943], [2432, 2943]]
+
+[[area.polygons]]
+vertices = [[2432, 9856], [2751, 9856], [2751, 9919], [2432, 9919]]
+
+[[area.polygons]]
+vertices = [[2432, 9920], [2623, 9920], [2623, 9983], [2432, 9983]]
+
+[[area.polygons]]
+vertices = [[2496, 9280], [2559, 9280], [2559, 9343], [2496, 9343]]
+
+[[area.polygons]]
+vertices = [[2496, 9536], [2623, 9536], [2623, 9599], [2496, 9599]]
+
+[[area.polygons]]
+vertices = [[2496, 9600], [2687, 9600], [2687, 9663], [2496, 9663]]
+
+[[area.polygons]]
+vertices = [[2496, 9664], [2751, 9664], [2751, 9727], [2496, 9727]]
+
+[[area.polygons]]
+vertices = [[2560, 4416], [2623, 4416], [2623, 4479], [2560, 4479]]
+
+[[area.polygons]]
+vertices = [[2560, 4480], [2687, 4480], [2687, 4543], [2560, 4543]]
+
+[[area.polygons]]
+vertices = [[2560, 5248], [2623, 5248], [2623, 5311], [2560, 5311]]
+
+[[area.polygons]]
+vertices = [[2560, 9472], [2623, 9472], [2623, 9535], [2560, 9535]]
+
+[[area.polygons]]
+vertices = [[2624, 5056], [2751, 5056], [2751, 5119], [2624, 5119]]
+
+[[area.polygons]]
+vertices = [[2624, 9344], [2687, 9344], [2687, 9407], [2624, 9407]]
+
+[[area.polygons]]
+vertices = [[2688, 2688], [2815, 2688], [2815, 2815], [2688, 2815]]
+
+[[area.polygons]]
+vertices = [[2688, 3584], [2751, 3584], [2751, 3595], [2688, 3595]]
+
+[[area.polygons]]
+vertices = [[2752, 4224], [2815, 4224], [2815, 4287], [2752, 4287]]
+
+[[area.polygons]]
+vertices = [[2880, 2688], [2943, 2688], [2943, 2751], [2880, 2751]]
+
+[[area.polygons]]
+vertices = [[2880, 4672], [2943, 4672], [2943, 4735], [2880, 4735]]
+
+[[area.polygons]]
+vertices = [[2880, 9088], [2943, 9088], [2943, 9151], [2880, 9151]]
+
+[[area.polygons]]
+vertices = [[2944, 9472], [3007, 9472], [3007, 9535], [2944, 9535]]
+
+[[area.polygons]]
+vertices = [[3008, 4352], [3071, 4352], [3071, 4415], [3008, 4415]]
+
+[[area.polygons]]
+vertices = [[3008, 5440], [3071, 5440], [3071, 5503], [3008, 5503]]
+
+[[area.polygons]]
+vertices = [[3008, 5568], [3071, 5568], [3071, 5631], [3008, 5631]]
+
+[[area.polygons]]
+vertices = [[3712, 4288], [3775, 4288], [3775, 4415], [3712, 4415]]
+
+[[area.polygons]]
+vertices = [[4096, 4928], [4223, 4928], [4223, 4991], [4096, 4991]]
+
+[[area]]
+name = "League region: Karamja"
+area_id = "area.league_region_karamja"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[2240, 5312], [2303, 5312], [2303, 5375], [2240, 5375]]
+
+[[area.polygons]]
+vertices = [[2368, 4672], [2431, 4672], [2431, 4735], [2368, 4735]]
+
+[[area.polygons]]
+vertices = [[2368, 5056], [2559, 5056], [2559, 5183], [2368, 5183]]
+
+[[area.polygons]]
+vertices = [[2624, 4672], [2687, 4672], [2687, 4735], [2624, 4735]]
+
+[[area.polygons]]
+vertices = [[2624, 9408], [2751, 9408], [2751, 9471], [2624, 9471]]
+
+[[area.polygons]]
+vertices = [[2624, 9472], [2943, 9472], [2943, 9599], [2624, 9599]]
+
+[[area.polygons]]
+vertices = [[2688, 2880], [3007, 2880], [3007, 3090], [2688, 3090]]
+
+[[area.polygons]]
+vertices = [[2688, 3091], [2943, 3091], [2943, 3135], [2688, 3135]]
+
+[[area.polygons]]
+vertices = [[2688, 3136], [2975, 3136], [2975, 3190], [2688, 3190]]
+
+[[area.polygons]]
+vertices = [[2688, 3191], [2879, 3191], [2879, 3263], [2688, 3263]]
+
+[[area.polygons]]
+vertices = [[2752, 4672], [2815, 4672], [2815, 4735], [2752, 4735]]
+
+[[area.polygons]]
+vertices = [[2752, 9280], [2943, 9280], [2943, 9407], [2752, 9407]]
+
+[[area.polygons]]
+vertices = [[2752, 9600], [2879, 9600], [2879, 9663], [2752, 9663]]
+
+[[area.polygons]]
+vertices = [[2816, 3264], [2879, 3264], [2879, 3311], [2816, 3311]]
+
+[[area.polygons]]
+vertices = [[2816, 9216], [2879, 9216], [2879, 9279], [2816, 9279]]
+
+[[area.polygons]]
+vertices = [[2816, 9664], [2879, 9664], [2879, 9727], [2816, 9727]]
+
+[[area]]
+name = "League region: Morytania"
+area_id = "area.league_region_morytania"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1664, 4544], [1727, 4544], [1727, 4607], [1664, 4607]]
+
+[[area.polygons]]
+vertices = [[2112, 5056], [2175, 5056], [2175, 5183], [2112, 5183]]
+
+[[area.polygons]]
+vertices = [[2176, 5760], [2623, 5760], [2623, 6079], [2176, 6079]]
+
+[[area.polygons]]
+vertices = [[2304, 7360], [2623, 7360], [2623, 7423], [2304, 7423]]
+
+[[area.polygons]]
+vertices = [[2368, 4608], [2431, 4608], [2431, 4671], [2368, 4671]]
+
+[[area.polygons]]
+vertices = [[2432, 7680], [2815, 7680], [2815, 7935], [2432, 7935]]
+
+[[area.polygons]]
+vertices = [[2688, 4416], [2815, 4416], [2815, 4607], [2688, 4607]]
+
+[[area.polygons]]
+vertices = [[2816, 7360], [2879, 7360], [2879, 7423], [2816, 7423]]
+
+[[area.polygons]]
+vertices = [[2816, 7616], [3071, 7616], [3071, 7679], [2816, 7679]]
+
+[[area.polygons]]
+vertices = [[2880, 7552], [3071, 7552], [3071, 7615], [2880, 7615]]
+
+[[area.polygons]]
+vertices = [[2880, 7680], [3071, 7680], [3071, 7935], [2880, 7935]]
+
+[[area.polygons]]
+vertices = [[2880, 8000], [2943, 8000], [2943, 8063], [2880, 8063]]
+
+[[area.polygons]]
+vertices = [[2944, 7424], [3007, 7424], [3007, 7487], [2944, 7487]]
+
+[[area.polygons]]
+vertices = [[3072, 7360], [3199, 7360], [3199, 7487], [3072, 7487]]
+
+[[area.polygons]]
+vertices = [[3136, 4544], [3327, 4544], [3327, 4607], [3136, 4607]]
+
+[[area.polygons]]
+vertices = [[3136, 4608], [3199, 4608], [3199, 4671], [3136, 4671]]
+
+[[area.polygons]]
+vertices = [[3136, 7552], [3199, 7552], [3199, 7615], [3136, 7615]]
+
+[[area.polygons]]
+vertices = [[3136, 7680], [3199, 7680], [3199, 7743], [3136, 7743]]
+
+[[area.polygons]]
+vertices = [[3328, 9856], [3583, 9856], [3583, 9919], [3328, 9919]]
+
+[[area.polygons]]
+vertices = [[3392, 3200], [3903, 3200], [3903, 3327], [3392, 3327]]
+
+[[area.polygons]]
+vertices = [[3392, 3520], [3903, 3520], [3903, 3583], [3392, 3583]]
+
+[[area.polygons]]
+vertices = [[3392, 9600], [3519, 9600], [3519, 9663], [3392, 9663]]
+
+[[area.polygons]]
+vertices = [[3392, 9728], [3455, 9728], [3455, 9791], [3392, 9791]]
+
+[[area.polygons]]
+vertices = [[3392, 9920], [3583, 9920], [3583, 9983], [3392, 9983]]
+
+[[area.polygons]]
+vertices = [[3401, 3328], [3903, 3328], [3903, 3455], [3401, 3455]]
+
+[[area.polygons]]
+vertices = [[3424, 3456], [3903, 3456], [3903, 3519], [3424, 3519]]
+
+[[area.polygons]]
+vertices = [[3432, 3152], [3903, 3152], [3903, 3199], [3432, 3199]]
+
+[[area.polygons]]
+vertices = [[3432, 9792], [3903, 9792], [3903, 9855], [3432, 9855]]
+
+[[area.polygons]]
+vertices = [[3456, 9664], [3647, 9664], [3647, 9727], [3456, 9727]]
+
+[[area.polygons]]
+vertices = [[3480, 3136], [3903, 3136], [3903, 3151], [3480, 3151]]
+
+[[area.polygons]]
+vertices = [[3520, 9728], [3903, 9728], [3903, 9791], [3520, 9791]]
+
+[[area.polygons]]
+vertices = [[3584, 9600], [3711, 9600], [3711, 9663], [3584, 9663]]
+
+[[area.polygons]]
+vertices = [[3640, 2816], [3903, 2816], [3903, 3135], [3640, 3135]]
+
+[[area.polygons]]
+vertices = [[3648, 9856], [3775, 9856], [3775, 9919], [3648, 9919]]
+
+[[area.polygons]]
+vertices = [[3648, 9920], [3711, 9920], [3711, 9983], [3648, 9983]]
+
+[[area.polygons]]
+vertices = [[3712, 9344], [3775, 9344], [3775, 9407], [3712, 9407]]
+
+[[area.polygons]]
+vertices = [[3712, 9408], [3839, 9408], [3839, 9471], [3712, 9471]]
+
+[[area.polygons]]
+vertices = [[3712, 9664], [3903, 9664], [3903, 9727], [3712, 9727]]
+
+[[area.polygons]]
+vertices = [[3776, 9216], [3839, 9216], [3839, 9279], [3776, 9279]]
+
+[[area.polygons]]
+vertices = [[3840, 9920], [3903, 9920], [3903, 9983], [3840, 9983]]
+
+[[area]]
+name = "League region: Kharidian Desert"
+area_id = "area.league_region_desert"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1728, 6400], [1791, 6400], [1791, 6463], [1728, 6463]]
+
+[[area.polygons]]
+vertices = [[1856, 6272], [2239, 6272], [2239, 6527], [1856, 6527]]
+
+[[area.polygons]]
+vertices = [[1920, 4416], [1983, 4416], [1983, 4479], [1920, 4479]]
+
+[[area.polygons]]
+vertices = [[2112, 4352], [2175, 4352], [2175, 4415], [2112, 4415]]
+
+[[area.polygons]]
+vertices = [[2240, 4288], [2303, 4288], [2303, 4351], [2240, 4351]]
+
+[[area.polygons]]
+vertices = [[2368, 4224], [2431, 4224], [2431, 4287], [2368, 4287]]
+
+[[area.polygons]]
+vertices = [[2688, 4864], [2751, 4864], [2751, 4927], [2688, 4927]]
+
+[[area.polygons]]
+vertices = [[2752, 4928], [2943, 4928], [2943, 4991], [2752, 4991]]
+
+[[area.polygons]]
+vertices = [[2752, 5120], [2815, 5120], [2815, 5183], [2752, 5183]]
+
+[[area.polygons]]
+vertices = [[2880, 5440], [2943, 5440], [2943, 5503], [2880, 5503]]
+
+[[area.polygons]]
+vertices = [[3008, 2816], [3519, 2816], [3519, 2879], [3008, 2879]]
+
+[[area.polygons]]
+vertices = [[3008, 4672], [3071, 4672], [3071, 4735], [3008, 4735]]
+
+[[area.polygons]]
+vertices = [[3072, 9216], [3135, 9216], [3135, 9343], [3072, 9343]]
+
+[[area.polygons]]
+vertices = [[3136, 2688], [3519, 2688], [3519, 2815], [3136, 2815]]
+
+[[area.polygons]]
+vertices = [[3136, 2880], [3519, 2880], [3519, 2943], [3136, 2943]]
+
+[[area.polygons]]
+vertices = [[3136, 2944], [3535, 2944], [3535, 3007], [3136, 3007]]
+
+[[area.polygons]]
+vertices = [[3136, 3008], [3519, 3008], [3519, 3135], [3136, 3135]]
+
+[[area.polygons]]
+vertices = [[3136, 6400], [3327, 6400], [3327, 6463], [3136, 6463]]
+
+[[area.polygons]]
+vertices = [[3136, 9344], [3327, 9344], [3327, 9471], [3136, 9471]]
+
+[[area.polygons]]
+vertices = [[3136, 9472], [3199, 9472], [3199, 9535], [3136, 9535]]
+
+[[area.polygons]]
+vertices = [[3200, 9216], [3455, 9216], [3455, 9279], [3200, 9279]]
+
+[[area.polygons]]
+vertices = [[3200, 9280], [3263, 9280], [3263, 9343], [3200, 9343]]
+
+[[area.polygons]]
+vertices = [[3264, 3136], [3479, 3136], [3479, 3151], [3264, 3151]]
+
+[[area.polygons]]
+vertices = [[3264, 3152], [3431, 3152], [3431, 3199], [3264, 3199]]
+
+[[area.polygons]]
+vertices = [[3264, 9152], [3327, 9152], [3327, 9215], [3264, 9215]]
+
+[[area.polygons]]
+vertices = [[3264, 9472], [3711, 9472], [3711, 9535], [3264, 9535]]
+
+[[area.polygons]]
+vertices = [[3264, 9536], [3455, 9536], [3455, 9599], [3264, 9599]]
+
+[[area.polygons]]
+vertices = [[3268, 3200], [3391, 3200], [3391, 3263], [3268, 3263]]
+
+[[area.polygons]]
+vertices = [[3269, 3264], [3391, 3264], [3391, 3327], [3269, 3327]]
+
+[[area.polygons]]
+vertices = [[3328, 9088], [3391, 9088], [3391, 9151], [3328, 9151]]
+
+[[area.polygons]]
+vertices = [[3328, 9280], [3391, 9280], [3391, 9343], [3328, 9343]]
+
+[[area.polygons]]
+vertices = [[3328, 9600], [3391, 9600], [3391, 9727], [3328, 9727]]
+
+[[area.polygons]]
+vertices = [[3328, 11456], [3391, 11456], [3391, 11519], [3328, 11519]]
+
+[[area.polygons]]
+vertices = [[3520, 9408], [3711, 9408], [3711, 9471], [3520, 9471]]
+
+[[area.polygons]]
+vertices = [[3712, 4672], [3775, 4672], [3775, 4735], [3712, 4735]]
+
+[[area.polygons]]
+vertices = [[3840, 4544], [3903, 4544], [3903, 4607], [3840, 4607]]
+
+[[area.polygons]]
+vertices = [[3840, 4672], [3903, 4672], [3903, 4735], [3840, 4735]]
+
+[[area.polygons]]
+vertices = [[3904, 9600], [3967, 9600], [3967, 9663], [3904, 9663]]
+
+[[area]]
+name = "League region: Tirannwn"
+area_id = "area.league_region_tirannwn"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1856, 4608], [2033, 4608], [2033, 4652], [1856, 4652]]
+
+[[area.polygons]]
+vertices = [[1856, 4653], [2047, 4653], [2047, 4671], [1856, 4671]]
+
+[[area.polygons]]
+vertices = [[1984, 4672], [2047, 4672], [2047, 4735], [1984, 4735]]
+
+[[area.polygons]]
+vertices = [[2112, 3008], [2303, 3008], [2303, 3135], [2112, 3135]]
+
+[[area.polygons]]
+vertices = [[2112, 3136], [2367, 3136], [2367, 3455], [2112, 3455]]
+
+[[area.polygons]]
+vertices = [[2112, 4544], [2175, 4544], [2175, 4735], [2112, 4735]]
+
+[[area.polygons]]
+vertices = [[2176, 9664], [2239, 9664], [2239, 9727], [2176, 9727]]
+
+[[area.polygons]]
+vertices = [[2304, 9536], [2431, 9536], [2431, 9599], [2304, 9599]]
+
+[[area.polygons]]
+vertices = [[2304, 9600], [2495, 9600], [2495, 9663], [2304, 9663]]
+
+[[area.polygons]]
+vertices = [[2304, 9792], [2367, 9792], [2367, 9919], [2304, 9919]]
+
+[[area.polygons]]
+vertices = [[2368, 9664], [2495, 9664], [2495, 9727], [2368, 9727]]
+
+[[area.polygons]]
+vertices = [[3008, 6016], [3071, 6016], [3071, 6143], [3008, 6143]]
+
+[[area.polygons]]
+vertices = [[3136, 5952], [3327, 5952], [3327, 6207], [3136, 6207]]
+
+[[area.polygons]]
+vertices = [[3136, 12352], [3263, 12352], [3263, 12415], [3136, 12415]]
+
+[[area.polygons]]
+vertices = [[3136, 12416], [3327, 12416], [3327, 12479], [3136, 12479]]
+
+[[area.polygons]]
+vertices = [[3200, 12480], [3263, 12480], [3263, 12543], [3200, 12543]]
+
+[[area.polygons]]
+vertices = [[3264, 12544], [3327, 12544], [3327, 12607], [3264, 12607]]
+
+[[area]]
+name = "League region: Fremennik Provinces"
+area_id = "area.league_region_fremennik"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1536, 5056], [1599, 5056], [1599, 5119], [1536, 5119]]
+
+[[area.polygons]]
+vertices = [[1792, 4352], [1983, 4352], [1983, 4415], [1792, 4415]]
+
+[[area.polygons]]
+vertices = [[1920, 4672], [1983, 4672], [1983, 4735], [1920, 4735]]
+
+[[area.polygons]]
+vertices = [[1920, 4928], [1983, 4928], [1983, 4991], [1920, 4991]]
+
+[[area.polygons]]
+vertices = [[2048, 3584], [2239, 3584], [2239, 3711], [2048, 3711]]
+
+[[area.polygons]]
+vertices = [[2048, 3712], [2815, 3712], [2815, 3775], [2048, 3775]]
+
+[[area.polygons]]
+vertices = [[2048, 3776], [2751, 3776], [2751, 3903], [2048, 3903]]
+
+[[area.polygons]]
+vertices = [[2048, 3904], [2943, 3904], [2943, 3967], [2048, 3967]]
+
+[[area.polygons]]
+vertices = [[2240, 4032], [2303, 4032], [2303, 4095], [2240, 4095]]
+
+[[area.polygons]]
+vertices = [[2240, 10432], [2303, 10432], [2303, 10495], [2240, 10495]]
+
+[[area.polygons]]
+vertices = [[2304, 10304], [2367, 10304], [2367, 10367], [2304, 10367]]
+
+[[area.polygons]]
+vertices = [[2368, 4928], [2431, 4928], [2431, 4991], [2368, 4991]]
+
+[[area.polygons]]
+vertices = [[2368, 10176], [2431, 10176], [2431, 10303], [2368, 10303]]
+
+[[area.polygons]]
+vertices = [[2368, 10368], [2495, 10368], [2495, 10495], [2368, 10495]]
+
+[[area.polygons]]
+vertices = [[2432, 3584], [2687, 3584], [2687, 3595], [2432, 3595]]
+
+[[area.polygons]]
+vertices = [[2432, 3596], [2815, 3596], [2815, 3711], [2432, 3711]]
+
+[[area.polygons]]
+vertices = [[2432, 3968], [2495, 3968], [2495, 4031], [2432, 4031]]
+
+[[area.polygons]]
+vertices = [[2432, 4608], [2495, 4608], [2495, 4671], [2432, 4671]]
+
+[[area.polygons]]
+vertices = [[2432, 5504], [2463, 5504], [2463, 5567], [2432, 5567]]
+
+[[area.polygons]]
+vertices = [[2432, 10112], [2559, 10112], [2559, 10175], [2432, 10175]]
+
+[[area.polygons]]
+vertices = [[2496, 4928], [2623, 4928], [2623, 4991], [2496, 4991]]
+
+[[area.polygons]]
+vertices = [[2496, 9984], [2559, 9984], [2559, 10047], [2496, 10047]]
+
+[[area.polygons]]
+vertices = [[2496, 10240], [2623, 10240], [2623, 10303], [2496, 10303]]
+
+[[area.polygons]]
+vertices = [[2624, 3968], [2687, 3968], [2687, 4095], [2624, 4095]]
+
+[[area.polygons]]
+vertices = [[2624, 9984], [2815, 9984], [2815, 10047], [2624, 10047]]
+
+[[area.polygons]]
+vertices = [[2624, 10048], [2687, 10048], [2687, 10111], [2624, 10111]]
+
+[[area.polygons]]
+vertices = [[2624, 10368], [2687, 10368], [2687, 10431], [2624, 10431]]
+
+[[area.polygons]]
+vertices = [[2688, 9920], [2751, 9920], [2751, 9983], [2688, 9983]]
+
+[[area.polygons]]
+vertices = [[2688, 10112], [2943, 10112], [2943, 10175], [2688, 10175]]
+
+[[area.polygons]]
+vertices = [[2688, 10176], [2751, 10176], [2751, 10303], [2688, 10303]]
+
+[[area.polygons]]
+vertices = [[2752, 3584], [2815, 3584], [2815, 3595], [2752, 3595]]
+
+[[area.polygons]]
+vertices = [[2752, 10048], [2815, 10048], [2815, 10111], [2752, 10111]]
+
+[[area.polygons]]
+vertices = [[2816, 3968], [2943, 3968], [2943, 4031], [2816, 4031]]
+
+[[area.polygons]]
+vertices = [[2816, 4224], [2879, 4224], [2879, 4287], [2816, 4287]]
+
+[[area.polygons]]
+vertices = [[2816, 10176], [2943, 10176], [2943, 10239], [2816, 10239]]
+
+[[area.polygons]]
+vertices = [[2816, 10304], [2943, 10304], [2943, 10367], [2816, 10367]]
+
+[[area.polygons]]
+vertices = [[2880, 4352], [2943, 4352], [2943, 4479], [2880, 4479]]
+
+[[area.polygons]]
+vertices = [[2880, 6336], [3071, 6336], [3071, 6463], [2880, 6463]]
+
+[[area.polygons]]
+vertices = [[3520, 3968], [3775, 3968], [3775, 4031], [3520, 4031]]
+
+[[area.polygons]]
+vertices = [[3520, 10368], [3583, 10368], [3583, 10495], [3520, 10495]]
+
+[[area]]
+name = "League region: Kourend & Kebos"
+area_id = "area.league_region_kourend"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1152, 3456], [1855, 3456], [1855, 3519], [1152, 3519]]
+
+[[area.polygons]]
+vertices = [[1152, 3520], [1919, 3520], [1919, 3583], [1152, 3583]]
+
+[[area.polygons]]
+vertices = [[1152, 3584], [1855, 3584], [1855, 4095], [1152, 4095]]
+
+[[area.polygons]]
+vertices = [[1152, 9920], [1215, 9920], [1215, 10047], [1152, 10047]]
+
+[[area.polygons]]
+vertices = [[1152, 10240], [1215, 10240], [1215, 10303], [1152, 10303]]
+
+[[area.polygons]]
+vertices = [[1216, 10048], [1791, 10048], [1791, 10111], [1216, 10111]]
+
+[[area.polygons]]
+vertices = [[1216, 10112], [1407, 10112], [1407, 10239], [1216, 10239]]
+
+[[area.polygons]]
+vertices = [[1280, 9856], [1343, 9856], [1343, 9983], [1280, 9983]]
+
+[[area.polygons]]
+vertices = [[1280, 9984], [1407, 9984], [1407, 10047], [1280, 10047]]
+
+[[area.polygons]]
+vertices = [[1280, 10240], [1407, 10240], [1407, 10303], [1280, 10303]]
+
+[[area.polygons]]
+vertices = [[1408, 3392], [1855, 3392], [1855, 3455], [1408, 3455]]
+
+[[area.polygons]]
+vertices = [[1408, 9792], [1471, 9792], [1471, 9919], [1408, 9919]]
+
+[[area.polygons]]
+vertices = [[1408, 9920], [1919, 9920], [1919, 9983], [1408, 9983]]
+
+[[area.polygons]]
+vertices = [[1536, 9792], [1727, 9792], [1727, 9855], [1536, 9855]]
+
+[[area.polygons]]
+vertices = [[1536, 9856], [1599, 9856], [1599, 9919], [1536, 9919]]
+
+[[area.polygons]]
+vertices = [[1536, 9984], [1919, 9984], [1919, 10047], [1536, 10047]]
+
+[[area.polygons]]
+vertices = [[1536, 10176], [1599, 10176], [1599, 10239], [1536, 10239]]
+
+[[area.polygons]]
+vertices = [[1600, 9728], [1727, 9728], [1727, 9791], [1600, 9791]]
+
+[[area.polygons]]
+vertices = [[1664, 10112], [1855, 10112], [1855, 10175], [1664, 10175]]
+
+[[area.polygons]]
+vertices = [[1728, 9856], [1919, 9856], [1919, 9919], [1728, 9919]]
+
+[[area.polygons]]
+vertices = [[2240, 5632], [2303, 5632], [2303, 5695], [2240, 5695]]
+
+[[area]]
+name = "League region: Wilderness"
+area_id = "area.league_region_wilderness"
+levels = [0, 1, 2, 3]
+# Included, not drawn: a rectangle there passes the limit of 5 areas in a zone.
+includes = ["area.revenant_caves"]
+
+[[area.polygons]]
+vertices = [[1600, 11520], [1663, 11520], [1663, 11583], [1600, 11583]]
+
+[[area.polygons]]
+vertices = [[1728, 11520], [1791, 11520], [1791, 11583], [1728, 11583]]
+
+[[area.polygons]]
+vertices = [[1856, 11520], [1919, 11520], [1919, 11583], [1856, 11583]]
+
+[[area.polygons]]
+vertices = [[2240, 4672], [2303, 4672], [2303, 4735], [2240, 4735]]
+
+[[area.polygons]]
+vertices = [[2496, 4672], [2559, 4672], [2559, 4735], [2496, 4735]]
+
+[[area.polygons]]
+vertices = [[2944, 3520], [3391, 3520], [3391, 3967], [2944, 3967]]
+
+[[area.polygons]]
+vertices = [[2944, 4224], [3007, 4224], [3007, 4415], [2944, 4415]]
+
+[[area.polygons]]
+vertices = [[2944, 10304], [3071, 10304], [3071, 10367], [2944, 10367]]
+
+[[area.polygons]]
+vertices = [[3008, 10112], [3071, 10112], [3071, 10175], [3008, 10175]]
+
+[[area.polygons]]
+vertices = [[3008, 10240], [3135, 10240], [3135, 10303], [3008, 10303]]
+
+[[area.polygons]]
+vertices = [[3072, 9918], [3135, 9918], [3135, 9983], [3072, 9983]]
+
+[[area.polygons]]
+vertices = [[3072, 9984], [3199, 9984], [3199, 10047], [3072, 10047]]
+
+[[area.polygons]]
+vertices = [[3200, 10304], [3263, 10304], [3263, 10367], [3200, 10367]]
+
+[[area.polygons]]
+vertices = [[3264, 10176], [3327, 10176], [3327, 10239], [3264, 10239]]
+
+[[area.polygons]]
+vertices = [[3328, 10048], [3455, 10048], [3455, 10175], [3328, 10175]]
+
+[[area.polygons]]
+vertices = [[3328, 10240], [3391, 10240], [3391, 10367], [3328, 10367]]
+
+[[area.polygons]]
+vertices = [[3392, 10176], [3455, 10176], [3455, 10239], [3392, 10239]]
+
+[[area]]
+name = "League region: Varlamore"
+area_id = "area.league_region_varlamore"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1088, 3264], [1855, 3264], [1855, 3391], [1088, 3391]]
+
+[[area.polygons]]
+vertices = [[1088, 3392], [1407, 3392], [1407, 3455], [1088, 3455]]
+
+[[area.polygons]]
+vertices = [[1152, 2816], [1855, 2816], [1855, 3263], [1152, 3263]]
+
+[[area.polygons]]
+vertices = [[1152, 9472], [1535, 9472], [1535, 9535], [1152, 9535]]
+
+[[area.polygons]]
+vertices = [[1152, 9728], [1599, 9728], [1599, 9791], [1152, 9791]]
+
+[[area.polygons]]
+vertices = [[1152, 9792], [1343, 9792], [1343, 9855], [1152, 9855]]
+
+[[area.polygons]]
+vertices = [[1216, 9408], [1407, 9408], [1407, 9471], [1216, 9471]]
+
+[[area.polygons]]
+vertices = [[1216, 9536], [1535, 9536], [1535, 9599], [1216, 9599]]
+
+[[area.polygons]]
+vertices = [[1280, 9280], [1535, 9280], [1535, 9343], [1280, 9343]]
+
+[[area.polygons]]
+vertices = [[1280, 9344], [1343, 9344], [1343, 9407], [1280, 9407]]
+
+[[area.polygons]]
+vertices = [[1280, 9600], [1727, 9600], [1727, 9663], [1280, 9663]]
+
+[[area.polygons]]
+vertices = [[1344, 4480], [1407, 4480], [1407, 4543], [1344, 4543]]
+
+[[area.polygons]]
+vertices = [[1344, 9664], [1727, 9664], [1727, 9727], [1344, 9727]]
+
+[[area.polygons]]
+vertices = [[1408, 9344], [1535, 9344], [1535, 9407], [1408, 9407]]
+
+[[area.polygons]]
+vertices = [[1472, 9408], [1599, 9408], [1599, 9471], [1472, 9471]]
+
+[[area.polygons]]
+vertices = [[1600, 9472], [1727, 9472], [1727, 9599], [1600, 9599]]
+
+[[area.polygons]]
+vertices = [[1664, 9408], [1727, 9408], [1727, 9471], [1664, 9471]]
+
+[[area.polygons]]
+vertices = [[1792, 9472], [1855, 9472], [1855, 9535], [1792, 9535]]
+
+[[area]]
+name = "League region: Misthalin"
+area_id = "area.league_region_misthalin"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1600, 4928], [1663, 4928], [1663, 4991], [1600, 4991]]
+
+[[area.polygons]]
+vertices = [[1728, 4928], [1791, 4928], [1791, 4991], [1728, 4991]]
+
+[[area.polygons]]
+vertices = [[1856, 5184], [1919, 5184], [1919, 5247], [1856, 5247]]
+
+[[area.polygons]]
+vertices = [[1920, 9408], [1983, 9408], [1983, 9471], [1920, 9471]]
+
+[[area.polygons]]
+vertices = [[1984, 5184], [2047, 5184], [2047, 5247], [1984, 5247]]
+
+[[area.polygons]]
+vertices = [[2048, 2752], [2367, 2752], [2367, 3007], [2048, 3007]]
+
+[[area.polygons]]
+vertices = [[2112, 5248], [2175, 5248], [2175, 5311], [2112, 5311]]
+
+[[area.polygons]]
+vertices = [[2112, 9280], [2175, 9280], [2175, 9343], [2112, 9343]]
+
+[[area.polygons]]
+vertices = [[2304, 5184], [2367, 5184], [2367, 5247], [2304, 5247]]
+
+[[area.polygons]]
+vertices = [[2464, 5504], [2495, 5504], [2495, 5567], [2464, 5567]]
+
+[[area.polygons]]
+vertices = [[2560, 5184], [2815, 5184], [2815, 5247], [2560, 5247]]
+
+[[area.polygons]]
+vertices = [[2688, 5248], [2815, 5248], [2815, 5375], [2688, 5375]]
+
+[[area.polygons]]
+vertices = [[2688, 5376], [2879, 5376], [2879, 5439], [2688, 5439]]
+
+[[area.polygons]]
+vertices = [[2752, 6400], [2815, 6400], [2815, 6463], [2752, 6463]]
+
+[[area.polygons]]
+vertices = [[2816, 5440], [2879, 5440], [2879, 5503], [2816, 5503]]
+
+[[area.polygons]]
+vertices = [[2880, 5056], [2943, 5056], [2943, 5119], [2880, 5119]]
+
+[[area.polygons]]
+vertices = [[2944, 5184], [3199, 5184], [3199, 5247], [2944, 5247]]
+
+[[area.polygons]]
+vertices = [[3008, 9856], [3327, 9856], [3327, 9917], [3008, 9917]]
+
+[[area.polygons]]
+vertices = [[3008, 9918], [3071, 9918], [3071, 9919], [3008, 9919]]
+
+[[area.polygons]]
+vertices = [[3066, 3511], [3423, 3511], [3423, 3519], [3066, 3519]]
+
+[[area.polygons]]
+vertices = [[3072, 3136], [3263, 3136], [3263, 3199], [3072, 3199]]
+
+[[area.polygons]]
+vertices = [[3072, 3200], [3267, 3200], [3267, 3263], [3072, 3263]]
+
+[[area.polygons]]
+vertices = [[3072, 3264], [3268, 3264], [3268, 3327], [3072, 3327]]
+
+[[area.polygons]]
+vertices = [[3072, 3328], [3400, 3328], [3400, 3455], [3072, 3455]]
+
+[[area.polygons]]
+vertices = [[3072, 3456], [3423, 3456], [3423, 3510], [3072, 3510]]
+
+[[area.polygons]]
+vertices = [[3072, 5248], [3135, 5248], [3135, 5311], [3072, 5311]]
+
+[[area.polygons]]
+vertices = [[3072, 9600], [3327, 9600], [3327, 9663], [3072, 9663]]
+
+[[area.polygons]]
+vertices = [[3072, 9664], [3263, 9664], [3263, 9791], [3072, 9791]]
+
+[[area.polygons]]
+vertices = [[3072, 9792], [3431, 9792], [3431, 9855], [3072, 9855]]
+
+[[area.polygons]]
+vertices = [[3088, 9536], [3263, 9536], [3263, 9599], [3088, 9599]]
+
+[[area.polygons]]
+vertices = [[3136, 9918], [3327, 9918], [3327, 9919], [3136, 9919]]
+
+[[area.polygons]]
+vertices = [[3200, 9472], [3263, 9472], [3263, 9535], [3200, 9535]]
+
+[[area.polygons]]
+vertices = [[3200, 9920], [3263, 9920], [3263, 9983], [3200, 9983]]
+
+[[area.polygons]]
+vertices = [[3328, 9728], [3391, 9728], [3391, 9791], [3328, 9791]]
+
+[[area.polygons]]
+vertices = [[3520, 4544], [3647, 4544], [3647, 4607], [3520, 4607]]
+
+[[area.polygons]]
+vertices = [[3584, 3648], [3903, 3648], [3903, 3967], [3584, 3967]]
+
+[[area.polygons]]
+vertices = [[3584, 10176], [3647, 10176], [3647, 10303], [3584, 10303]]
+
+[[area.polygons]]
+vertices = [[3712, 4544], [3775, 4544], [3775, 4607], [3712, 4607]]
+
+[[area.polygons]]
+vertices = [[3712, 10112], [3839, 10112], [3839, 10367], [3712, 10367]]
+
+[[area.polygons]]
+vertices = [[4032, 4352], [4159, 4352], [4159, 4479], [4032, 4479]]
+
+[[area.polygons]]
+vertices = [[4032, 4544], [4159, 4544], [4159, 4607], [4032, 4607]]
+
+[[area.polygons]]
+vertices = [[4096, 5504], [4159, 5504], [4159, 5567], [4096, 5567]]
+
+# PLACEHOLDER sub-areas named by tasks.
+
+[[area]]
+name = "Shayzien"
+area_id = "area.league_shayzien"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1408, 3520], [1599, 3520], [1599, 3647], [1408, 3647]]
+
+[[area]]
+name = "Prifddinas"
+area_id = "area.league_prifddinas"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[3200, 6016], [3327, 6016], [3327, 6143], [3200, 6143]]
+
+[[area]]
+name = "Tlati Rainforest"
+area_id = "area.league_tlati_rainforest"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1216, 3008], [1407, 3008], [1407, 3135], [1216, 3135]]
+
+[[area]]
+name = "Forsaken Tower"
+area_id = "area.league_forsaken_tower"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1360, 3800], [1400, 3800], [1400, 3840], [1360, 3840]]
+
+[[area]]
+name = "Stonecutter Outpost"
+area_id = "area.league_stonecutter_outpost"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1720, 2840], [1780, 2840], [1780, 2900], [1720, 2900]]
+
+[[area]]
+name = "Necropolis"
+area_id = "area.league_necropolis"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[3300, 2690], [3380, 2690], [3380, 2770], [3300, 2770]]
+
+[[area]]
+name = "Piscatoris Fishing Colony"
+area_id = "area.league_piscatoris"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[2304, 3648], [2367, 3648], [2367, 3711], [2304, 3711]]
+
+[[area]]
+name = "Port Phasmatys"
+area_id = "area.league_port_phasmatys"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[3650, 3450], [3710, 3450], [3710, 3510], [3650, 3510]]
+
+[[area]]
+name = "Kourend Castle"
+area_id = "area.league_kourend_castle"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1590, 3650], [1640, 3650], [1640, 3700], [1590, 3700]]
+
+[[area]]
+name = "Sophanem"
+area_id = "area.league_sophanem"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[3270, 2750], [3325, 2750], [3325, 2810], [3270, 2810]]
+
+[[area]]
+name = "Woodcutting Guild"
+area_id = "area.league_woodcutting_guild"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1560, 3470], [1660, 3470], [1660, 3520], [1560, 3520]]
+
+[[area]]
+name = "Crafting Guild"
+area_id = "area.league_crafting_guild"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[2930, 3276], [2943, 3276], [2943, 3288], [2930, 3288]]
+
+[[area]]
+name = "Ranging Guild"
+area_id = "area.league_ranging_guild"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[2650, 3418], [2681, 3418], [2681, 3449], [2650, 3449]]
+
+[[area]]
+name = "Wizards' Guild"
+area_id = "area.league_wizards_guild"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[2585, 3082], [2597, 3082], [2597, 3094], [2585, 3094]]
+
+[[area]]
+name = "Farming Guild"
+area_id = "area.league_farming_guild"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1231, 3718], [1268, 3718], [1268, 3758], [1231, 3758]]
+
+[[area]]
+name = "Tree Gnome Stronghold"
+area_id = "area.league_gnome_stronghold"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[2370, 3380], [2500, 3380], [2500, 3520], [2370, 3520]]
+
+[[area]]
+name = "Tree Gnome Village"
+area_id = "area.league_gnome_village"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[2500, 3140], [2560, 3140], [2560, 3190], [2500, 3190]]
+
+[[area]]
+name = "Harmony Island"
+area_id = "area.league_harmony_island"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[3780, 2830], [3830, 2830], [3830, 2880], [3780, 2880]]
+
+[[area]]
+name = "Mos Le'Harmless"
+area_id = "area.league_mos_leharmless"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[3640, 2920], [3860, 2920], [3860, 3070], [3640, 3070]]
+
+[[area]]
+name = "Wilderness Resource Area"
+area_id = "area.league_wilderness_resource_area"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[3174, 3924], [3196, 3924], [3196, 3944], [3174, 3944]]
+
+[[area]]
+name = "Nardah bank"
+area_id = "area.league_nardah_bank"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[3419, 2883], [3431, 2883], [3431, 2900], [3419, 2900]]
+
+[[area]]
+name = "Mage Arena bank"
+area_id = "area.league_mage_arena_bank"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2526, 4706], [2542, 4706], [2542, 4722], [2526, 4722]]
+
+[[area]]
+name = "Lletya bank"
+area_id = "area.league_lletya_bank"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2346, 3160], [2360, 3160], [2360, 3172], [2346, 3172]]
+
+[[area]]
+name = "Jatizso bank"
+area_id = "area.league_jatizso_bank"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2410, 3793], [2422, 3793], [2422, 3805], [2410, 3805]]
+
+[[area]]
+name = "Neitiznot bank"
+area_id = "area.league_neitiznot_bank"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2331, 3801], [2345, 3801], [2345, 3813], [2331, 3813]]
+
+[[area]]
+name = "Troll Stronghold herb patch"
+area_id = "area.league_troll_stronghold_herb_patch"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2820, 3688], [2832, 3688], [2832, 3700], [2820, 3700]]
+
+[[area]]
+name = "Weiss herb patch"
+area_id = "area.league_weiss_herb_patch"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2842, 3928], [2854, 3928], [2854, 3940], [2842, 3940]]
+
+[[area]]
+name = "Catherby wheat field"
+area_id = "area.league_catherby_wheat_field"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2816, 3465], [2823, 3465], [2823, 3474], [2816, 3474]]
+
+[[area]]
+name = "Lunar Isle bank"
+area_id = "area.league_lunar_isle_bank"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[2094, 3914], [2105, 3914], [2105, 3923], [2094, 3923]]
+
+[[area]]
+name = "Land's End bank"
+area_id = "area.league_lands_end_bank"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[1504, 3415], [1517, 3415], [1517, 3426], [1504, 3426]]
+
+[[area]]
+name = "Myths' Guild"
+area_id = "area.league_myths_guild"
+levels = [0, 1, 2]
+
+[[area.polygons]]
+vertices = [[2449, 2834], [2468, 2834], [2468, 2856], [2449, 2856]]
+
+[[area]]
+name = "Citharede Abbey cabbage patch"
+area_id = "area.league_citharede_cabbage_patch"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[3409, 3176], [3416, 3176], [3416, 3184], [3409, 3184]]
+
+[[area]]
+name = "Hosidius"
+area_id = "area.league_hosidius"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1700, 3480], [1800, 3480], [1800, 3640], [1700, 3640]]
+
+[[area]]
+name = "Yama's Lair (Leagues)"
+area_id = "area.league_yamas_lair"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1472, 5568], [1535, 5568], [1535, 5631], [1472, 5631]]
+
+# Zanaris and the Abyssal Area: outside every region, and open to all of them.
+[[area]]
+name = "Shared slayer monsters (Leagues)"
+area_id = "area.league_shared_slayer"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[2304, 4352], [2495, 4352], [2495, 4479], [2304, 4479]]
+
+[[area.polygons]]
+vertices = [[2944, 4736], [3135, 4736], [3135, 4927], [2944, 4927]]
+
+[[area]]
+name = "Auburn Valley without Auburnvale (Leagues)"
+area_id = "area.league_auburn_valley"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1344, 3169], [1414, 3169], [1414, 3286], [1460, 3286], [1530, 3312], [1530, 3336], [1325, 3336], [1325, 3325], [1344, 3297]]
+
+[[area.polygons]]
+vertices = [[1325, 3336], [1388, 3336], [1388, 3412], [1348, 3412], [1325, 3348]]
+
+[[area]]
+name = "Ali the Tea Seller's house (Leagues)"
+area_id = "area.league_ali_tea_house"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[3486, 3055], [3493, 3055], [3493, 3062], [3486, 3062]]
+
+[[area]]
+name = "Colossal Wyrm Remains (Leagues)"
+area_id = "area.league_colossal_wyrm_remains"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[1610, 2890], [1675, 2890], [1675, 2955], [1610, 2955]]
+
+[[area]]
+name = "Deep Wilderness Dungeon (Leagues)"
+area_id = "area.league_deep_wilderness_dungeon"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[3008, 10304], [3071, 10304], [3071, 10367], [3008, 10367]]
+
+[[area]]
+name = "Chasm of Fire level 3 (Leagues)"
+area_id = "area.league_chasm_of_fire_level_3"
+levels = [0]
+
+[[area.polygons]]
+vertices = [[1408, 10048], [1471, 10048], [1471, 10111], [1408, 10111]]

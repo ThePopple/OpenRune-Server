@@ -23,7 +23,7 @@ sources:
     resource: repo://server/services/src/main/kotlin/org/rsmod/server/services/ServiceManager.kt
   - id: openwiki-source-da5b31d5f2df0c7b9a9534e6
     resource: repo://server/shared/src/main/kotlin/org/rsmod/server/shared/loader/PluginModuleLoader.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Server boot sequence

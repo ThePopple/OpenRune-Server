@@ -18,16 +18,24 @@ internal fun npcType(name: String): NpcServerType =
 internal fun spotanim(name: String): SpotanimType = SpotanimType(name.asRSCM(RSCMType.SPOTANIM))
 
 internal fun Player.hitTypeless(damage: Int) {
-    queueHit(delay = 1, type = HitType.Typeless, damage = damage, modifier = NoopPlayerHitModifier)
+    queueHit(
+        delay = 1,
+        type = HitType.Typeless,
+        damage = raidDamage(damage),
+        modifier = NoopPlayerHitModifier,
+    )
 }
 
 internal fun Player.hitVenom(damage: Int) {
     queueHit(
         delay = 1,
         type = HitType.Typeless,
-        damage = damage,
+        damage = raidDamage(damage),
         hitmark = hitmark_groups.venom,
         modifier = NoopPlayerHitModifier,
     )
     PlayerVenom.tryVenom(this)
 }
+
+private fun Player.raidDamage(damage: Int): Int =
+    ToaRooms.roomOf(this)?.raid?.buffDamage(damage) ?: damage

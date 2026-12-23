@@ -8,6 +8,8 @@ import org.rsmod.api.droptable.DropTableRegistry
 import org.rsmod.api.droptable.rollCount
 import org.rsmod.api.npc.interact.AiPlayerInteractions
 import org.rsmod.api.npc.opPlayer2
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.output.ChatType
 import org.rsmod.api.player.protect.ProtectedAccess
@@ -204,7 +206,11 @@ constructor(
             mes("You don't have enough inventory space to take anything from the chest.")
             return null
         }
-        loot.forEach { CollectionLog.grant(player, it.obj, it.count) }
+        for (item in loot) {
+            CollectionLog.grant(player, item.obj, item.count)
+            val type = ServerCacheManager.getItem(item.obj)
+            publish(PlayerActivityEvent(player, PlayerActivity.LootThievingChest, obj = type))
+        }
         return loot
     }
 

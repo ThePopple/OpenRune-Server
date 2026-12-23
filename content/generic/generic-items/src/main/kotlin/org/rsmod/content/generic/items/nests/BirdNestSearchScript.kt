@@ -8,10 +8,14 @@ import org.rsmod.api.enums.BirdNestEnums.bird_nest_egg_rewards
 import org.rsmod.api.enums.BirdNestEnums.bird_nest_reward_names
 import org.rsmod.api.enums.BirdNestEnums.bird_nest_ring_rewards
 import org.rsmod.api.enums.BirdNestEnums.bird_nest_seed_rewards
+import org.rsmod.api.enums.BirdNestWysonSeedEnums.bird_nest_wyson_seed_counts
+import org.rsmod.api.enums.BirdNestWysonSeedEnums.bird_nest_wyson_seed_rewards
 import org.rsmod.api.invtx.add
 import org.rsmod.api.invtx.delete
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.random.GameRandom
 import org.rsmod.api.script.onOpHeld1
@@ -28,6 +32,7 @@ class BirdNestSearchScript @Inject constructor(private val random: GameRandom) :
         mapOf(
             item("obj.bird_nest_seeds_jan2019") to
                 bird_nest_seed_rewards.filterValuesNotNull().backing,
+            item(WYSON_NEST) to bird_nest_wyson_seed_rewards.filterValuesNotNull().backing,
             item("obj.bird_nest_ring") to bird_nest_ring_rewards.filterValuesNotNull().backing,
         )
     }
@@ -46,18 +51,21 @@ class BirdNestSearchScript @Inject constructor(private val random: GameRandom) :
         if (inv[slot] != expected) return
         val nest = getInvObj(expected)
         val reward = rewardFor(nest) ?: return
+        val count =
+            if (nest.gameval == WYSON_NEST) bird_nest_wyson_seed_counts[reward] ?: 1 else 1
         val result =
             player.invTransaction(inv) {
                 val target = select(inv)
                 delete(target, expected.id, 1, slot)
                 add(target, emptyNest, 1, slot = slot)
-                add(target, reward.id, 1)
+                add(target, reward.id, count)
             }
         if (!result.success) {
             mes("You don't have enough inventory space.")
             return
         }
         spam("You take ${noun(reward)} out of the bird's nest.")
+        publish(PlayerActivityEvent(player, PlayerActivity.SearchBirdNest, obj = reward))
         if (inv.indices.any { inv[it]?.id in searchableIds }) {
             weakQueue("queue.bird_nest_search", SEARCH_INTERVAL)
         }
@@ -88,6 +96,8 @@ class BirdNestSearchScript @Inject constructor(private val random: GameRandom) :
             } else item.name.lowercase().addArticle()
 
     private companion object {
+        private const val WYSON_NEST = "obj.bird_nest_decentseeds_jan2019"
+
         // UNVERIFIED: auto-queue delay and slot order (guess); mirrors ItemPackScript.
         private const val SEARCH_INTERVAL = 2
     }

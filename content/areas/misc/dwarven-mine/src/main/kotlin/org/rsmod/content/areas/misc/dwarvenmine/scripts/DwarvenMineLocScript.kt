@@ -10,6 +10,7 @@ import org.rsmod.api.script.onOpLoc2
 import org.rsmod.api.script.onOpLocU
 import org.rsmod.content.quest.area.varrock.dragonslayer.DragonSlayerQuest
 import org.rsmod.content.quest.area.varrock.dragonslayer.DragonSlayerQuest.Companion.MAGIC_DOOR_ITEMS
+import org.rsmod.content.travel.maptransports.MapTransportTable
 import org.rsmod.game.loc.BoundLocInfo
 import org.rsmod.game.loc.LocAngle
 import org.rsmod.game.loc.LocInfo
@@ -26,12 +27,15 @@ constructor(
     private val worldRepo: WorldRepository,
     private val worldQueues: WorldQueueList,
     private val dragonSlayer: DragonSlayerQuest,
+    private val transports: MapTransportTable,
 ) : PluginScript() {
     override fun ScriptContext.startup() {
         onOpLoc1("loc.stairs_falador") { useStairs(FALADOR_HOUSE) }
         onOpLoc1("loc.stairs_cellar") {
             if (it.loc.coords == FALADOR_CELLAR_STAIRS) {
                 useStairs(MINE_STAIRS_LANDING)
+            } else {
+                with(transports) { travel(it.loc.id, op = 1) }
             }
         }
 

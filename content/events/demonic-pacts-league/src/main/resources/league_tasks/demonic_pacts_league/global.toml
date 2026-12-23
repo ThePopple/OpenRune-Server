@@ -1,0 +1,834 @@
+[[league_task_kill_an_imp_with_an_earth_spell]]
+trigger = "kill"
+npc = [
+    "npc.godwars_ancient_imp",
+    "npc.imp",
+    "npc.castlewars_imp",
+    "npc.yama_imp",
+    "npc.chasm_smithing_imp_noname",
+    "npc.magic_hunter_npc",
+    "npc.imp_notele",
+    "npc.ic_basement_imp",
+    "npc.minion_imp_chathead",
+    "npc.league6_imp_relic_carry_1",
+    "npc.league6_imp_relic_carry_2",
+    "npc.league6_imp_relic_carry_3",
+    "npc.league6_imp_relic_carry_4",
+    "npc.league6_imp_reading_1",
+    "npc.league6_imp_reading_2",
+    "npc.league6_imp_reading_3",
+    "npc.league6_imp_jumping_1",
+    "npc.league6_imp_jumping_2",
+    "npc.league6_imp_jumping_3",
+    "npc.tfa_dagonhai_demon",
+]
+tool = [
+    "obj.09_earth_strike",
+    "obj.29_earth_bolt",
+    "obj.53_earth_blast",
+    "obj.70_earth_wave",
+    "obj.90_earth_surge",
+]
+
+[[league_task_equip_some_black_armour]]
+trigger = "equip"
+obj = [
+    "obj.black_full_helm",
+    "obj.black_med_helm",
+    "obj.black_platebody",
+    "obj.black_chainbody",
+    "obj.black_platelegs",
+    "obj.black_plateskirt",
+    "obj.black_kiteshield",
+    "obj.black_sq_shield",
+]
+
+[[league_task_fletch_some_arrow_shafts]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.arrow_shaft"
+
+[[league_task_fletch_an_oak_shortbow]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.oak_shortbow"
+
+[[league_task_fletch_a_willow_shortbow_u]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_willow_shortbow"
+
+[[league_task_fletch_a_magic_shield]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.magic_shield"
+
+[[league_task_fletch_a_rune_crossbow]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.xbows_crossbow_runite"
+
+[[league_task_fletch_some_broad_arrows_or_bolts]]
+trigger = "product"
+stat = "stat.fletching"
+obj = ["obj.slayer_broad_arrows", "obj.slayer_broad_bolt", "obj.slayer_broad_bolt_amethyst"]
+
+[[league_task_fletch_1000_arrow_shafts]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.arrow_shaft"
+times = 1000
+counter = "varbit.league_counter_fletch_arrow_shafts"
+
+[[league_task_fletch_150_iron_arrows]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.iron_arrow"
+times = 150
+counter = "varbit.league_counter_fletch_iron_arrows"
+
+[[league_task_fletch_25_maple_longbow_u]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_maple_longbow"
+times = 25
+counter = "varbit.league_counter_fletch_maple_longbow_u"
+
+[[league_task_fletch_25_oak_stocks]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.xbows_crossbow_stock_oak"
+times = 25
+counter = "varbit.league_counter_fletch_oak_stocks"
+
+[[league_task_fletch_50_willow_longbow_u]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_willow_longbow"
+times = 50
+counter = "varbit.league_counter_fletch_willow_longbow_u"
+
+[[league_task_fletch_50_yew_longbow_u]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_yew_longbow"
+times = 50
+counter = "varbit.league_counter_fletch_yew_longbow_u"
+
+[[league_task_fletch_200_magic_longbow_u]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.unstrung_magic_longbow"
+times = 200
+counter = "varbit.league_counter_fletch_magic_longbow_u"
+
+[[league_task_fletch_100_dragon_javelins]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.dragon_javelin"
+times = 100
+counter = "varbit.league_counter_fletch_dragon_javelins"
+
+[[league_task_make_an_attack_potion]]
+trigger = "product"
+stat = "stat.herblore"
+obj = "obj.3dose1attack"
+
+[[league_task_cast_home_teleport]]
+trigger = "spell"
+obj = [
+    "obj.48_home_teleport",
+    "obj.01_zaros_home_tele",
+    "obj.01_lunar_home_tele",
+    "obj.deadman_level99_lamp",
+    "obj.league_6_home_teleport_standard",
+    "obj.league_6_home_teleport_ancient",
+    "obj.league_6_home_teleport_lunar",
+    "obj.league_6_home_teleport_arceuus",
+]
+
+[[league_task_eat_some_purple_sweets]]
+trigger = "consume"
+obj = "obj.trail_sweets"
+
+[[league_task_open_the_leagues_menu]]
+trigger = "interface"
+interface = "interface.league_side_panel"
+
+[[league_task_complete_the_leagues_tutorial]]
+trigger = "var"
+value = 14
+varbit = "varbit.league_tutorial_completed"
+
+[[league_task_cast_an_earth_blast_spell]]
+trigger = "spell"
+obj = "obj.53_earth_blast"
+
+[[league_task_cast_a_wave_spell]]
+trigger = "spell"
+obj = ["obj.62_wind_wave", "obj.65_water_wave", "obj.70_earth_wave", "obj.75_fire_wave"]
+
+[[league_task_activate_smite]]
+trigger = "var"
+varbit = "varbit.prayer_smite"
+value = 1
+
+[[league_task_1_easy_clue_scroll]]
+trigger = "var"
+varp = "varp.trail_completed_easy"
+value = 1
+
+[[league_task_1_medium_clue_scroll]]
+trigger = "var"
+varp = "varp.trail_completed_medium"
+value = 1
+
+[[league_task_1_hard_clue_scroll]]
+trigger = "var"
+varp = "varp.trail_completed_hard"
+value = 1
+
+[[league_task_1_elite_clue_scroll]]
+trigger = "var"
+varp = "varp.trail_completed_elite"
+value = 1
+
+[[league_task_1_master_clue_scroll]]
+trigger = "var"
+varp = "varp.trail_completed_master"
+value = 1
+
+[[league_task_25_easy_clue_scrolls]]
+trigger = "var"
+varp = "varp.trail_completed_easy"
+value = 25
+
+[[league_task_25_medium_clue_scrolls]]
+trigger = "var"
+varp = "varp.trail_completed_medium"
+value = 25
+
+[[league_task_25_hard_clue_scrolls]]
+trigger = "var"
+varp = "varp.trail_completed_hard"
+value = 25
+
+[[league_task_25_elite_clue_scrolls]]
+trigger = "var"
+varp = "varp.trail_completed_elite"
+value = 25
+
+[[league_task_25_master_clue_scrolls]]
+trigger = "var"
+varp = "varp.trail_completed_master"
+value = 25
+
+[[league_task_75_easy_clue_scrolls]]
+trigger = "var"
+varp = "varp.trail_completed_easy"
+value = 75
+
+[[league_task_75_medium_clue_scrolls]]
+trigger = "var"
+varp = "varp.trail_completed_medium"
+value = 75
+
+[[league_task_75_hard_clue_scrolls]]
+trigger = "var"
+varp = "varp.trail_completed_hard"
+value = 75
+
+[[league_task_75_elite_clue_scrolls]]
+trigger = "var"
+varp = "varp.trail_completed_elite"
+value = 75
+
+[[league_task_75_master_clue_scrolls]]
+trigger = "var"
+varp = "varp.trail_completed_master"
+value = 75
+
+[[league_task_gain_a_unique_item_from_an_easy_clue]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_easy_treasure_trails",
+]
+value = 1
+
+[[league_task_gain_a_unique_item_from_a_medium_clue]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_medium_treasure_trails",
+]
+value = 1
+
+[[league_task_gain_a_unique_item_from_a_hard_clue]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_hard_treasure_trails",
+    "dbrow.collection_log_category_hard_treasure_trails_rare",
+]
+value = 1
+
+[[league_task_gain_a_unique_item_from_an_elite_clue]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_elite_treasure_trails",
+    "dbrow.collection_log_category_elite_treasure_trails_rare",
+]
+value = 1
+
+[[league_task_gain_a_unique_item_from_a_master_clue]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_master_treasure_trails",
+    "dbrow.collection_log_category_master_treasure_trails_rare",
+]
+value = 1
+
+[[league_task_gain_10_unique_items_from_easy_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_easy_treasure_trails",
+]
+value = 10
+
+[[league_task_gain_35_unique_items_from_easy_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_easy_treasure_trails",
+]
+value = 35
+
+[[league_task_gain_10_unique_items_from_medium_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_medium_treasure_trails",
+]
+value = 10
+
+[[league_task_gain_25_unique_items_from_medium_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_medium_treasure_trails",
+]
+value = 25
+
+[[league_task_gain_5_unique_items_from_hard_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_hard_treasure_trails",
+    "dbrow.collection_log_category_hard_treasure_trails_rare",
+]
+value = 5
+
+[[league_task_gain_20_unique_items_from_hard_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_hard_treasure_trails",
+    "dbrow.collection_log_category_hard_treasure_trails_rare",
+]
+value = 20
+
+[[league_task_gain_50_unique_items_from_hard_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_hard_treasure_trails",
+    "dbrow.collection_log_category_hard_treasure_trails_rare",
+]
+value = 50
+
+[[league_task_gain_10_unique_items_from_elite_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_elite_treasure_trails",
+    "dbrow.collection_log_category_elite_treasure_trails_rare",
+]
+value = 10
+
+[[league_task_gain_25_unique_items_from_elite_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_elite_treasure_trails",
+    "dbrow.collection_log_category_elite_treasure_trails_rare",
+]
+value = 25
+
+[[league_task_gain_10_unique_items_from_master_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_master_treasure_trails",
+    "dbrow.collection_log_category_master_treasure_trails_rare",
+]
+value = 10
+
+[[league_task_gain_25_unique_items_from_master_clues]]
+trigger = "collection_slots"
+collection = [
+    "dbrow.collection_log_category_master_treasure_trails",
+    "dbrow.collection_log_category_master_treasure_trails_rare",
+]
+value = 25
+
+[[league_task_plant_seeds_in_an_allotment_patch]]
+trigger = "farming_plant"
+obj = [
+    "obj.potato_seed",
+    "obj.onion_seed",
+    "obj.cabbage_seed",
+    "obj.tomato_seed",
+    "obj.sweetcorn_seed",
+    "obj.strawberry_seed",
+    "obj.watermelon_seed",
+    "obj.snape_grass_seed",
+]
+
+[[league_task_check_a_grown_tree]]
+trigger = "farming_check"
+obj = [
+    "obj.plantpot_oak_sapling",
+    "obj.plantpot_willow_sapling",
+    "obj.plantpot_maple_sapling",
+    "obj.plantpot_yew_sapling",
+    "obj.plantpot_magic_tree_sapling",
+]
+
+[[league_task_harvest_a_ranarr_weed]]
+trigger = "farming_harvest"
+obj = "obj.unidentified_ranarr"
+
+[[league_task_burn_some_food]]
+trigger = "product"
+stat = "stat.cooking"
+obj = [
+    "obj.100_ilm_snake_burnt",
+    "obj.bowl_egg_burnt",
+    "obj.bowl_mushroom_burnt",
+    "obj.bowl_onion_burnt",
+    "obj.burnt_anglerfish",
+    "obj.burnt_antelope",
+    "obj.burnt_batta",
+    "obj.burnt_bluefin",
+    "obj.burnt_bread",
+    "obj.burnt_cake",
+    "obj.burnt_cave_eel",
+    "obj.burnt_chicken",
+    "obj.burnt_crab_meat",
+    "obj.burnt_crunchies",
+    "obj.burnt_curry",
+    "obj.burnt_dark_crab",
+    "obj.burnt_eel",
+    "obj.burnt_foxmeat",
+    "obj.burnt_giant_krill",
+    "obj.burnt_gnomebowl",
+    "obj.burnt_haddock",
+    "obj.burnt_halibut",
+    "obj.burnt_jumbo_squid",
+    "obj.burnt_kebbit",
+    "obj.burnt_largebeast",
+    "obj.burnt_lobster",
+    "obj.burnt_mantaray",
+    "obj.burnt_marlin",
+    "obj.burnt_meat",
+    "obj.burnt_monkfish",
+    "obj.burnt_oomlie",
+    "obj.burnt_pie",
+    "obj.burnt_pitta_bread",
+    "obj.burnt_pizza",
+    "obj.burnt_rainbow_crab_meat",
+    "obj.burnt_seaturtle",
+    "obj.burnt_shark",
+    "obj.burnt_shrimp",
+    "obj.burnt_snail",
+    "obj.burnt_stew",
+    "obj.burnt_swordfish",
+    "obj.burnt_swordtip_squid",
+    "obj.burnt_uw_oomlie",
+    "obj.burnt_yellowfin",
+    "obj.burntfish1",
+    "obj.burntfish2",
+    "obj.burntfish3",
+    "obj.burntfish4",
+    "obj.burntfish5",
+    "obj.hunting_raw_fish_special_burnt",
+    "obj.potato_burnt",
+    "obj.sweetcorn_burnt",
+    "obj.tbw_spider_on_shaft_burnt",
+    "obj.tbw_spider_on_stick_burnt",
+    "obj.tbwt_burnt_karambwan",
+]
+
+[[league_task_burn_some_coloured_logs]]
+trigger = "firemaking"
+obj = [
+    "obj.red_logs",
+    "obj.green_logs",
+    "obj.blue_logs",
+    "obj.trail_logs_purple",
+    "obj.trail_logs_white",
+]
+
+[[league_task_obtain_a_gem_while_mining]]
+trigger = "product"
+stat = "stat.mining"
+obj = [
+    "obj.uncut_opal",
+    "obj.uncut_jade",
+    "obj.uncut_red_topaz",
+    "obj.uncut_sapphire",
+    "obj.uncut_emerald",
+    "obj.uncut_ruby",
+    "obj.uncut_diamond",
+]
+
+[[league_task_mine_a_shooting_star]]
+trigger = "obtain"
+obj = "obj.star_dust"
+
+[[league_task_eat_a_piece_of_food_that_restores_at_least_6_hitpoints]]
+trigger = "consume"
+obj = [
+    "obj.mackerel",
+    "obj.cod",
+    "obj.trout",
+    "obj.pike",
+    "obj.salmon",
+    "obj.tuna",
+    "obj.cave_eel",
+    "obj.lava_eel",
+    "obj.lobster",
+    "obj.bass",
+    "obj.swordfish",
+    "obj.swordtip_squid",
+    "obj.ixcoztic_white",
+    "obj.monkfish",
+    "obj.jumbo_squid",
+    "obj.giant_krill",
+    "obj.haddock",
+    "obj.yellowfin",
+    "obj.shark",
+    "obj.halibut",
+    "obj.seaturtle",
+    "obj.mantaray",
+    "obj.dark_crab",
+    "obj.bluefin",
+    "obj.marlin",
+    "obj.peach",
+    "obj.papaya",
+    "obj.dragonfruit",
+    "obj.village_rare_tuber",
+    "obj.tbone_steak",
+    "obj.ugthanki_kebab",
+    "obj.stew",
+    "obj.hundred_dave_stew",
+    "obj.baguette",
+    "obj.giant_frog_legs",
+    "obj.giant_carp",
+    "obj.mort_slimey_eel_cooked",
+    "obj.hundred_pirate_fishcake",
+    "obj.cooked_chompy",
+    "obj.elid_choc_ice",
+    "obj.pumpkin",
+    "obj.easter_egg",
+    "obj.cooked_oomlie",
+    "obj.sweetcorn_cooked",
+    "obj.bowl_sweetcorn",
+    "obj.spit_roasted_bird_meat",
+    "obj.spit_roasted_rabbit_meat",
+    "obj.spit_roasted_beast_meat",
+    "obj.snail_corpse_cooked2",
+    "obj.snail_corpse_cooked3",
+    "obj.tbw_spider_on_stick_cooked",
+    "obj.tbw_spider_on_shaft_cooked",
+    "obj.100_jubbly_meat_cooked",
+    "obj.larupia_cooked",
+    "obj.barbkebbit_cooked",
+    "obj.graahk_cooked",
+    "obj.kyatt_cooked",
+    "obj.dashingkebbit_cooked",
+    "obj.fennecfox_cooked",
+    "obj.antelopesun_cooked",
+    "obj.antelopemoon_cooked",
+    "obj.potato_cheese",
+    "obj.potato_tuna+sweetcorn",
+    "obj.curry",
+    "obj.potato_butter",
+    "obj.potato_chilli+carne",
+    "obj.potato_egg+tomato",
+    "obj.potato_mushroom+onion",
+    "obj.bowl_egg+tomato",
+    "obj.bowl_mushroom+onion",
+    "obj.bowl_tuna+sweetcorn",
+    "obj.dorgesh_sauteed_mushrooms",
+    "obj.dorgesh_cave_eel_sushi",
+    "obj.dorgesh_frog_burger",
+    "obj.red_crab_meat",
+    "obj.blue_crab_meat",
+    "obj.rainbow_crab_meat",
+    "obj.meat_pie",
+    "obj.half_a_meat_pie",
+    "obj.garden_pie",
+    "obj.half_garden_pie",
+    "obj.fish_pie",
+    "obj.half_fish_pie",
+    "obj.apple_pie",
+    "obj.half_an_apple_pie",
+    "obj.botanical_pie",
+    "obj.half_botanical_pie",
+    "obj.mushroom_pie",
+    "obj.half_mushroom_pie",
+    "obj.admiral_pie",
+    "obj.half_admiral_pie",
+    "obj.dragonfruit_pie",
+    "obj.half_dragonfruit_pie",
+    "obj.pineapple_pizza",
+    "obj.half_pineapple_pizza",
+    "obj.wild_pie",
+    "obj.half_wild_pie",
+    "obj.summer_pie",
+    "obj.half_summer_pie",
+    "obj.toad_crunchies",
+    "obj.premade_toad_crunchies",
+    "obj.spicy_crunchies",
+    "obj.premade_spicy_crunchies",
+    "obj.worm_crunchies",
+    "obj.premade_worm_crunchies",
+    "obj.chocchip_crunchies",
+    "obj.premade_chocchip_crunchies",
+    "obj.fruit_batta",
+    "obj.premade_fruit_batta",
+    "obj.toad_batta",
+    "obj.premade_toad_batta",
+    "obj.worm_batta",
+    "obj.premade_worm_batta",
+    "obj.vegetable_batta",
+    "obj.premade_vegetable_batta",
+    "obj.cheese+tom_batta",
+    "obj.premade_cheese+tom_batta",
+    "obj.worm_hole",
+    "obj.premade_worm_hole",
+    "obj.veg_ball",
+    "obj.premade_veg_ball",
+    "obj.chocolate_bomb",
+    "obj.premade_chocolate_bomb",
+    "obj.tangled_toads_legs",
+    "obj.premade_tangled_toads_legs",
+    "obj.gauntlet_food",
+    "obj.gauntlet_combo_food",
+    "obj.gauntlet_combo_food_hm",
+    "obj.tbwt_cooked_karambwan",
+    "obj.blighted_karambwan",
+    "obj.blighted_mantaray",
+    "obj.aluft_fruit_batta",
+    "obj.aluft_toad_batta",
+    "obj.aluft_worm_batta",
+    "obj.aluft_vegetable_batta",
+    "obj.aluft_cheese+tom_batta",
+    "obj.aluft_toad_crunchies",
+    "obj.aluft_spicy_crunchies",
+    "obj.aluft_worm_crunchies",
+    "obj.aluft_chocchip_crunchies",
+    "obj.aluft_worm_hole",
+    "obj.aluft_veg_ball",
+    "obj.aluft_tangled_toads_legs",
+    "obj.aluft_chocolate_bomb",
+]
+
+[[league_task_activate_an_imbued_heart]]
+trigger = "var"
+varbit = "varbit.imbued_heart_timer"
+value = 1
+
+[[action_create_a_red_dhide_shield]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.red_dhide_shield"
+
+[[league_task_attack_a_dummy]]
+trigger = "interact"
+loc = [
+    "loc.warguild_dummy_acc_up",
+    "loc.warguild_dummy_slash_up",
+    "loc.warguild_dummy_agg_up",
+    "loc.warguild_dummy_control_up",
+    "loc.warguild_dummy_crush_up",
+    "loc.warguild_dummy_stab_up",
+    "loc.warguild_dummy_defend_up",
+]
+option = 1
+
+[[league_task_make_a_4_dose_potion]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.strength4",
+    "obj.4dose1attack",
+    "obj.4doseantipoison",
+    "obj.4dosestatrestore",
+    "obj.4dose1energy",
+    "obj.4doseprayerrestore",
+    "obj.4dose2attack",
+    "obj.4dose2antipoison",
+    "obj.4dosefisherspotion",
+    "obj.4dose2energy",
+    "obj.4dose2strength",
+    "obj.4dose1prayer_regeneration",
+    "obj.4dose2restore",
+    "obj.4dose2defense",
+    "obj.4dose1antidragon",
+    "obj.4dose2antidragon",
+    "obj.4doserangerspotion",
+    "obj.4dose1magic",
+    "obj.4dosepotionofzamorak",
+    "obj.4dosepotionofsaradomin",
+    "obj.4dose1defense",
+    "obj.4dose1agility",
+    "obj.4dosecombat",
+    "obj.4dosehunting",
+    "obj.4dosebastion",
+    "obj.4dosebattlemage",
+]
+
+[[league_task_obtain_a_clue_geode_while_mining]]
+trigger = "obtain"
+obj = [
+    "obj.mining_clue_geode_beginner",
+    "obj.mining_clue_geode_easy",
+    "obj.mining_clue_geode_medium",
+    "obj.mining_clue_geode_hard",
+    "obj.mining_clue_geode_elite",
+]
+
+[[league_task_fill_a_large_pouch]]
+trigger = "var"
+varbit = "varbit.large_essence_pouch"
+value = 9
+
+[[league_task_fill_a_giant_pouch]]
+trigger = "var"
+varbit = "varbit.giant_essence_pouch"
+value = 12
+
+[[league_task_sacrifice_something_to_deaths_coffer]]
+trigger = "var"
+varp = "varp.death_coffer"
+value = 1
+
+[[league_task_create_a_mithril_grapple]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.xbows_grapple_tip_bolt_mithril_rope"
+
+[[league_task_get_a_haircut]]
+trigger = "activity"
+activity = "haircut"
+
+[[league_task_turn_any_logs_into_a_plank]]
+trigger = "activity"
+activity = "sawmill_planks"
+
+[[league_task_make_some_flour]]
+trigger = "activity"
+activity = "mill_flour"
+
+[[league_task_rake_a_flower_patch]]
+trigger = "activity"
+activity = "rake_flower_patch"
+
+[[league_task_ferment_100_jugs_of_wine]]
+trigger = "activity"
+activity = "ferment_wine"
+times = 100
+counter = "varbit.league_counter_ferment_wine"
+
+[[league_task_mine_a_shooting_star_level_8]]
+trigger = "activity"
+activity = "mine_star"
+value = 8
+
+[[league_task_obtain_a_high_level_seed_from_a_birds_nest]]
+trigger = "activity"
+activity = "search_bird_nest"
+obj = [
+    "obj.magic_tree_seed",
+    "obj.dragonfruit_tree_seed",
+    "obj.redwood_tree_seed",
+    "obj.spirit_tree_seed",
+]
+
+[[league_task_restore_75_prayer_points_at_an_altar]]
+trigger = "activity"
+activity = "altar_recharge"
+value = 75
+
+[[league_task_obtain_a_boss_pet]]
+trigger = "activity"
+activity = "boss_pet"
+
+[[league_task_obtain_a_skilling_pet]]
+trigger = "activity"
+activity = "skilling_pet"
+
+[[league_task_fill_a_medium_stash_unit]]
+trigger = "activity"
+activity = "fill_medium_stash"
+
+[[league_task_fill_a_hard_stash_unit]]
+trigger = "activity"
+activity = "fill_hard_stash"
+
+[[league_task_craft_20_silver_items]]
+trigger = "product"
+stat = "stat.crafting"
+obj = [
+    "obj.nostringstar",
+    "obj.nostringsnake",
+    "obj.silver_sickle",
+    "obj.fenk_conductor",
+    "obj.burgh_rod_command1",
+    "obj.agrith_sigil",
+    "obj.tiara",
+    "obj.opal_ring",
+    "obj.opal_necklace",
+    "obj.opal_bracelet",
+    "obj.unstrung_opal_amulet",
+    "obj.jade_ring",
+    "obj.jade_necklace",
+    "obj.jade_bracelet",
+    "obj.unstrung_jade_amulet",
+    "obj.topaz_ring",
+    "obj.topaz_necklace",
+    "obj.topaz_bracelet",
+    "obj.unstrung_topaz_amulet",
+]
+times = 20
+counter = "varbit.league_counter_silver_items"
+
+[[league_task_cook_100_pies]]
+trigger = "product"
+stat = "stat.cooking"
+obj = [
+    "obj.redberry_pie",
+    "obj.meat_pie",
+    "obj.mud_pie",
+    "obj.apple_pie",
+    "obj.garden_pie",
+    "obj.fish_pie",
+    "obj.botanical_pie",
+    "obj.mushroom_pie",
+    "obj.admiral_pie",
+    "obj.dragonfruit_pie",
+    "obj.wild_pie",
+    "obj.summer_pie",
+]
+times = 100
+counter = "varbit.league_counter_cook_pies"
+
+[[league_task_light_a_torch]]
+trigger = "obtain"
+obj = "obj.torch_lit"
+
+
+[[league_task_sell_some_silk_to_a_silk_trader]]
+trigger = "activity"
+activity = "sell_silk"

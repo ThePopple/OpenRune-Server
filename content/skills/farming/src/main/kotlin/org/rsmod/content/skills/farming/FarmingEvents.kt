@@ -18,6 +18,21 @@ data class FarmingHarvestEvent(
     val obj: String,
     val count: Int,
     val final: Boolean,
+    /** The harvest's experience before yield perks and multipliers. */
+    val baseXp: Double = 0.0,
+) : UnboundEvent
+
+/**
+ * Published whenever a perk could change a farming rule, so handlers must only set fields.
+ * [yield] multiplies a harvest's produce and its experience, and [immortal] stops and cures disease.
+ */
+class FarmingPerksEvent(
+    val player: Player,
+    var requiresLevel: Boolean = true,
+    var yield: Int = 1,
+    var noted: Boolean = false,
+    var immortal: Boolean = false,
+    var seedSavePercent: Int = 0,
 ) : UnboundEvent
 
 data class FarmingClearEvent(val player: Player, val patch: PatchDef, val crop: Crop?, val dead: Boolean) :

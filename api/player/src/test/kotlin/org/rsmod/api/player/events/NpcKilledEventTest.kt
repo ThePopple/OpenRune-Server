@@ -85,6 +85,19 @@ class NpcKilledEventTest {
     }
 
     @Test
+    fun `killing hit without a player behind it still credits the damage dealt`() {
+        val f = Fixture()
+        f.npc.recordDamage(f.hero, 10)
+        f.npc.killingHit =
+            Hit(HitType.Ranged, Hitmark.fromNoSource(0, 0, null, 3, 0), null, null, null)
+
+        val event = npcKilledEvents(f.hero, f.npc, f.players).single()
+
+        assertEquals(10, event.damage)
+        assertFalse(event.dealtKillingHit)
+    }
+
+    @Test
     fun `took damage is tracked per player`() {
         val f = Fixture()
         f.npc.recordDamage(f.hero, 10)

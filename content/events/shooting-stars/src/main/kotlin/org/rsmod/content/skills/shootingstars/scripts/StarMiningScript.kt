@@ -5,6 +5,8 @@ import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.miningLvl
 import org.rsmod.api.player.stat.skillCycles
@@ -135,6 +137,7 @@ constructor(
                 stopMining(null)
                 return
             }
+            publish(PlayerActivityEvent(player, PlayerActivity.MineStar, stage.size))
             stars.consumeDiscovererBonus(player)
             if (!stars.active) {
                 stopMining(null)

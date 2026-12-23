@@ -14,6 +14,7 @@ import org.rsmod.api.player.events.PlayerHitEvents
 import org.rsmod.api.player.events.PlayerHitpointsChangedEvent
 import org.rsmod.api.player.events.PlayerLevelEvents
 import org.rsmod.api.player.events.PlayerLootEvents
+import org.rsmod.api.player.events.PlayerMinigameEvents
 import org.rsmod.api.player.events.PlayerMovementEvent
 import org.rsmod.api.player.events.PlayerQueueEvents
 import org.rsmod.api.player.events.PlayerShopEvents
@@ -199,6 +200,9 @@ public fun ScriptContext.onPlayerAreaExited(
     onEvent<PlayerAreaEvents.Exited> { if (this.area == id) action() }
 }
 
+public fun ScriptContext.onPlayerShopOpen(action: PlayerShopEvents.Open.() -> Unit): Unit =
+    onEvent(action)
+
 public fun ScriptContext.onPlayerShopBuyPrepare(
     action: PlayerShopEvents.BuyPrepare.() -> Unit
 ): Unit = onEvent(action)
@@ -211,12 +215,20 @@ public fun ScriptContext.onPlayerConsumePrepare(
     action: PlayerConsumeEvents.Prepare.() -> Unit
 ): Unit = onEvent(action)
 
+public fun ScriptContext.onPlayerSlayerAssignPrepare(
+    action: PlayerSlayerEvents.AssignPrepare.() -> Unit
+): Unit = onEvent(action)
+
 public fun ScriptContext.onPlayerSlayerKillPrepare(
     action: PlayerSlayerEvents.KillPrepare.() -> Unit
 ): Unit = onEvent(action)
 
 public fun ScriptContext.onPlayerSlayerTaskComplete(
     action: PlayerSlayerEvents.TaskComplete.() -> Unit
+): Unit = onEvent(action)
+
+public fun ScriptContext.onPlayerMinigamePoints(
+    action: PlayerMinigameEvents.PointsEarned.() -> Unit
 ): Unit = onEvent(action)
 
 public fun ScriptContext.onPlayerShopBought(action: PlayerShopEvents.Bought.() -> Unit): Unit =

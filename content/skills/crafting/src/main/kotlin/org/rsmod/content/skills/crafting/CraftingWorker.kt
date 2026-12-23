@@ -170,7 +170,8 @@ suspend fun ProtectedAccess.canCraft(product: CraftingProduct, verbose: Boolean)
     }
 
     for (req in product.extraReqs) {
-        if (stat(req.stat) < req.level) {
+        val level = if (req.stat == "stat.prayer") statBase(req.stat) else stat(req.stat)
+        if (level < req.level) {
             if (verbose) {
                 mesbox(
                     "You need a ${req.displayName} level of at least ${req.level} " +

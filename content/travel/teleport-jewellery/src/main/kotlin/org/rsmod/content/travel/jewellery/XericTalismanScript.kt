@@ -3,6 +3,7 @@ package org.rsmod.content.travel.jewellery
 import dev.openrune.ServerCacheManager
 import dev.openrune.util.Wearpos
 import jakarta.inject.Inject
+import org.rsmod.api.player.events.PlayerTravelEvent
 import org.rsmod.api.player.hook.ItemTeleportCaster
 import org.rsmod.api.player.hook.TeleportStyle
 import org.rsmod.api.player.hook.TeleportType
@@ -90,6 +91,9 @@ class XericTalismanScript @Inject constructor(private val caster: ItemTeleportCa
             cast(TeleportType.Standard, row.coords, TeleportStyle.Xeric) {
                 charges.spend(container, slot) != null
             }
+        }
+        if (coords == row.coords) {
+            publish(PlayerTravelEvent(player, destination = row.rowId))
         }
     }
 

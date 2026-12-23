@@ -10,4 +10,8 @@ import org.rsmod.game.entity.Player
 public object DropRateBoosts {
     @Volatile
     public var clueScrollBoostPercent: (Player, ArgMap) -> Int = { _, _ -> 0 }
+
+    /** The worst clue drop rate [Player] can have, as one in the returned number, or null. */
+    @Volatile
+    public var clueScrollWorstDenominator: (Player) -> Int? = { null }
 }

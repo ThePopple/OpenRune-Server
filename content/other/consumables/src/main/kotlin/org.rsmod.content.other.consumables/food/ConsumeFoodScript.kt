@@ -307,6 +307,7 @@ constructor(
         player.resetFaceEntity()
 
         sendConsumeMessage(
+            food = food,
             type = type,
             sweets = sweets,
         )
@@ -409,6 +410,7 @@ constructor(
     }
 
     private fun ProtectedAccess.sendConsumeMessage(
+        food: FoodRow,
         type: ItemServerType,
         sweets: Boolean,
     ) {
@@ -423,8 +425,9 @@ constructor(
         }
 
         mes(
-            "You ${type.consumeVerb()} " +
-                "the ${type.name.lowercase()}.",
+            effects.consumeMessage(food.effect)
+                ?: ("You ${type.consumeVerb()} " +
+                    "the ${type.name.lowercase()}."),
         )
     }
 

@@ -2,3 +2,8 @@
 id = "varp.wilderness_skull_source"
 scope = "Perm"
 transmit = "Never"
+
+[[varp]]
+id = "varp.revenant_ether_absorption"
+scope = "Perm"
+transmit = "Never"

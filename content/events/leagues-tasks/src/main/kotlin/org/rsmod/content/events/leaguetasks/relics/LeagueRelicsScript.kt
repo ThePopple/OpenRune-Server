@@ -1,0 +1,138 @@
+package org.rsmod.content.events.leaguetasks.relics
+
+import dev.openrune.rscm.RSCM.asRSCM
+import dev.openrune.rscm.RSCMType
+import jakarta.inject.Inject
+import org.rsmod.api.config.constants
+import org.rsmod.api.player.midiJingle
+import org.rsmod.api.player.output.ClientScripts
+import org.rsmod.api.player.output.runClientScript
+import org.rsmod.api.player.output.soundSynth
+import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.player.ui.IfScriptArgs
+import org.rsmod.api.player.ui.ifCloseModal
+import org.rsmod.api.player.vars.VarPlayerIntMapSetter
+import org.rsmod.api.script.onIfModalButton
+import org.rsmod.api.script.onIfOverlayButton
+import org.rsmod.api.script.onIfScriptTrigger
+import org.rsmod.content.events.leaguetasks.LeagueTasks
+import org.rsmod.content.events.leaguetasks.openLeagueRelics
+import org.rsmod.content.events.leaguetasks.tutorial.LeagueMenu
+import org.rsmod.content.events.leaguetasks.tutorial.LeagueTutorial
+import org.rsmod.events.EventBus
+import org.rsmod.game.entity.Player
+import org.rsmod.game.world.WorldType
+import org.rsmod.plugin.scripts.PluginScript
+import org.rsmod.plugin.scripts.ScriptContext
+
+/**
+ * The client draws the relic grid itself; only `clickzones`, `confirm_button` and the `toggles`
+ * script trigger (`[clientscript,league_relic_toggle_effect_click]`) reach the server.
+ */
+class LeagueRelicsScript
+@Inject
+constructor(
+    private val relics: LeagueRelics,
+    private val toggles: LeagueRelicToggles,
+    private val tasks: LeagueTasks,
+    private val tutorial: LeagueTutorial,
+    private val eventBus: EventBus,
+) : PluginScript() {
+    override val worldTypes = WorldType.entries.filter { it.isLeague }
+
+    override fun ScriptContext.startup() {
+        onIfOverlayButton("component.league_side_panel:relics_button") {
+            if (!tutorial.takesMenuButton(player, LeagueMenu.Relics)) {
+                player.openLeagueRelics(eventBus)
+            }
+        }
+        onIfModalButton("component.league_relics:clickzones") { player.viewRelic(it.comsub) }
+        onIfModalButton("component.league_relics:confirm_button") { confirmRelic() }
+        onIfScriptTrigger<ToggleArgs>("component.league_relics:toggles") {
+            toggles.flip(player, it.toggle)
+        }
+    }
+
+    private fun Player.viewRelic(slot: Int) {
+        val (tier, relic) = relics.relicAt(this, slot) ?: return
+        VarPlayerIntMapSetter.set(this, "varbit.league_relic_last_viewed", slot)
+        runClientScript(
+            "clientscript.[clientscript,league_relic_expanded_view]".asRSCM(RSCMType.CLIENTSCRIPT),
+            "component.league_relics:view_all".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:view_all_scrollbar".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:view_one".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:loading".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:icon".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:name".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:description_header".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:description".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:select_button".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:select_back".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:confirm".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:confirm_frame".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:confirm_text".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:confirm_button".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:confirm_cancel".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:passive_header".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:passive_description".asRSCM(RSCMType.COMPONENT),
+            "component.league_relics:relic_available_header".asRSCM(RSCMType.COMPONENT),
+            viewState(tier, relic),
+            relic.struct,
+            tier.passivesStruct,
+            relic.description,
+            tier.passives,
+        )
+    }
+
+    /** UNVERIFIED: the state for a relic whose tier already has another pick. */
+    private fun Player.viewState(tier: LeagueRelics.RelicTier, relic: LeagueRelics.Relic): Int {
+        val selected = relics.selected(this, tier)
+        return when {
+            relic in relics.picked(this, tier) -> VIEW_SELECTED
+            selected == 0 && relics.isTierUnlocked(this, tier) -> VIEW_AVAILABLE
+            relics.canRepick(this, tier, relic) -> VIEW_AVAILABLE
+            else -> VIEW_LOCKED
+        }
+    }
+
+    private suspend fun ProtectedAccess.confirmRelic() {
+        val slot = vars["varbit.league_relic_last_viewed"]
+        val (tier, relic) = relics.relicAt(player, slot) ?: return
+        if (relics.canRepick(player, tier, relic)) {
+            relics.repick(player, tier, relic)
+        } else if (relics.selected(player, tier) == 0 && relics.isTierUnlocked(player, tier)) {
+            relics.select(player, tier, relic)
+        } else {
+            return
+        }
+        player.ifCloseModal("interface.league_relics", eventBus)
+        player.soundSynth("synth.relic_unlock_pulsing", delay = 8)
+        player.soundSynth("synth.relic_unlock_spinning_hover", delay = 44)
+        player.soundSynth("synth.relic_unlock_absorb", delay = 80)
+        player.soundSynth("synth.relic_unlock_high_sound_2", delay = 104)
+        val female = player.appearance.bodyType == constants.bodytype_b
+        anim(if (female) "seq.human_relic_unlock_female" else "seq.human_relic_unlock")
+        relics.unlockSpotanim(player)?.let { spotanim(it, height = UNLOCK_SPOTANIM_HEIGHT) }
+        delay(UNLOCK_MESSAGE_DELAY)
+        val league = tasks.leagueOf(player) ?: return
+        mes("Congratulations, you've unlocked a new Relic: ${league.messageColour}${relic.name}</col>.")
+        ClientScripts.notificationDisplay(
+            player,
+            "Relic Unlocked!",
+            "You have unlocked the <col=ffffff>${relic.name}</col> Relic.",
+            league.notificationColour,
+        )
+        player.midiJingle("jingle.league_relic_jingle")
+        eventBus.publish(LeagueRelicUnlockedEvent(player, tier, relic))
+    }
+
+    internal class ToggleArgs(val toggle: Int) : IfScriptArgs
+
+    private companion object {
+        const val VIEW_LOCKED = 0
+        const val VIEW_SELECTED = 1
+        const val VIEW_AVAILABLE = 2
+        const val UNLOCK_SPOTANIM_HEIGHT = 92
+        const val UNLOCK_MESSAGE_DELAY = 5
+    }
+}

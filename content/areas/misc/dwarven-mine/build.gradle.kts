@@ -11,6 +11,7 @@ dependencies {
     testImplementation(projects.api.registry)
     implementation(projects.content.other.dwarfMulticannon)
     implementation(projects.content.quest)
+    implementation(projects.content.travel.mapTransports)
     integrationImplementation(projects.api.net)
     integrationImplementation(projects.content.quest)
 }

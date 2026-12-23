@@ -39,11 +39,24 @@ internal class ToaCombatant(private val room: ToaEncounter, val npc: Npc, privat
             npc.baseHitpointsLvl = hp
             npc.hitpoints = hp
         }
+        if (room.raid.leagueBuffed) buffStats(baseHitpoints)
 
         val raidFactor = 1.0 + raidLevel * RAID_LEVEL_FACTOR
         val levelFactor =
             if (pathLevel > 0) PATH_LEVEL_FIRST + (pathLevel - 1) * PATH_LEVEL_EACH else 0.0
         damageFactor = min(MAX_DAMAGE_FACTOR, raidFactor + levelFactor)
+    }
+
+    private fun buffStats(baseHitpoints: Int) {
+        val defence = room.raid.buffDefence(npc.type.defence)
+        if (npc.baseDefenceLvl != defence) {
+            npc.baseDefenceLvl = defence
+            npc.defenceLvl = defence
+        }
+        if (!spec.scaleHitpoints && npc.baseHitpointsLvl == baseHitpoints) {
+            npc.baseHitpointsLvl = room.raid.buffHitpoints(baseHitpoints)
+            npc.hitpoints = npc.baseHitpointsLvl
+        }
     }
 
     fun rollAccuracy(target: Player, style: HitType, meleeAttackType: MeleeAttackType?): Boolean {
@@ -89,6 +102,8 @@ internal class ToaCombatant(private val room: ToaEncounter, val npc: Npc, privat
 
     fun rollScaled(min: Int, base: Int): Int = random.of(min, maxHit(base).coerceAtLeast(min))
 
+    fun rollBleed(min: Int, base: Int): Int = room.raid.buffDamage(rollScaled(min, base))
+
     private fun scaledHitpoints(
         base: Int,
         raidLevel: Int,
@@ -107,6 +122,7 @@ internal class ToaCombatant(private val room: ToaEncounter, val npc: Npc, privat
             if (size > 3) tenths += TEAM_HP_TENTHS_REST * (size - 3)
             hp = hp * (10 + tenths) / 10
         }
+        hp = room.raid.buffHitpoints(hp)
         if (hp <= HP_ROUND_FIVE_ABOVE) return hp
         val step = if (hp > HP_ROUND_TEN_ABOVE) 10 else 5
         return (hp + step / 2) / step * step

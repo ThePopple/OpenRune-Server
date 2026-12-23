@@ -3,8 +3,11 @@ package org.rsmod.api.game.process.player
 import jakarta.inject.Inject
 import org.rsmod.api.attr.AttributeKey
 import org.rsmod.api.player.events.PlayerMovementEvent
+import org.rsmod.api.player.events.stepRefusal
+import org.rsmod.api.player.output.ChatType
 import org.rsmod.api.player.output.MapFlag.setMapFlag
 import org.rsmod.api.player.output.clearMapFlag
+import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.stat.hitpoints
 import org.rsmod.api.player.vars.varMoveSpeed
 import org.rsmod.api.player.vars.walkOnly
@@ -29,11 +32,13 @@ constructor(
     private val stepFactory: StepFactory,
     private val eventBus: EventBus,
 ) {
-    public fun process(player: Player) {
+    /** @return `true` if a `PlayerStepValidateEvent` handler refused a step this cycle. */
+    public fun process(player: Player): Boolean {
         player.routeRequest?.let { consumeRequest(player, it) }
         player.routeRequest = null
-        player.processMoveSpeed()
+        val refused = player.processMoveSpeed()
         player.resetTempSpeed()
+        return refused
     }
 
     /**
@@ -77,7 +82,8 @@ constructor(
         val commit = prepare() ?: return
         player.abortRoute()
         player.walk(dest)
-        player.move(1, ignoreCollision = true)
+        val refused = player.move(1, ignoreCollision = true)
+        if (refused) return
         commit()
         player.processWalkTrigger()
     }
@@ -104,13 +110,13 @@ constructor(
         }
     }
 
-    private fun Player.processMoveSpeed() {
+    private fun Player.processMoveSpeed(): Boolean {
         if (bound) {
             faceRouteEnd()
-            return
+            return false
         }
         if (routeDestination.isEmpty() || !canProcessMovement || isFrozen) {
-            return
+            return false
         }
         processWalkTrigger()
 
@@ -119,12 +125,13 @@ constructor(
         }
         val completeCrawlStep = moveSpeed == MoveSpeed.Crawl && !hasMovedPreviousCycle
         val steps = if (completeCrawlStep) 1 else moveSpeed.steps
-        move(steps)
+        val refused = move(steps)
 
         val forceWalk = moveSpeed == MoveSpeed.Run && pendingStepCount == 1
         if (forceWalk) {
             moveSpeed = MoveSpeed.Walk
         }
+        return refused
     }
 
     private fun Player.faceRouteEnd() {
@@ -135,13 +142,14 @@ constructor(
         faceSquare(end)
     }
 
-    private fun Player.move(steps: Int, ignoreCollision: Boolean = forcedRoute) {
+    private fun Player.move(steps: Int, ignoreCollision: Boolean = forcedRoute): Boolean {
         val destination = routeDestination
-        val waypoint = destination.peekFirst() ?: return
+        val waypoint = destination.peekFirst() ?: return false
         val start = coords
         var current = start
         var target = waypoint
         var stepCount = 0
+        var refusal: String? = null
         removeBlockWalkCollision(current)
         for (i in 0 until steps) {
             if (current == target) {
@@ -157,6 +165,11 @@ constructor(
                 validatedStep(current, target)
             }
             if (step == CoordGrid.NULL) {
+                break
+            }
+            refusal = if (forcedRoute) null else eventBus.stepRefusal(this, current, step)
+            if (refusal != null) {
+                destination.clear()
                 break
             }
             // Important to set this before `current` is assigned for this iteration. This serves
@@ -176,6 +189,8 @@ constructor(
         updateMovementClock(current, start)
         pendingStepCount = stepCount
         coords = current
+        refusal?.let { mes(it, ChatType.Engine) }
+        return refusal != null
     }
 
     private fun Player.validatedStep(current: CoordGrid, target: CoordGrid): CoordGrid =

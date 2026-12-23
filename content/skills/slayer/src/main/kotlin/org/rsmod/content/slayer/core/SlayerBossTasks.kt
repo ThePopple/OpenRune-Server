@@ -2,7 +2,6 @@ package org.rsmod.content.slayer.core
 
 import dev.openrune.types.SlayerTaskKey
 import dev.openrune.types.StatType
-import kotlin.random.Random
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.statBase
 import org.rsmod.api.table.slayer.SlayerMastersRow
@@ -46,17 +45,17 @@ object SlayerBossTasks {
             .sortedBy { it.taskSubtableId }
 
     fun eligibleBosses(access: ProtectedAccess, master: SlayerMastersRow): List<SlayerTaskSublistRow> =
-        eligibleBosses(master) { access.statBase(it.internalName) }
-
-    fun rollBoss(
-        master: SlayerMastersRow,
-        random: Random = Random.Default,
-        statLevel: (StatType) -> Int,
-    ): SlayerTaskSublistRow? = eligibleBosses(master, statLevel).randomOrNull(random)
+        eligibleBosses(master) { access.statBase(it.internalName) }.filter {
+            SlayerTaskManager.isAssignable(
+                access,
+                master,
+                SlayerTaskKey.of(BOSS_TASK_ID, it.taskSubtableId),
+            )
+        }
 
     fun rollBoss(access: ProtectedAccess, master: SlayerMastersRow): SlayerTaskSublistRow? {
         if (!hasLikeABoss(access)) return null
-        return rollBoss(master) { access.statBase(it.internalName) }
+        return eligibleBosses(access, master).randomOrNull()
     }
 
     fun maxKillCount(task: SlayerTaskRow): Int =

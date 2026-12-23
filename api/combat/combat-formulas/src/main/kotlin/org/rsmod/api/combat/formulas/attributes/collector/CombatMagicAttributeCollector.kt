@@ -9,6 +9,7 @@ import org.rsmod.api.combat.formulas.attributes.CombatSpellAttributes
 import org.rsmod.api.combat.formulas.attributes.CombatStaffAttributes
 import org.rsmod.api.config.constants
 import org.rsmod.api.config.refs.BaseParams
+import org.rsmod.api.obj.charges.RevenantEther
 import org.rsmod.api.player.front
 import org.rsmod.api.player.hands
 import org.rsmod.api.player.hat
@@ -48,7 +49,7 @@ public class CombatMagicAttributeCollector {
                 MagicSpellChecks.isFireSpell(spell) -> CombatSpellAttributes.FireSpell
                 MagicSpellChecks.isBindSpell(spell) -> CombatSpellAttributes.BindSpell
                 spell.isType("obj.50_magic_dart") -> CombatSpellAttributes.MagicDart
-                else -> null
+                else -> ancientPactElement(player, spell)
             }
 
         if (spellAttribute != null) {
@@ -132,7 +133,7 @@ public class CombatMagicAttributeCollector {
         }
 
         val helmType = getOrNull(player.hat)
-        if (helmType != null && helmType.hasImbuedBlackMaskAttribute()) {
+        if (player.hasBuiltInSlayerHelm() || helmType?.hasImbuedBlackMaskAttribute() == true) {
             attributes += CombatSpellAttributes.BlackMaskI
         }
 
@@ -155,7 +156,7 @@ public class CombatMagicAttributeCollector {
                     "obj.wild_cave_accursed_charged_recol",
                     "obj.wild_cave_sceptre_charged",
                     "obj.wild_cave_sceptre_charged_recol",
-                ) -> {
+                ) && RevenantEther.usable(weapon) > 0 -> {
                     CombatSpellAttributes.RevenantWeapon
                 }
 
@@ -195,6 +196,30 @@ public class CombatMagicAttributeCollector {
         return attributes
     }
 
+    private fun ancientPactElement(
+        player: Player,
+        spell: ItemServerType,
+    ): CombatSpellAttributes? =
+        when {
+            MagicSpellChecks.isSmokeSpell(spell) ->
+                CombatSpellAttributes.WindSpell.takeIf {
+                    player.vars["varbit.talent_smoke_counts_as_air"] > 0
+                }
+            MagicSpellChecks.isIceSpell(spell) ->
+                CombatSpellAttributes.WaterSpell.takeIf {
+                    player.vars["varbit.talent_ice_counts_as_water"] > 0
+                }
+            MagicSpellChecks.isShadowSpell(spell) ->
+                CombatSpellAttributes.EarthSpell.takeIf {
+                    player.vars["varbit.talent_shadow_counts_as_earth"] > 0
+                }
+            MagicSpellChecks.isBloodSpell(spell) ->
+                CombatSpellAttributes.FireSpell.takeIf {
+                    player.vars["varbit.talent_blood_counts_as_fire"] > 0
+                }
+            else -> null
+        }
+
     // `random` is an explicit parameter to indicate that this function relies on randomness
     // for certain effects, such as the Brimstone ring proc.
     public fun staffCollect(player: Player, random: GameRandom): EnumSet<CombatStaffAttributes> {
@@ -219,7 +244,7 @@ public class CombatMagicAttributeCollector {
         }
 
         val helmType = getOrNull(player.hat)
-        if (helmType != null && helmType.hasImbuedBlackMaskAttribute()) {
+        if (player.hasBuiltInSlayerHelm() || helmType?.hasImbuedBlackMaskAttribute() == true) {
             attributes += CombatStaffAttributes.BlackMaskI
         }
 
@@ -236,7 +261,7 @@ public class CombatMagicAttributeCollector {
                     "obj.wild_cave_accursed_charged_recol",
                     "obj.wild_cave_sceptre_charged",
                     "obj.wild_cave_sceptre_charged_recol",
-                ) -> {
+                ) && RevenantEther.usable(weapon) > 0 -> {
                     CombatStaffAttributes.RevenantWeapon
                 }
 

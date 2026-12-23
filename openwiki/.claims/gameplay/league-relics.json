@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fcb7ad42cf2f5a916c2b469d7ecacba3ccdce814bf7d53b176342da7a04698ef",
+  "claims": [
+    {
+      "id": "claim_ee3dd40b3fd242fba3576b6853a7fbb6",
+      "statement": "League relic slots are numbered in one continuous run across all tiers, and LeagueRelics.relicAt resolves a slot by counting through each tier's real number of relics.",
+      "evidence": [
+        {
+          "resource": "repo://content/events/leagues-tasks/src/main/kotlin/org/rsmod/content/events/leaguetasks/relics/LeagueRelics.kt#L10-L80",
+          "version": "repo-lines-v1:sha256:adaf70362c6f58d1932ea2af2a47e828d91e98672a560d0027fc919a1f7b4ae0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMDQ1YjA3MWY4YjVmZWQ4NWI1YzVkYWEwM2ZkNjA4MTI3MjU2ODFkMmUxMDUwYzgxZjQ0N2M0MzNmM2RhZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ODg5NGNhYjVjMDcyMzlhNjI0ZDU3ZTI0MWEwZDk3ZTBiOWQzNWRlNWY4ZDE0ZmI0MDY4YTk4ZGQyZGE5NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2YmM1YTM4ZTk0ODEyYjhjYzZmNTEwNDE4MDg1ZWY4YTcwZWJkMmFmMDJhM2ZmZTI5Mzk0ZDE3MDlmYzI3ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4OWU5ZTI2YjExODdlODViYjNkYTAwNTFiYTE2ZGZjZDQzYjIwMjcyMjIzMDUxY2MwNDZjZjI4NmIwZjMwYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb7fc4acabe04abd99308c7dd49e6959",
+      "statement": "LeagueRelics.has covers both a tier's first pick and the extra pick from Reloaded, which is stored in league_relic_selection_other varbits.",
+      "evidence": [
+        {
+          "resource": "repo://content/events/leagues-tasks/src/main/kotlin/org/rsmod/content/events/leaguetasks/relics/LeagueRelics.kt#L10-L80",
+          "version": "repo-lines-v1:sha256:adaf70362c6f58d1932ea2af2a47e828d91e98672a560d0027fc919a1f7b4ae0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMDQ1YjA3MWY4YjVmZWQ4NWI1YzVkYWEwM2ZkNjA4MTI3MjU2ODFkMmUxMDUwYzgxZjQ0N2M0MzNmM2RhZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ODg5NGNhYjVjMDcyMzlhNjI0ZDU3ZTI0MWEwZDk3ZTBiOWQzNWRlNWY4ZDE0ZmI0MDY4YTk4ZGQyZGE5NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2YmM1YTM4ZTk0ODEyYjhjYzZmNTEwNDE4MDg1ZWY4YTcwZWJkMmFmMDJhM2ZmZTI5Mzk0ZDE3MDlmYzI3ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4OWU5ZTI2YjExODdlODViYjNkYTAwNTFiYTE2ZGZjZDQzYjIwMjcyMjIzMDUxY2MwNDZjZjI4NmIwZjMwYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee89ab6e95a944bb90a677bbafe55d9a",
+      "statement": "Confirming a relic publishes LeagueRelicUnlockedEvent, which effect scripts use to grant items and set perks.",
+      "evidence": [
+        {
+          "resource": "repo://content/events/leagues-tasks/src/main/kotlin/org/rsmod/content/events/leaguetasks/relics/LeagueRelicsScript.kt#L96-L140",
+          "version": "repo-lines-v1:sha256:3d4379665e88d0a49b8e142352cc6ec9e1f6128b1c58207bdb4dd202152046e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZWNlZTM3OTkxNDQxZjk4MzdlNmQ1ODE5MDVlYTk5OTVhZGFjMjE0ZmUyYzliNzRmNGY1ODYyZjU1NzhmNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZjVmZDQ5OWFmZGU1ODdhYTAxNWZjOGY5ZDc0MjQ3YWM1OTE1NjM0N2IzZGQ3NmJjNzJkMmVmMGYxMTgxYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYjhkOWI2YzgzMTFmNjY0YWMzNDVhNDZmNGEwMDNlNDY4OWY0NjBkYjBhMmFhYmRlOThkZmE4MmVkN2U4M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMTkyZGNhYzgwMjNlMjFjMzBjZmM0ODA1ODY1MDQ2ODdlYjQyNzc2MjFkYjZhZmZjMzY1NjVhNWFmMzE2ZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da0239e98c654eeabcbde0562cf86e01",
+      "statement": "PlayerHitEvents.Land lets a handler turn a queued hit on a player into a 0 as it lands.",
+      "evidence": [
+        {
+          "resource": "repo://api/player/src/main/kotlin/org/rsmod/api/player/events/PlayerHitEvents.kt",
+          "version": "repo-file-v1:sha256:5fecee69577747505cacbb84a3701eba19e5fb83f100e70152640073cab110a4"
+        },
+        {
+          "resource": "repo://api/player/src/main/kotlin/org/rsmod/api/player/hit/processor/StandardPlayerHitProcessor.kt",
+          "version": "repo-file-v1:sha256:20ada8aed6837bcf08af3e3d3167625f76bf365adbd00ab26c266e7898b9366d"
+        }
+      ]
+    },
+    {
+      "id": "claim_8806fe455b524a9fb9d5405e56749c42",
+      "statement": "Bank Heist, Evil Eye, Map of Alacrity, Butler's Bell and Minion only grant their items; the items' options are not implemented.",
+      "evidence": [
+        {
+          "resource": "repo://content/events/leagues-tasks/src/main/kotlin/org/rsmod/content/events/leaguetasks/relics/effects/UnbuiltRelicsScript.kt",
+          "version": "repo-file-v1:sha256:83d1b81a31afb3c651fbf9b8a133d16bb7915d53b44b20e22e9486270c8e55c7"
+        },
+        {
+          "resource": "repo://docs/league-relics.md",
+          "version": "repo-file-v1:sha256:67140e100a6eb7c6816d03d4caed376cb2f76c75f508d082e002eda751d648ae"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-20T19:58:45.706Z"
+  }
+}

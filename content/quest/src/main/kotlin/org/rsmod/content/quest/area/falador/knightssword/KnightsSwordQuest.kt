@@ -5,6 +5,8 @@ import dev.openrune.rscm.RSCMType
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.api.player.dialogue.Dialogue
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.baseMiningLvl
 import org.rsmod.content.quest.manager.ItemRewardDisplay
@@ -322,6 +324,7 @@ class KnightsSwordQuest :
         if (access.invDel(access.inv, REDBERRY_PIE, 1).failure) {
             return
         }
+        access.publish(PlayerActivityEvent(player, PlayerActivity.GiveThurgoPie))
         quest.setQuestStage(access, STAGE_GAVE_PIE)
         objboxNp(REDBERRY_PIE, zoom = 400, "You hand over the pie.<br> <br> ")
         access.delay(3)

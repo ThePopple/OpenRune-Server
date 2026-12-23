@@ -156,7 +156,11 @@ public fun RSPrerollTableBuilder<Player, DropRollItem>.addRateFirstRollable(
             multiplier = { player, args ->
                 val clueFactor =
                     if (clueBoost) {
-                        1.0 + DropRateBoosts.clueScrollBoostPercent(player, args).coerceAtLeast(0) / 100.0
+                        val percent = DropRateBoosts.clueScrollBoostPercent(player, args)
+                        maxOf(
+                            1.0 + percent.coerceAtLeast(0) / 100.0,
+                            worstRateFactor(player, numerator, denominator),
+                        )
                     } else {
                         1.0
                     }
@@ -165,6 +169,12 @@ public fun RSPrerollTableBuilder<Player, DropRollItem>.addRateFirstRollable(
             },
         ),
     )
+}
+
+/** The half keeps the rollable's rounding down of `denominator / factor` on the exact rate. */
+private fun worstRateFactor(player: Player, numerator: Int, denominator: Int): Double {
+    val worst = DropRateBoosts.clueScrollWorstDenominator(player) ?: return 1.0
+    return denominator / (worst * numerator + 0.5)
 }
 
 public fun rsPlayerTertiaryTable(

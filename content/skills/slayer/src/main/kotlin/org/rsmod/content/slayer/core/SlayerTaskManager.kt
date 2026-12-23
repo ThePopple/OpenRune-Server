@@ -6,6 +6,7 @@ import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.NpcServerType
+import dev.openrune.types.SlayerTaskKey
 import dev.openrune.types.varp.bits
 import kotlin.math.floor
 import kotlin.math.min
@@ -389,6 +390,24 @@ object SlayerTaskManager {
         return true
     }
 
+    /** Whether a perk lets [player] pick from several tasks and set the kill count. */
+    fun hasTaskChoice(player: Player): Boolean = player.vars["varbit.slayer_perk_task_choice"] != 0
+
+    /** The tasks on offer to a player with [hasTaskChoice]: one boss when [master] has any. */
+    fun rollTaskChoices(protected: ProtectedAccess, master: SlayerMastersRow): List<AssignmentRoll> {
+        val bossTask =
+            tasks[master].orEmpty().find { SlayerBossTasks.isBossTask(it.task.id) }
+        val boss =
+            bossTask?.let {
+                SlayerBossTasks.eligibleBosses(protected, master).randomOrNull()?.let { row ->
+                    AssignmentRoll.Boss(it, row)
+                }
+            }
+        val regular =
+            rollDistinctAssignments(protected, master, if (boss == null) CHOICES else CHOICES - 1)
+        return regular + listOfNotNull(boss)
+    }
+
     fun assignBossTask(
         protected: ProtectedAccess,
         masterNpcId: String,
@@ -397,7 +416,8 @@ object SlayerTaskManager {
     ): Boolean {
         val master = findMaster(masterNpcId) ?: return false
         if (!meetsMasterRequirements(protected, master)) return false
-        if (!SlayerBossTasks.hasLikeABoss(protected)) return false
+        val chosen = hasTaskChoice(protected.player)
+        if (!chosen && !SlayerBossTasks.hasLikeABoss(protected)) return false
 
         val masterTask =
             tasks[master].orEmpty().find { SlayerBossTasks.isBossTask(it.task.id) } ?: return false
@@ -405,10 +425,15 @@ object SlayerTaskManager {
             SlayerBossTasks.eligibleBosses(protected, master).find { it.taskSubtableId == bossId }
                 ?: return false
 
-        val clamped = amount.coerceIn(
-            SlayerBossTasks.MIN_KILL_COUNT,
-            SlayerBossTasks.maxKillCount(boss.task),
-        )
+        val clamped =
+            if (chosen) {
+                amount.coerceIn(CHOICE_KILL_COUNTS)
+            } else {
+                amount.coerceIn(
+                    SlayerBossTasks.MIN_KILL_COUNT,
+                    SlayerBossTasks.maxKillCount(boss.task),
+                )
+            }
 
         applyAssignedTask(
             protected = protected,
@@ -488,6 +513,7 @@ object SlayerTaskManager {
         val skipCombatCheck = isWildernessMaster(master)
         return !isEligibleTask(
             access = access,
+            master = master,
             masterTask = masterTask,
             blockedTaskIds = blocked,
             combatLevel = access.player.combatLevel,
@@ -552,7 +578,7 @@ object SlayerTaskManager {
         val combatLevel = protected.player.combatLevel
         val skipCombatCheck = isWildernessMaster(master) || bypassCombatCheck
         val eligible = masterTasks.filter {
-            isEligibleTask(protected, it, blockedTaskIds, combatLevel, skipCombatCheck) &&
+            isEligibleTask(protected, master, it, blockedTaskIds, combatLevel, skipCombatCheck) &&
                 (
                     !SlayerBossTasks.isBossTask(it.task.id) ||
                         (includeBossTasks && SlayerBossTasks.eligibleBosses(protected, master).isNotEmpty())
@@ -567,8 +593,32 @@ object SlayerTaskManager {
         return eligible.first { roll -= it.weight; roll <= 0 }
     }
 
+    fun isAssignable(
+        access: ProtectedAccess,
+        master: SlayerMastersRow,
+        taskKey: Int,
+        areaId: Int? = null,
+    ): Boolean {
+        val event = PlayerSlayerEvents.AssignPrepare(access.player, master, taskKey, areaId)
+        access.publish(event)
+        return event.assignable
+    }
+
+    private fun canAssign(
+        access: ProtectedAccess,
+        master: SlayerMastersRow,
+        masterTask: SlayerMasterTaskRow,
+    ): Boolean =
+        when {
+            SlayerBossTasks.isBossTask(masterTask.task.id) -> true
+            master.masterId == KONAR_MASTER_ID ->
+                KonarSlayerAreas.isAssignable(access, master, masterTask)
+            else -> isAssignable(access, master, masterTask.task.id)
+        }
+
     private fun isEligibleTask(
         access: ProtectedAccess,
+        master: SlayerMastersRow,
         masterTask: SlayerMasterTaskRow,
         blockedTaskIds: Set<Int>,
         combatLevel: Int,
@@ -593,7 +643,7 @@ object SlayerTaskManager {
 
         return meetsTaskStatRequirements(task.minStatRequirementAll, task.minStatRequirementAny) {
             access.statBase(it.internalName)
-        }
+        } && canAssign(access, master, masterTask)
     }
 
     private fun rollTaskAmount(access: ProtectedAccess, masterTask: SlayerMasterTaskRow): Int {
@@ -617,7 +667,9 @@ object SlayerTaskManager {
         VarPlayerIntMapSetter.set(player, SlayerBossTasks.BOSS_ID_VARBIT, bossId)
 
         val assignedKonarArea = if (master.masterId == KONAR_MASTER_ID) {
-            val areaId = KonarSlayerAreas.resolveTaskArea(player, task, konarAreaId)
+            val taskKey = SlayerTaskKey.of(task.task.id, bossId)
+            val areaId =
+                KonarSlayerAreas.resolveTaskArea(protected, master, task, taskKey, konarAreaId)
             if (areaId != null) {
                 VarPlayerIntMapSetter.set(player, "varp.slayer_area", areaId)
             } else {
@@ -673,6 +725,9 @@ object SlayerTaskManager {
         if (!hasUnlockedReward(access, SlayerUnlockRow.getRow(ext.t0.id).bit)) return
         apply(ext.t1, ext.t2)
     }
+
+    val CHOICE_KILL_COUNTS = 5..200
+    private const val CHOICES = 3
 
     private fun rewardVarp(bit: Int): String = if (bit < 32) "varp.slayer_rewards_unlocks" else "varp.slayer_rewards_unlocks1"
 

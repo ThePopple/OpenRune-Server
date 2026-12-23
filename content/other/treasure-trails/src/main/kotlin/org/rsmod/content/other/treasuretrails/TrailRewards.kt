@@ -40,7 +40,9 @@ constructor(private val objRepo: ObjRepository, private val marketPrices: Market
 
         val rewards = rollRewards(tier, table) + tertiaryRewards(player, tier, completed)
         val masterClue = masterClueReward(tier)
-        for (reward in rewards + listOfNotNull(masterClue)) {
+        val extras = TrailEvents.casketExtras(player, tier).map { CasketReward(it.obj, it.count) }
+        val unlisted = listOfNotNull(masterClue) + extras
+        for (reward in rewards + unlisted) {
             invAddOrDrop(objRepo, reward.obj, reward.count)
         }
         mes("Well done, you've completed the Treasure Trail!")
@@ -50,7 +52,7 @@ constructor(private val objRepo: ObjRepository, private val marketPrices: Market
         }
         val value = rewards.sumOf { it.value() }
         mes("<col=ef1020>Your treasure is worth around ${"%,d".format(value)} coins!</col>")
-        showRewards(rewards + listOfNotNull(masterClue))
+        showRewards(rewards + unlisted)
     }
 
     private fun ProtectedAccess.masterClueReward(tier: TrailTierRow): CasketReward? {

@@ -19,7 +19,7 @@ sources:
     resource: repo://docs/instances.md
   - id: openwiki-source-c58b857579856af9653f863b
     resource: repo://engine/plugin/src/main/kotlin/org/rsmod/plugin/scan/PluginClasspathScan.kt
-generated: { by: "claude-code", at: "2026-10-02T20:46:41.242Z" }
+generated: { by: "claude-code", at: "2026-12-20T19:58:45.706Z" }
 ---
 
 # Drop tables and instances

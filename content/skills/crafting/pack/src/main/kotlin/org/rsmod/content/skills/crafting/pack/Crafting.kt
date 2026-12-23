@@ -1662,6 +1662,72 @@ object Crafting {
                 }
             }
 
+            row("dbrow.crafting_brimstone_ring") {
+                production {
+                    category("Attach")
+                    input("obj.hydra_eye")
+                    input("obj.hydra_fang")
+                    input("obj.hydra_heart")
+                    statReq("stat.crafting", 1)
+                    xp(0)
+                    output("obj.brimstone_ring")
+                }
+                column(COL_RESULT_DIALOGUE, "You combine the hydra's eye, fang and heart to make a brimstone ring.")
+            }
+
+            row("dbrow.crafting_blessed_spirit_shield") {
+                production {
+                    category("Attach")
+                    input("obj.holy_elixir")
+                    input("obj.spirit_shield")
+                    statReq("stat.crafting", 1)
+                    statReq("stat.prayer", 85)
+                    xp(0)
+                    output("obj.blessed_spirit_shield")
+                }
+                column(COL_ACTION_NAME, "bless the spirit shield")
+                column(COL_RESULT_DIALOGUE, "You bless the spirit shield with the holy elixir.")
+            }
+
+            row("dbrow.crafting_amulet_of_blood_fury") {
+                production {
+                    category("Attach")
+                    input("obj.enchanted_onyx_amulet")
+                    input("obj.blood_shard")
+                    statReq("stat.crafting", 1)
+                    xp(0)
+                    output("obj.blood_amulet")
+                }
+                column(COL_RESULT_DIALOGUE, "You attach the blood shard to the amulet of fury.")
+            }
+
+            row("dbrow.crafting_divine_rune_pouch") {
+                production {
+                    category("Attach")
+                    input("obj.bh_rune_pouch")
+                    input("obj.thread_of_elidinis")
+                    statReq("stat.crafting", 75)
+                    xp(0)
+                    output("obj.divine_rune_pouch")
+                }
+                columnRSCM(COL_TOOL, "obj.needle")
+                column(COL_ACTION_NAME, "stitch the thread to the rune pouch")
+                column(COL_RESULT_DIALOGUE, "You stitch the thread of Elidinis into the rune pouch.")
+            }
+
+            row("dbrow.crafting_saturated_heart") {
+                production {
+                    category("Attach")
+                    input("obj.imbued_heart")
+                    input("obj.ancient_essence", 150000)
+                    statReq("stat.crafting", 1)
+                    xp(0)
+                    output("obj.saturated_heart")
+                }
+                column(COL_XP_EXTRA, ConstantProvider.getMapping("stat.magic"), 5000)
+                column(COL_RESULT_DIALOGUE, "The heart absorbs the ancient essence and becomes saturated.")
+            }
+
             row("dbrow.crafting_strung_rabbit_foot") {
                 production {
                     category("String")

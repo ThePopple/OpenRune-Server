@@ -1,0 +1,316 @@
+[[league_task_defeat_a_moss_giant_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.mossgiant",
+    "npc.mossgiant2",
+    "npc.mossgiant3",
+    "npc.mossgiant4",
+    "npc.lunar_mossgiant",
+    "npc.lunar_mossgiant2",
+    "npc.kourend_mossgiant",
+    "npc.prif_mossgiant",
+    "npc.tlati_mossgiant01",
+    "npc.tlati_mossgiant02",
+    "npc.tlati_mossgiant03",
+    "npc.tlati_mossgiant04",
+    "npc.crypt_of_tonali_mossgiant",
+]
+area = "area.league_region_tirannwn"
+
+[[league_task_kill_a_black_dragon_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.black_dragon",
+    "npc.black_dragon2",
+    "npc.black_dragon3",
+    "npc.black_dragon4",
+    "npc.black_dragon5",
+    "npc.black_dragon_strongholdcave_1",
+    "npc.black_dragon_strongholdcave_2",
+    "npc.black_dragon_strongholdcave_3",
+    "npc.wild_cave_black_dragon",
+    "npc.wild_cave_black_dragon2",
+    "npc.wild_cave_black_dragon3",
+    "npc.ds2_black_dragon_cutscene",
+    "npc.ds2_black_dragon",
+    "npc.black_dragon_echokbd",
+    "npc.league_6_kbd",
+]
+area = "area.league_region_tirannwn"
+
+[[league_task_defeat_a_bloodveld_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.slayer_bloodveld",
+    "npc.slayer_bloodveld_baby",
+    "npc.slayer_bloodveld_strongholdcave",
+    "npc.slayer_bloodveld_baby_strongholdcave",
+    "npc.godwars_bloodveld",
+]
+area = "area.league_region_tirannwn"
+
+[[league_task_defeat_a_kurask_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.slayer_kursk_1",
+    "npc.slayer_kursk_2",
+    "npc.poh_mounted_kurask_mahogany",
+    "npc.poh_mounted_kurask_gilded",
+]
+area = "area.league_region_tirannwn"
+
+[[league_task_defeat_a_dark_beast_in_tirannwn]]
+trigger = "kill"
+npc = ["npc.mourning_dark_beast", "npc.kourend_dark_beast"]
+area = "area.league_region_tirannwn"
+
+[[league_task_defeat_a_nechryael_in_tirannwn]]
+trigger = "kill"
+npc = ["npc.slayer_nechryael", "npc.slayer_nechryael_strongholdcave"]
+area = "area.league_region_tirannwn"
+
+[[league_task_defeat_an_elf_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.mourning_guard_melee",
+    "npc.mourning_guard_melee2",
+    "npc.mourning_guard_range",
+    "npc.mourning_guard_range2",
+]
+area = "area.league_region_tirannwn"
+counter = "varbit.league_counter_kill_elves_in_tirannwn"
+
+[[league_task_kill_50_elves_in_tirannwn]]
+trigger = "kill"
+npc = [
+    "npc.mourning_guard_melee",
+    "npc.mourning_guard_melee2",
+    "npc.mourning_guard_range",
+    "npc.mourning_guard_range2",
+]
+area = "area.league_region_tirannwn"
+times = 50
+counter = "varbit.league_counter_kill_elves_in_tirannwn"
+
+[[league_task_cook_a_rabbit_in_tirannwn]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.cooked_rabbit"
+area = "area.league_region_tirannwn"
+
+[[league_task_mine_25_gold_rocks_in_tirannwn]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.gold_ore"
+area = "area.league_region_tirannwn"
+times = 25
+counter = "varbit.league_counter_mine_gold_in_tirannwn"
+
+[[league_task_mine_200_soft_clay_in_tirannwn]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.softclay"
+area = "area.league_region_tirannwn"
+times = 200
+counter = "varbit.league_counter_mine_soft_clay_in_tirannwn"
+
+[[league_task_mine_100_runite_ore_in_tirannwn]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.runite_ore"
+area = "area.league_region_tirannwn"
+times = 100
+counter = "varbit.league_counter_mine_runite_in_tirannwn"
+
+[[league_task_thieve_a_tiara_from_a_silver_stall_in_tirannwn]]
+trigger = "steal"
+obj = "obj.tiara"
+loc = [
+    "loc.silvermarket",
+    "loc.dwarf_market_silver",
+    "loc.silverthiefstall",
+    "loc.prif_marketstall_silver",
+    "loc.silverthiefstall_noop",
+    "loc.tortugan_stall_silver",
+    "loc.port_roberts_market_stall_silver",
+]
+area = "area.league_region_tirannwn"
+
+[[league_task_thieve_a_diamond_from_a_gem_stall_in_tirannwn]]
+trigger = "steal"
+obj = "obj.uncut_diamond"
+loc = [
+    "loc.gemmarket",
+    "loc.dwarf_market_gems",
+    "loc.icthalarins_gemmarket",
+    "loc.gemthiefstall",
+    "loc.contact_gemmarket",
+    "loc.prif_marketstall_gem",
+    "loc.gemthiefstall_noop",
+    "loc.fortis_market_stall_gems",
+    "loc.aldarin_market_stall_gems",
+    "loc.barracuda_market_stall_gem",
+    "loc.port_roberts_market_stall_gems",
+]
+area = "area.league_region_tirannwn"
+
+[[league_task_chop_100_maples_in_tirannwn]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.maple_logs"
+area = "area.league_region_tirannwn"
+times = 100
+counter = "varbit.league_counter_chop_maples_in_tirannwn"
+
+[[league_task_chop_100_teak_logs_in_prifddinas]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.teak_logs"
+area = "area.league_prifddinas"
+times = 100
+counter = "varbit.league_counter_chop_teak_logs_in_prifddinas"
+
+[[league_task_chop_50_magic_logs_in_tirannwn]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.magic_logs"
+area = "area.league_region_tirannwn"
+times = 50
+counter = "varbit.league_task_chop_magic_logs_in_tirannwn"
+
+[[league_task_talk_to_ilfeen_in_tirannwn]]
+trigger = "interact"
+npc = ["npc.roving_ilfeen_1op", "npc.roving_ilfeen_2ops", "npc.sote_ilfeen_vis"]
+area = "area.league_region_tirannwn"
+option = 1
+
+[[league_task_pick_up_10_whiteberries_in_tirannwn]]
+trigger = "obtain"
+obj = "obj.white_berries"
+area = "area.league_region_tirannwn"
+times = 10
+counter = "varbit.league_task_pick_up_whiteberries_in_tirannwn"
+
+[[league_task_use_the_bank_in_lletya]]
+trigger = "interface"
+area = "area.league_lletya_bank"
+interface = "interface.bankmain"
+
+[[league_task_pickpocket_an_elf_50_times]]
+trigger = "pickpocket"
+npc = [
+    "npc.prif_citizen_miriel",
+    "npc.prif_citizen_curufin",
+    "npc.prif_citizen_enerdhil",
+    "npc.prif_citizen_tatie",
+    "npc.prif_citizen_finduilas",
+    "npc.prif_citizen_gelmir",
+    "npc.prif_citizen_mithrellas",
+    "npc.prif_citizen_erestor",
+    "npc.prif_citizen_lindir",
+    "npc.prif_citizen_idril",
+    "npc.prif_citizen_ingwion",
+    "npc.prif_citizen_thingol",
+    "npc.prif_citizen_elenwe",
+    "npc.prif_citizen_orophin",
+    "npc.prif_citizen_vaire",
+    "npc.prif_citizen_elladan",
+    "npc.prif_citizen_guilin",
+    "npc.prif_citizen_ingwe",
+    "npc.prif_citizen_cirdan",
+    "npc.prif_citizen_glorfindel",
+    "npc.prif_citizen_aredhel",
+    "npc.prif_citizen_celegorm",
+    "npc.prif_citizen_anaire",
+    "npc.prif_citizen_maeglin",
+    "npc.prif_citizen_edrahil",
+    "npc.prif_citizen_fingon",
+    "npc.prif_citizen_salgant",
+    "npc.prif_citizen_celebrian",
+    "npc.prif_citizen_imin",
+    "npc.prif_citizen_oropher",
+    "npc.prif_citizen_fingolfin",
+    "npc.prif_citizen_mahtan",
+    "npc.prif_citizen_indis",
+    "npc.prif_citizen_iminye",
+    "npc.prif_citizen_feanor",
+    "npc.prif_citizen_saeros",
+    "npc.prif_citizen_nellas",
+    "npc.prif_citizen_enelye",
+    "npc.prif_citizen_nerdanel",
+    "npc.prif_citizen_nimloth",
+    "npc.prif_citizen_findis",
+    "npc.prif_citizen_earwen",
+    "npc.prif_citizen_caranthir",
+    "npc.prif_citizen_enel",
+    "npc.prif_citizen_hendor",
+    "npc.prif_citizen_galathil",
+    "npc.prif_citizen_turgon",
+    "npc.prif_citizen_lenwe",
+    "npc.prif_citizen_aranwe",
+    "npc.mourning_town_elf_1",
+    "npc.mourning_town_elf_3",
+    "npc.mourning_town_elf_4",
+    "npc.mourning_town_elf_5_vis",
+]
+times = 50
+counter = "varbit.league_counter_pickpocket_elves"
+
+[[league_task_harvest_some_snape_grass_in_prifddinas]]
+trigger = "farming_harvest"
+obj = "obj.snape_grass"
+area = "area.league_prifddinas"
+
+[[league_task_make_100_mahogany_planks_in_prifddinas]]
+trigger = "obtain"
+obj = "obj.plank_mahogany"
+area = "area.league_prifddinas"
+times = 100
+counter = "varbit.league_task_make_100_mahogany_planks_in_prifddinas"
+
+[[league_task_craft_an_eternal_teleport_crystal]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.prif_teleport_crystal"
+
+[[league_task_craft_a_toxic_blowpipe]]
+trigger = "product"
+stat = "stat.fletching"
+obj = "obj.toxic_blowpipe"
+
+[[league_task_craft_a_toxic_trident]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.toxic_tots_uncharged"
+
+[[league_task_charter_a_ship_from_prifddinas_to_port_tyras]]
+trigger = "travel"
+origin = "dbrow.chartering_destination_prifddinas"
+destination = "dbrow.chartering_destination_porttyras"
+
+[[league_task_successfully_hop_over_the_tripwire_in_tirannwn]]
+trigger = "travel"
+loc = "loc.regicide_trap_tripwire"
+
+[[league_task_cross_a_trap_in_isafdar]]
+trigger = "travel"
+loc = ["loc.regicide_trap_tripwire", "loc.regicide_trap_woodspring", "loc.regicide_pitfall_side"]
+
+[[league_task_use_a_prayer_altar_to_restore_90_prayer_in_prifddinas]]
+trigger = "activity"
+activity = "altar_recharge"
+value = 90
+area = "area.league_prifddinas"
+
+
+[[league_task_dissect_50_sacred_eels]]
+trigger = "activity"
+activity = "dissect_sacred_eel"
+times = 50
+counter = "varbit.league_task_dissect_sacred_eels"
+
+[[league_task_dissect_250_sacred_eels]]
+trigger = "activity"
+activity = "dissect_sacred_eel"
+times = 250
+counter = "varbit.league_task_dissect_sacred_eels"

@@ -56,6 +56,15 @@ class RunecraftActionTest {
     }
 
     @Test
+    fun `soul shards work as pure essence up to a hundred at once`() {
+        val f = Fixture()
+        f.player.inv[0] = InvObj("obj.league_soul_shard", 250)
+        f.air()
+        assertEquals(1000, f.count(AIR))
+        assertEquals(150, f.count("obj.league_soul_shard"))
+    }
+
+    @Test
     fun `daeyalt bonus applies to essence XP not rune output`() {
         val f = Fixture()
         f.give(EssencePouch.DAEYALT_ESSENCE)

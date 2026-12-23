@@ -16,7 +16,8 @@ world: 255
 #   world-types: ["gridmaster", "raging_echoes_league"]
 #
 # Valid keys (org.rsmod.game.world.WorldType): main, twisted_league, trailblazer_league,
-# shattered_relics_league, trailblazer_reloaded_league, raging_echoes_league, gridmaster.
+# shattered_relics_league, trailblazer_reloaded_league, raging_echoes_league,
+# demonic_pacts_league, gridmaster.
 world-types: ["main"]
 
 # Bridge so a browser webclient (WebSocket-only) can reach game-port above. Plain ws://, no cert
@@ -100,6 +101,11 @@ gameplay:
     drain-denominator: 1
     # Run energy never drains while true.
     infinite: false
+  leagues:
+    # Let every league player visit every region without unlocking it. Region choices already made
+    # stay saved and apply again when this is false, which is live behaviour. The client's own area
+    # map still draws unchosen regions as locked.
+    all-regions-unlocked: false
 
 central:
   same-instance: true

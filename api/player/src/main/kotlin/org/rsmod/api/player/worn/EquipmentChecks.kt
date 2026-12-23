@@ -38,6 +38,14 @@ public object EquipmentChecks {
             "obj.bow_of_faerdhinen_infinite_amlodd",
         )
 
+    public fun isRevenantBow(obj: InvObj?): Boolean =
+        obj.isAnyType(
+            "obj.wild_cave_bow_charged",
+            "obj.wild_cave_bow_uncharged",
+            "obj.wild_cave_webweaver_charged",
+            "obj.wild_cave_webweaver_uncharged",
+        )
+
     public fun isCrystalHelm(obj: InvObj?): Boolean =
         obj.isAnyType(
             "obj.crystal_helmet_hefin",

@@ -1,0 +1,8 @@
+[[inventory]]
+isServerOnly = true
+id = "inv.butlers_bell_collection"
+inherit = "inv.butlers_bell_collection"
+
+scope = "Perm"
+stack = "Always"
+protect = false

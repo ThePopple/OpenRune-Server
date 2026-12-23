@@ -1739,7 +1739,7 @@ maxRange = 20
 [npc.params]
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=30
-"param.killcount_varp"="varp.kc_amoxliatl"
+"param.killcount_varp"="varp.total_amoxliatl_kills"
 "param.death_anim"="seq.amoxliatl_death"
 "param.boss_hp_bar_mode"=2
 "param.boss_hp_bar_colour_back"=1581345
@@ -3753,7 +3753,7 @@ inherit = "npc.smoke_devil_boss"
 [npc.params]
 "param.elemental_weakness_type"=0
 "param.elemental_weakness_percent"=20
-"param.killcount_varp"="varp.kc_thermonuclear_smoke_devil"
+"param.killcount_varp"="varp.total_thermy_kills"
 
 [[npc]]
 id = "npc.sulphur_lizard"
@@ -5087,6 +5087,12 @@ wanderRange = 0
 id = "npc.morulrek_eels_fishingspot"
 inherit = "npc.morulrek_eels_fishingspot"
 contentGroup = "content.infernal_eel_fishing_spot"
+moveRestrict = "NoMove"
+wanderRange = 0
+[[npc]]
+id = "npc.snakeboss_fishingspot"
+inherit = "npc.snakeboss_fishingspot"
+contentGroup = "content.sacred_eel_fishing_spot"
 moveRestrict = "NoMove"
 wanderRange = 0
 [[npc]]
@@ -6501,6 +6507,7 @@ inherit = "npc.steel_dragon_strongholdcave"
 id = "npc.corp_beast"
 inherit = "npc.corp_beast"
 [npc.params]
+"param.killcount_varp"="varp.total_corp_kills"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=10
 
@@ -16697,6 +16704,8 @@ inherit = "npc.duke_sucellus_asleep"
 moveRestrict = "NoMove"
 wanderRange = 0
 [npc.params]
+"param.killcount_varp"="varp.total_duke_sucellus_kills"
+"param.killcount_varp_awakened"="varp.total_duke_sucellus_awakened_kills"
 "param.demon"=1
 "param.demonbane_resistant"=1
 "param.boss_hp_bar_mode"=2

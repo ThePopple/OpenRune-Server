@@ -48,7 +48,7 @@ public fun npcKilledEvents(hero: Player, npc: Npc, players: PlayerList): List<Np
     }
 
     val killingHit = npc.killingHit
-    val killer = killingHit?.resolvePlayerSource(players)
+    val killer = killingHit?.takeIf { it.isFromPlayer }?.resolvePlayerSource(players)
     return damageDealt.map { (player, damage) ->
         NpcKilledEvent(
             player = player,

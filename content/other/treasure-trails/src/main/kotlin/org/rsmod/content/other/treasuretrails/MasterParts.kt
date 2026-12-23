@@ -163,7 +163,7 @@ object MasterParts {
     fun meets(player: Player, step: ClueStep): Boolean {
         if (step.rowId in godItemSteps) {
             val outfit = step.outfit ?: return false
-            return ClueOutfits.wornCount(player, outfit) >= GOD_ITEMS
+            return ClueOutfits.wornCount(player, outfit) >= GOD_ITEMS || !TrailEvents.itemsRequired(player)
         }
         return ClueOutfits.wearing(player, step)
     }

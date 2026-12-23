@@ -6,6 +6,16 @@ import org.rsmod.content.other.consumables.restoreRunEnergy
 
 @Singleton
 class FoodEffectService {
+    fun consumeMessage(effect: String): String? =
+        when (effect) {
+            "moonlite" ->
+                "You drink the Moonlite. It's very strong and leaves you feeling a bit dizzy."
+            "lizardkicker" ->
+                "You drink the Lizardkicker. It tastes like swampwater, but you feel like your " +
+                    "eyesight has improved slightly."
+            else -> null
+        }
+
     fun apply(
         access: ProtectedAccess,
         effect: String,
@@ -133,6 +143,17 @@ class FoodEffectService {
                         percent = 2,
                         constant = -3,
                     )
+                }
+
+                "moonlite" -> {
+                    boostFormula("stat.strength", 5, 1)
+                    drainFormula("stat.attack", 5, 1)
+                }
+
+                "lizardkicker" -> {
+                    boostFlat("stat.ranged", 4)
+                    drainFormula("stat.strength", 4, 2)
+                    drainFormula("stat.magic", 4, 2)
                 }
 
                 "keg_of_beer" -> {

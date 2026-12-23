@@ -1,0 +1,177 @@
+[[league_task_kill_a_barbarian_in_kourend]]
+trigger = "kill"
+npc = [
+    "npc.fai_barbarian_1",
+    "npc.fai_barbarian_2",
+    "npc.fai_barbarian_3",
+    "npc.fai_barbarian_4",
+    "npc.fai_barbarian_5",
+    "npc.fai_barbarian_6",
+    "npc.fai_barbarian_7",
+    "npc.fai_barbarian_8",
+    "npc.fai_barbarian_10",
+    "npc.fai_barbarian_11",
+    "npc.fai_barbarian_12",
+    "npc.fai_barbarian_13",
+    "npc.fai_barbarian_14",
+    "npc.fai_barbarian_female_1",
+    "npc.fai_barbarian_female_2",
+    "npc.fai_barbarian_female_3",
+    "npc.fai_barbarian_female_4",
+    "npc.barbarian",
+    "npc.barbarianwoman_varrock",
+    "npc.bim_barbarian_female",
+    "npc.bim_barbarian_female_2",
+    "npc.bim_barbarian_male",
+    "npc.bim_barbarian_male_2",
+    "npc.akd_barbarian_1",
+    "npc.akd_barbarian_2",
+    "npc.akd_barbarian_3",
+    "npc.akd_barbarian_4",
+    "npc.akd_barbarian_5",
+]
+area = "area.league_region_kourend"
+
+[[league_task_equip_oathplate_piece]]
+trigger = "equip"
+obj = ["obj.oathplate_helm", "obj.oathplate_chest", "obj.oathplate_legs"]
+
+[[league_task_equip_radiant_oathplate]]
+trigger = "equip"
+obj = [
+    "obj.radiant_oathplate_helm",
+    "obj.radiant_oathplate_chest",
+    "obj.radiant_oathplate_legs",
+]
+
+[[league_task_craft_100_blood_runes]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.bloodrune"
+area = "area.league_region_kourend"
+times = 100
+counter = "varbit.league_task_craft_blood_runes"
+
+[[league_task_steal_a_golovanova_fruit_top]]
+trigger = "steal"
+obj = "obj.golovanova_top"
+loc = [
+    "loc.hos_fruit_stall",
+    "loc.hos_fruit_stall_01",
+    "loc.hos_fruit_stall_02",
+    "loc.tortugan_stall_fruit",
+]
+area = "area.league_region_kourend"
+
+[[league_task_chop_15_yew_logs_in_shayzien]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.yew_logs"
+area = "area.league_shayzien"
+times = 15
+counter = "varbit.league_task_chop_yew_logs_in_shayzien"
+
+[[league_task_chop_a_magic_log_at_the_forsaken_tower]]
+trigger = "product"
+stat = "stat.woodcutting"
+obj = "obj.magic_logs"
+area = "area.league_forsaken_tower"
+
+[[league_task_enter_the_woodcutting_guild]]
+trigger = "enter"
+area = "area.league_woodcutting_guild"
+
+[[league_task_enter_the_farming_guild]]
+trigger = "enter"
+area = "area.league_farming_guild"
+
+[[league_task_cast_kourend_castle_teleport]]
+trigger = "spell"
+obj = "obj.cert_deadman_level99_lamp"
+
+[[league_task_enter_the_farming_guilds_high_tier]]
+trigger = "enter"
+area = "area.farming_guild_advanced"
+
+[[league_task_unlock_vile_transferance]]
+trigger = "var"
+varbit = "varbit.death_charge_scroll_used"
+value = 1
+
+[[league_task_bank_at_mount_quidamortem]]
+trigger = "interface"
+area = "area.southquidamortem"
+interface = "interface.bankmain"
+
+[[league_task_use_the_mine_cart_transportation_system]]
+trigger = "travel"
+destination = [
+    "dbrow.teleport_dest_lovakengj_minecart_0",
+    "dbrow.teleport_dest_lovakengj_minecart_1",
+    "dbrow.teleport_dest_lovakengj_minecart_2",
+    "dbrow.teleport_dest_lovakengj_minecart_3",
+    "dbrow.teleport_dest_lovakengj_minecart_4",
+    "dbrow.teleport_dest_lovakengj_minecart_5",
+    "dbrow.teleport_dest_lovakengj_minecart_6",
+    "dbrow.teleport_dest_lovakengj_minecart_7",
+    "dbrow.teleport_dest_lovakengj_minecart_8",
+    "dbrow.teleport_dest_lovakengj_minecart_9",
+    "dbrow.teleport_dest_lovakengj_minecart_10",
+    "dbrow.teleport_dest_lovakengj_minecart_11",
+]
+
+[[league_task_kourend_and_kebos_easy_diary_tasks]]
+trigger = "var"
+varbit = "varbit.kourend_diary_easy_complete"
+value = 1
+
+[[league_task_kourend_and_kebos_medium_diary_tasks]]
+trigger = "var"
+varbit = "varbit.kourend_diary_medium_complete"
+value = 1
+
+[[league_task_kourend_and_kebos_hard_diary_tasks]]
+trigger = "var"
+varbit = "varbit.kourend_diary_hard_complete"
+value = 1
+
+[[league_task_kourend_and_kebos_elite_diary_tasks]]
+trigger = "var"
+varbit = "varbit.kourend_diary_elite_complete"
+value = 1
+
+[[league_task_smith_1000_adamant_dart_tips]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.adamant_dart_tip"
+times = 1000
+counter = "varbit.league_counter_smith_adamant_dart_tips"
+
+[[league_task_smith_1000_rune_dart_tips]]
+trigger = "product"
+stat = "stat.smithing"
+obj = "obj.rune_dart_tip"
+times = 1000
+counter = "varbit.league_counter_smith_rune_dart_tips"
+
+[[league_task_bank_at_lands_end]]
+trigger = "interface"
+interface = "interface.bankmain"
+area = "area.league_lands_end_bank"
+
+[[league_task_teleport_to_xerics_honour]]
+trigger = "travel"
+destination = "dbrow.teleport_jewellery_xeric_honour"
+
+[[league_task_travel_to_molch_island]]
+trigger = "travel"
+destination = "dbrow.teleport_route_64"
+
+[[league_task_enter_level_3_of_the_chasm_of_fire]]
+trigger = "enter"
+area = "area.league_chasm_of_fire_level_3"
+
+
+[[league_task_drink_a_lizardkicker]]
+trigger = "consume"
+obj = "obj.shayzien_lizardkicker"

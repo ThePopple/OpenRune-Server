@@ -5,6 +5,7 @@ import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
+import org.rsmod.api.player.events.PlayerTravelEvent
 import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.table.TeleportLeverRow
@@ -16,7 +17,7 @@ import org.rsmod.api.table.TeleportLeverRow
 @Singleton
 class MapTransportTable @Inject constructor() {
     val rows: List<MapTransport> =
-        WALKED_FILES.flatMap { MapTransports.parse(read(it), TeleportType.Exempt) } +
+        WALKED_FILES.flatMap { MapTransports.parse(read(it), TeleportType.Shortcut) } +
             MapTransports.parse(read(LEVER_FILE), TeleportType.WildernessLevelExempt) +
             MapTransports.parse(read(PORTAL_FILE), TeleportType.Standard)
 
@@ -66,8 +67,22 @@ class MapTransportTable @Inject constructor() {
                 return
             }
         }
+        val item = transport.item?.first
+        val count = transport.item?.second ?: 0
+        val refusal = REFUSALS[item]
+        if (item != null && refusal != null && invTotal(inv, item) < count) {
+            mes(refusal)
+            return
+        }
         arriveDelay()
         telejump(transport.destination, transport.teleportType)
+        if (coords != transport.destination) {
+            return
+        }
+        if (item == TRADING_STICKS) {
+            invDel(inv, item, count)
+        }
+        publish(PlayerTravelEvent(player, loc = transport.loc.asRSCM(RSCMType.LOC)))
     }
 
     private fun read(file: String): String =
@@ -77,6 +92,16 @@ class MapTransportTable @Inject constructor() {
             .orEmpty()
 
     private companion object {
+        const val TRADING_STICKS = "obj.village_trade_sticks"
+
+        /** The item requirements that are enforced; the rest of the column is not. */
+        // UNVERIFIED: wording.
+        val REFUSALS =
+            mapOf(
+                "obj.dusty_key" to "The gate is locked.",
+                TRADING_STICKS to "You need to pay 100 trading sticks to enter the grove.",
+            )
+
         val WALKED_FILES = listOf("transports.tsv", "agility_shortcuts.tsv")
         const val LEVER_FILE = "teleportation_levers.tsv"
         const val PORTAL_FILE = "teleportation_portals.tsv"

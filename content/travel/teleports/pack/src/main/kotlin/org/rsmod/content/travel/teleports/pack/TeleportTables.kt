@@ -345,6 +345,16 @@ object TeleportTables {
                     Destination("Enakhra's Temple Entrance", 3191, 2924),
                 ),
             "grand_seed_pod" to listOf(Destination("Grand Tree", 2465, 3495)),
+            "cam_torum" to
+                listOf(
+                    Destination(
+                        "Cam Torum",
+                        1439,
+                        9550,
+                        level = 1,
+                        questsStarted = listOf("quest_perilousmoons"),
+                    ),
+                ),
         )
 
     val ITEMS: List<Item> =
@@ -473,6 +483,13 @@ object TeleportTables {
                 label = "seed pod",
                 objs = listOf("obj.aluft_seed_pod"),
                 teleportType = LEVEL_30,
+            ),
+            Item(
+                key = "calcified_moth",
+                network = "cam_torum",
+                label = "moth",
+                objs = listOf("obj.varlamore_mining_teleport"),
+                departMessage = "You crush the moth, releasing the energy inside...",
             ),
         )
 

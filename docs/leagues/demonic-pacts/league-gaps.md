@@ -1,0 +1,63 @@
+# Demonic Pacts gaps
+
+League rules, drops and echo bosses that Demonic Pacts still lacks here, from comparing the wiki's
+[league pages](https://oldschool.runescape.wiki/w/Demonic_Pacts_League) with the code on 2026-12-22.
+When a gap is closed, delete its line; for an echo boss, change `No` in the Built column to `Yes`.
+
+[LEAGUES_PROGRESS.md](LEAGUES_PROGRESS.md) shows this next to relics, pacts, regions and every
+unfinished task. It is generated from this page, the other league pages and the task files.
+
+## League rules
+
+These are missing, or only partly done where the notes say so.
+
+| Rule on the live league | Notes |
+|---|---|
+| Minigame points x4, then x8 from tier 4 | Done for Giants' Foundry, the only minigame here with points |
+| Unlocking an area completes its quests and diary tasks | TODO in `LeagueAreasScript`. Quest checks already pass under the default `assume-completed` mode; diaries need the diary PRs (#628 to #631) |
+| Chambers of Xeric and Theatre of Blood drop the twisted bow, scythe and shadow, and Theatre of Blood uniques are shared | Neither raid exists. Done for Tombs of Amascut |
+| Tombs of Amascut at 500+ has better drop rates | No number is published. The added difficulty is done |
+| Two extra Tombs of Amascut invocations, for raid levels up to 1000 | |
+| Clues always drop as scroll boxes, with progress saved between clues | Not checked in full: scroll boxes exist, but nothing ties them to the league |
+| Forestry events 3x as often, more and rarer implings | Neither system exists |
+| The Leagues Tutor pays Combat Achievement rewards | No Combat Achievements. He does sell max capes |
+| Reward shop, trophies and pets carried over from earlier leagues | The shop can be browsed but not bought from, as on a live league world |
+| Houses start in Aldarin | No houses |
+| Yama's Lair stepping stones train Agility from level 1 | |
+
+Bosses drop finished items instead of components (see [league-rules.md](league-rules.md)). These
+swaps are still missing, because nothing here drops the component yet:
+
+| Source | Finished item | Instead of |
+|---|---|---|
+| Fortis Colosseum | Echo boots | Echo crystal |
+| Theatre of Blood | Avernic defender | Avernic hilt |
+| Chambers of Xeric | Kodai wand | Kodai insignia |
+
+## Echo bosses
+
+Nothing is built: no orbs, fights or gear. A region's normal boss drops its orb (guaranteed past 1x
+the rate), carrying the orb into the lair starts the echo fight, and the orb is kept. Echo gear is
+guaranteed past 2x its rate. A region's echo boss also gives a pact tree reset.
+
+| Region | Echo boss | Built | Normal fight here | Gear |
+|---|---|---|---|---|
+| Varlamore | Amoxliatl | No | Yes | Infernal tecpatl |
+| Wilderness | King Black Dragon | No | Yes | King's barrage |
+| Tirannwn | Corrupted Hunllef | No | Yes | Crystal blessing |
+| Asgarnia | Cerberus | No | No | Fang of the hound |
+| Desert | Kalphite Queen | No | No | Drygore blowpipe |
+| Fremennik | Dagannoth Kings | No | No | V's helm |
+| Kandarin | Thermonuclear smoke devil | No | No | Shadowflame quadrant, Devil's element |
+| Kourend | Hespori | No | No | Nature's recurve |
+| Morytania | Grotesque Guardians | No | No | Lithic sceptre |
+
+## Suggested order
+
+1. Quick wins: the simpler one-off tasks.
+2. Echo bosses, starting with Amoxliatl, King Black Dragon and Corrupted Hunllef, whose normal
+   fights exist.
+3. Hunter and Agility, which unblock the most tasks after Combat Achievements and most of the relic
+   gaps.
+4. Combat Achievements. Many wait for their boss.
+5. Missing bosses, Hueycoatl first: it is in the starting region and gives a pact tree reset.

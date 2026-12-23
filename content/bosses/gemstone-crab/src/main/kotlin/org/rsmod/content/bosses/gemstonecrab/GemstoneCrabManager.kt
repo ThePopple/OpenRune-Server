@@ -7,9 +7,12 @@ import java.util.Collections
 import java.util.IdentityHashMap
 import kotlin.random.Random
 import org.rsmod.api.bossbar.plugin.BossHpBarScript
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.player.output.ChatType
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.repo.npc.NpcRepository
+import org.rsmod.events.EventBus
 import org.rsmod.game.MapClock
 import org.rsmod.game.damage.DamageContributor
 import org.rsmod.game.entity.Npc
@@ -25,6 +28,7 @@ constructor(
     private val mapClock: MapClock,
     private val playerList: PlayerList,
     private val hpBar: BossHpBarScript,
+    private val eventBus: EventBus,
 ) {
     public var liveNpc: Npc? = null
         private set
@@ -179,6 +183,9 @@ constructor(
         burrowCycle = mapClock.cycle
         for (player in barOpenPlayers) {
             updateBar(player, live)
+            eventBus.publish(
+                PlayerActivityEvent(player, PlayerActivity.WitnessGemstoneCrabBurrow)
+            )
         }
         live.noneMode()
         live.hideAllOps()

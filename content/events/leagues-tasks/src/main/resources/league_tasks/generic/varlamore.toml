@@ -1,0 +1,473 @@
+[[league_task_1_amoxliatl_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_amoxliatl_kills"
+
+[[league_task_50_amoxliatl_kills]]
+trigger = "var"
+value = 50
+varp = "varp.total_amoxliatl_kills"
+
+[[league_task_1_hueycoatl_kill]]
+trigger = "var"
+value = 1
+varp = "varp.total_huey_kills"
+
+[[league_task_50_hueycoatl_kills]]
+trigger = "var"
+value = 50
+varp = "varp.total_huey_kills"
+
+[[league_task_defeat_vardorvis_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_vardorvis_kills"
+
+[[league_task_defeat_vardorvis_150_times]]
+trigger = "var"
+value = 150
+varp = "varp.total_vardorvis_kills"
+
+[[league_task_defeat_vardorvis_300_times]]
+trigger = "var"
+value = 300
+varp = "varp.total_vardorvis_kills"
+
+[[league_task_defeat_sol_heredit_5_times]]
+trigger = "var"
+value = 5
+varp = "varp.total_sol_kills"
+
+[[league_task_defeat_sol_heredit_10_times]]
+trigger = "var"
+value = 10
+varp = "varp.total_sol_kills"
+
+[[league_task_subdue_the_moons_of_peril_10_times]]
+trigger = "var"
+value = 10
+varp = "varp.total_pmoon_chests"
+
+[[league_task_subdue_the_moons_of_peril_25_times]]
+trigger = "var"
+value = 25
+varp = "varp.total_pmoon_chests"
+
+[[league_task_subdue_the_moons_of_peril_50_times]]
+trigger = "var"
+value = 50
+varp = "varp.total_pmoon_chests"
+
+[[league_task_defeat_vardorvis]]
+trigger = "var"
+value = 1
+varp = "varp.total_vardorvis_kills"
+
+[[league_task_kill_a_buffalo]]
+trigger = "kill"
+npc = [
+    "npc.varlamore_buffalo",
+    "npc.varlamore_buffalo_unattackable",
+    "npc.varlamore_buffalo_gear_unattackable",
+]
+
+[[league_task_kill_a_dire_wolf]]
+trigger = "kill"
+npc = ["npc.direwolf", "npc.gwenith_white_wolf", "npc.mag_direwolf_minion"]
+
+[[action_kill_an_imp_in_a_basement]]
+trigger = "kill"
+npc = "npc.ic_basement_imp"
+
+[[league_task_kill_10_frost_crabs]]
+trigger = "kill"
+npc = ["npc.frostcrab", "npc.frostcrab_small"]
+times = 10
+counter = "varbit.league_task_kill_frost_crabs"
+
+[[league_task_equip_earthbound_tecpatl]]
+trigger = "equip"
+obj = "obj.earthbound_tecpatl"
+
+[[league_task_equip_glacial_temotli]]
+trigger = "equip"
+obj = "obj.glacial_temotli"
+
+[[league_task_equip_pendant_of_ates]]
+trigger = "equip"
+obj = "obj.pendant_of_ates"
+
+[[league_task_equip_sulphur_blades]]
+trigger = "equip"
+obj = "obj.sulphur_blades"
+
+[[league_task_equip_echo_boots]]
+trigger = "equip"
+obj = "obj.echo_boots"
+
+[[league_task_equip_tonalztics_of_ralos]]
+trigger = "equip"
+obj = "obj.tonalztics_of_ralos_charged"
+
+[[league_task_equip_the_ultor_ring]]
+trigger = "equip"
+obj = "obj.ultor_ring"
+
+[[league_task_equip_blessed_dizanas_quiver]]
+trigger = "equip"
+obj = "obj.dizanas_quiver_infinite"
+
+[[league_task_equip_full_sunfire_fanatic]]
+trigger = "equip"
+obj = ["obj.sunfire_helm", "obj.sunfire_body", "obj.sunfire_legs"]
+times = 3
+
+[[league_task_equip_a_piece_of_sunfire_fanatic]]
+trigger = "equip"
+obj = ["obj.sunfire_helm", "obj.sunfire_body", "obj.sunfire_legs"]
+
+[[league_task_equip_full_blood_moon_armour]]
+trigger = "equip"
+obj = [
+    "obj.blood_moon_helm",
+    "obj.blood_moon_helm_degraded",
+    "obj.blood_moon_chestplate",
+    "obj.blood_moon_chestplate_degraded",
+    "obj.blood_moon_tassets",
+    "obj.blood_moon_tassets_degraded",
+]
+times = 3
+
+[[league_task_equip_full_blue_moon_armour]]
+trigger = "equip"
+obj = [
+    "obj.frost_moon_helm",
+    "obj.frost_moon_helm_degraded",
+    "obj.frost_moon_chestplate",
+    "obj.frost_moon_chestplate_degraded",
+    "obj.frost_moon_tassets",
+    "obj.frost_moon_tassets_degraded",
+]
+times = 3
+
+[[league_task_equip_full_eclipse_moon_armour]]
+trigger = "equip"
+obj = [
+    "obj.eclipse_moon_helm",
+    "obj.eclipse_moon_helm_degraded",
+    "obj.eclipse_moon_chestplate",
+    "obj.eclipse_moon_chestplate_degraded",
+    "obj.eclipse_moon_tassets",
+    "obj.eclipse_moon_tassets_degraded",
+]
+times = 3
+
+[[action_equip_any_piece_of_moons_of_peril_armour]]
+trigger = "equip"
+obj = [
+    "obj.eclipse_moon_chestplate",
+    "obj.eclipse_moon_tassets",
+    "obj.eclipse_moon_helm",
+    "obj.frost_moon_chestplate",
+    "obj.frost_moon_tassets",
+    "obj.frost_moon_helm",
+    "obj.blood_moon_chestplate",
+    "obj.blood_moon_tassets",
+    "obj.blood_moon_helm",
+    "obj.eclipse_moon_chestplate_degraded",
+    "obj.eclipse_moon_tassets_degraded",
+    "obj.eclipse_moon_helm_degraded",
+    "obj.frost_moon_chestplate_degraded",
+    "obj.frost_moon_tassets_degraded",
+    "obj.frost_moon_helm_degraded",
+    "obj.blood_moon_chestplate_degraded",
+    "obj.blood_moon_tassets_degraded",
+    "obj.blood_moon_helm_degraded",
+]
+
+[[league_task_equip_full_hueycoatl_armour]]
+trigger = "equip"
+obj = ["obj.huey_coif", "obj.huey_body", "obj.huey_chaps", "obj.huey_vambraces"]
+times = 4
+
+[[league_task_equip_a_piece_of_hueycoatl_armour]]
+trigger = "equip"
+obj = ["obj.huey_coif", "obj.huey_body", "obj.huey_chaps", "obj.huey_vambraces"]
+
+[[league_task_cook_100_moonlight_antelopes]]
+trigger = "product"
+stat = "stat.cooking"
+obj = "obj.antelopemoon_cooked"
+times = 100
+counter = "varbit.league_task_cook_moonlight_antelopes"
+
+[[league_task_craft_1000_sunfire_runes]]
+trigger = "product"
+stat = "stat.runecrafting"
+obj = "obj.sunfirerune"
+times = 1000
+counter = "varbit.league_task_craft_sunfire_runes"
+
+[[league_task_equip_a_tecu_salamander]]
+trigger = "equip"
+obj = "obj.mountain_salamander"
+
+[[league_task_make_100_prayer_regeneration_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = [
+    "obj.1dose1prayer_regeneration",
+    "obj.2dose1prayer_regeneration",
+    "obj.3dose1prayer_regeneration",
+    "obj.4dose1prayer_regeneration",
+]
+times = 100
+counter = "varbit.league_task_make_prayer_regeneration_potions"
+
+[[league_task_make_50_goading_potions]]
+trigger = "product"
+stat = "stat.herblore"
+obj = ["obj.1dosegoading", "obj.2dosegoading", "obj.3dosegoading", "obj.4dosegoading"]
+times = 50
+counter = "varbit.league_task_make_goading_potions"
+
+[[league_task_equip_a_piece_of_alchemists_outfit]]
+trigger = "equip"
+obj = [
+    "obj.mm_alchemist_body",
+    "obj.mm_alchemist_body_alt",
+    "obj.mm_alchemist_legs",
+    "obj.mm_alchemist_legs_alt",
+    "obj.mm_alchemist_gloves",
+]
+
+[[league_task_equip_full_alchemists_outfit]]
+trigger = "equip"
+obj = [
+    "obj.mm_alchemist_body",
+    "obj.mm_alchemist_body_alt",
+    "obj.mm_alchemist_legs",
+    "obj.mm_alchemist_legs_alt",
+    "obj.mm_alchemist_gloves",
+]
+times = 3
+
+[[league_task_obtain_the_huntsmans_kit]]
+trigger = "obtain"
+obj = "obj.huntsmans_kit"
+
+[[league_task_purchase_the_reagents_pouch]]
+trigger = "shop_buy"
+obj = "obj.mm_secondary_pouch"
+
+[[league_task_purchase_the_chugging_barrel]]
+trigger = "shop_buy"
+obj = "obj.mm_prepot_device"
+
+[[league_task_teleport_to_civitas_illa_fortis]]
+trigger = "spell"
+obj = "obj.placeholder_blighted_sack_snare"
+
+[[league_task_mine_250_blessed_bone_shards]]
+trigger = "product"
+stat = "stat.mining"
+obj = "obj.blessed_bone_shard"
+times = 250
+counter = "varbit.league_task_mine_blessed_bone_shards"
+
+[[league_task_equip_full_guild_hunter_outfit]]
+trigger = "equip"
+obj = ["obj.hg_hunter_hood", "obj.hg_hunter_top", "obj.hg_hunter_legs", "obj.hg_hunter_boots"]
+times = 4
+
+[[league_task_pickpocket_a_knight_of_varlamore_20_times]]
+trigger = "pickpocket"
+npc = [
+    "npc.varlamore_knight_m_1",
+    "npc.varlamore_knight_m_2",
+    "npc.varlamore_knight_m_3",
+    "npc.varlamore_knight_f_1",
+    "npc.varlamore_knight_f_2",
+    "npc.varlamore_knight_f_3",
+]
+times = 20
+counter = "varbit.league_counter_pickpocket_knights_of_varlamore"
+
+[[league_task_steal_from_the_fortis_spice_stall]]
+trigger = "steal"
+loc = "loc.fortis_market_stall_spice"
+
+[[action_complete_the_vale_totems_miniquest]]
+trigger = "var"
+value = 100
+varbit = "varbit.ent_totems_intro"
+
+[[action_complete_at_first_light_quest]]
+trigger = "var"
+value = 12
+varbit = "varbit.afl"
+
+[[league_task_complete_death_on_the_isle]]
+trigger = "var"
+value = 50
+varbit = "varbit.doti"
+
+[[league_task_complete_meat_and_greet]]
+trigger = "var"
+value = 26
+varbit = "varbit.mag"
+
+[[action_complete_shadows_of_custodia]]
+trigger = "var"
+value = 24
+varbit = "varbit.soc"
+
+[[action_complete_ribbiting_tale]]
+trigger = "var"
+value = 32
+varbit = "varbit.frog_quest"
+
+[[action_complete_the_heart_of_darkness]]
+trigger = "var"
+value = 76
+varbit = "varbit.vmq3"
+
+[[action_complete_the_final_dawn]]
+trigger = "var"
+value = 68
+varbit = "varbit.vmq4"
+
+[[league_task_bow_near_a_quetzal]]
+trigger = "emote"
+npc = ["npc.hg_quetzal", "npc.vmq2_quetzal_noname"]
+emote = "Bow"
+
+[[league_task_cry_near_a_child]]
+trigger = "emote"
+npc = [
+    "npc.cam_torum_child_m_1",
+    "npc.cam_torum_child_m_2",
+    "npc.cam_torum_child_f_1",
+    "npc.cam_torum_child_f_2",
+    "npc.varlamore_child_poor_m_1",
+    "npc.varlamore_child_poor_m_2",
+    "npc.varlamore_child_poor_f_1",
+    "npc.varlamore_child_poor_f_2",
+    "npc.varlamore_child_normal_m_1",
+    "npc.varlamore_child_normal_m_2",
+    "npc.varlamore_child_normal_f_1",
+    "npc.varlamore_child_normal_f_2",
+    "npc.aldarin_child_f_1",
+    "npc.aldarin_child_m_1",
+    "npc.mistrock_child_m_1",
+    "npc.mistrock_child_m_2",
+    "npc.mistrock_child_f_1",
+    "npc.mistrock_child_f_2",
+    "npc.auburn_child_f_1",
+    "npc.auburn_child_m_1",
+    "npc.kastori_child_m_1",
+    "npc.kastori_child_f_1",
+    "npc.tal_teklan_child_m_1",
+    "npc.tal_teklan_child_f_1",
+]
+emote = "Cry"
+
+[[league_task_dance_near_a_bard]]
+trigger = "emote"
+npc = [
+    "npc.avium_savannah_bard_conch",
+    "npc.avium_savannah_bard_singer",
+    "npc.avium_savannah_bard_trumpet",
+    "npc.rainforest_troupe_singer_1",
+    "npc.rainforest_troupe_singer_2",
+    "npc.rainforest_troupe_singer_3",
+]
+emote = "Dance"
+
+[[league_task_salute_next_to_a_statue_of_quoatlos]]
+trigger = "emote"
+loc = [
+    "loc.civitas_museum_statue_quoatlos",
+    "loc.statues_civitas01_serpent01",
+    "loc.statues_civitas01_serpent02",
+    "loc.varlamore_statue01_quoatlos01_1x1",
+    "loc.varlamore_statue01_quoatlos01_2x2",
+    "loc.varlamore_statue01_quoatlos01_3x3",
+    "loc.varlamore_statue01_quoatlos01_4x4",
+    "loc.varlamore_statue01_quoatlos02_3x3",
+]
+emote = "Salute"
+
+[[league_task_sit_near_a_stolen_cabbage]]
+trigger = "emote"
+loc = ["loc.avium_cabbage_dog01", "loc.avium_cabbage_dog02"]
+emote = "Sit down"
+
+[[league_task_pet_renu]]
+trigger = "interact"
+npc = [
+    "npc.quetzal_child_green",
+    "npc.quetzal_child_orange",
+    "npc.quetzal_child_blue",
+    "npc.quetzal_child_cyan",
+    "npc.quetzal_child_green_orange",
+]
+option = 4
+
+[[league_task_pet_a_caique]]
+trigger = "interact"
+npc = [
+    "npc.varlamore_parrot_caique_rock_north",
+    "npc.varlamore_parrot_caique_rock_south",
+    "npc.varlamore_parrot_caique_rock_east",
+    "npc.varlamore_parrot_caique_rock_west",
+]
+option = 1
+
+[[league_task_talk_to_a_gladiator]]
+trigger = "interact"
+npc = [
+    "npc.colosseeum_gladiator_1",
+    "npc.colosseeum_gladiator_2",
+    "npc.colosseeum_gladiator_3",
+    "npc.civitas_gladiator_pushup_1",
+    "npc.civitas_gladiator_pushup_2",
+    "npc.civitas_gladiator_pushup_3",
+    "npc.civitas_gladiator_attacking_1",
+    "npc.civitas_gladiator_attacking_2",
+    "npc.civitas_gladiator_attacking_3",
+]
+option = 1
+
+[[league_task_pick_some_sweetcorn_from_a_field]]
+trigger = "pick"
+obj = "obj.sweetcorn"
+
+[[league_task_fill_something_up_from_a_water_pump]]
+trigger = "use_on"
+obj = [
+    "obj.bucket_empty",
+    "obj.jug_empty",
+    "obj.bowl_empty",
+    "obj.vial_empty",
+    "obj.cup_empty",
+    "obj.fishbowl_empty",
+    "obj.watering_can_0",
+    "obj.watering_can_1",
+    "obj.watering_can_2",
+    "obj.watering_can_3",
+    "obj.watering_can_4",
+    "obj.watering_can_5",
+    "obj.watering_can_6",
+    "obj.watering_can_7",
+    "obj.zeah_wateringcan",
+    "obj.water_skin0",
+    "obj.water_skin1",
+    "obj.water_skin2",
+    "obj.water_skin3",
+]
+loc = "loc.fortis_water_pump"
+
+[[league_task_drink_from_a_bird_bath]]
+trigger = "activity"
+activity = "drink_bird_bath"

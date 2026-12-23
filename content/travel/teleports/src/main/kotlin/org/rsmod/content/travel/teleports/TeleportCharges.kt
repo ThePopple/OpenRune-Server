@@ -59,7 +59,9 @@ object TeleportCharges {
             rebuildAppearance()
         }
         if (next == null) {
-            mes("Your ${item.label} crumbles to dust.")
+            if (item.departMessage == null) {
+                mes("Your ${item.label} crumbles to dust.")
+            }
         } else {
             mes(chargesMessage(item, item.chargesAfter(name) ?: 0))
         }
