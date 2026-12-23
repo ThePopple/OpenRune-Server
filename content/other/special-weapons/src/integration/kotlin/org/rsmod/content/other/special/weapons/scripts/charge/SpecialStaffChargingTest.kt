@@ -33,12 +33,12 @@ class SpecialStaffChargingTest {
     }
 
     private fun GameTestScope.sceptreCharge(deps: Deps, sceptre: RevenantSceptre, requested: Int) {
-        val script = RevenantSceptreCharging(deps.charges, deps.objRepo)
+        val script = RevenantWeaponCharging(deps.charges, deps.objRepo)
         player.withProtectedAccess { with(script) { applyCharge(sceptre, inv, SLOT, requested) } }
     }
 
     private fun GameTestScope.sceptreUncharge(deps: Deps, sceptre: RevenantSceptre) {
-        val script = RevenantSceptreCharging(deps.charges, deps.objRepo)
+        val script = RevenantWeaponCharging(deps.charges, deps.objRepo)
         player.withProtectedAccess { with(script) { applyUncharge(sceptre, inv, SLOT) } }
     }
 

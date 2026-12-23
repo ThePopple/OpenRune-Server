@@ -1,8 +1,10 @@
 package org.rsmod.content.other.special.weapons
 
+import org.rsmod.api.spells.attack.SpellCastHook
 import org.rsmod.api.weapons.WeaponMap
 import org.rsmod.content.other.special.weapons.magic.BoneStaffWeapons
 import org.rsmod.content.other.special.weapons.magic.PoweredStaffWeapons
+import org.rsmod.content.other.special.weapons.magic.RevenantSceptreSpellHook
 import org.rsmod.content.other.special.weapons.magic.RevenantSceptreWeapons
 import org.rsmod.content.other.special.weapons.magic.StarterStaffWeapons
 import org.rsmod.content.other.special.weapons.magic.TumekensShadowWeapons
@@ -13,6 +15,7 @@ class MagicWeaponsModule : PluginModule() {
         addSetBinding<WeaponMap>(TumekensShadowWeapons::class.java)
         addSetBinding<WeaponMap>(PoweredStaffWeapons::class.java)
         addSetBinding<WeaponMap>(RevenantSceptreWeapons::class.java)
+        addSetBinding<SpellCastHook>(RevenantSceptreSpellHook::class.java)
         addSetBinding<WeaponMap>(BoneStaffWeapons::class.java)
         addSetBinding<WeaponMap>(StarterStaffWeapons::class.java)
     }

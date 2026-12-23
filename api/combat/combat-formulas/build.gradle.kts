@@ -9,12 +9,14 @@ kotlin {
 }
 
 dependencies {
+    implementation(projects.api.areaChecker)
     implementation(projects.api.combatAccuracy)
     implementation(projects.api.combatMaxhit)
     implementation(projects.api.combat.combatCommons)
     implementation(projects.api.combat.combatWeapon)
     implementation(projects.api.config)
     implementation(projects.api.npc)
+    implementation(projects.api.objCharges)
     implementation(projects.api.player)
     implementation(projects.api.random)
     implementation(projects.api.utils.utilsVars)
