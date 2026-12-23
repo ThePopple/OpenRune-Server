@@ -54,6 +54,9 @@ internal fun scaled(base: Int): DamageExpr = combatantDamage { it.rollScaled(bas
 
 internal fun scaled(min: Int, base: Int): DamageExpr = combatantDamage { it.rollScaled(min, base) }
 
+internal fun bleedDamage(min: Int, base: Int): DamageExpr =
+    combatantDamage { it.rollBleed(min, base) }
+
 internal fun raidAccuracy(
     base: Int,
     style: HitType,

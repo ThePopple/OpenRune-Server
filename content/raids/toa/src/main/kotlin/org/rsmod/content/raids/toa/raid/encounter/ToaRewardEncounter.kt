@@ -18,6 +18,7 @@ import org.rsmod.content.raids.toa.raid.loot.ToaChestTables
 import org.rsmod.content.raids.toa.raid.loot.ToaLootRoller
 import org.rsmod.content.raids.toa.raid.personalContribution
 import org.rsmod.game.entity.Player
+import org.rsmod.game.entity.player.PlayerUid
 import org.rsmod.game.loc.LocAngle
 import org.rsmod.game.loc.LocShape
 import org.rsmod.game.map.Direction
@@ -31,8 +32,7 @@ class ToaRewardEncounter(
 ) : ToaEncounter(raid, room, session, controllerId) {
 
     private var rolled = false
-    private var sarcophagusWinner: Player? = null
-    private var sarcophagusObj: String? = null
+    private var uniques: Map<PlayerUid, WonUnique> = emptyMap()
     private var revealStarted = false
     internal var forceUnique = false
     var sarcophagusReady = false
@@ -56,20 +56,31 @@ class ToaRewardEncounter(
             ToaLootRoller<Player>(
                 random = deps.random,
                 pickCommon = ToaChestTables::rollCommon,
-                pickUnique = ToaChestTables::rollUnique,
+                pickUnique = { player, raidLevel ->
+                    ToaChestTables.rollUnique(player, raidLevel, raid.league)
+                },
                 uniqueBoost = DropRateModifiers::multiplierFor,
             )
-        val roll = roller.rollRaid(points, level, raid.points.departedUniquePoints, forceUnique) { true }
-        val unique = roll.unique?.takeUnless { it.consolation }
-        val uniqueObj = unique?.obj
-        sarcophagusWinner = unique?.winner
-        sarcophagusObj = uniqueObj
+        val roll =
+            roller.rollRaid(
+                points,
+                level,
+                raid.points.departedUniquePoints,
+                forceUnique,
+                uniqueForAll = raid.league,
+            ) {
+                true
+            }
+        uniques =
+            roll.uniques.entries.associate { (player, obj) ->
+                player.uid to WonUnique(player.displayName, obj)
+            }
 
         for (player in raid.players) {
             val chest = player.rewardChest
             chest.fillNulls()
             for (slot in chest.indices) chest[slot] = null
-            if (uniqueObj != null && player === sarcophagusWinner) store(player, uniqueObj, 1)
+            roll.uniques[player]?.let { store(player, it, 1) }
             if (player in roll.dung) store(player, DUNG, 1)
             for (item in roll.commons[player].orEmpty()) store(player, item.obj, item.count)
         }
@@ -92,24 +103,25 @@ class ToaRewardEncounter(
         for (slot in CHEST_SETTERS.indices) {
             val state =
                 when {
-                    slot != index || player === sarcophagusWinner -> CHEST_NOT_MINE
+                    slot != index || isSarcophagusWinner(player) -> CHEST_NOT_MINE
                     player.rewardChest.isEmpty() -> CHEST_EMPTY
                     else -> CHEST_MINE
                 }
             CHEST_SETTERS[slot](player, state)
         }
         player.sarcophagus =
-            if (player === sarcophagusWinner) SARCOPHAGUS_PURPLE else SARCOPHAGUS_WHITE
+            if (isSarcophagusWinner(player)) SARCOPHAGUS_PURPLE else SARCOPHAGUS_WHITE
         player.shouldHaveLoot = if (player.rewardChest.isEmpty()) 0 else 1
     }
 
     fun sarcophagusFront(): CoordGrid = coords(SARCOPHAGUS_FRONT_TILE)
 
-    fun isSarcophagusWinner(player: Player): Boolean = player === sarcophagusWinner
+    fun isSarcophagusWinner(player: Player): Boolean = player.uid in uniques
 
-    fun revealSarcophagus(): Boolean {
+    fun revealSarcophagus(opener: Player): Boolean {
         if (revealStarted) return false
         revealStarted = true
+        val display = displaySeq(uniques[opener.uid]?.obj)
         val tile = coords(SARCOPHAGUS_TILE)
         sound(OPEN_SOUNDS)
         val closed = SARCOPHAGUS_CLOSED.firstNotNullOfOrNull { deps.locRepo.findExact(tile, locType(it)) }
@@ -129,7 +141,7 @@ class ToaRewardEncounter(
         schedule(ANNOUNCE_DELAY) {
             announceRare()
             sound(listOf(FOUND_SOUND to 0))
-            animateLoc(coords(LOOT_TILE), LOOT_LOC, displaySeq())
+            animateLoc(coords(LOOT_TILE), LOOT_LOC, display)
             sarcophagusReady = true
         }
         return true
@@ -142,21 +154,20 @@ class ToaRewardEncounter(
         }
     }
 
-    private fun displaySeq(): String {
-        val obj = sarcophagusObj ?: return GLOW_SEQ
+    private fun displaySeq(obj: String?): String {
         val row = ToaVaultDisplaysRow.all().firstOrNull { it.obj.internalName == obj }
         return row?.let { RSCM.getReverseMapping(RSCMType.SEQ, it.seq.id) } ?: GLOW_SEQ
     }
 
     private fun announceRare() {
-        val winner = sarcophagusWinner ?: return
-        val obj = sarcophagusObj ?: return
-        val name = ServerCacheManager.getItem(obj)?.name ?: return
-        for (player in players) {
-            player.mes(
-                "<col=ef1020>${winner.displayName}</col> found something special: " +
-                    "<col=ef1020>$name</col>"
-            )
+        for (unique in uniques.values) {
+            val name = ServerCacheManager.getItem(unique.obj)?.name ?: continue
+            for (player in players) {
+                player.mes(
+                    "<col=ef1020>${unique.winner}</col> found something special: " +
+                        "<col=ef1020>$name</col>"
+                )
+            }
         }
     }
 
@@ -173,6 +184,8 @@ class ToaRewardEncounter(
         spawn(OSMUMTEN, coords(tile), Direction.North).noneMode()
         for (player in players) player.midiJingle(JINGLE)
     }
+
+    private class WonUnique(val winner: String, val obj: String)
 
     companion object {
         const val CHEST_INV = "inv.toa_chests"

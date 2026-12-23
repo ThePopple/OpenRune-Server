@@ -18,6 +18,7 @@ object ToaVaultDisplayTable {
             "osmumtens_fang" to "fx_cycle_sword",
             "elidinis_ward" to "fx_cycle_ward",
             "tumekens_shadow_uncharged" to "fx_cycle_staff",
+            "twisted_bow" to "fx_cycle_bow",
         )
 
     fun displays(): DBTable =

@@ -11,6 +11,7 @@ internal class UniqueRoll<K>(val winner: K, val obj: String?) {
 
 internal class ToaLootRoll<K>(
     val unique: UniqueRoll<K>?,
+    val uniques: Map<K, String>,
     val commons: Map<K, List<LootItem>>,
     val dung: Set<K>,
 )
@@ -26,6 +27,7 @@ internal class ToaLootRoller<K>(
         raidLevel: Int,
         departedUniquePoints: Double = 0.0,
         forceUnique: Boolean = false,
+        uniqueForAll: Boolean = false,
         inLevel: (String) -> Boolean,
     ): ToaLootRoll<K> {
         val weights = LinkedHashMap<K, Double>()
@@ -39,12 +41,27 @@ internal class ToaLootRoller<K>(
             }
         }
         val unique = rollUnique(weights, raidLevel, departedUniquePoints, forceUnique, inLevel)
+        val uniques = shareUnique(unique, points.keys, raidLevel, uniqueForAll)
+        dung -= uniques.keys
         val commons = HashMap<K, List<LootItem>>()
         for ((player, playerPoints) in points) {
-            if (player in dung || (unique?.consolation == false && unique.winner == player)) continue
+            if (player in dung || player in uniques) continue
             commons[player] = rollCommons(player, playerPoints, raidLevel)
         }
-        return ToaLootRoll(unique, commons, dung)
+        return ToaLootRoll(unique, uniques, commons, dung)
+    }
+
+    private fun shareUnique(
+        unique: UniqueRoll<K>?,
+        players: Set<K>,
+        raidLevel: Int,
+        uniqueForAll: Boolean,
+    ): Map<K, String> {
+        val won = unique?.obj ?: return emptyMap()
+        if (!uniqueForAll) return mapOf(unique.winner to won)
+        return players.associateWith {
+            if (it == unique.winner) won else pickUnique(it, raidLevel)
+        }
     }
 
     private fun rollUnique(
