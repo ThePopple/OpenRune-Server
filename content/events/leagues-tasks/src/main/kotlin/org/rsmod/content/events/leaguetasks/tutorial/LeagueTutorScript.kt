@@ -1,6 +1,7 @@
 package org.rsmod.content.events.leaguetasks.tutorial
 
 import jakarta.inject.Inject
+import java.util.Locale
 import org.rsmod.api.player.dialogue.Dialogue
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.protect.ProtectedAccess
@@ -86,16 +87,7 @@ constructor(
                     "I have some more questions.",
                     Topic.LastPage,
                 )
-                else -> choice4(
-                    "Do I have any League items to collect?",
-                    Topic.Items,
-                    "Can you help me smash vials?",
-                    Topic.Vials,
-                    "Let's circle back.",
-                    Topic.FirstPage,
-                    "I'm good, thanks.",
-                    Topic.Leave,
-                )
+                else -> lastPage()
             }
         when (topic) {
             Topic.NextPage -> return topics(page = 1)
@@ -134,6 +126,10 @@ constructor(
                 toggleVialSmashing()
                 return topics()
             }
+            Topic.MaxCape -> {
+                sellMaxCape()
+                return
+            }
             Topic.Changes -> aboutChanges()
             Topic.Pacts -> aboutPacts()
             Topic.Tasks -> aboutTasks()
@@ -148,6 +144,33 @@ constructor(
         chatNpc(neutral, "Is there anything else you need from me?")
         topics()
     }
+
+    private suspend fun Dialogue.lastPage(): Topic =
+        if (player.isMaxed()) {
+            choice5(
+                "Do I have any League items to collect?",
+                Topic.Items,
+                "Can you help me smash vials?",
+                Topic.Vials,
+                "Can I buy a Max cape?",
+                Topic.MaxCape,
+                "Let's circle back.",
+                Topic.FirstPage,
+                "I'm good, thanks.",
+                Topic.Leave,
+            )
+        } else {
+            choice4(
+                "Do I have any League items to collect?",
+                Topic.Items,
+                "Can you help me smash vials?",
+                Topic.Vials,
+                "Let's circle back.",
+                Topic.FirstPage,
+                "I'm good, thanks.",
+                Topic.Leave,
+            )
+        }
 
     private fun Dialogue.openMenu(topic: Topic) {
         access.ifClose()
@@ -403,6 +426,24 @@ constructor(
         )
     }
 
+    private suspend fun Dialogue.sellMaxCape() {
+        chatPlayer(quiz, "Can I buy a Max cape?")
+        val price = "%,d".format(Locale.US, MAX_CAPE_PRICE)
+        chatNpc(neutral, "You have earned one. It will cost you $price coins.")
+        if (!choice2("Yes, please.", true, "Not right now.", false)) {
+            chatPlayer(neutral, "Not right now.")
+            return
+        }
+        chatPlayer(happy, "Yes, please.")
+        when (access.buyMaxCape()) {
+            MaxCapeSale.Sold -> chatNpc(neutral, "Wear it well, mortal.")
+            MaxCapeSale.TooFewCoins -> chatNpc(neutral, "You do not have enough coins.")
+            MaxCapeSale.TooLittleSpace ->
+                chatNpc(neutral, "You need two free inventory spaces for the cape and hood.")
+            MaxCapeSale.NotMaxed -> chatNpc(neutral, "You have not mastered every skill.")
+        }
+    }
+
     private suspend fun Dialogue.toggleVialSmashing() {
         chatPlayer(quiz, "Can you help me smash vials?")
         val enabled = access.vars[AUTO_SMASH] == 0
@@ -424,6 +465,7 @@ constructor(
         Rewards,
         Pets,
         Vials,
+        MaxCape,
         NextPage,
         LastPage,
         FirstPage,
