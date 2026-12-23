@@ -30,6 +30,7 @@ dependencies {
     integrationImplementation(projects.api.combat.combatWeapon)
     integrationImplementation(projects.api.death)
     integrationImplementation(projects.api.dropTablePlugin)
+    integrationImplementation(projects.api.gameProcess)
     integrationImplementation(projects.api.generated)
     integrationImplementation(projects.api.hitPlugin)
     integrationImplementation(projects.api.serverConfig)

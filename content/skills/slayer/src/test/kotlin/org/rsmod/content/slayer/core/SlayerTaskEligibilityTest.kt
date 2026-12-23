@@ -15,6 +15,7 @@ import org.rsmod.api.player.protect.ProtectedAccessLauncher
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.table.Tuple2
 import org.rsmod.api.table.slayer.SlayerTaskRow
+import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Player
 
 @Execution(ExecutionMode.SAME_THREAD)
@@ -27,13 +28,14 @@ class SlayerTaskEligibilityTest {
         val abyssalDemons = SlayerTaskRow.getRow("dbrow.slayer_target_abyssaldemons")
         val count = SlayerTaskManager.tasks.getValue(master).size
         val player = Player().apply { appearance.combatLevel = 100 }
+        val context = ProtectedAccessContextFactory.empty().copy(getEventBus = { EventBus() })
         VarPlayerIntMapSetter.set(player, "varbit.slayer_master", master.masterId)
         VarPlayerIntMapSetter.set(player, "varp.slayer_target", abyssalDemons.id)
 
         fun checkAt(slayerLevel: Byte, eligible: Boolean) {
             player.statMap.setBaseLevel("stat.slayer", slayerLevel)
             val launched =
-                ProtectedAccessLauncher.withProtectedAccess(player, ProtectedAccessContextFactory.empty()) {
+                ProtectedAccessLauncher.withProtectedAccess(player, context) {
                     val offered =
                         SlayerTaskManager.rollDistinctAssignments(this, master, count, bypassCombatCheck = true)
                             .any { it.masterTask.task.id == abyssalDemons.id }

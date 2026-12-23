@@ -211,6 +211,10 @@ public fun ScriptContext.onPlayerConsumePrepare(
     action: PlayerConsumeEvents.Prepare.() -> Unit
 ): Unit = onEvent(action)
 
+public fun ScriptContext.onPlayerSlayerAssignPrepare(
+    action: PlayerSlayerEvents.AssignPrepare.() -> Unit
+): Unit = onEvent(action)
+
 public fun ScriptContext.onPlayerSlayerKillPrepare(
     action: PlayerSlayerEvents.KillPrepare.() -> Unit
 ): Unit = onEvent(action)

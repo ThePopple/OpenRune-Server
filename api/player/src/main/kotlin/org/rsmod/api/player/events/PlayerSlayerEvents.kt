@@ -9,6 +9,19 @@ import org.rsmod.game.entity.player.PlayerEvent
 
 public class PlayerSlayerEvents {
     /**
+     * Asked for everything a master could assign, each time a task is rolled, so handlers must only
+     * set [assignable]. [taskKey] is a `SlayerTaskKey`, which tells bosses apart. [areaId] is set
+     * for a master that ties the task to one area, and is asked for each area in turn.
+     */
+    public class AssignPrepare(
+        override val player: Player,
+        public val master: SlayerMastersRow,
+        public val taskKey: Int,
+        public val areaId: Int? = null,
+        public var assignable: Boolean = true,
+    ) : UnboundEvent, PlayerEvent
+
+    /**
      * A kill that will count toward the player's task, before the count changes, so the task is
      * still readable on its final kill. [extraKills] and [skipDecrement] start as the bracelets'
      * rolls. Only the player the kill is credited to gets this.

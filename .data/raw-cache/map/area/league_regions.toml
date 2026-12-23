@@ -1388,3 +1388,15 @@ levels = [0, 1, 2, 3]
 
 [[area.polygons]]
 vertices = [[1472, 5568], [1535, 5568], [1535, 5631], [1472, 5631]]
+
+# Zanaris and the Abyssal Area: outside every region, and open to all of them.
+[[area]]
+name = "Shared slayer monsters (Leagues)"
+area_id = "area.league_shared_slayer"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [[2304, 4352], [2495, 4352], [2495, 4479], [2304, 4479]]
+
+[[area.polygons]]
+vertices = [[2944, 4736], [3135, 4736], [3135, 4927], [2944, 4927]]

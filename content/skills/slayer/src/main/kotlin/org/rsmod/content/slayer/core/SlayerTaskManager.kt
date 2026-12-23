@@ -6,6 +6,7 @@ import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.NpcServerType
+import dev.openrune.types.SlayerTaskKey
 import dev.openrune.types.varp.bits
 import kotlin.math.floor
 import kotlin.math.min
@@ -512,6 +513,7 @@ object SlayerTaskManager {
         val skipCombatCheck = isWildernessMaster(master)
         return !isEligibleTask(
             access = access,
+            master = master,
             masterTask = masterTask,
             blockedTaskIds = blocked,
             combatLevel = access.player.combatLevel,
@@ -576,7 +578,7 @@ object SlayerTaskManager {
         val combatLevel = protected.player.combatLevel
         val skipCombatCheck = isWildernessMaster(master) || bypassCombatCheck
         val eligible = masterTasks.filter {
-            isEligibleTask(protected, it, blockedTaskIds, combatLevel, skipCombatCheck) &&
+            isEligibleTask(protected, master, it, blockedTaskIds, combatLevel, skipCombatCheck) &&
                 (
                     !SlayerBossTasks.isBossTask(it.task.id) ||
                         (includeBossTasks && SlayerBossTasks.eligibleBosses(protected, master).isNotEmpty())
@@ -591,8 +593,32 @@ object SlayerTaskManager {
         return eligible.first { roll -= it.weight; roll <= 0 }
     }
 
+    fun isAssignable(
+        access: ProtectedAccess,
+        master: SlayerMastersRow,
+        taskKey: Int,
+        areaId: Int? = null,
+    ): Boolean {
+        val event = PlayerSlayerEvents.AssignPrepare(access.player, master, taskKey, areaId)
+        access.publish(event)
+        return event.assignable
+    }
+
+    private fun canAssign(
+        access: ProtectedAccess,
+        master: SlayerMastersRow,
+        masterTask: SlayerMasterTaskRow,
+    ): Boolean =
+        when {
+            SlayerBossTasks.isBossTask(masterTask.task.id) -> true
+            master.masterId == KONAR_MASTER_ID ->
+                KonarSlayerAreas.isAssignable(access, master, masterTask)
+            else -> isAssignable(access, master, masterTask.task.id)
+        }
+
     private fun isEligibleTask(
         access: ProtectedAccess,
+        master: SlayerMastersRow,
         masterTask: SlayerMasterTaskRow,
         blockedTaskIds: Set<Int>,
         combatLevel: Int,
@@ -617,7 +643,7 @@ object SlayerTaskManager {
 
         return meetsTaskStatRequirements(task.minStatRequirementAll, task.minStatRequirementAny) {
             access.statBase(it.internalName)
-        }
+        } && canAssign(access, master, masterTask)
     }
 
     private fun rollTaskAmount(access: ProtectedAccess, masterTask: SlayerMasterTaskRow): Int {
@@ -641,7 +667,9 @@ object SlayerTaskManager {
         VarPlayerIntMapSetter.set(player, SlayerBossTasks.BOSS_ID_VARBIT, bossId)
 
         val assignedKonarArea = if (master.masterId == KONAR_MASTER_ID) {
-            val areaId = KonarSlayerAreas.resolveTaskArea(player, task, konarAreaId)
+            val taskKey = SlayerTaskKey.of(task.task.id, bossId)
+            val areaId =
+                KonarSlayerAreas.resolveTaskArea(protected, master, task, taskKey, konarAreaId)
             if (areaId != null) {
                 VarPlayerIntMapSetter.set(player, "varp.slayer_area", areaId)
             } else {

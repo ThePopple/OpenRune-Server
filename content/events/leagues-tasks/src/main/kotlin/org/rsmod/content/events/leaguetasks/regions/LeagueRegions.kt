@@ -50,6 +50,9 @@ constructor(private val areas: AreaChecker, config: ServerConfig) {
     public fun isUnlocked(player: Player, region: Int): Boolean =
         allUnlocked || SELECTIONS.any { player.vars[it] == region }
 
+    public fun regionsAt(coords: CoordGrid): Set<Int> =
+        areaByRegion.filterValues { areas.inArea(it, coords) }.keys
+
     public fun lockedRegion(player: Player, coords: CoordGrid): RegionDataRow? {
         if (allUnlocked) {
             return null

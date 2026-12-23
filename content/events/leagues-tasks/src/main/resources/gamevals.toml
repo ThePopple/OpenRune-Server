@@ -17,6 +17,7 @@ league_soul_shard_ashes = 63894
 league_relic_teleport_coords = 63893
 league_minion_offerings = 63892
 league_tutor_items = 63891
+league_slayer_boss_regions = 63889
 
 [gamevals.param]
 league_message_colour = 2050
@@ -109,6 +110,7 @@ league_catherby_wheat_field = 32679
 league_lunar_isle_bank = 32680
 league_hosidius = 32684
 league_yamas_lair = 32685
+league_shared_slayer = 32686
 league_lands_end_bank = 32681
 league_myths_guild = 32682
 league_citharede_cabbage_patch = 32683

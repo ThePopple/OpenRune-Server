@@ -15,11 +15,11 @@ No code was found for any of these.
 |---|---|
 | Minigame points x4, then x8 from tier 4 | No column in `dbtable.league_relic_passive` |
 | Unlocking an area completes its quests and diary tasks | TODO in `LeagueAreasScript`. Quest checks already pass under the default `assume-completed` mode; diaries need the diary PRs (#628 to #631) |
-| Twisted bow, scythe and shadow drop from all three raids; one unique gives everyone a unique in Tombs of Amascut and Theatre of Blood | Only Tombs of Amascut exists |
-| Tombs of Amascut at 500+ is harder, with better drops | |
+| Chambers of Xeric and Theatre of Blood drop the twisted bow, scythe and shadow, and Theatre of Blood uniques are shared | Neither raid exists. Done for Tombs of Amascut |
+| Tombs of Amascut at 500+ has better drop rates | No number is published. The added difficulty is done |
+| Two extra Tombs of Amascut invocations, for raid levels up to 1000 | |
 | Scythe of Vitur charges with blood runes only | |
 | Extra shop stock: anti-dragon and elemental shields at every Slayer master, and additions to the Fortis, Tal Teklan, Sunset Coast and East Ardougne shops | |
-| Slayer tasks limited to unlocked regions | |
 | Clues always drop as scroll boxes, with progress saved between clues | Not checked in full: scroll boxes exist, but nothing ties them to the league |
 | Forestry events 3x as often, more and rarer implings | Neither system exists |
 | Some monsters, such as cows and hill giants, respawn faster | |

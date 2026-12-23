@@ -11,6 +11,9 @@ are in [league-gaps.md](league-gaps.md).
 | Any Desert Treasure II boss drops any Soulreaper axe piece | Picks a piece missing from the inventory and bank. With all four held, any piece can drop | `LeagueDropsScript` |
 | Shop stock does not run out | Covers what a shop normally stocks. Items players sold to it still run out, so nothing can be copied | `LeagueShopsScript` |
 | Clue steps stay in unlocked regions | A step in a locked region is swapped for a reachable one of the same tier. For key steps, both the key and the lock must be reachable | `LeagueClueStepsScript` |
+| Slayer tasks stay in unlocked regions | A task or boss is only assigned if its monsters are spawned in an unlocked region, Zanaris or the Abyssal Area. Konar only picks areas that pass, and Krystilia needs the Wilderness | `LeagueSlayerTasksScript`, `enum.league_slayer_boss_regions` |
+| Tombs of Amascut uniques are shared | When the raid rolls a unique, every player gets one, each with their own roll of which. The twisted bow and scythe of vitur can drop too | `ToaLootRoller`, `ToaChestTables` |
+| Tombs of Amascut at 500+ is harder | 25% more damage taken, and enemies have 25% more Defence and 50% more Hitpoints | `ToaRaid`, `ToaCombatant` |
 
 ## Finished drops
 
@@ -38,4 +41,9 @@ are in [league-gaps.md](league-gaps.md).
   shop code. Buying several at once still raises the price as it would in the main game.
 - A clue step with no set location is always allowed. If a tier has no reachable step, the locked one
   is kept.
+- Tombs of Amascut: the twisted bow and scythe are as common as Tumeken's shadow, which is a guess. The
+  wiki's pages disagree on whether shared uniques need raid level 500; here they do not. A party with
+  anyone not in a league uses the main-game rules.
+- A Slayer master with nothing reachable to assign says so, instead of giving a task. Sailing monsters
+  are never assigned.
 - A Soulreaper piece on the ground does not count as held, so it can drop again.

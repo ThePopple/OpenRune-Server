@@ -3,19 +3,25 @@ package org.rsmod.content.slayer.core
 import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCMType
 import org.rsmod.api.area.checker.AreaChecker
+import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.table.slayer.SlayerAreaRow
 import org.rsmod.api.table.slayer.SlayerMasterTaskRow
+import org.rsmod.api.table.slayer.SlayerMastersRow
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
 
 object KonarSlayerAreas {
 
     fun resolveTaskArea(
-        player: Player,
+        access: ProtectedAccess,
+        master: SlayerMastersRow,
         masterTask: SlayerMasterTaskRow,
+        taskKey: Int,
         preferredAreaId: Int?
     ): Int? {
-        val eligible = eligibleAreas(player, masterTask)
+        val eligible = eligibleAreas(access.player, masterTask).filter {
+            SlayerTaskManager.isAssignable(access, master, taskKey, it.areaId)
+        }
         if (eligible.isEmpty()) {
             return null
         }
@@ -24,6 +30,19 @@ object KonarSlayerAreas {
             ?.takeIf { id -> eligible.any { it.areaId == id } }
 
         return preferred ?: eligible.random().areaId
+    }
+
+    fun isAssignable(
+        access: ProtectedAccess,
+        master: SlayerMastersRow,
+        masterTask: SlayerMasterTaskRow
+    ): Boolean {
+        val taskKey = masterTask.task.id
+        val areas = eligibleAreas(access.player, masterTask)
+        if (areas.isEmpty()) {
+            return SlayerTaskManager.isAssignable(access, master, taskKey)
+        }
+        return areas.any { SlayerTaskManager.isAssignable(access, master, taskKey, it.areaId) }
     }
 
     fun eligibleAreas(
