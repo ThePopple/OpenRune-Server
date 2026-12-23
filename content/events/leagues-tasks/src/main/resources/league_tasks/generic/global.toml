@@ -2544,3 +2544,13 @@ npc = [
     "npc.varlamore_dog_chiribaya_1_indoors",
 ]
 category = "category.bones"
+
+[[league_task_dye_a_cape_purple]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.purple_cape"
+
+[[league_task_dye_a_cape_orange]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.orange_cape"

@@ -58,6 +58,16 @@ public enum class PlayerActivity {
     LootThievingChest,
     DrinkBirdBath,
     FullyChargeEtherBracelet,
+    SellSilk,
+
+    /** Amount: sheets sold. */
+    SellIronSheets,
+
+    /** Amount: mole claws traded. */
+    TradeMoleClaws,
+    BuyJacksFishingRod,
+    DissectSacredEel,
+    CrushCalcifiedDeposit,
 }
 
 /** The player finished [activity]; published once its effect is applied. */

@@ -189,3 +189,9 @@ destination = "dbrow.teleport_dest_carpet_pollnivneach_2"
 trigger = "consume"
 obj = "obj.cup_of_tea"
 area = "area.league_ali_tea_house"
+
+
+[[league_task_create_the_divine_rune_pouch]]
+trigger = "product"
+stat = "stat.crafting"
+obj = "obj.divine_rune_pouch"

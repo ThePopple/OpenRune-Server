@@ -83,6 +83,7 @@ object FishingTable {
         fish("dbrow.fishing_raw_anglerfish", "obj.raw_anglerfish", 8, 7, 82, 1200, 3, 36)
         fish("dbrow.fishing_raw_dark_crab", "obj.raw_dark_crab", 9, 8, 85, 1300, 3, 40)
         fish("dbrow.fishing_raw_infernal_eel", "obj.infernal_eel", 10, 6, 80, 950, 30, 93)
+        fish("dbrow.fishing_sacred_eel", "obj.snakeboss_eel", 14, 1, 87, 1050, 0, 60)
         fish("dbrow.fishing_raw_karambwanji", "obj.tbwt_raw_karambwanji", 11, 0, 5, 50, 100, 250)
         fish("dbrow.fishing_leaping_trout", "obj.brut_spawning_trout", 12, 9, 48, 500, 32, 192, 50, 50, strReq = 15, agiReq = 15)
         fish("dbrow.fishing_leaping_salmon", "obj.brut_spawning_salmon", 12, 9, 58, 700, 16, 96, 60, 60, strReq = 30, agiReq = 30)

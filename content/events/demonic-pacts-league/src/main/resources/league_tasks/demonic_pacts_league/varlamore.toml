@@ -176,3 +176,14 @@ area = "area.league_colossal_wyrm_remains"
 [[league_task_enter_a_dark_cave_in_varlamore]]
 trigger = "travel"
 loc = "loc.hg_cave_entrance"
+
+
+[[league_task_break_down_10_calcified_deposits]]
+trigger = "activity"
+activity = "crush_calcified_deposit"
+times = 10
+counter = "varbit.league_task_calcified_deposit"
+
+[[league_task_teleport_to_cam_torum_using_a_calcified_moth]]
+trigger = "travel"
+destination = "dbrow.teleport_dest_cam_torum_0"

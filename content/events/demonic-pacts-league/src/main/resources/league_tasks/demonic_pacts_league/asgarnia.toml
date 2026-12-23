@@ -343,3 +343,9 @@ value = 12
 [[league_task_give_thurgo_a_redberry_pie]]
 trigger = "activity"
 activity = "give_thurgo_pie"
+
+[[league_task_turn_in_100_mole_claws_to_wyson_the_gardener]]
+trigger = "activity"
+activity = "trade_mole_claws"
+times = 100
+counter = "varbit.league_mole_claws_traded"

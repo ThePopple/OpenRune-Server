@@ -301,3 +301,16 @@ trigger = "activity"
 activity = "altar_recharge"
 value = 90
 area = "area.league_prifddinas"
+
+
+[[league_task_dissect_50_sacred_eels]]
+trigger = "activity"
+activity = "dissect_sacred_eel"
+times = 50
+counter = "varbit.league_task_dissect_sacred_eels"
+
+[[league_task_dissect_250_sacred_eels]]
+trigger = "activity"
+activity = "dissect_sacred_eel"
+times = 250
+counter = "varbit.league_task_dissect_sacred_eels"

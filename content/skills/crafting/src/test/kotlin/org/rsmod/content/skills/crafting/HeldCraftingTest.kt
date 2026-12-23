@@ -27,8 +27,10 @@ import org.rsmod.api.player.input.ResumePauseButtonInput
 import org.rsmod.api.player.interact.HeldUInteractions
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.protect.ProtectedAccessContextFactory
+import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.registry.zone.ZoneUpdateMap
 import org.rsmod.api.repo.world.WorldRepository
+import org.rsmod.content.skills.crafting.items.CapeDyeScript
 import org.rsmod.content.skills.crafting.scripts.HeldCraftingScript
 import org.rsmod.content.skills.crafting.util.CraftingConstants
 import org.rsmod.content.skills.validButtons
@@ -119,6 +121,92 @@ class HeldCraftingTest {
             assertEquals(1 - blessed, f.count(SPIRIT_SHIELD))
             assertEquals(26, f.count(SPADE))
         }
+    }
+
+    @Test
+    fun `a blood shard turns one amulet of fury into one blood fury`() {
+        val f = Fixture()
+        f.fillWithSpades()
+        f.give(0, FURY)
+        f.give(1, BLOOD_SHARD)
+        f.give(2, FURY)
+        f.useOn(1, 0)
+        assertEquals(1, f.count(BLOOD_FURY))
+        assertEquals(1, f.count(FURY))
+        assertEquals(0, f.count(BLOOD_SHARD))
+        assertEquals(25, f.count(SPADE))
+    }
+
+    @Test
+    fun `stitching a rune pouch needs a needle and level 75 and keeps the stored runes`() {
+        for (level in listOf(74, 75)) {
+            val f = Fixture(crafting = level)
+            VarPlayerIntMapSetter.set(f.player, "varbit.rune_pouch_type_1", 1)
+            VarPlayerIntMapSetter.set(f.player, "varbit.rune_pouch_quantity_1", 16_000)
+            f.fillWithSpades()
+            f.give(0, POUCH)
+            f.give(1, THREAD_OF_ELIDINIS)
+            val before = f.snapshot()
+            f.useOn(1, 0)
+            assertEquals(before, f.snapshot())
+
+            f.give(2, "obj.needle")
+            f.useOn(1, 0)
+            val made = if (level == 75) 1 else 0
+            assertEquals(made, f.count(DIVINE_POUCH))
+            assertEquals(1 - made, f.count(POUCH))
+            assertEquals(1 - made, f.count(THREAD_OF_ELIDINIS))
+            assertEquals(1, f.count("obj.needle"))
+            assertEquals(1, f.player.vars["varbit.rune_pouch_type_1"])
+            assertEquals(16_000, f.player.vars["varbit.rune_pouch_quantity_1"])
+        }
+    }
+
+    @Test
+    fun `saturating a heart takes exactly 150000 essence`() {
+        for (essence in listOf(149_999, 150_000, 150_001)) {
+            val f = Fixture()
+            f.fillWithSpades()
+            f.give(0, "obj.imbued_heart")
+            f.player.inv[1] = InvObj(ESSENCE, essence)
+            f.useOn(1, 0)
+            val made = if (essence >= 150_000) 1 else 0
+            assertEquals(made, f.count("obj.saturated_heart"))
+            assertEquals(1 - made, f.count("obj.imbued_heart"))
+            assertEquals(essence - made * 150_000, f.count(ESSENCE))
+            assertEquals(made * 5000, f.player.statMap.getFineXP("stat.magic"))
+        }
+    }
+
+    @Test
+    fun `dyeing swaps one cape and one dye and never redyes the same colour`() {
+        val f = Fixture()
+        f.fillWithSpades()
+        f.give(0, "obj.purpledye")
+        f.give(1, "obj.purple_cape")
+        val before = f.snapshot()
+        f.useOn(0, 1)
+        assertEquals(before, f.snapshot())
+
+        f.give(1, "obj.black_cape")
+        f.useOn(1, 0)
+        assertEquals(1, f.count("obj.purple_cape"))
+        assertEquals(0, f.count("obj.black_cape"))
+        assertEquals(0, f.count("obj.purpledye"))
+        assertEquals(26, f.count(SPADE))
+        assertEquals(25, f.xp(CRAFTING))
+    }
+
+    @Test
+    fun `black dye leaves its vial`() {
+        val f = Fixture()
+        f.fillWithSpades()
+        f.give(0, "obj.golem_ink")
+        f.give(1, "obj.red_cape")
+        f.useOn(0, 1)
+        assertEquals(1, f.count("obj.black_cape"))
+        assertEquals(1, f.count("obj.vial_empty"))
+        assertEquals(26, f.count(SPADE))
     }
 
     @Test
@@ -379,6 +467,7 @@ class HeldCraftingTest {
         init {
             val scripts = ScriptContext(events, CheatCommandMap(), EngineQueueCache())
             with(HeldCraftingScript()) { scripts.startup() }
+            with(CapeDyeScript()) { scripts.startup() }
             with(CraftingWorkerScript(WorldRepository(ZoneUpdateMap()))) { scripts.startup() }
         }
 
@@ -548,6 +637,13 @@ class HeldCraftingTest {
         private const val HYDRA_HEART = "obj.hydra_heart"
         private const val BRIMSTONE_RING = "obj.brimstone_ring"
         private const val PRAYER = "stat.prayer"
+        private const val FURY = "obj.enchanted_onyx_amulet"
+        private const val BLOOD_SHARD = "obj.blood_shard"
+        private const val BLOOD_FURY = "obj.blood_amulet"
+        private const val POUCH = "obj.bh_rune_pouch"
+        private const val THREAD_OF_ELIDINIS = "obj.thread_of_elidinis"
+        private const val DIVINE_POUCH = "obj.divine_rune_pouch"
+        private const val ESSENCE = "obj.ancient_essence"
         private const val HOLY_ELIXIR = "obj.holy_elixir"
         private const val SPIRIT_SHIELD = "obj.spirit_shield"
         private const val BLESSED_SPIRIT_SHIELD = "obj.blessed_spirit_shield"

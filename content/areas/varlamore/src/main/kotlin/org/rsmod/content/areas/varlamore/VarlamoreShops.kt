@@ -2,14 +2,19 @@ package org.rsmod.content.areas.varlamore
 
 import jakarta.inject.Inject
 import org.rsmod.api.player.dialogue.Dialogue
+import org.rsmod.api.player.events.PlayerActivity
+import org.rsmod.api.player.events.PlayerActivityEvent
 import org.rsmod.api.script.onOpNpc1
 import org.rsmod.api.script.onOpNpc3
+import org.rsmod.api.script.onPlayerShopSold
 import org.rsmod.api.shops.Shops
+import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Npc
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-class VarlamoreShops @Inject constructor(private val shops: Shops) : PluginScript() {
+class VarlamoreShops @Inject constructor(private val shops: Shops, private val eventBus: EventBus) :
+    PluginScript() {
     override fun ScriptContext.startup() {
         for (keeper in KEEPERS) {
             onOpNpc1(keeper.npc) { startDialogue(it.npc) { talk(keeper, it.npc) } }
@@ -17,6 +22,11 @@ class VarlamoreShops @Inject constructor(private val shops: Shops) : PluginScrip
         }
         onOpNpc1(BLACKSMITH) { startDialogue(it.npc) { blacksmith(it.npc) } }
         onOpNpc3(BLACKSMITH) { shops.open(player, it.npc) }
+        onPlayerShopSold {
+            if (shop.inv.type.gameval == "inv.fortis_shop_silk" && item.gameval == "obj.silk") {
+                eventBus.publish(PlayerActivityEvent(player, PlayerActivity.SellSilk))
+            }
+        }
     }
 
     private suspend fun Dialogue.talk(keeper: Keeper, npc: Npc) {
@@ -110,6 +120,13 @@ class VarlamoreShops @Inject constructor(private val shops: Shops) : PluginScrip
                     accept = "Yes please.",
                     acceptReply = null,
                     farewell = "Well, you know where I am if you change your mind, iknami.",
+                ),
+                Keeper(
+                    npc = "npc.fortis_shop_silk",
+                    greeting = "Nilsal. Looking to buy some fine silks?",
+                    accept = "Yes please.",
+                    acceptReply = null,
+                    farewell = "You're missing out, but suit yourself.",
                 ),
             )
     }

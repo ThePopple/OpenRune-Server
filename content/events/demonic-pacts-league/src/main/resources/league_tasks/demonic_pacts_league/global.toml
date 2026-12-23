@@ -827,3 +827,8 @@ counter = "varbit.league_counter_cook_pies"
 [[league_task_light_a_torch]]
 trigger = "obtain"
 obj = "obj.torch_lit"
+
+
+[[league_task_sell_some_silk_to_a_silk_trader]]
+trigger = "activity"
+activity = "sell_silk"

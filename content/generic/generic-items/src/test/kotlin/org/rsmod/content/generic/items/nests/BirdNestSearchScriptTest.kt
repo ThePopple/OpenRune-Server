@@ -62,6 +62,13 @@ class BirdNestSearchScriptTest {
     }
 
     @Test
+    fun `a wyson nest gives its seeds in the wiki's amounts`() {
+        val f = Fixture("obj.bird_nest_decentseeds_jan2019", roll = 112)
+        f.open(0)
+        assertEquals(totals(EMPTY to 1, "obj.sweetcorn_seed" to 6), f.totals())
+    }
+
+    @Test
     fun `full inventory rolls back a nonstackable reward without queueing`() {
         val f = Fixture(RING)
         for (slot in 1 until 28) f.put(slot, DAGGER)

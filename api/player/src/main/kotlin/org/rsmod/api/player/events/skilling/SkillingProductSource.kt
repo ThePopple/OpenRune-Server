@@ -116,4 +116,10 @@ public sealed class SkillingProductSource {
     public data object GraniteCannonballs : SkillingProductSource()
 
     public data object PotatoTopping : SkillingProductSource()
+
+    public data object SacredEelDissection : SkillingProductSource()
+
+    public data object CalcifiedDepositCrushing : SkillingProductSource()
+
+    public data object IronSheetPressing : SkillingProductSource()
 }

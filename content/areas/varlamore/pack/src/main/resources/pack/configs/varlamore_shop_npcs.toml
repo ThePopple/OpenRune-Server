@@ -41,3 +41,14 @@ inherit = "npc.tal_teklan_archery_trader"
 "param.shop_change_percentage" = 10
 "param.shop_inventory" = "inv.tal_teklan_archershop"
 "param.shop_name" = "Arcuani's Archery Supplies"
+
+[[npc]]
+id = "npc.fortis_shop_silk"
+inherit = "npc.fortis_shop_silk"
+
+[npc.params]
+"param.shop_sell_percentage" = 500
+"param.shop_buy_percentage" = 500
+"param.shop_change_percentage" = 0
+"param.shop_inventory" = "inv.fortis_shop_silk"
+"param.shop_name" = "Fortis Silk Stall"

@@ -9,3 +9,19 @@ valueType = "INT"
 2 = "varbit.kourend_diary_medium_complete"
 3 = "varbit.kourend_diary_hard_complete"
 4 = "varbit.kourend_diary_elite_complete"
+
+[[enum]]
+isServerOnly = true
+id = "enum.cape_dye_results"
+keyType = "OBJ"
+valueType = "OBJ"
+
+[enum.values]
+"obj.reddye" = "obj.red_cape"
+"obj.yellowdye" = "obj.yellow_cape"
+"obj.bluedye" = "obj.blue_cape"
+"obj.orangedye" = "obj.orange_cape"
+"obj.greendye" = "obj.green_cape"
+"obj.purpledye" = "obj.purple_cape"
+"obj.handsand_pink_dye" = "obj.handsand_pink_cape"
+"obj.golem_ink" = "obj.black_cape"

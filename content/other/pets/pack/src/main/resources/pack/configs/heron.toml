@@ -28,6 +28,7 @@ valueType = "INT"
 "obj.brut_sturgeon" = 1280862
 "obj.raw_shark" = 82243
 "obj.infernal_eel" = 165000
+"obj.snakeboss_eel" = 99000
 "obj.raw_anglerfish" = 78649
 "obj.minnow" = 977778
 "obj.raw_dark_crab" = 149434
