@@ -1,0 +1,13 @@
+[gamevals.dbtable]
+fremennik_armour = 65483
+
+[gamevals.dbrow]
+fremennik_armour_rockshell_helm = 63616
+fremennik_armour_rockshell_plate = 63615
+fremennik_armour_rockshell_legs = 63614
+fremennik_armour_skeletal_helm = 63613
+fremennik_armour_skeletal_top = 63612
+fremennik_armour_skeletal_bottoms = 63611
+fremennik_armour_spined_helm = 63610
+fremennik_armour_spined_body = 63609
+fremennik_armour_spined_chaps = 63608

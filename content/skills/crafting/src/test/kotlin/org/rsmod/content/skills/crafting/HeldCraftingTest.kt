@@ -82,6 +82,46 @@ class HeldCraftingTest {
     }
 
     @Test
+    fun `any two hydra parts make one ring only when all three are held`() {
+        val f = Fixture()
+        f.fillWithSpades()
+        f.give(0, HYDRA_EYE)
+        f.give(1, HYDRA_FANG)
+        val before = f.snapshot()
+
+        f.useOn(0, 1)
+        assertEquals(before, f.snapshot())
+
+        f.give(2, HYDRA_HEART)
+        f.useOn(2, 1)
+        assertEquals(1, f.count(BRIMSTONE_RING))
+        assertEquals(0, f.count(HYDRA_EYE))
+        assertEquals(0, f.count(HYDRA_FANG))
+        assertEquals(0, f.count(HYDRA_HEART))
+        assertEquals(25, f.count(SPADE))
+    }
+
+    @Test
+    fun `blessing a spirit shield needs base prayer 85 whatever the current points`() {
+        for ((base, current) in listOf(84 to 99, 85 to 1)) {
+            val f = Fixture()
+            f.fillWithSpades()
+            f.give(0, HOLY_ELIXIR)
+            f.give(1, SPIRIT_SHIELD)
+            f.player.statMap.setBaseLevel(PRAYER, base.toByte())
+            f.player.statMap.setCurrentLevel(PRAYER, current.toByte())
+
+            f.useOn(0, 1)
+
+            val blessed = if (base >= 85) 1 else 0
+            assertEquals(blessed, f.count(BLESSED_SPIRIT_SHIELD))
+            assertEquals(1 - blessed, f.count(HOLY_ELIXIR))
+            assertEquals(1 - blessed, f.count(SPIRIT_SHIELD))
+            assertEquals(26, f.count(SPADE))
+        }
+    }
+
+    @Test
     fun `etching replaces the fang without consuming the chisel or giving experience`() {
         for (native in listOf(true, false)) {
             val f = Fixture(crafting = 86)
@@ -503,6 +543,14 @@ class HeldCraftingTest {
         private const val TORTURE = "obj.zenyte_amulet_enchanted"
         private const val RANCOUR = "obj.amulet_of_rancour"
         private const val CHISEL = "obj.chisel"
+        private const val HYDRA_EYE = "obj.hydra_eye"
+        private const val HYDRA_FANG = "obj.hydra_fang"
+        private const val HYDRA_HEART = "obj.hydra_heart"
+        private const val BRIMSTONE_RING = "obj.brimstone_ring"
+        private const val PRAYER = "stat.prayer"
+        private const val HOLY_ELIXIR = "obj.holy_elixir"
+        private const val SPIRIT_SHIELD = "obj.spirit_shield"
+        private const val BLESSED_SPIRIT_SHIELD = "obj.blessed_spirit_shield"
         private const val FLETCH_FINE_XP = 800
         private const val SHIELD_SLOT = 5
         private val restored = mutableListOf<() -> Unit>()

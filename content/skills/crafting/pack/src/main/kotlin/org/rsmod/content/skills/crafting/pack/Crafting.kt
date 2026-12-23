@@ -1662,6 +1662,33 @@ object Crafting {
                 }
             }
 
+            row("dbrow.crafting_brimstone_ring") {
+                production {
+                    category("Attach")
+                    input("obj.hydra_eye")
+                    input("obj.hydra_fang")
+                    input("obj.hydra_heart")
+                    statReq("stat.crafting", 1)
+                    xp(0)
+                    output("obj.brimstone_ring")
+                }
+                column(COL_RESULT_DIALOGUE, "You combine the hydra's eye, fang and heart to make a brimstone ring.")
+            }
+
+            row("dbrow.crafting_blessed_spirit_shield") {
+                production {
+                    category("Attach")
+                    input("obj.holy_elixir")
+                    input("obj.spirit_shield")
+                    statReq("stat.crafting", 1)
+                    statReq("stat.prayer", 85)
+                    xp(0)
+                    output("obj.blessed_spirit_shield")
+                }
+                column(COL_ACTION_NAME, "bless the spirit shield")
+                column(COL_RESULT_DIALOGUE, "You bless the spirit shield with the holy elixir.")
+            }
+
             row("dbrow.crafting_strung_rabbit_foot") {
                 production {
                     category("String")
