@@ -26,7 +26,7 @@ class VarlamoreShops @Inject constructor(private val shops: Shops) : PluginScrip
             keeper.acceptReply?.let { chatNpc(neutral, it) }
             shops.open(player, npc)
         } else {
-            chatPlayer(neutral, "No thanks.")
+            chatPlayer(neutral, keeper.decline)
             chatNpc(neutral, keeper.farewell)
         }
     }
@@ -110,6 +110,24 @@ class VarlamoreShops @Inject constructor(private val shops: Shops) : PluginScrip
                     accept = "Yes please.",
                     acceptReply = null,
                     farewell = "Well, you know where I am if you change your mind, iknami.",
+                ),
+                Keeper(
+                    npc = "npc.fortis_bartender_1",
+                    greeting = "Welcome to The Flaming Arrow. What can I get for you?",
+                    accept = "Let's see what you have.",
+                    acceptReply = null,
+                    farewell = "As you wish.",
+                    decline = "Nothing for me, thanks.",
+                ),
+                Keeper(
+                    npc = "npc.fortis_bartender_2",
+                    greeting =
+                        "Welcome to Atlazora's Rest. If you're in need of a drink, then you're " +
+                            "in the right place.",
+                    accept = "Show me what you have.",
+                    acceptReply = null,
+                    farewell = "Fair enough.",
+                    decline = "I'm good, thanks.",
                 ),
             )
     }
