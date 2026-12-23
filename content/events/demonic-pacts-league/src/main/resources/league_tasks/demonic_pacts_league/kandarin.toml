@@ -198,3 +198,15 @@ trigger = "activity"
 activity = "trade_minnows"
 times = 1000
 counter = "varbit.league_counter_trade_minnows"
+
+[[league_task_brimstail_rune_essence_mine_teleport]]
+trigger = "activity"
+activity = "brimstail_essence_teleport"
+
+[[league_task_receive_a_gift_from_arnold]]
+trigger = "activity"
+activity = "receive_arnold_gift"
+
+[[league_task_feed_longramble]]
+trigger = "activity"
+activity = "feed_longramble"
